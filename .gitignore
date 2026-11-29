@@ -22,8 +22,8 @@ test-results/
 /assets/.manifest.lock
 /assets/img/original/*
 !/assets/img/original/.gitkeep
-/assets/img/original/source-symbols/*
-!/assets/img/original/source-symbols/.gitkeep
+/assets/img/source-symbols/*
+!/assets/img/source-symbols/.gitkeep
 /assets/img/optimized/*
 !/assets/img/optimized/.gitkeep
 /assets/img/thumbnails/*
