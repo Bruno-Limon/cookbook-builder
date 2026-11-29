@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Cookbook Recipe v2",
+  "title": "Cookbook Recipe",
   "description": "Portable recipe record; draft fields may be unknown. Validate semantic constraints separately.",
-  "$comment": "Use UUID filenames; schema validates record structure, not cross-record references or licensing.",
+  "$comment": "Use slug--UUID.json or UUID.json filenames. The UUID identifies the record.",
   "$defs": {
     "origin": {
       "type": "object",
@@ -217,7 +217,7 @@
           }
         },
         "symbols": {
-          "description": "Ordered asset IDs of visible, uninterpreted source symbols.",
+          "description": "Historical asset IDs for uninterpreted source symbols. The classic renderer uses the primary recipe image.",
           "type": "array", "uniqueItems": true,
           "items": { "type": "string", "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]*$" }
         },
@@ -448,17 +448,10 @@
   "type": "object",
   "additionalProperties": false,
   "properties": {
-    "schema_version": {
-      "const": 2
-    },
     "id": {
       "type": "string",
       "minLength": 1,
       "format": "uuid"
-    },
-    "revision": {
-      "type": "integer",
-      "minimum": 1
     },
     "slug": {
       "anyOf": [
@@ -648,9 +641,7 @@
     }
   },
   "required": [
-    "schema_version",
     "id",
-    "revision",
     "slug",
     "name",
     "alternative_names",

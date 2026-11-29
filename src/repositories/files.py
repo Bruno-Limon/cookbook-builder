@@ -2,12 +2,11 @@
 import hashlib
 import json
 import os
-from contextlib import contextmanager
 from pathlib import Path, PureWindowsPath
-from tempfile import NamedTemporaryFile, TemporaryDirectory
+from tempfile import NamedTemporaryFile
 from uuid import UUID
 
-from src.models.recipe import Conflict, CookbookError
+from src.models.recipe import CookbookError
 
 
 def digest(data: bytes) -> str:
@@ -78,18 +77,3 @@ def atomic_write(path: Path, data: bytes, *, replace: bool = True) -> None:
             os.link(temp, path)
     finally:
         temp.unlink(missing_ok=True)
-
-
-@contextmanager
-def new_directory(destination: Path):
-    """Expose a complete bundle in one rename. An existing nonempty destination wins."""
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    if destination.exists():
-        raise Conflict(f"directory already exists: {destination}")
-    with TemporaryDirectory(dir=destination.parent, prefix=".preparing-") as parent:
-        temp = Path(parent) / "bundle"
-        temp.mkdir()
-        yield temp
-        if destination.exists():
-            raise Conflict(f"directory already exists: {destination}")
-        temp.rename(destination)

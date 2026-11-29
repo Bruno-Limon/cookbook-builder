@@ -21,7 +21,6 @@
           {% for n in range(1, 6) %}<i class="circle{{ ' filled' if card.difficulty is not none and n <= card.difficulty }}"></i>{% endfor %}
         </span>
         {% if card.difficulty is none %}<span class="unknown">Unrated</span>{% endif %}
-        {% for symbol in card.symbols %}<img class="symbol" src="{{ symbol }}" alt="Source symbol {{ loop.index }}">{% endfor %}
         {% for origin in card.origins %}<span class="origin">{{ origin }}</span>{% endfor %}
       </div>
       {% if card.description %}<p class="description">{{ card.description }}</p>{% endif %}

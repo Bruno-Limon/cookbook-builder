@@ -1,24 +1,15 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Local cookbook proof v1",
+  "title": "Local cookbook",
   "type": "object", "additionalProperties": false,
-  "required": ["schema_version", "id", "title", "template", "entries"],
+  "required": ["id", "title", "entries"],
   "properties": {
-    "schema_version": { "const": 1 },
     "id": { "type": "string", "format": "uuid" },
     "title": { "type": "string", "minLength": 1 },
-    "template": { "const": "classic-v1" },
     "entries": {
       "description": "Print order. Repeating a reference is intentional.",
       "type": "array", "minItems": 1, "maxItems": 300,
-      "items": {
-        "type": "object", "additionalProperties": false,
-        "required": ["recipe_id", "revision"],
-        "properties": {
-          "recipe_id": { "type": "string", "format": "uuid" },
-          "revision": { "type": "integer", "minimum": 1 }
-        }
-      }
+      "items": { "type": "string", "format": "uuid" }
     }
   }
 }

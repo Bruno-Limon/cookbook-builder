@@ -13,7 +13,6 @@ from src.repositories.files import atomic_write, digest, json_bytes, read_bytes,
 MAX_IMAGE_BYTES = 32 * 1024 * 1024
 MAX_PIXELS = 24_000_000
 PORTRAIT = "portrait-v1"
-SYMBOL = "symbol-v1"
 
 
 class ImageFile(Record):
@@ -37,17 +36,6 @@ class Manifest(Record):
     assets: tuple[Asset, ...]
 
 
-class AssetInput(Record):
-    kind: Literal["photo", "symbol"]
-    path: str
-    sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
-    focus: Literal["left", "center", "right"] = "center"
-
-    @property
-    def asset_id(self) -> str:
-        return "img-" + self.sha256
-
-
 @dataclass(frozen=True)
 class ResolvedImage:
     metadata: ImageFile
@@ -63,30 +51,23 @@ def inspect_image(data: bytes, path: str) -> ImageFile:
                          width=im.width, height=im.height, byte_size=len(data))
 
 
-def optimize(data: bytes, item: AssetInput) -> tuple[ImageFile, bytes]:
+def _portrait(data: bytes, asset_id: str, focus: str) -> tuple[ImageFile, bytes]:
     """Crop at native resolution first. Encoded derivatives contain no source EXIF."""
+    centering = {"left": 0.0, "center": 0.5, "right": 1.0}
+    if focus not in centering:
+        raise CookbookError("choose a crop focus of left, center or right")
     with Image.open(BytesIO(data)) as im:
         oriented = ImageOps.exif_transpose(im)
-        if item.kind == "photo":
-            unit = min(400, oriented.width // 2, oriented.height // 3)
-            if not unit:
-                raise CookbookError("photo is too small for a 2:3 portrait")
-            focus = {"left": 0.0, "center": 0.5, "right": 1.0}[item.focus]
-            photo = oriented.convert("RGB")
-            result = ImageOps.fit(photo, (2 * unit, 3 * unit), Image.Resampling.LANCZOS,
-                                  centering=(focus, 0.5))
-            filename = f"{item.asset_id}-{PORTRAIT}-{item.focus}.jpg"
-            encoder = {"format": "JPEG", "quality": 91, "subsampling": 0, "optimize": True}
-        else:
-            result = oriented.convert("RGBA")
-            result.thumbnail((160, 160), Image.Resampling.LANCZOS)
-            filename = f"{item.asset_id}-{SYMBOL}.png"
-            encoder = {"format": "PNG", "optimize": True}
+        unit = min(400, oriented.width // 2, oriented.height // 3)
+        if not unit:
+            raise CookbookError("photo is too small for a 2:3 portrait")
+        result = ImageOps.fit(oriented.convert("RGB"), (2 * unit, 3 * unit), Image.Resampling.LANCZOS,
+                              centering=(centering[focus], 0.5))
         result.info.clear()
         buffer = BytesIO()
-        result.save(buffer, **encoder)
+        result.save(buffer, format="JPEG", quality=91, subsampling=0, optimize=True)
     encoded = buffer.getvalue()
-    return inspect_image(encoded, "img/optimized/" + filename), encoded
+    return inspect_image(encoded, f"img/optimized/{asset_id}-{PORTRAIT}-{focus}.jpg"), encoded
 
 
 class AssetStore:
@@ -103,58 +84,36 @@ class AssetStore:
             raise CookbookError("duplicate asset IDs in manifest")
         return assets
 
-    def photo_candidates(self, slug: str) -> list[str]:
-        if not slug:
-            return []
-        root = self.root / "img"
-        return sorted(p.relative_to(self.root).as_posix() for p in root.rglob(slug + "*")
-                      if p.is_file() and p.suffix.lower() in {".png", ".jpg", ".jpeg"}
-                      and (p.stem == slug or p.stem.startswith(slug + "-slide-"))
-                      and p.relative_to(root).parts[0] not in {"optimized", "thumbnails", "source-symbols"})
-
-    def photo_input(self, relative: str, focus: str) -> AssetInput:
-        if not relative.startswith("img/") or relative.split("/")[1] in {"optimized", "thumbnails", "source-symbols"}:
+    def optimize_photo(self, relative: str, focus: str = "center") -> str:
+        """Register an original and write its print portrait before publishing the manifest."""
+        if not relative.startswith("img/") or relative.split("/")[1].lower() in {
+                "optimized", "thumbnails"}:
             raise CookbookError("select an original photo under assets/img")
         data = read_bytes(within(self.root, relative), MAX_IMAGE_BYTES)
         original = inspect_image(data, relative)
-        return AssetInput(kind="photo", path=relative, sha256=original.sha256, focus=focus)
+        asset_id = "img-" + original.sha256
+        variant, encoded = _portrait(data, asset_id, focus)
 
-    def install(self, inputs: tuple[AssetInput, ...], staged: Path) -> None:
-        """Verify the whole input set before publishing its manifest, which is written last."""
-        self.root.mkdir(parents=True, exist_ok=True)
         with FileLock(self.root / ".manifest.lock", timeout=10):
             inventory = self.inventory()
-            pending: dict[Path, bytes] = {}
-            for spec in inputs:
-                if spec.kind == "symbol" and spec.path != f"symbol-{spec.sha256}.png":
-                    raise CookbookError("invalid staged symbol filename")
-                origin = self.root if spec.kind == "photo" else staged
-                data = read_bytes(within(origin, spec.path), MAX_IMAGE_BYTES)
-                if digest(data) != spec.sha256:
-                    raise Conflict(f"source asset changed after staging: {spec.path}")
-                relative = spec.path if spec.kind == "photo" else "img/source-symbols/" + spec.path
-                original = inspect_image(data, relative)
-                variant, encoded = optimize(data, spec)
-                profile = PORTRAIT if spec.kind == "photo" else SYMBOL
-                existing = inventory.get(spec.asset_id)
-                variants = dict(existing.variants) if existing else {}
-                if profile in variants and variants[profile] != variant:
-                    raise Conflict(f"asset already has a different {profile} crop")
-                variants[profile] = variant
-                previous = existing.document() if existing else {
-                    **original.document(), "id": spec.asset_id, "rights": None, "attribution": None}
-                inventory[spec.asset_id] = Asset.model_validate({**previous, "variants": variants})
-                if spec.kind == "symbol":
-                    pending[within(self.root, relative)] = data
-                pending[within(self.root, variant.path)] = encoded
-            for path, content in pending.items():
-                if path.exists() and digest(read_bytes(path, MAX_IMAGE_BYTES)) != digest(content):
+            existing = inventory.get(asset_id)
+            variants = dict(existing.variants) if existing else {}
+            if PORTRAIT in variants and variants[PORTRAIT] != variant:
+                raise Conflict(f"asset already has a different {PORTRAIT} crop")
+            variants[PORTRAIT] = variant
+            previous = existing.document() if existing else {
+                **original.document(), "id": asset_id, "rights": None, "attribution": None}
+            inventory[asset_id] = Asset.model_validate({**previous, "variants": variants})
+
+            path = within(self.root, variant.path)
+            if path.exists():
+                if digest(read_bytes(path, MAX_IMAGE_BYTES)) != variant.sha256:
                     raise Conflict(f"existing asset has different bytes: {path.name}")
-            for path, content in pending.items():
-                if not path.exists():
-                    atomic_write(path, content)
+            else:
+                atomic_write(path, encoded)
             atomic_write(self.manifest_path, json_bytes({
                 "schema_version": 1, "assets": [inventory[k].document() for k in sorted(inventory)]}))
+        return asset_id
 
     def resolve(self, asset_id: str, profile: str | None = None) -> ResolvedImage:
         asset = self.inventory().get(asset_id)

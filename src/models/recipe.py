@@ -98,9 +98,6 @@ class SourceRating(Record):
             raise ValueError("filled circles exceed source scale")
         return self
 
-    def five_circle_value(self) -> int:
-        return 2 * self.filled - 1 if self.total == 3 else self.filled
-
 
 class Source(Record):
     type: Literal["presentation", "manual", "website", "book", "file", "other"]
@@ -124,17 +121,9 @@ class Source(Record):
             raise ValueError("source.card requires source.page")
         return self
 
-    @property
-    def locator(self) -> tuple | None:
-        if self.sha256 and (self.page or self.slide):
-            return self.sha256, self.page, self.card, self.slide
-        return None
-
 
 class Recipe(Record):
-    schema_version: Literal[2]
     id: UUID
-    revision: int = Field(ge=1)
     slug: str | None
     name: str
     alternative_names: tuple[str, ...]
@@ -171,19 +160,21 @@ class Recipe(Record):
             raise ValueError("the classic template requires a primary photo for publication")
         return self
 
+    def check_publication(self, prior: Self | None) -> None:
+        if self.status != "published":
+            return
+        if prior is None or prior.status not in ("reviewed", "published"):
+            raise CookbookError("review the saved recipe before publication")
+        ignore = {"status", "created_at", "updated_at"}
+        if prior.model_dump(exclude=ignore) != self.model_dump(exclude=ignore):
+            raise CookbookError("save changed content for review before publication")
+
     @property
     def primary(self) -> ImageRef | None:
         return next((im for im in self.images if im.role == "primary"), None)
 
 
-class BookEntry(Record):
-    recipe_id: UUID
-    revision: int = Field(ge=1)
-
-
 class Book(Record):
-    schema_version: Literal[1]
     id: UUID
     title: str
-    template: Literal["classic-v1"]
-    entries: tuple[BookEntry, ...]
+    entries: tuple[UUID, ...] = Field(min_length=1, max_length=300)
