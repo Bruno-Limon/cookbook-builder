@@ -5,12 +5,7 @@
   "alternative_names": [],
   "language": "en",
   "description": "Fresh greens topped with smoked duck breast, strawberries, potatoes, walnuts, and foie gras, with a walnut vinaigrette.",
-  "origins": [
-    {
-      "country": "FR",
-      "region": null
-    }
-  ],
+  "origins": [],
   "classification": {
     "category": null,
     "course": [],
@@ -150,12 +145,16 @@
   "notes": [],
   "images": [
     {
-      "asset_id": "salade-perigourdine--img-bd230993c8f1b8cc208dba9f2aee69d801d42a29e265d2c410a60a763bfad4d6-portrait-v1-right",
+      "asset_id": "img-bd230993c8f1b8cc208dba9f2aee69d801d42a29e265d2c410a60a763bfad4d6",
       "role": "primary",
       "alt_text": "Salade périgourdine"
     }
   ],
   "dietary": {
+    "vegetarian": false,
+    "vegan": false,
+    "gluten_free": false,
+    "dairy_free": false,
     "labels": null,
     "allergens": null,
     "review_status": "unknown"
@@ -176,11 +175,11 @@
       "total": 3
     },
     "symbols": [
-      "img-243ced5ab274b1b54e7eca4b8c2ce63ceb5adbe9e1c6bb49bb92828faddf6af4",
-      "img-c62c44fee297985b6020b68870c2fd6787af47d2bf07624a9be25061850bd9e1"
+      "img-efab1dfcf0e5998ee5485278f5fc4d49e3c6a4e7bac5966afe5f3c7c5d1f7a29",
+      "img-91a17be8eb7aa2e649aef8e1fa5e8118bdaa49234fc02677f24b6477e9d55f05"
     ]
   },
   "status": "draft",
   "created_at": "2026-11-28T23:14:11.827904Z",
-  "updated_at": "2026-11-29T21:31:37Z"
+  "updated_at": "2026-11-28T23:14:11.827904Z"
 }
