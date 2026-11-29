@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="{{ language }}">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src 'self'">
+  <title>{{ title }}</title>
+  <style>@page { size: 210mm {{ 99 if single else 297 }}mm; margin: 0; }
+{{ css | safe }}</style>
+</head>
+<body class="{{ 'single' if single else 'book' }}">
+{% for sheet in sheets %}
+<main class="sheet" aria-label="Page {{ loop.index }}">
+  {% for card in sheet %}
+  <article class="card {{ 'image-right' if loop.index == 2 }} {{ 'with-folio' if loop.index == 3 and not single }}"
+           data-recipe="{{ card.id }}" lang="{{ card.language or 'und' }}">
+    <figure class="photo"><img src="{{ card.photo }}" alt="{{ card.alt }}"></figure>
+    <div class="copy">
+      <h1 class="title">{{ card.first }}{% if card.rest %} <span class="accent">{{ card.rest }}</span>{% endif %}</h1>
+      <div class="metadata">
+        <span class="rating" role="img" aria-label="{{ 'Difficulty unknown' if card.difficulty is none else 'Difficulty %d of 5' | format(card.difficulty) }}">
+          {% for n in range(1, 6) %}<i class="circle{{ ' filled' if card.difficulty is not none and n <= card.difficulty }}"></i>{% endfor %}
+        </span>
+        {% if card.difficulty is none %}<span class="unknown">Unrated</span>{% endif %}
+        {% for symbol in card.symbols %}<img class="symbol" src="{{ symbol }}" alt="Source symbol {{ loop.index }}">{% endfor %}
+        {% for origin in card.origins %}<span class="origin">{{ origin }}</span>{% endfor %}
+      </div>
+      {% if card.description %}<p class="description">{{ card.description }}</p>{% endif %}
+      <div class="columns">
+        <ul class="ingredients" aria-label="Ingredients">{% for item in card.ingredients %}
+          <li>{% if item.group and loop.changed(item.group) %}<span class="group">{{ item.group }} · </span>{% endif %}{{ item.original_text }}</li>{% endfor %}
+        </ul>
+        <ul class="steps" aria-label="Instructions">{% for step in card.instructions %}
+          <li>{% if step.group and loop.changed(step.group) %}<span class="group">{{ step.group }} · </span>{% endif %}{{ step.text }}</li>{% endfor %}
+        </ul>
+      </div>
+      {% for note in card.notes %}<p class="notes">{{ note }}</p>{% endfor %}
+    </div>
+  </article>
+  {% endfor %}
+  {% if not single %}<footer class="folio">{{ loop.index }}</footer>{% endif %}
+</main>
+{% endfor %}
+</body>
+</html>

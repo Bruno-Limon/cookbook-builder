@@ -1,0 +1,64 @@
+@font-face {
+  font-family: CardDisplay;
+  src: local("Bebas Neue"), local("Bahnschrift"), local("Impact"), local("Liberation Sans Narrow Bold"),
+       local("DejaVu Sans Condensed Bold"), local("Liberation Sans Bold"), local("Arial Bold");
+  font-weight: 100 900;
+}
+@font-face {
+  font-family: CardText;
+  src: local("Didact Gothic"), local("Century Gothic"), local("Segoe UI Semilight"),
+       local("Liberation Sans"), local("DejaVu Sans"), local("Arial");
+}
+* { box-sizing: border-box; }
+:root { --paper: #f4f2ef; --ink: #434343; --orange: #ff9900; }
+html, body { margin: 0; padding: 0; }
+body { color: var(--ink); font-family: CardText, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.sheet { position: relative; width: 210mm; height: 297mm; background: var(--paper); break-after: page; }
+.sheet:last-child { break-after: auto; }
+.single .sheet { height: 99mm; }
+.card { position: relative; width: 210mm; height: 99mm; break-inside: avoid; }
+.photo { position: absolute; inset: 0 auto auto 0; width: 66mm; height: 99mm; margin: 0; }
+.photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.photo::after {
+  content: ""; position: absolute; right: -0.1mm; top: 0; bottom: 0; width: 3.1mm;
+  background: var(--paper);
+  clip-path: polygon(100% 0, 84% 0, 70% 1%, 59% 3%, 45% 4%, 50% 5%, 35% 8%, 39% 13%,
+    28% 16%, 37% 20%, 23% 22%, 34% 24%, 28% 29%, 42% 32%, 32% 37%, 35% 39%, 19% 43%,
+    30% 44%, 23% 48%, 35% 52%, 27% 55%, 19% 58%, 25% 63%, 12% 66%, 19% 69%, 9% 72%,
+    22% 75%, 12% 77%, 27% 81%, 29% 84%, 50% 87%, 45% 89%, 62% 91%, 54% 93%, 77% 96%, 91% 100%, 100% 100%);
+}
+.image-right .photo { left: auto; right: 0; }
+.image-right .photo::after { right: auto; left: -0.1mm; transform: scaleX(-1); }
+.copy {
+  --display: 44pt; --description: 12pt; --body: 11pt;
+  position: absolute; top: 3.9mm; bottom: 2.3mm; left: 72.7mm; right: 3.8mm;
+}
+.image-right .copy { left: 3.5mm; right: 72mm; }
+.card.with-folio .copy { bottom: 4.4mm; }
+.title {
+  font: 700 var(--display)/1.05 CardDisplay, sans-serif; margin: 0 0 2.5mm;
+  font-variation-settings: "wght" 700, "wdth" 88;
+  width: max-content; transform: scaleX(.76); transform-origin: left center;
+  letter-spacing: -.012em; text-transform: uppercase; white-space: nowrap;
+}
+.accent { color: var(--orange); }
+.metadata { display: flex; align-items: center; gap: 2.5mm; min-height: 6.4mm; margin: 0 0 2.7mm; }
+.rating { display: inline-flex; gap: 1.25mm; align-items: center; }
+.circle { width: 5.5mm; height: 5.5mm; border: .32mm solid var(--orange); border-radius: 50%; }
+.circle.filled { background: var(--orange); }
+.unknown, .origin { font-size: 9pt; }
+.symbol { display: block; width: 11mm; height: 6.4mm; object-fit: contain; }
+.description { font-size: var(--description); line-height: 1.22; margin: 0 0 3.3mm; }
+.columns { display: grid; grid-template-columns: 45% 55%; font-size: var(--body); line-height: 1.15; }
+.columns ul { min-width: 0; margin: 0; }
+.ingredients { padding: 0 3.3mm 0 4mm; }
+.steps { padding: 0 0 0 4.9mm; border-left: .38mm dotted #87817a; }
+.columns li { list-style: none; position: relative; padding-left: 9mm; overflow-wrap: anywhere; }
+.columns li::before { content: ""; position: absolute; left: 0; top: .49em; width: 1.55mm; height: 1.55mm; background: var(--orange); border-radius: 50%; }
+.group { font-weight: bold; }
+.notes { margin: 1mm 0 0; font-size: var(--body); line-height: 1.16; }
+.folio { position: absolute; bottom: .5mm; left: 48%; width: 4%; text-align: center; font: bold 8pt/1 CardText, sans-serif; }
+@media screen {
+  body { background: #dedbd6; }
+  .sheet { margin: 6mm auto; box-shadow: 0 1mm 5mm #0002; }
+}

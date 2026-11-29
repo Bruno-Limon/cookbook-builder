@@ -1,0 +1,189 @@
+"""Immutable domain records. Storage locations and print layout belong to adapters."""
+from datetime import datetime, timedelta
+from typing import Literal, Self
+from uuid import UUID
+
+import langcodes
+import pycountry
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+
+class CookbookError(ValueError):
+    """An actionable input, storage or export error, suitable for the CLI."""
+
+
+class Conflict(CookbookError):
+    pass
+
+
+class NotFound(CookbookError):
+    pass
+
+
+class Record(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True, allow_inf_nan=False)
+
+    def document(self) -> dict:
+        return self.model_dump(mode="json", by_alias=True, exclude_unset=True)
+
+
+class QuantityRange(Record):
+    min: float = Field(gt=0)
+    max: float = Field(gt=0)
+
+    @model_validator(mode="after")
+    def ordered(self) -> Self:
+        if self.min > self.max:
+            raise ValueError("quantity minimum exceeds maximum")
+        return self
+
+
+class Ingredient(Record):
+    name: str | None
+    quantity: int | float | QuantityRange | None
+    unit: str | None
+    original_text: str
+    preparation: str | None
+    group: str | None
+    optional: bool | None
+
+
+class Instruction(Record):
+    text: str
+    group: str | None
+
+
+class Origin(Record):
+    country: str | None
+    region: str | None
+
+    @model_validator(mode="after")
+    def known_country(self) -> Self:
+        if self.country is not None and not pycountry.countries.get(alpha_2=self.country):
+            raise ValueError("unrecognized ISO 3166-1 country")
+        return self
+
+
+class Classification(Record):
+    category: str | None
+    course: tuple[str, ...]
+    tags: tuple[str, ...]
+
+
+class Times(Record):
+    prep_minutes: int | None
+    cook_minutes: int | None
+    rest_minutes: int | None
+
+
+class Dietary(Record):
+    labels: tuple[str, ...] | None
+    allergens: tuple[str, ...] | None
+    review_status: Literal["unknown", "unverified", "verified"]
+
+
+class ImageRef(Record):
+    asset_id: str
+    role: Literal["primary", "additional", "step"]
+    alt_text: str | None = None
+
+
+class SourceRating(Record):
+    filled: int = Field(ge=1)
+    total: Literal[3, 5]
+
+    @model_validator(mode="after")
+    def within_scale(self) -> Self:
+        if self.filled > self.total:
+            raise ValueError("filled circles exceed source scale")
+        return self
+
+    def five_circle_value(self) -> int:
+        return 2 * self.filled - 1 if self.total == 3 else self.filled
+
+
+class Source(Record):
+    type: Literal["presentation", "manual", "website", "book", "file", "other"]
+    file: str | None
+    slide: int | None
+    url: str | None
+    author: str | None
+    rights: str | None
+    raw_text: str | None
+    page: int | None = None
+    card: int | None = None
+    sha256: str | None = None
+    original_difficulty: SourceRating | None = None
+    symbols: tuple[str, ...] = ()
+
+    @model_validator(mode="after")
+    def valid_locator(self) -> Self:
+        if self.file and (any(c in self.file for c in "/\\:") or self.file in {".", ".."}):
+            raise ValueError("source.file must be a basename")
+        if self.card is not None and self.page is None:
+            raise ValueError("source.card requires source.page")
+        return self
+
+    @property
+    def locator(self) -> tuple | None:
+        if self.sha256 and (self.page or self.slide):
+            return self.sha256, self.page, self.card, self.slide
+        return None
+
+
+class Recipe(Record):
+    schema_version: Literal[2]
+    id: UUID
+    revision: int = Field(ge=1)
+    slug: str | None
+    name: str
+    alternative_names: tuple[str, ...]
+    language: str | None
+    description: str | None
+    origins: tuple[Origin, ...]
+    classification: Classification
+    difficulty: int | None = Field(ge=1, le=5)
+    servings: int | float | None
+    yield_text: str | None = Field(alias="yield")
+    times: Times
+    ingredients: tuple[Ingredient, ...]
+    instructions: tuple[Instruction, ...]
+    notes: tuple[str, ...]
+    images: tuple[ImageRef, ...]
+    dietary: Dietary
+    source: Source
+    status: Literal["draft", "reviewed", "published", "archived"]
+    created_at: datetime | None
+    updated_at: datetime | None
+
+    @model_validator(mode="after")
+    def semantic_checks(self) -> Self:
+        if self.language and not langcodes.tag_is_valid(self.language):
+            raise ValueError("unrecognized BCP 47 language tag")
+        if len({im.asset_id for im in self.images}) != len(self.images):
+            raise ValueError("duplicate recipe image ID")
+        dates = (self.created_at, self.updated_at)
+        if any(d is not None and d.utcoffset() != timedelta(0) for d in dates):
+            raise ValueError("use UTC timestamps")
+        if self.created_at and self.updated_at and self.created_at > self.updated_at:
+            raise ValueError("updated_at precedes created_at")
+        if self.status == "published" and not self.primary:
+            raise ValueError("the classic template requires a primary photo for publication")
+        return self
+
+    @property
+    def primary(self) -> ImageRef | None:
+        return next((im for im in self.images if im.role == "primary"), None)
+
+
+class BookEntry(Record):
+    recipe_id: UUID
+    revision: int = Field(ge=1)
+
+
+class Book(Record):
+    schema_version: Literal[1]
+    id: UUID
+    title: str
+    template: Literal["classic-v1"]
+    entries: tuple[BookEntry, ...]
