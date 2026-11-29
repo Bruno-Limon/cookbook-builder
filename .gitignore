@@ -1,0 +1,36 @@
+# Python and JS build/runtime
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+node_modules/
+dist/
+build/
+playwright-report/
+test-results/
+.env
+.env.*
+!.env.example
+# Private data and local assets
+/data/recipes/*
+!/data/recipes/.gitkeep
+/data/cookbooks/*
+!/data/cookbooks/.gitkeep
+/assets/img/original/*
+!/assets/img/original/.gitkeep
+/assets/img/optimized/*
+!/assets/img/optimized/.gitkeep
+/assets/img/thumbnails/*
+!/assets/img/thumbnails/.gitkeep
+# Local manifest can contain private paths/provenance; commit a reviewed example instead
+/assets/manifest.json
+/output/*
+!/output/.gitkeep
+*.sqlite
+*.sqlite3
+*.db
+*.pptx
+.DS_Store
+Thumbs.db

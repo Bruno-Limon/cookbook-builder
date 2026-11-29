@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "id": "550e8400-e29b-41d4-a716-446655440000",
+  "revision": 1,
+  "slug": "demo-pancakes",
+  "name": "Demo pancakes",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Synthetic recipe for data and rendering tests.",
+  "origins": [],
+  "classification": {
+    "category": "pancake",
+    "course": [
+      "breakfast"
+    ],
+    "tags": [
+      "demo"
+    ]
+  },
+  "difficulty": 1,
+  "servings": 2,
+  "yield": null,
+  "times": {
+    "prep_minutes": 5,
+    "cook_minutes": 10,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Flour",
+      "quantity": 100,
+      "unit": "g",
+      "original_text": "100 g flour",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Milk",
+      "quantity": 150,
+      "unit": "ml",
+      "original_text": "150 ml milk",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Egg",
+      "quantity": 1,
+      "unit": "piece",
+      "original_text": "1 egg",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Salt",
+      "quantity": null,
+      "unit": null,
+      "original_text": "A pinch of salt",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Whisk ingredients until smooth.",
+      "group": null
+    },
+    {
+      "text": "Cook small portions in a lightly greased pan until golden on both sides.",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Synthetic fixture; not a reviewed culinary recipe."
+  ],
+  "images": [],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "manual",
+    "file": null,
+    "slide": null,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": null
+  },
+  "status": "draft",
+  "created_at": null,
+  "updated_at": null
+}
