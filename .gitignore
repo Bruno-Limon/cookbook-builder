@@ -18,6 +18,9 @@ test-results/
 !/data/recipes/.gitkeep
 /data/cookbooks/*
 !/data/cookbooks/.gitkeep
+/data/staging/
+/assets/.manifest.lock
+/assets/img/source-symbols/
 /assets/img/original/*
 !/assets/img/original/.gitkeep
 /assets/img/optimized/*

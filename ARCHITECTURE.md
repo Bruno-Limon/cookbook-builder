@@ -1,6 +1,6 @@
 # Cookbook — Architecture
 
-**Status:** accepted baseline for the prototype; implementation pending.  
+**Status** — The local CLI, staged PDF importer, JSON repositories, optimizer and classic print proof are implemented. See the [backend guide](docs/backend.md).
 **Scope:** local single-user web application, with a path to a commercial multi-user service.
 
 ## 1. Product and guiding principles
@@ -24,7 +24,7 @@ PPTX / JSON / manual entry / future web import
                  |
           Application services
            /       |         \
- RecipeRepository  AssetStore  CookbookRepository (future)
+RecipeRepository  AssetStore  CookbookRepository
            |       |                  |
         JSON     local files       JSON definitions
                  |
@@ -54,7 +54,9 @@ Use JSON Schema Draft 2020-12 (`schemas/recipe.schema.json`) as the portable int
 
 One UTF-8 JSON file per recipe, named by its immutable UUID (`data/recipes/<uuid>.json`). Human-readable slugs are not primary keys; renaming a dish must not break references. UUIDs are generated once; use UUIDv4 initially. A recipe's language uses BCP 47; a country's code uses ISO 3166-1 alpha-2 when known. Multiple origin entries support shared culinary origins; region is free text initially. Flags in source material must not be interpreted without a known legend. A recipe has ordered ingredients and instructions, descriptive metadata, image references, provenance and review status.
 
-Difficulty: 1 easy, 2 medium, 3 hard; null unknown. Servings and times are nullable; zero minutes means explicitly no time. Ingredients retain original wording alongside structured fields; quantity can be a number, a numeric range, or null. Units use canonical codes where possible (`g`, `kg`, `ml`, `l`, `tsp`, `tbsp`, `piece`, etc.); do not infer missing amounts. Ingredient and instruction group labels support multi-component recipes. Category, course and tags are separate; use stable lowercase keys and centralize the taxonomy before bulk import. Dietary/allergen declarations are not safety guarantees and must not be inferred automatically for publication. Unknown and empty arrays are distinguished where meaningful.
+Difficulty in recipe schema v2 is an integer from 1 to 5 or null for an unknown rating. The template draws five circles. An explicit v1 migration maps easy, medium and hard to 1, 3 and 5 and retains the old score in provenance. A previously unknown rating stays unknown.
+
+Servings and times are nullable. Zero minutes means explicitly no time. Ingredients retain original wording alongside structured fields. Quantity can be a number, a numeric range, or null. Units use canonical codes where possible (`g`, `kg`, `ml`, `l`, `tsp`, `tbsp`, `piece`, etc.). Do not infer missing amounts. Ingredient and instruction group labels support multi-component recipes. Category, course and tags are separate. Use stable lowercase keys and centralize the taxonomy before bulk import. Dietary/allergen declarations are not safety guarantees and must not be inferred automatically for publication. Unknown and empty arrays are distinguished where meaningful.
 
 Schema version is an integer for migration; recipe revision is separate, incremented on persistent changes. Creation/update timestamps are UTC ISO 8601 strings or null for a staged import with unavailable dates; live persistence assigns timestamps. Preserve originals and report unsupported values. Schema validates structure; service checks cross-field invariants (range order, asset references, revision, valid country/language codes, unique IDs, timestamps, publication completeness). Unknown schema versions are rejected or explicitly migrated, never silently rewritten. Drafts may be incomplete; published recipes need verified content and resolved primary image, if required by the selected template. Schema validation alone is not publication approval.
 
@@ -74,7 +76,7 @@ Read native PPTX shapes/text and image relationships rather than screenshots whe
 
 ## 8. Rendering and print
 
-Templates consume immutable recipe view models and resolved assets. The initial template uses a left photo, two-tone title, three difficulty markers, verified geography/other markers, description and two columns of ingredients/instructions. The style belongs to `templates/cards/`, not recipe JSON. Original title capitalization, colors, fonts, decorative masks and icon behavior are template choices. HTML-escape user text; use local trusted assets and fonts, no arbitrary HTML or remote scripts. Use physical CSS units and explicit page sizes; wait for fonts/images before measuring or exporting.
+Templates consume immutable recipe records and resolved optimized assets. The classic sheet alternates a 2:3 portrait left, right and left across three bands. Each card has a two-tone title, five difficulty markers, the source's printed symbols when available, a description and two columns for ingredients and instructions. Uninterpreted symbols retain their source order and carry no origin or dietary classification. Template files control typography, capitalization, margins and decoration. Escape user text, use local assets and fonts, and wait for fonts and images before measuring physical dimensions or exporting.
 
 Nominal card trim size: 210 × 99 mm; A4: 210 × 297 mm. Three exact cards tile a full-bleed sheet with no gutters. Typical home printers have nonprintable margins; offer a printable inset layout or larger stock/bleed when needed and clearly distinguish nominal from scaled dimensions. Verify PDF MediaBox and page count. Embed licensed fonts, retain vector text, and aim for source images sufficient for approximately 300 ppi at final crop where practical. The attached reference is a visual guide, not a source of licensed font files or original image bytes.
 

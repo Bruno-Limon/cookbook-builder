@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Cookbook Recipe v1",
+  "title": "Cookbook Recipe v2",
   "description": "Portable recipe record; draft fields may be unknown. Validate semantic constraints separately.",
   "$comment": "Use UUID filenames; schema validates record structure, not cross-record references or licensing.",
   "$defs": {
@@ -205,6 +205,22 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "page": { "type": "integer", "minimum": 1 },
+        "card": { "type": "integer", "minimum": 1, "maximum": 3 },
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "original_difficulty": {
+          "type": "object", "additionalProperties": false,
+          "required": ["filled", "total"],
+          "properties": {
+            "filled": { "type": "integer", "minimum": 1, "maximum": 5 },
+            "total": { "enum": [3, 5] }
+          }
+        },
+        "symbols": {
+          "description": "Ordered asset IDs of visible, uninterpreted source symbols.",
+          "type": "array", "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]*$" }
+        },
         "type": {
           "enum": [
             "presentation",
@@ -433,7 +449,7 @@
   "additionalProperties": false,
   "properties": {
     "schema_version": {
-      "const": 1
+      "const": 2
     },
     "id": {
       "type": "string",
@@ -502,10 +518,13 @@
       "$ref": "#/$defs/classification"
     },
     "difficulty": {
+      "description": "Filled circles on a five-circle scale. Null means unknown.",
       "enum": [
         1,
         2,
         3,
+        4,
+        5,
         null
       ]
     },
