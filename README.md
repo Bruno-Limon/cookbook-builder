@@ -28,7 +28,7 @@ $photo = & $python -m src.cli optimize img/original/your-photo.jpg --focus right
 $photo.asset_id
 ~~~
 
-Add the printed ID to your JSON file's `images` array as an entry with `"role": "primary"` and the returned value as `"asset_id"`. Validate and save the recipe.
+The printed ID is the optimized JPEG's filename without `.jpg`. Add it to your JSON file's `images` array as an entry with `"role": "primary"` and that ID as `"asset_id"`. Validate and save the recipe.
 
 ~~~powershell
 $file = Read-Host 'Path to your recipe JSON'

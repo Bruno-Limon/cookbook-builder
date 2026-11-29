@@ -1,0 +1,155 @@
+{
+  "id": "23e47cdc-d60f-439d-b470-b81182de8794",
+  "slug": "chile-en-nogada",
+  "name": "Chile en nogada",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Poblano pepper stuffed with a picadillo of meat, dried fruit, and nuts, topped with a walnut sauce and fresh pomegranate",
+  "origins": [
+    {
+      "country": "MX",
+      "region": "Puebla"
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": [
+      "spicy"
+    ]
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Poblanos",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Poblanos",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Ground pork",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Ground pork",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Apple",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Apple",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Pear",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Pear",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Peach",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Peach",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Walnuts",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Walnuts",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cream",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cream",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Pomegranate",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Pomegranate",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Roast and peel peppers",
+      "group": null
+    },
+    {
+      "text": "Cook pork with chopped fruit and stuff",
+      "group": null
+    },
+    {
+      "text": "Blend walnuts with cream and pour over",
+      "group": null
+    },
+    {
+      "text": "Add pomegranate",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://pf1interiorismo.com/sites/default/files/2023-09/Revista%20HR109.pdf",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "chile-en-nogada--img-5e4af5a3032eb72a420a25b01862edeba37c44e96c8828e6a14d9cd3b4d128eb-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Chile en nogada"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "menu meats.pptx",
+    "slide": 17,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Chile en\nnogada\nPoblano pepper stuffed with a picadillo of meat, dried fruit, and nuts, topped with a walnut sauce and fresh pomegranate\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "fbdea4b7322e9b79bb744e1bfcddf0f07eebddd46a774b75d532bd2adfc82097",
+    "symbols": [
+      "img-1a3cb4a71b2760fc671a173ef6cd7f34ba537628c9bd5ea8fff928b78d98eac6",
+      "img-1a3d7f03d8d21f82c44db19f5b8fe911a8c9bb2cfb7c2fc0d67384d5e2f7123e",
+      "img-1516e15ed0dcd61b6dee1b2db39429dda043fe9f585eb3d5675e994760e96996"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

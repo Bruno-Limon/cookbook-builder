@@ -1,0 +1,157 @@
+{
+  "id": "566a3cdd-e979-4a29-b139-5211c5b0a072",
+  "slug": "mole-poblano",
+  "name": "Mole poblano",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "MX",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "sauce",
+    "course": [],
+    "tags": [
+      "vegetarian",
+      "spicy"
+    ]
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Ancho, mulato and pasilla chiles",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Ancho, mulato and pasilla chiles",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tomato",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tomato",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tortilla",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tortilla",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Sesame",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Sesame",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Almonds",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Almonds",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Raisins",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Raisins",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Stock",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Stock",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Mexican chocolate",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Mexican chocolate",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Toast chiles, seeds, nuts and spices separately",
+      "group": null
+    },
+    {
+      "text": "Soak chiles and blend all with stock",
+      "group": null
+    },
+    {
+      "text": "Fry paste and simmer with chocolate",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.youtube.com/watch?v=K_D54YtCSrw"
+  ],
+  "images": [
+    {
+      "asset_id": "mole-poblano--img-2500349920b81b20d013e1513395dd7baeef633c6c1441b04025fb5760f6a611-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Mole poblano"
+    }
+  ],
+  "dietary": {
+    "labels": [
+      "vegetarian"
+    ],
+    "allergens": null,
+    "review_status": "unverified"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Mains, sides & sauces.pptx",
+    "slide": 81,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "MOLE\nPOBLANO\nLorem ipsum dolor sit amet, consectetur adipiscing elit. Sed lorem augue, faucibus feugiat placerat vel, efficitur\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "d814fec40e0aa1b7296cf4045d646a64700f135e10216ee98be4de616c733db2",
+    "symbols": [
+      "img-1a3cb4a71b2760fc671a173ef6cd7f34ba537628c9bd5ea8fff928b78d98eac6",
+      "img-b6981ec9687142f46ba522bcb8677de91e11658a2c5f108f3aaca7237cabd994",
+      "img-1516e15ed0dcd61b6dee1b2db39429dda043fe9f585eb3d5675e994760e96996"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

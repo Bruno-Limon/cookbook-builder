@@ -1,0 +1,143 @@
+{
+  "id": "6e4a4076-1a6c-4d19-8b24-766fb3c7591c",
+  "slug": "tlayudas",
+  "name": "Tlayudas",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Large, crispy tortilla spread with lard and refried beans, topped with cheese, lettuce, avocado and meat",
+  "origins": [
+    {
+      "country": "MX",
+      "region": "Oaxaca"
+    }
+  ],
+  "classification": {
+    "category": "appetizer",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Large tlayuda tortillas",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Large tlayuda tortillas",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Asiento or lard",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Asiento or lard",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Refried black beans",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Refried black beans",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Oaxaca cheese",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Oaxaca cheese",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cabbage",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cabbage",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tasajo",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tasajo",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Salsa",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Salsa",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Grill the beef",
+      "group": null
+    },
+    {
+      "text": "Spread tortillas with asiento and beans",
+      "group": null
+    },
+    {
+      "text": "Add cheese and cabbage",
+      "group": null
+    },
+    {
+      "text": "Toast until crisp and top with beef and salsa",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.turismo.cdmx.gob.mx/storage/app/media/inf_2024/Guia_Gastronomica_CP-CDMX-digital.pdf",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "tlayudas--img-c6d3dd561e37340d1f25bbc90ee1eb074b1494ae5d481bcf4d49d73b1b50508f-portrait-v1-left",
+      "role": "primary",
+      "alt_text": "Tlayudas"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Appetizers & soup.pptx",
+    "slide": 10,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "-\ntlayudas\nIngredients:\n2\nLarge, crispy tortilla spread with lard and refried beans, topped with cheese, lettuce, avocado and meat",
+    "sha256": "5521132d05364809c329e8baaac187997ec3ff3eb6856412331f57d0de12ad7e",
+    "symbols": [
+      "img-1a3cb4a71b2760fc671a173ef6cd7f34ba537628c9bd5ea8fff928b78d98eac6",
+      "img-e196485847f5d072abbfbd7ff4df9578481a818769a05f58862d9f8a344cc4d4"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

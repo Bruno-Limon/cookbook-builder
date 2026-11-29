@@ -1,0 +1,126 @@
+{
+  "id": "358f962b-495e-4d64-8a5f-508699ae0140",
+  "slug": "escalivada",
+  "name": "Escalivada",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "ES",
+      "region": "Catalonia"
+    }
+  ],
+  "classification": {
+    "category": "side",
+    "course": [],
+    "tags": [
+      "vegetarian"
+    ]
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Eggplant",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Eggplant",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Red peppers",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Red peppers",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onions",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onions",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Olive oil",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Olive oil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Salt",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Salt",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Roast vegetables until collapsed",
+      "group": null
+    },
+    {
+      "text": "Peel and cut into strips",
+      "group": null
+    },
+    {
+      "text": "Dress with oil and salt",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.foodnetwork.com/recipes/escalivada-recipe-1970313",
+    "Slide difficulty: 0.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "escalivada--img-e8ab784647a94e3cac1a8a2fb361f48fea38f98175c53305d3affe62ad7fea82-portrait-v1-left",
+      "role": "primary",
+      "alt_text": "Escalivada"
+    }
+  ],
+  "dietary": {
+    "labels": [
+      "vegetarian"
+    ],
+    "allergens": null,
+    "review_status": "unverified"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Mains, sides & sauces.pptx",
+    "slide": 65,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "-\nEscalivada\nLorem ipsum dolor sit amet, consectetur adipiscing elit. Sed lorem augue, faucibus feugiat placerat vel, efficitur\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "d814fec40e0aa1b7296cf4045d646a64700f135e10216ee98be4de616c733db2",
+    "symbols": [
+      "img-a31f7f3b7532d52236667d73a2ae7c1a1df03d004c57f3630a1f30bd058d889b",
+      "img-677efa67d97ae78be039288af1843dfa7014aaafc01daa29cd9886c006df9fa2",
+      "img-b6981ec9687142f46ba522bcb8677de91e11658a2c5f108f3aaca7237cabd994"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

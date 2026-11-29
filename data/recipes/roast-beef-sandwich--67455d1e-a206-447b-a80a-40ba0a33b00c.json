@@ -1,0 +1,119 @@
+{
+  "id": "67455d1e-a206-447b-a80a-40ba0a33b00c",
+  "slug": "roast-beef-sandwich",
+  "name": "Roast beef sandwich",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Tender slices of roast beef piled onto fresh bread, often served with horseradish sauce, cheese, or au jus",
+  "origins": [
+    {
+      "country": "US",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "sandwich",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Roast beef",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Roast beef",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Crusty rolls",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Crusty rolls",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Horseradish cream",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Horseradish cream",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Arugula",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Arugula",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Toast rolls and spread with horseradish",
+      "group": null
+    },
+    {
+      "text": "Layer thin beef, onion and arugula",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.nhs.uk/healthier-families/recipes/roast-beef-sandwiches/"
+  ],
+  "images": [
+    {
+      "asset_id": "roast-beef-sandwich--img-e374160b98e5f09452e79937a2392fce2d6f8d3db0d7a772340c70c0083b3ad4-portrait-v1-left",
+      "role": "primary",
+      "alt_text": "Roast beef sandwich"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Brunch, sandwiches & dessert.pptx",
+    "slide": 34,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "ROAST BEEF\nSANDWICH\nIngredients:\n2\nTender slices of roast beef piled onto fresh bread, often served with horseradish sauce, cheese, or au jus",
+    "sha256": "8e888443f1687d8cc362f8331e4485066dbe84035581d0c34ab9449056a5f33c",
+    "symbols": [
+      "img-bf4623fa5b70747d58d7dddf4196182c1a7eae9aead40edafca37aeac0d4f0be"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

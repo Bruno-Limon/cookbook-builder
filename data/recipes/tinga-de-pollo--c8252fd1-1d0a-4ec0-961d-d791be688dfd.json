@@ -1,0 +1,133 @@
+{
+  "id": "c8252fd1-1d0a-4ec0-961d-d791be688dfd",
+  "slug": "tinga-de-pollo",
+  "name": "Tinga de pollo",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Shredded chicken stewed in a smoky chipotle-tomato sauce with onions and spices",
+  "origins": [
+    {
+      "country": "MX",
+      "region": "Puebla"
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": [
+      "spicy"
+    ]
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Chicken",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Chicken",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tomatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tomatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Chipotle in adobo",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Chipotle in adobo",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tostadas",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tostadas",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Poach and shred chicken",
+      "group": null
+    },
+    {
+      "text": "Soften sliced onion, add blended tomato and chipotle",
+      "group": null
+    },
+    {
+      "text": "Simmer with chicken and serve on tostadas",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.goya.com/en/recipes/tinga-de-pollo/",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "tinga-de-pollo--img-bce8a944d77e3c1ae93016bdc4b39b5d84503cf38e8d57aae678fd0dc0294f61-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Tinga de pollo"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "menu meats.pptx",
+    "slide": 15,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "TINGA\nDE POLLO\nShredded chicken stewed in a smoky chipotle-tomato sauce with onions and spices\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "fbdea4b7322e9b79bb744e1bfcddf0f07eebddd46a774b75d532bd2adfc82097",
+    "symbols": [
+      "img-1a3cb4a71b2760fc671a173ef6cd7f34ba537628c9bd5ea8fff928b78d98eac6",
+      "img-1a3d7f03d8d21f82c44db19f5b8fe911a8c9bb2cfb7c2fc0d67384d5e2f7123e",
+      "img-1516e15ed0dcd61b6dee1b2db39429dda043fe9f585eb3d5675e994760e96996"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

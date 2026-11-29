@@ -1,0 +1,129 @@
+{
+  "id": "1842e2d6-1eb4-4371-a5cb-9a8eeee01888",
+  "slug": "crema-di-fave",
+  "name": "Crema di fave",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "first-course",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Pasta",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Pasta",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Shelled fava beans",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Shelled fava beans",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Pecorino",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Pecorino",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Mint",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Mint",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Olive oil",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Olive oil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Blanch and peel fava beans",
+      "group": null
+    },
+    {
+      "text": "Blend most with softened onion and oil",
+      "group": null
+    },
+    {
+      "text": "Toss pasta with sauce, whole beans and pecorino",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.lacucinaitaliana.it/ricetta/primi/crema-di-fave/",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "crema-di-fave--img-8a80af3f84491a0cdad5e7364e9e62c3245dbffd3fdeb636592f5dd06b175878-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Crema di fave"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Primi.pptx",
+    "slide": 101,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "crema di\nFAVE\nIngredients:\n2\nPa",
+    "sha256": "8694d99ab916b0acfa55ce80a5bf3c4e05ed856fab79aedc92f6a36539c39a06",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

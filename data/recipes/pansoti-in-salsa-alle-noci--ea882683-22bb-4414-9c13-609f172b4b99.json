@@ -1,0 +1,148 @@
+{
+  "id": "ea882683-22bb-4414-9c13-609f172b4b99",
+  "slug": "pansoti-in-salsa-alle-noci",
+  "name": "Pansoti in salsa alle noci",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": "Liguria"
+    }
+  ],
+  "classification": {
+    "category": "first-course",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Pansoti or pasta sheets",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Pansoti or pasta sheets",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Mixed greens",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Mixed greens",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Ricotta",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Ricotta",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Walnuts",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Walnuts",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Bread",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Bread",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Milk",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Milk",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Parmesan",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Parmesan",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Fill pasta with cooked greens and ricotta",
+      "group": null
+    },
+    {
+      "text": "Blend walnuts, soaked bread, garlic and cheese",
+      "group": null
+    },
+    {
+      "text": "Toss boiled pansoti in walnut sauce",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://cookidoo.it/recipes/recipe/it-IT/r383434",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "pansoti-in-salsa-alle-noci--img-7f28a79b447839a13b9ed9d6400b17a43e7be12a84bdef2c7ee22f193aa62a1b-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Pansoti in salsa alle noci"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Primi.pptx",
+    "slide": 26,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "PANSOTI IN\nSALSA ALLE NOCI\nIngredients:\n2\nS",
+    "sha256": "8694d99ab916b0acfa55ce80a5bf3c4e05ed856fab79aedc92f6a36539c39a06",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1",
+      "img-c06442ff963aceb970a151dc722c208c6eb7dd5551e0002284393a428282c9f0"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

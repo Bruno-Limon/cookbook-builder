@@ -1,0 +1,120 @@
+{
+  "id": "b7a4ad4d-175c-403b-9d83-b28fdf7e56c5",
+  "slug": "involtini-di-verza-patate-e-salsiccia",
+  "name": "Involtini di verza patate e salsiccia",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Tender cabbage leaves stuffed with a savory filling of potatoes and Italian sausage,",
+  "origins": [
+    {
+      "country": "IT",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "appetizer",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Savoy cabbage",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Savoy cabbage",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Potatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Potatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Italian sausage",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Italian sausage",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Parmesan",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Parmesan",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Olive oil",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Olive oil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Blanch cabbage and mash boiled potatoes",
+      "group": null
+    },
+    {
+      "text": "Brown crumbled sausage and mix with potato",
+      "group": null
+    },
+    {
+      "text": "Roll filling in leaves, top with Parmesan and bake",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.tgcom24.mediaset.it/cotto-e-mangiato/ricetta/involtini-di-verza-con-patate-e-salsiccia_78655187.shtml",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "involtini-di-verza-patate-e-salsiccia--img-2728b3f772490cca0144d7e6229b4d0828ccd29627f48f9886a592bb34e2d9c3-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Involtini di verza patate e salsiccia"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Appetizers & soup.pptx",
+    "slide": 23,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Involtini di verza\npatate e salsiccia\nTender cabbage leaves stuffed with a savory filling of potatoes and Italian sausage,\n12–16 piquillo peppers\n10–12 oz salt cod (desalted)\n2 tbsp butter\n2 tbsp olive oil\n½ onion, finely diced\n1–2 cloves garlic\n2 tbsp all-purpose flour\n1½ cups whole milk\n¼ cup fish stock\nPinch of nutmeg\n½ cup heavy cream\nDesalt and cook cod until tender\nSauté onion and garlic until soft\nPrepare cod béchamel filling\nStuff piquillo peppers with filling\nPrepare pepper sauce and simmer\nServe peppers covered with sauce",
+    "sha256": "5521132d05364809c329e8baaac187997ec3ff3eb6856412331f57d0de12ad7e",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

@@ -1,0 +1,133 @@
+{
+  "id": "720d3d72-e476-4b78-86ff-ba09f1712f84",
+  "slug": "tejate",
+  "name": "Tejate",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Drink made from toasted corn, fermented cocoa, mamey seed, and cocoa flower",
+  "origins": [
+    {
+      "country": "MX",
+      "region": "Oaxaca"
+    }
+  ],
+  "classification": {
+    "category": "beverage",
+    "course": [],
+    "tags": [
+      "variations"
+    ]
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Toasted corn",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Toasted corn",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Fermented cacao beans",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Fermented cacao beans",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Mamey pits",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Mamey pits",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Rosita de cacao",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Rosita de cacao",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cold water",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cold water",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Sugar",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Sugar",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Grind roasted ingredients into a paste",
+      "group": null
+    },
+    {
+      "text": "Work in cold water gradually until foamy",
+      "group": null
+    },
+    {
+      "text": "Sweeten and serve chilled",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://menutrition.app/it/dishes/tejate/",
+    "Slide difficulty: 0.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "tejate--img-19b664015c8b13e2f78afcf139915d808a39cbf89aa91dee8474606b2736517f-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Tejate"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Brunch, sandwiches & dessert.pptx",
+    "slide": 61,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "-\ntejate\nIngredients:\n2\nDrink made from toasted corn, fermented cocoa, mamey seed, and cocoa flower",
+    "sha256": "8e888443f1687d8cc362f8331e4485066dbe84035581d0c34ab9449056a5f33c",
+    "symbols": [
+      "img-1a3cb4a71b2760fc671a173ef6cd7f34ba537628c9bd5ea8fff928b78d98eac6",
+      "img-e196485847f5d072abbfbd7ff4df9578481a818769a05f58862d9f8a344cc4d4",
+      "img-92f834d51aa5f9df8717ee8718829e822ee737dde49e3286d74e6ff12d74b5eb"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

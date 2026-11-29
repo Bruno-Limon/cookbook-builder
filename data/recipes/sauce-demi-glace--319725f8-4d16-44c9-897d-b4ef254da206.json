@@ -1,0 +1,96 @@
+{
+  "id": "319725f8-4d16-44c9-897d-b4ef254da206",
+  "slug": "sauce-demi-glace",
+  "name": "Sauce demi-Glace",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "FR",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "sauce",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Brown stock",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Brown stock",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Espagnole sauce",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Espagnole sauce",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Combine equal parts stock and Espagnole",
+      "group": null
+    },
+    {
+      "text": "Simmer gently until reduced by half",
+      "group": null
+    },
+    {
+      "text": "Skim and strain",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.cookeryonline.com/recipes/sauces/demi-glace.html"
+  ],
+  "images": [
+    {
+      "asset_id": "sauce-demi-glace--img-b5e57d62324517e1fea1b8dacc68751ba888ce4a1ed8b945590e09489140d10a-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Sauce demi-Glace"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Mains, sides & sauces.pptx",
+    "slide": 96,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Sauce\ndemi-Glace\nLorem ipsum dolor sit amet, consectetur adipiscing elit. Sed lorem augue, faucibus feugiat placerat vel, efficitur\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "d814fec40e0aa1b7296cf4045d646a64700f135e10216ee98be4de616c733db2",
+    "symbols": [
+      "img-243ced5ab274b1b54e7eca4b8c2ce63ceb5adbe9e1c6bb49bb92828faddf6af4"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

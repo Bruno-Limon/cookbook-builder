@@ -1,0 +1,120 @@
+{
+  "id": "856418eb-1a96-4f8e-8754-ff4b59db30fe",
+  "slug": "lasagne-alle-zucchine",
+  "name": "Lasagne alle zucchine",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "first-course",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Lasagne sheets",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Lasagne sheets",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Zucchini",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Zucchini",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Mozzarella",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Mozzarella",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Béchamel",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Béchamel",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Parmesan",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Parmesan",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Grill or sauté zucchini",
+      "group": null
+    },
+    {
+      "text": "Layer with pasta, cheese and béchamel",
+      "group": null
+    },
+    {
+      "text": "Bake until golden",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://stuzzicante.it/primi-piatti/lasagne/lasagne-alle-zucchine.asp",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "lasagne-alle-zucchine--img-23312a99418219dd1966afc81364c516c4ad9c8d9c263dfa8bd7327dee6fd149-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Lasagne alle zucchine"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Primi.pptx",
+    "slide": 107,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "lasagne\nalle zucchine\nIngredients:\n2\nPa",
+    "sha256": "8694d99ab916b0acfa55ce80a5bf3c4e05ed856fab79aedc92f6a36539c39a06",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

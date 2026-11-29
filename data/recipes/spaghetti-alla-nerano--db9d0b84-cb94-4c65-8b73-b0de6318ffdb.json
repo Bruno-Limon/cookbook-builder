@@ -1,0 +1,121 @@
+{
+  "id": "db9d0b84-cb94-4c65-8b73-b0de6318ffdb",
+  "slug": "spaghetti-alla-nerano",
+  "name": "Spaghetti alla nerano",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Spaghetti tossed with thinly fried zucchini and finished with creamy Provolone del Monaco and basil",
+  "origins": [
+    {
+      "country": "IT",
+      "region": "Campania"
+    }
+  ],
+  "classification": {
+    "category": "first-course",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Spaghetti",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Spaghetti",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Zucchini",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Zucchini",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Provolone del Monaco",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Provolone del Monaco",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Basil",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Basil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Olive oil",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Olive oil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Fry thin zucchini rounds",
+      "group": null
+    },
+    {
+      "text": "Toss pasta with zucchini and pasta water",
+      "group": null
+    },
+    {
+      "text": "Work in cheese off heat and add basil",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.lacucinaitaliana.it/ricetta/primi/spaghetti-alla-nerano/",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "spaghetti-alla-nerano--img-420c1419a3079c7e40bdf469830c8033e22558aff6fc29f418904084d9b7eaa4-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Spaghetti alla nerano"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Primi.pptx",
+    "slide": 45,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Spaghetti\nalla nerano\nIngredients:\n2\nSpaghetti tossed with thinly fried zucchini and finished with creamy Provolone del Monaco and basil",
+    "sha256": "8694d99ab916b0acfa55ce80a5bf3c4e05ed856fab79aedc92f6a36539c39a06",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1",
+      "img-48658adbdd80a34298112c75971b6f59008e9d81c81cf00d7052d6d734f40074"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

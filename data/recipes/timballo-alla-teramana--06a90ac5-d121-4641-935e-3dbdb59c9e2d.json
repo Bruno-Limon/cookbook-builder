@@ -1,0 +1,124 @@
+{
+  "id": "06a90ac5-d121-4641-935e-3dbdb59c9e2d",
+  "slug": "timballo-alla-teramana",
+  "name": "Timballo Alla teramana",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": "Abruzzo"
+    }
+  ],
+  "classification": {
+    "category": "first-course",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Thin egg crêpes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Thin egg crêpes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Meatballs",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Meatballs",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tomato sauce",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tomato sauce",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Mozzarella",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Mozzarella",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Parmesan",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Parmesan",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Make thin crêpes and tiny meatballs",
+      "group": null
+    },
+    {
+      "text": "Layer with tomato sauce and cheeses",
+      "group": null
+    },
+    {
+      "text": "Bake until set and golden",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.infopointabruzzo.it/timballo-alla-teramana.html"
+  ],
+  "images": [
+    {
+      "asset_id": "timballo-alla-teramana--img-1f201416cb5ffed9918ad627563f7d3ccbb48b2c7e890632e8e2af37d8133730-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Timballo Alla teramana"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Primi.pptx",
+    "slide": 43,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Timballo\nAlla teramana\nIngredients:\n2\nC",
+    "sha256": "8694d99ab916b0acfa55ce80a5bf3c4e05ed856fab79aedc92f6a36539c39a06",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1",
+      "img-8b9817dd25f8d5ba3a79a3cd2f7c8858face807d993c5e9ad1fa2a1443b3f686"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

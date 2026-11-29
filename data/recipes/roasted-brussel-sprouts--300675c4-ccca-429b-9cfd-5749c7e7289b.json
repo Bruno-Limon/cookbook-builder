@@ -1,0 +1,123 @@
+{
+  "id": "300675c4-ccca-429b-9cfd-5749c7e7289b",
+  "slug": "roasted-brussel-sprouts",
+  "name": "Roasted brussel sprouts",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Roasted Brussels sprouts tossed in a tangy balsamic glaze, caramelized to bring out natural sweetness",
+  "origins": [],
+  "classification": {
+    "category": "side",
+    "course": [],
+    "tags": [
+      "vegetarian"
+    ]
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Brussels sprouts",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Brussels sprouts",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Olive oil",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Olive oil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Salt",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Salt",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Black pepper",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Black pepper",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Lemon",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Lemon",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Halve sprouts and toss with oil",
+      "group": null
+    },
+    {
+      "text": "Roast cut-side down until browned",
+      "group": null
+    },
+    {
+      "text": "Finish with lemon",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.nutrition.gov/recipes/roasted-brussels-sprouts"
+  ],
+  "images": [
+    {
+      "asset_id": "roasted-brussel-sprouts--img-4aa709e40aa03dd2478df7d33720743f449d24325338d4315668674e76711148-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Roasted brussel sprouts"
+    }
+  ],
+  "dietary": {
+    "labels": [
+      "vegetarian"
+    ],
+    "allergens": null,
+    "review_status": "unverified"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Mains, sides & sauces.pptx",
+    "slide": 74,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Roasted\nbrussel sprouts\nRoasted Brussels sprouts tossed in a tangy balsamic glaze, caramelized to bring out natural sweetness\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "d814fec40e0aa1b7296cf4045d646a64700f135e10216ee98be4de616c733db2",
+    "symbols": [
+      "img-1c805a98d143373c18459bedc066cb61132192cf6d4defd12a06b16d1edc3e5f",
+      "img-b6981ec9687142f46ba522bcb8677de91e11658a2c5f108f3aaca7237cabd994"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

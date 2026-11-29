@@ -1,0 +1,123 @@
+{
+  "id": "8e3bee97-2542-4e11-ba5e-6289798063bf",
+  "slug": "grilled-mackerel",
+  "name": "鯖の塩焼き grilled mackerel",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Grilled mackerel, usually served with steamed rice, pickles, and miso soup",
+  "origins": [
+    {
+      "country": "JP",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Mackerel fillets",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Mackerel fillets",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Salt",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Salt",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Sake",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Sake",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Daikon",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Daikon",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Lemon",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Lemon",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Salt mackerel and pat dry",
+      "group": null
+    },
+    {
+      "text": "Brush with sake and broil skin-up until crisp",
+      "group": null
+    },
+    {
+      "text": "Serve with grated daikon and lemon",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.mrpantry.com/recipes/saba-shioyaki-japanese-grilled-salted-mackerel"
+  ],
+  "images": [
+    {
+      "asset_id": "grilled-mackerel--img-8b604589384e6919099bd55a4b270118a28a237b7f9a16c8f17e22d644031d90-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "鯖の塩焼き grilled mackerel"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Mains, sides & sauces.pptx",
+    "slide": 44,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "鯖の塩焼き\ngrilled MACKEREL\nGrilled mackerel, usually served with steamed rice, pickles, and miso soup\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "d814fec40e0aa1b7296cf4045d646a64700f135e10216ee98be4de616c733db2",
+    "symbols": [
+      "img-42745036c1abf8dcbad3d85a5f71531f7967ac7e5a171d66774b7e51166c1c57"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

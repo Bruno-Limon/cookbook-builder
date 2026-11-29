@@ -1,0 +1,133 @@
+{
+  "id": "c937d585-1e24-423e-affb-c69de46bb2b2",
+  "slug": "pasta-alla-zozzona",
+  "name": "Pasta alla zozzona",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": "Rome"
+    }
+  ],
+  "classification": {
+    "category": "first-course",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Rigatoni",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Rigatoni",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Guanciale",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Guanciale",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Sausage",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Sausage",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tomato",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tomato",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Egg yolks",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Egg yolks",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Pecorino",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Pecorino",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Brown guanciale and sausage",
+      "group": null
+    },
+    {
+      "text": "Add tomato and simmer",
+      "group": null
+    },
+    {
+      "text": "Toss cooked pasta, then stir in yolks and pecorino off heat",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.lacucinaitaliana.it/tutorial/i-consigli/pasta-alla-zozzona/"
+  ],
+  "images": [
+    {
+      "asset_id": "pasta-alla-zozzona--img-2b2d2b02ae8781e416ea911111316c1e5274ef9e4f8d5d0d29fb6a6ac6e8df2b-portrait-v1-left",
+      "role": "primary",
+      "alt_text": "Pasta alla zozzona"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Primi.pptx",
+    "slide": 41,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "PASTA\nALLA ZOZZONA\nIngredients:\n2\nC",
+    "sha256": "8694d99ab916b0acfa55ce80a5bf3c4e05ed856fab79aedc92f6a36539c39a06",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1",
+      "img-8ef4b282c06be99fc3156fa329a1d607a51b08f2e500e2288501779fa61ad854"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

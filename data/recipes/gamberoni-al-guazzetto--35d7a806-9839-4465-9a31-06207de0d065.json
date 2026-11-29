@@ -1,0 +1,129 @@
+{
+  "id": "35d7a806-9839-4465-9a31-06207de0d065",
+  "slug": "gamberoni-al-guazzetto",
+  "name": "Gamberoni al guazzetto",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Large prawns",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Large prawns",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tomatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tomatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "White wine",
+      "quantity": null,
+      "unit": null,
+      "original_text": "White wine",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Chile",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Chile",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Parsley",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Parsley",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Sauté garlic and chile",
+      "group": null
+    },
+    {
+      "text": "Add tomato and reduce wine",
+      "group": null
+    },
+    {
+      "text": "Poach prawns in sauce and finish with parsley",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://cookidoo.it/recipes/recipe/it-IT/r906550",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "gamberoni-al-guazzetto--img-329dd48abef1c0ef482a2eee34eba16c718d01501eefba57c2f2b6e6184eef89-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Gamberoni al guazzetto"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Mains, sides & sauces.pptx",
+    "slide": 20,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "GAMBERONI\nAL GUAZZETTO\nS\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "d814fec40e0aa1b7296cf4045d646a64700f135e10216ee98be4de616c733db2",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

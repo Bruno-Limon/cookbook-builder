@@ -1,0 +1,141 @@
+{
+  "id": "5870e139-f7cb-466f-95e2-7d51149f31a1",
+  "slug": "peach-cobbler",
+  "name": "Peach cobbler",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Juicy peaches baked under a golden, biscuit-like crust, topped with whipped cream or ice cream",
+  "origins": [
+    {
+      "country": "US",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "dessert",
+    "course": [],
+    "tags": [
+      "variations"
+    ]
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Peaches",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Peaches",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Sugar",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Sugar",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Lemon",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Lemon",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Flour",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Flour",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Baking powder",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Baking powder",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Milk",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Milk",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Butter",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Butter",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Toss peaches with sugar and lemon",
+      "group": null
+    },
+    {
+      "text": "Spoon on a simple butter batter",
+      "group": null
+    },
+    {
+      "text": "Bake until bubbling and golden",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.foodnetwork.com/recipes/food-network-kitchen/the-best-peach-cobbler-7472440",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "peach-cobbler--img-d47b87a19df33ae10c7bfaf32dc33c9f461cb0abb409b57deb349885b62dc7f4-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Peach cobbler"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Brunch, sandwiches & dessert.pptx",
+    "slide": 51,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "peach\ncobbler\nIngredients:\n2\nJuicy peaches baked under a golden, biscuit-like crust, topped with whipped cream or ice cream",
+    "sha256": "8e888443f1687d8cc362f8331e4485066dbe84035581d0c34ab9449056a5f33c",
+    "symbols": [
+      "img-bf4623fa5b70747d58d7dddf4196182c1a7eae9aead40edafca37aeac0d4f0be",
+      "img-92f834d51aa5f9df8717ee8718829e822ee737dde49e3286d74e6ff12d74b5eb"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

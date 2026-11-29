@@ -1,0 +1,138 @@
+{
+  "id": "93e8acc5-04fb-490d-ad62-51155f025757",
+  "slug": "ragu-di-merluzzo",
+  "name": "Ragù di merluzzo",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "first-course",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Pasta",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Pasta",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cod",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cod",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tomatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tomatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Capers",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Capers",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "White wine",
+      "quantity": null,
+      "unit": null,
+      "original_text": "White wine",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Parsley",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Parsley",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Soften onion and reduce wine",
+      "group": null
+    },
+    {
+      "text": "Simmer tomatoes and capers",
+      "group": null
+    },
+    {
+      "text": "Add diced cod and toss cooked pasta with sauce",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://blog.giallozafferano.it/melacannellaefantasia/pasta-al-ragu-di-merluzzo/",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "ragu-di-merluzzo--img-c8faaf0fb5a62775a5936db3ee5592e61f0405bd1ab0bf101ae0f24829095d25-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Ragù di merluzzo"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Primi.pptx",
+    "slide": 86,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Ragù\ndi MERLUZZO\nIngredients:\n2\nPa",
+    "sha256": "8694d99ab916b0acfa55ce80a5bf3c4e05ed856fab79aedc92f6a36539c39a06",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

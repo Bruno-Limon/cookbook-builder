@@ -1,0 +1,133 @@
+{
+  "id": "6e011498-55e7-457b-912b-29bfd1509002",
+  "slug": "atascaburras",
+  "name": "Atascaburras",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "ES",
+      "region": "Castilla-LaMancha"
+    }
+  ],
+  "classification": {
+    "category": "appetizer",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Salt cod",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Salt cod",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Potatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Potatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Olive oil",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Olive oil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Hard-boiled eggs",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Hard-boiled eggs",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Walnuts",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Walnuts",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Poach desalted cod and potatoes",
+      "group": null
+    },
+    {
+      "text": "Pound with garlic and beat in oil",
+      "group": null
+    },
+    {
+      "text": "Top with eggs and walnuts",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.spain.info/it/ricetta/atascaburras/"
+  ],
+  "images": [
+    {
+      "asset_id": "atascaburras--img-d8d9db344dc563526ae928ff5f094f8c01a583bf8f9b32d4ee0dab2409480950-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Atascaburras"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Appetizers & soup.pptx",
+    "slide": 48,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "-\natascaburras\nIngredients:\n2\nTradition",
+    "sha256": "5521132d05364809c329e8baaac187997ec3ff3eb6856412331f57d0de12ad7e",
+    "symbols": [
+      "img-a31f7f3b7532d52236667d73a2ae7c1a1df03d004c57f3630a1f30bd058d889b",
+      "img-f04f36d497c5af981c40ff58e20255a1b6ea943a96258f09395c682581c2a73d"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

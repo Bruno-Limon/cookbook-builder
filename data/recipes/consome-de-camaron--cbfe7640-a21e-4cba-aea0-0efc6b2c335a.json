@@ -1,0 +1,148 @@
+{
+  "id": "cbfe7640-a21e-4cba-aea0-0efc6b2c335a",
+  "slug": "consome-de-camaron",
+  "name": "Consomé de camarón",
+  "alternative_names": [],
+  "language": "en",
+  "description": "A clear broth made with fresh and dry shrimp,  infused with dried chilies, tomatoes, garlic, and herbs",
+  "origins": [
+    {
+      "country": "MX",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "soup",
+    "course": [],
+    "tags": [
+      "spicy",
+      "vegetarian"
+    ]
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Dried shrimp",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Dried shrimp",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Dried guajillo",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Dried guajillo",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tomato",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tomato",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Carrots",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Carrots",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Potatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Potatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Soak chiles and blend with tomato and aromatics",
+      "group": null
+    },
+    {
+      "text": "Simmer with dried shrimp and water",
+      "group": null
+    },
+    {
+      "text": "Add finely diced vegetables until tender",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.nestleprofessional-latam.com/sites/default/files/2024-02/RECETARIO-CONSOME_DE_CAMARON-MAGGI.pdf"
+  ],
+  "images": [
+    {
+      "asset_id": "consome-de-camaron--img-27792fb4f28965b46e9c3640eb8197a772dbcdb6df3e3bcc6cda4a743cd7a51c-portrait-v1-left",
+      "role": "primary",
+      "alt_text": "Consomé de camarón"
+    }
+  ],
+  "dietary": {
+    "labels": [
+      "vegetarian"
+    ],
+    "allergens": null,
+    "review_status": "unverified"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Appetizers & soup.pptx",
+    "slide": 65,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "CONSOMÉ DE\nCAMARÓN\nIngredients:\n2\nA clear broth made with fresh and dry shrimp,  infused with dried chilies, tomatoes, garlic, and herbs",
+    "sha256": "5521132d05364809c329e8baaac187997ec3ff3eb6856412331f57d0de12ad7e",
+    "symbols": [
+      "img-1a3cb4a71b2760fc671a173ef6cd7f34ba537628c9bd5ea8fff928b78d98eac6",
+      "img-1516e15ed0dcd61b6dee1b2db39429dda043fe9f585eb3d5675e994760e96996",
+      "img-b6981ec9687142f46ba522bcb8677de91e11658a2c5f108f3aaca7237cabd994"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

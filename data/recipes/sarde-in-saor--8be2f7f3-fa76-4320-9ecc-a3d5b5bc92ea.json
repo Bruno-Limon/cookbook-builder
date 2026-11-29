@@ -1,0 +1,130 @@
+{
+  "id": "8be2f7f3-fa76-4320-9ecc-a3d5b5bc92ea",
+  "slug": "sarde-in-saor",
+  "name": "Sarde in saor",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": "Veneto"
+    }
+  ],
+  "classification": {
+    "category": "appetizer",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Sardines",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Sardines",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Flour",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Flour",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onions",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onions",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "White wine vinegar",
+      "quantity": null,
+      "unit": null,
+      "original_text": "White wine vinegar",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Raisins",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Raisins",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Pine nuts",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Pine nuts",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Flour and fry sardines",
+      "group": null
+    },
+    {
+      "text": "Soften onions and add vinegar, raisins and pine nuts",
+      "group": null
+    },
+    {
+      "text": "Layer with fish and chill overnight",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.lacucinaitaliana.it/tutorial/i-consigli/come-cucinare-le-sarde-in-saor-ricetta/",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "sarde-in-saor--img-cf6261e44f5104c2eefc3ed934443a1f5ba436c4388f738767612925c31466b1-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Sarde in saor"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Appetizers & soup.pptx",
+    "slide": 43,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "SARDE\nIN SAOR\nIngredients:\n2\nS",
+    "sha256": "5521132d05364809c329e8baaac187997ec3ff3eb6856412331f57d0de12ad7e",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1",
+      "img-2200c8fb06fb6ea9aabfaef2a5f6f5bb6a7773b199479191717732138b6034b7"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

@@ -1,0 +1,147 @@
+{
+  "id": "21f232ad-4a43-4619-a6f1-0a37cff093e7",
+  "slug": "ciriole-alla-ternana",
+  "name": "Ciriole alla ternana",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": "Umbria"
+    }
+  ],
+  "classification": {
+    "category": "first-course",
+    "course": [],
+    "tags": [
+      "vegetarian"
+    ]
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Semolina",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Semolina",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Water",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Water",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tomatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tomatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Chile",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Chile",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Parsley",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Parsley",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Olive oil",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Olive oil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Knead semolina and water and cut thick strands",
+      "group": null
+    },
+    {
+      "text": "Simmer tomatoes with garlic and chile",
+      "group": null
+    },
+    {
+      "text": "Toss cooked ciriole in sauce",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.umbriaesapori.it/ricette/ciriole-alla-ternana/"
+  ],
+  "images": [
+    {
+      "asset_id": "ciriole-alla-ternana--img-a55d0b74639a44205c0e78609f7cfb48be86f9a6d5244bcf71275128eac62d84-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Ciriole alla ternana"
+    }
+  ],
+  "dietary": {
+    "labels": [
+      "vegetarian"
+    ],
+    "allergens": null,
+    "review_status": "unverified"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Primi.pptx",
+    "slide": 33,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "CIRIOLE\nALLA TERNAnA\nIngredients:\n2\nC",
+    "sha256": "8694d99ab916b0acfa55ce80a5bf3c4e05ed856fab79aedc92f6a36539c39a06",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1",
+      "img-c08a3048eef24c736ca798efe73d7d03e4d792e433271a3303642d753ef51ed4",
+      "img-b6981ec9687142f46ba522bcb8677de91e11658a2c5f108f3aaca7237cabd994"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

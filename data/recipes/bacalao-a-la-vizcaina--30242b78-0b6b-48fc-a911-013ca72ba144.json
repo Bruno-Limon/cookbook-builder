@@ -1,0 +1,128 @@
+{
+  "id": "30242b78-0b6b-48fc-a911-013ca72ba144",
+  "slug": "bacalao-a-la-vizcaina",
+  "name": "Bacalao a la vizcaína",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "ES",
+      "region": "BasqueCountry"
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Salt cod",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Salt cod",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Choricero peppers",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Choricero peppers",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onions",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onions",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Olive oil",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Olive oil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Desalt cod and soak peppers",
+      "group": null
+    },
+    {
+      "text": "Slowly cook onions and garlic",
+      "group": null
+    },
+    {
+      "text": "Purée with pepper flesh",
+      "group": null
+    },
+    {
+      "text": "Simmer cod gently in sauce",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://turismo.granada.org/en/bacalao-vizcaina"
+  ],
+  "images": [
+    {
+      "asset_id": "bacalao-a-la-vizcaina--img-5728cdd6837a3e1d24897a5041d59e356f6cd2c6b141ae81dbc1eb3a0a54247d-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Bacalao a la vizcaína"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Mains, sides & sauces.pptx",
+    "slide": 38,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "bacalao\na la vizcaína\nTradition\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "d814fec40e0aa1b7296cf4045d646a64700f135e10216ee98be4de616c733db2",
+    "symbols": [
+      "img-a31f7f3b7532d52236667d73a2ae7c1a1df03d004c57f3630a1f30bd058d889b",
+      "img-68cca640a4389ffb60a4c98dc63d31c38fadb9fedfeb8238ef5ba0b45e46b943"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

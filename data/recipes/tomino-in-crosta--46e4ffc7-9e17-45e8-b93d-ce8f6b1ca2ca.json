@@ -1,0 +1,149 @@
+{
+  "id": "46e4ffc7-9e17-45e8-b93d-ce8f6b1ca2ca",
+  "slug": "tomino-in-crosta",
+  "name": "Tomino in crosta",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Soft tomino cheese wrapped in a crispy pastry crust and baked until golden.",
+  "origins": [
+    {
+      "country": "IT",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "appetizer",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "small tomini cheeses",
+      "quantity": 4,
+      "unit": null,
+      "original_text": "4 small tomini cheeses",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "sheet puff pastry",
+      "quantity": 1,
+      "unit": null,
+      "original_text": "1 sheet puff pastry",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "egg (for brushing)",
+      "quantity": 1,
+      "unit": null,
+      "original_text": "1 egg (for brushing)",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "prosciutto",
+      "quantity": 8,
+      "unit": "slice",
+      "original_text": "8 slices prosciutto",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Fresh rosemary or thyme",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Fresh rosemary or thyme",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Honey",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Honey (optional)",
+      "preparation": null,
+      "group": null,
+      "optional": true
+    },
+    {
+      "name": "Walnuts",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Walnuts (optional)",
+      "preparation": null,
+      "group": null,
+      "optional": true
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Wrap each tomino with prosciutto and puff pastry",
+      "group": null
+    },
+    {
+      "text": "Seal edges and brush with beaten egg",
+      "group": null
+    },
+    {
+      "text": "Add herbs and black pepper",
+      "group": null
+    },
+    {
+      "text": "Bake until pastry is golden and crisp",
+      "group": null
+    },
+    {
+      "text": "Rest briefly before serving",
+      "group": null
+    },
+    {
+      "text": "Drizzle with honey or add nuts if desired",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "tomino-in-crosta--img-5bab1584e00426097e81f42cc5e1a90713ec65f4cb421dfe8769d1eeae7127b0-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Tomino in crosta"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Appetizers & soup.pptx",
+    "slide": 20,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Tomino in\ncrosta\nSoft tomino cheese wrapped in a crispy pastry crust and baked until golden.\n4 small tomini cheeses\n1 sheet puff pastry\n1 egg (for brushing)\n8 slices prosciutto\nFresh rosemary or thyme\nHoney (optional)\nWalnuts (optional)\nWrap each tomino with prosciutto and puff pastry\nSeal edges and brush with beaten egg\nAdd herbs and black pepper\nBake until pastry is golden and crisp\nRest briefly before serving\nDrizzle with honey or add nuts if desired",
+    "sha256": "5521132d05364809c329e8baaac187997ec3ff3eb6856412331f57d0de12ad7e",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

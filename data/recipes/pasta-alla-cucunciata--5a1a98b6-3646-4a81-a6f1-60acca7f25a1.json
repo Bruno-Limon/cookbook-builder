@@ -1,0 +1,139 @@
+{
+  "id": "5a1a98b6-3646-4a81-a6f1-60acca7f25a1",
+  "slug": "pasta-alla-cucunciata",
+  "name": "Pasta alla cucunciata",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": "Sicily"
+    }
+  ],
+  "classification": {
+    "category": "first-course",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Short pasta",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Short pasta",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Caper berries",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Caper berries",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cherry tomatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cherry tomatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Eggplant",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Eggplant",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Friggitelli",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Friggitelli",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Basil",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Basil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Fry diced eggplant and peppers",
+      "group": null
+    },
+    {
+      "text": "Cook tomatoes with garlic and chopped caper berries",
+      "group": null
+    },
+    {
+      "text": "Toss with pasta and basil",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.lacucinaitaliana.it/article/pasta-alla-cucunciata-eolie-sicilia-ricetta/",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "pasta-alla-cucunciata--img-484d8b4d59c0b37921e3df5060ae12359558f9ab2d02b5e74874fbf03f9bce8a-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Pasta alla cucunciata"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Primi.pptx",
+    "slide": 69,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "pasta\nALLA cucunciata\nIngredients:\n2\nS",
+    "sha256": "8694d99ab916b0acfa55ce80a5bf3c4e05ed856fab79aedc92f6a36539c39a06",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1",
+      "img-a16b8b26c6bc751cc3e9a573639a65afb126dde3bb9a28b2fc249dc3ee22bfde"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

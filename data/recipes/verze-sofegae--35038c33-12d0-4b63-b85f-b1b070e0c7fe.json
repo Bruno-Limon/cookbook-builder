@@ -1,0 +1,124 @@
+{
+  "id": "35038c33-12d0-4b63-b85f-b1b070e0c7fe",
+  "slug": "verze-sofegae",
+  "name": "Verze sofegae",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": "Veneto"
+    }
+  ],
+  "classification": {
+    "category": "side",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Savoy cabbage",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Savoy cabbage",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Pancetta",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Pancetta",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Olive oil",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Olive oil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Stock",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Stock",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Brown pancetta and onion",
+      "group": null
+    },
+    {
+      "text": "Add sliced cabbage and a splash of stock",
+      "group": null
+    },
+    {
+      "text": "Cover and braise until soft",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.akkiapparicette.it/ricette/verze-sofegae/"
+  ],
+  "images": [
+    {
+      "asset_id": "verze-sofegae--img-40d04e591a4c3ca5e5c6016ccda82816dedd3da66d286371b82f191dbb821bd1-portrait-v1-left",
+      "role": "primary",
+      "alt_text": "Verze sofegae"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Mains, sides & sauces.pptx",
+    "slide": 58,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Verze\nSOFEGAE\nA\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "d814fec40e0aa1b7296cf4045d646a64700f135e10216ee98be4de616c733db2",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1",
+      "img-2200c8fb06fb6ea9aabfaef2a5f6f5bb6a7773b199479191717732138b6034b7"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

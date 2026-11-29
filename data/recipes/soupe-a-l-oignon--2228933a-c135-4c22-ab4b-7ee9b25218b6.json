@@ -1,0 +1,137 @@
+{
+  "id": "2228933a-c135-4c22-ab4b-7ee9b25218b6",
+  "slug": "soupe-a-l-oignon",
+  "name": "Soupe à l'oignon",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Onion soup with caramelized onions, topped with toasted bread and melted cheese",
+  "origins": [
+    {
+      "country": "FR",
+      "region": "Ile-de-France"
+    }
+  ],
+  "classification": {
+    "category": "soup",
+    "course": [],
+    "tags": [
+      "winter",
+      "vegetarian"
+    ]
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Onions",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onions",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Butter",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Butter",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Beef stock",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Beef stock",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Thyme",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Thyme",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Baguette",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Baguette",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Gruyère",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Gruyère",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Caramelize onions slowly",
+      "group": null
+    },
+    {
+      "text": "Add stock and thyme and simmer",
+      "group": null
+    },
+    {
+      "text": "Top with toast and cheese and broil",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.miele.fr/media/ex/fr/Livres%20Recettes%20G6000/DGC%20XXL%20G6000.pdf",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "soupe-a-loignon--img-b1bc1219db9724f138a04100af7f3333a98bc7fdd86867638fd29e53e80c891c-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Soupe à l'oignon"
+    }
+  ],
+  "dietary": {
+    "labels": [
+      "vegetarian"
+    ],
+    "allergens": null,
+    "review_status": "unverified"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Appetizers & soup.pptx",
+    "slide": 80,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Soupe\nà l'oignon\nIngredients:\n5-6 yellow large onions\n2 tbs butter\nOlive oil (optional)\n1-2 cloves Garlic\n6-8 cups beef stock (or a mix of beef and chicken)\n1/2 cup dry white wine\n1 tsp fresh thyme\n1-2 bay leaves\nBlack pepper\nToasted baguette slices\nGruyère (or similar swiss) cheese\nOnion soup with caramelized onions, topped with toasted bread and melted cheese",
+    "sha256": "5521132d05364809c329e8baaac187997ec3ff3eb6856412331f57d0de12ad7e",
+    "symbols": [
+      "img-243ced5ab274b1b54e7eca4b8c2ce63ceb5adbe9e1c6bb49bb92828faddf6af4",
+      "img-fa9c2a90043375f84918e59c304d5a253e62c2baabcfd4280cf79287fc18caa3",
+      "img-e73076053fe7f9c9a131f5091721ac7f9c7579d0bb5f3a17b30133b2739f629b",
+      "img-b6981ec9687142f46ba522bcb8677de91e11658a2c5f108f3aaca7237cabd994"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

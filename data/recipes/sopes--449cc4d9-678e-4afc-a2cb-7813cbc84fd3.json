@@ -1,0 +1,148 @@
+{
+  "id": "449cc4d9-678e-4afc-a2cb-7813cbc84fd3",
+  "slug": "sopes",
+  "name": "Sopes",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Small, thick masa discs with raised edges, layered with refried beans, meat, lettuce, crema, salsa, and cheese",
+  "origins": [
+    {
+      "country": "MX",
+      "region": "MexicoCity"
+    }
+  ],
+  "classification": {
+    "category": "appetizer",
+    "course": [],
+    "tags": [
+      "vegetarian"
+    ]
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Masa harina",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Masa harina",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Warm water",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Warm water",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Refried beans",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Refried beans",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Lettuce",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Lettuce",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Queso fresco",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Queso fresco",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Mexican crema",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Mexican crema",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Salsa",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Salsa",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Mix masa and water into soft dough",
+      "group": null
+    },
+    {
+      "text": "Griddle thick discs and pinch rims",
+      "group": null
+    },
+    {
+      "text": "Pan-fry until crisp",
+      "group": null
+    },
+    {
+      "text": "Add beans, lettuce, cheese, crema and salsa",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://calfreshhealthyliving.cdph.ca.gov/en/recipes/Pages/Sopes.aspx",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "sopes--img-385f62f73573dd5c743359bd083e9f78d0c64cc1a78d1dd7be00133b86d8faf3-portrait-v1-left",
+      "role": "primary",
+      "alt_text": "Sopes"
+    }
+  ],
+  "dietary": {
+    "labels": [
+      "vegetarian"
+    ],
+    "allergens": null,
+    "review_status": "unverified"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Appetizers & soup.pptx",
+    "slide": 8,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "-\nsopes\nSmall, thick masa discs with raised edges, layered with refried beans, meat, lettuce, crema, salsa, and cheese\n2 tbs olive oil\n1 large onion\n1 red bell pepper\n3 cloves garlic\n1-2 fresh chilies\n1 tsp ground cumin\n1 tsp ground pepper\n1 tsp smoked paprika\n1 tsp coriander seeds\n1/2 tsp chili powder\n4 large tomatoes\n1/2 tsp sugar (optional)\n4-6 large eggs\nFresh parsley or cilantro\nSauté onion, garlic & bell pepper until golden\nAdd spices and cook stirring until fragrant\nStir in tomatoes, correct acidity if necessary (sugar)\nSimmer until thick\nPoach eggs\nServe with flatbread\nTop with cilantro/parsley and optional feta",
+    "sha256": "5521132d05364809c329e8baaac187997ec3ff3eb6856412331f57d0de12ad7e",
+    "symbols": [
+      "img-1a3cb4a71b2760fc671a173ef6cd7f34ba537628c9bd5ea8fff928b78d98eac6",
+      "img-3dd38e26d8da36f55bf05a0cbcd978972a99efe66568ba4d5b6cd7bf7ff38de7",
+      "img-b6981ec9687142f46ba522bcb8677de91e11658a2c5f108f3aaca7237cabd994"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

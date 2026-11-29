@@ -1,0 +1,111 @@
+{
+  "id": "d6a9bf12-9f45-4329-85bd-6cf080e810a7",
+  "slug": "cacio-pepe-e-ricci",
+  "name": "Cacio pepe E ricci",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "first-course",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Spaghetti",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Spaghetti",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Pecorino Romano",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Pecorino Romano",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Black pepper",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Black pepper",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Sea urchin roe",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Sea urchin roe",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Toss cooked pasta with pepper and pasta water",
+      "group": null
+    },
+    {
+      "text": "Add pecorino off heat and stir until creamy",
+      "group": null
+    },
+    {
+      "text": "Fold in roe just before serving",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://cacciani.it/wp-content/uploads/2025/04/ricette-cacciani.pdf",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "cacio-pepe-e-ricci--img-c51831760bfe7be0744aadf3873d3a9d13420917c184c5eff230a70988920046-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Cacio pepe E ricci"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Primi.pptx",
+    "slide": 80,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "CACIO\nPEPE E RICCI\nIngredients:\n2\nPa",
+    "sha256": "8694d99ab916b0acfa55ce80a5bf3c4e05ed856fab79aedc92f6a36539c39a06",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

@@ -1,0 +1,140 @@
+{
+  "id": "81900175-42e3-49c0-a3aa-1d18ceb71419",
+  "slug": "maqluba-with-lamb",
+  "name": "Maqluba with lamb",
+  "alternative_names": [
+    "مقلوبة"
+  ],
+  "language": "en",
+  "description": "Slow-cooked tender lamb seasoned with fragrant spices, served over aromatic basmati rice",
+  "origins": [
+    {
+      "country": "PS",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Lamb",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Lamb",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Basmati rice",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Basmati rice",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Eggplant",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Eggplant",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Allspice",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Allspice",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cinnamon",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cinnamon",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Stock",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Stock",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Braise spiced lamb until tender",
+      "group": null
+    },
+    {
+      "text": "Layer with browned eggplant and rice",
+      "group": null
+    },
+    {
+      "text": "Cook with lamb stock, rest and invert",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.tasteofharmony.org.au/recipes/maqluba/",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "maqluba-slide-097--img-0266faee50016bb5f685e68b0d2e50a228a0513c1f606ffd19fce304e00160f8-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Maqluba with lamb"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "menu meats.pptx",
+    "slide": 97,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "مقلوبة\nLamb mandi\nSlow-cooked tender lamb seasoned with fragrant spices, served over aromatic basmati rice\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "fbdea4b7322e9b79bb744e1bfcddf0f07eebddd46a774b75d532bd2adfc82097",
+    "symbols": [
+      "img-a742dc4cac251688799cba8feb5c483d39731b2863839f2e836ac512023f5073"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

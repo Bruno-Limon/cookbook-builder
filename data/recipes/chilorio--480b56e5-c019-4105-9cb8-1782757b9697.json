@@ -1,0 +1,133 @@
+{
+  "id": "480b56e5-c019-4105-9cb8-1782757b9697",
+  "slug": "chilorio",
+  "name": "Chilorio",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Slow-cooked pork, shredded and simmered in a rich, spiced chili and garlic sauce",
+  "origins": [
+    {
+      "country": "MX",
+      "region": "Sinaloa"
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": [
+      "spicy"
+    ]
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Pork shoulder",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Pork shoulder",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Ancho and guajillo chiles",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Ancho and guajillo chiles",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Vinegar",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Vinegar",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Oregano",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Oregano",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cumin",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cumin",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Simmer pork until tender and shred",
+      "group": null
+    },
+    {
+      "text": "Blend soaked chiles with spices and vinegar",
+      "group": null
+    },
+    {
+      "text": "Fry pork in adobo until concentrated",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.mccormick.com/blogs/el-guapo-recipes/chilorio",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "chilorio--img-eeaf625b958dba85b0f9f838d9df20ce4d2970385df44ff6b4930041691f3f5d-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Chilorio"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "menu meats.pptx",
+    "slide": 19,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "-\nchilorio\nSlow-cooked pork, shredded and simmered in a rich, spiced chili and garlic sauce\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "fbdea4b7322e9b79bb744e1bfcddf0f07eebddd46a774b75d532bd2adfc82097",
+    "symbols": [
+      "img-1a3cb4a71b2760fc671a173ef6cd7f34ba537628c9bd5ea8fff928b78d98eac6",
+      "img-77e57574c263d7d1813631c0dc6d4bdd5743083d083f403b8861b5834508c669",
+      "img-1516e15ed0dcd61b6dee1b2db39429dda043fe9f585eb3d5675e994760e96996"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

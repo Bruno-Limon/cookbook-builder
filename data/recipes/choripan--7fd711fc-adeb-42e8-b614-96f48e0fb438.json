@@ -1,0 +1,105 @@
+{
+  "id": "7fd711fc-adeb-42e8-b614-96f48e0fb438",
+  "slug": "choripan",
+  "name": "Choripan",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Grilled chorizo tucked into crusty bread, often topped with chimichurri and/or salsa criolla",
+  "origins": [
+    {
+      "country": "AR",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "sandwich",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Argentine chorizo",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Argentine chorizo",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Crusty rolls",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Crusty rolls",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Chimichurri",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Chimichurri",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Grill chorizo until cooked",
+      "group": null
+    },
+    {
+      "text": "Split and char briefly",
+      "group": null
+    },
+    {
+      "text": "Serve in rolls with chimichurri",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://dspace.sti.ufcg.edu.br/bitstream/riufcg/42456/1/ARYCLENIO%20COSTA%20FERNANDES%20-%20TCC%20BACHARELADO%20EM%20%20NUTRI%C3%87%C3%83O%20CES%202022.pdf"
+  ],
+  "images": [
+    {
+      "asset_id": "choripan--img-a71d0b4ae6ec78b5cce248a896b7c79062b0b2ac8490f0343fb45e5518bb5805-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Choripan"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Brunch, sandwiches & dessert.pptx",
+    "slide": 39,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "-\nchoripan\nIngredients:\n2\nGrilled chorizo tucked into crusty bread, often topped with chimichurri and/or salsa criolla",
+    "sha256": "8e888443f1687d8cc362f8331e4485066dbe84035581d0c34ab9449056a5f33c",
+    "symbols": [
+      "img-71b0c5dc3af338052a59e2b964110f7f2a768588bfbef87422a0f6e1eb52cf83"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

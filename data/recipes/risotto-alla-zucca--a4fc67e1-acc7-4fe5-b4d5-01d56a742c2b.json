@@ -1,0 +1,152 @@
+{
+  "id": "a4fc67e1-acc7-4fe5-b4d5-01d56a742c2b",
+  "slug": "risotto-alla-zucca",
+  "name": "Risotto alla zucca",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Creamy risotto cooked with sweet pumpkin, melted gorgonzola cheese, and toasted walnuts",
+  "origins": [
+    {
+      "country": "IT",
+      "region": "Lombardy"
+    }
+  ],
+  "classification": {
+    "category": "first-course",
+    "course": [],
+    "tags": [
+      "vegetarian",
+      "winter",
+      "variations"
+    ]
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Risotto rice",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Risotto rice",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Pumpkin",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Pumpkin",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Shallot",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Shallot",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "White wine",
+      "quantity": null,
+      "unit": null,
+      "original_text": "White wine",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Stock",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Stock",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Gorgonzola",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Gorgonzola",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Butter",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Butter",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Sauté pumpkin and shallot",
+      "group": null
+    },
+    {
+      "text": "Toast rice and reduce wine",
+      "group": null
+    },
+    {
+      "text": "Add hot stock gradually",
+      "group": null
+    },
+    {
+      "text": "Finish with Gorgonzola and butter",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://italiano-bello.com/wp-content/uploads/2020/11/Ricetta_risotto-alla-zucca.pdf",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "risotto-alla-zucca--img-ba334ab9c2091c366e112f646ead3b8591b9951e50a2ec53ae7c2f8c082c55a4-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Risotto alla zucca"
+    }
+  ],
+  "dietary": {
+    "labels": [
+      "vegetarian"
+    ],
+    "allergens": null,
+    "review_status": "unverified"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Primi.pptx",
+    "slide": 4,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "RISOTTO\nalla zucca\nIngredients:\n2\nhttps://www.youtube.com/@Massicooksitalian/shorts\nCreamy risotto cooked with sweet pumpkin, melted gorgonzola cheese, and toasted walnuts",
+    "sha256": "8694d99ab916b0acfa55ce80a5bf3c4e05ed856fab79aedc92f6a36539c39a06",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1",
+      "img-101a25166c361ebe9757cb4a5671d90e08c1fd75694e7f52a6111d1c01236c45",
+      "img-b6981ec9687142f46ba522bcb8677de91e11658a2c5f108f3aaca7237cabd994",
+      "img-e73076053fe7f9c9a131f5091721ac7f9c7579d0bb5f3a17b30133b2739f629b",
+      "img-92f834d51aa5f9df8717ee8718829e822ee737dde49e3286d74e6ff12d74b5eb"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

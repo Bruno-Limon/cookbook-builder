@@ -1,0 +1,132 @@
+{
+  "id": "55ec1ee4-0c51-4404-99c4-89729daa960a",
+  "slug": "cassoulet",
+  "name": "Cassoulet",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "FR",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": [
+      "winter"
+    ]
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "White beans",
+      "quantity": null,
+      "unit": null,
+      "original_text": "White beans",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Duck confit",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Duck confit",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Toulouse sausage",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Toulouse sausage",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Pork belly",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Pork belly",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Stock",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Stock",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Simmer soaked beans with pork and garlic",
+      "group": null
+    },
+    {
+      "text": "Layer with browned sausage and confit",
+      "group": null
+    },
+    {
+      "text": "Bake slowly until a crust forms",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.castelnaudary-tourisme.com/gastronomie/le-cassoulet-de-castelnaudary/",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "cassoulet--img-2bf4e07d27f83191e0d9e6a0ae6992565c6c5f58a82f78552c0668080c6ece13-portrait-v1-left",
+      "role": "primary",
+      "alt_text": "Cassoulet"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "menu meats.pptx",
+    "slide": 73,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "-\ncassoulet\nSlow-brots\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "fbdea4b7322e9b79bb744e1bfcddf0f07eebddd46a774b75d532bd2adfc82097",
+    "symbols": [
+      "img-243ced5ab274b1b54e7eca4b8c2ce63ceb5adbe9e1c6bb49bb92828faddf6af4",
+      "img-e73076053fe7f9c9a131f5091721ac7f9c7579d0bb5f3a17b30133b2739f629b"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

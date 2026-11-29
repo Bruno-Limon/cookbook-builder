@@ -5,6 +5,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src 'self'">
   <title>{{ title }}</title>
   <style>@page { size: 210mm {{ 99 if single else 297 }}mm; margin: 0; }
+    :root { --photo-mask: url("{{ tear_url }}"); }
 {{ css | safe }}</style>
 </head>
 <body class="{{ 'single' if single else 'book' }}">

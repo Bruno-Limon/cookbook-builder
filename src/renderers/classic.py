@@ -54,6 +54,8 @@ class ClassicRenderer:
                                undefined=StrictUndefined)
         self.template = self.env.get_template("books/classic.html")
         self.css = (templates / "cards/classic.css").read_text(encoding="utf-8")
+        tear = (templates.parent / "assets/img/effects/torn-paper.png").read_bytes()
+        self.tear_url = "data:image/png;base64," + b64encode(tear).decode("ascii")
         self.preflight = Path(__file__).with_name("preflight.js").read_text(encoding="utf-8")
         self.channel = channel
 
@@ -87,7 +89,8 @@ class ClassicRenderer:
                 page.route("**/*", lambda route: route.abort())
                 page.emulate_media(media="print")
                 page.set_content(self.template.render(title=title, language=cards[0].recipe.language or "und",
-                                                      css=self.css, single=single, sheets=sheets))
+                                                      css=self.css, tear_url=self.tear_url,
+                                                      single=single, sheets=sheets))
                 try:
                     page.evaluate(self.preflight)
                 except BrowserError as exc:

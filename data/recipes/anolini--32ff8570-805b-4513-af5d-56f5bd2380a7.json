@@ -1,0 +1,130 @@
+{
+  "id": "32ff8570-805b-4513-af5d-56f5bd2380a7",
+  "slug": "anolini",
+  "name": "Anolini",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": "Emilia-Romagna"
+    }
+  ],
+  "classification": {
+    "category": "first-course",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Egg pasta sheets",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Egg pasta sheets",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Beef braising juices",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Beef braising juices",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Breadcrumbs",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Breadcrumbs",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Parmesan",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Parmesan",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Egg",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Egg",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Broth",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Broth",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Soak crumbs in reduced braising juices and mix with cheese and egg",
+      "group": null
+    },
+    {
+      "text": "Seal filling in small rounds",
+      "group": null
+    },
+    {
+      "text": "Simmer in broth",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.accademiacucinapiacentina.com/ricette/primi/anolini/",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "anolini--img-aaabaffb18717ccef384f6f168ad2f406c5e248de94cc8177ada3ad3ff39c9e0-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Anolini"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Primi.pptx",
+    "slide": 21,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "-\nAnolini\nIngredients:\n2\nS",
+    "sha256": "8694d99ab916b0acfa55ce80a5bf3c4e05ed856fab79aedc92f6a36539c39a06",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1",
+      "img-46233b7a21e601a80e365c8acc0e562c91243e4ea954ac47f9067bf1c3f0452a"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

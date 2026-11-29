@@ -1,0 +1,142 @@
+{
+  "id": "4155ea02-5411-4680-bffd-41622e1aa23d",
+  "slug": "gazpacho-manchego",
+  "name": "Gazpacho manchego",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "ES",
+      "region": "Castilla-LaMancha"
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Game or chicken",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Game or chicken",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Flat torta cenceña",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Flat torta cenceña",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tomatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tomatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Peppers",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Peppers",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Stock",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Stock",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Brown meat and simmer with vegetables and stock",
+      "group": null
+    },
+    {
+      "text": "Shred meat",
+      "group": null
+    },
+    {
+      "text": "Add torn flatbread to the stew and cook until tender",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://almansa.es/wp-content/uploads/2024/03/Receta-gazpacho-manchego.pdf"
+  ],
+  "images": [
+    {
+      "asset_id": "gazpacho-manchego--img-b6b1c12e9a88619cd36c5b3ccb367cbc10291a5304a16a404f0d4a320eaed302-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Gazpacho manchego"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "menu meats.pptx",
+    "slide": 60,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "gazpacho\nmanchego\nTradition\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "fbdea4b7322e9b79bb744e1bfcddf0f07eebddd46a774b75d532bd2adfc82097",
+    "symbols": [
+      "img-a31f7f3b7532d52236667d73a2ae7c1a1df03d004c57f3630a1f30bd058d889b",
+      "img-f04f36d497c5af981c40ff58e20255a1b6ea943a96258f09395c682581c2a73d"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

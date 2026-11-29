@@ -1,0 +1,151 @@
+{
+  "id": "07bd9174-c686-495d-9053-3f78cf2e9044",
+  "slug": "maccheroncini-di-campofilone",
+  "name": "Maccheroncini di campofilone",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": "Marche"
+    }
+  ],
+  "classification": {
+    "category": "first-course",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Maccheroncini di Campofilone",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Maccheroncini di Campofilone",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Ground meat",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Ground meat",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Carrot",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Carrot",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Celery",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Celery",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tomatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tomatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Wine",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Wine",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Pecorino",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Pecorino",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Brown meat with soffritto",
+      "group": null
+    },
+    {
+      "text": "Add wine and tomato and simmer",
+      "group": null
+    },
+    {
+      "text": "Toss briefly cooked maccheroncini with ragù",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://campofilone.halleyweb.it/c044009/zf/index.php/servizi-aggiuntivi/index/index/idtesto/20063"
+  ],
+  "images": [
+    {
+      "asset_id": "maccheroncini-di-campofilone--img-c1b49c9ec6eea1d2527aa4bf87d7bdc3997ccd0da5876aaeb0a6c598cd37b8ec-portrait-v1-left",
+      "role": "primary",
+      "alt_text": "Maccheroncini di campofilone"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Primi.pptx",
+    "slide": 35,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "maccheroncini\ndi campofilone\nIngredients:\n2\nC",
+    "sha256": "8694d99ab916b0acfa55ce80a5bf3c4e05ed856fab79aedc92f6a36539c39a06",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1",
+      "img-920c3acf91f46233adfde0fad60106d2763ff542bdfc26b7a37e3028018c6b44"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

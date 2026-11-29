@@ -1,0 +1,153 @@
+{
+  "id": "a067aa23-a01c-4df6-a54b-3a146f3f3916",
+  "slug": "tortelli-cremaschi",
+  "name": "Tortelli cremaschi",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": "Lombardy"
+    }
+  ],
+  "classification": {
+    "category": "first-course",
+    "course": [],
+    "tags": [
+      "vegetarian"
+    ]
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Flour",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Flour",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Water",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Water",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Amaretti",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Amaretti",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Raisins",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Raisins",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Candied citron",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Candied citron",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Grana Padano",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Grana Padano",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Butter",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Butter",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Sage",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Sage",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Mix sweet crumbs, raisins, citron and cheese",
+      "group": null
+    },
+    {
+      "text": "Fill thin flour dough and pinch closed",
+      "group": null
+    },
+    {
+      "text": "Boil and dress with sage butter",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.report.rai.it/dl/portali/site/articolo/ContentItem-f14afb83-3a44-4554-922e-35b5a98ca271.html",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "tortelli-cremaschi--img-a28a3daf22f04241fab65c11cd796ff390e27c990289f80d870ed053fb8eae8c-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Tortelli cremaschi"
+    }
+  ],
+  "dietary": {
+    "labels": [
+      "vegetarian"
+    ],
+    "allergens": null,
+    "review_status": "unverified"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Primi.pptx",
+    "slide": 7,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "tortelli\ncremaschi\nIngredients:\n2\nC",
+    "sha256": "8694d99ab916b0acfa55ce80a5bf3c4e05ed856fab79aedc92f6a36539c39a06",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1",
+      "img-101a25166c361ebe9757cb4a5671d90e08c1fd75694e7f52a6111d1c01236c45",
+      "img-b6981ec9687142f46ba522bcb8677de91e11658a2c5f108f3aaca7237cabd994"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

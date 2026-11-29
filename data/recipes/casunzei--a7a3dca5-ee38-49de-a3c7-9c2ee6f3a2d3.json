@@ -1,0 +1,130 @@
+{
+  "id": "a7a3dca5-ee38-49de-a3c7-9c2ee6f3a2d3",
+  "slug": "casunzei",
+  "name": "Casunzei",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": "Veneto"
+    }
+  ],
+  "classification": {
+    "category": "first-course",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Egg pasta sheets",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Egg pasta sheets",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Beets",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Beets",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Potatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Potatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Butter",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Butter",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Poppy seeds",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Poppy seeds",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Grana Padano",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Grana Padano",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Roast and mash beets and potatoes",
+      "group": null
+    },
+    {
+      "text": "Fill and seal pasta rounds",
+      "group": null
+    },
+    {
+      "text": "Boil and toss with butter, poppy seeds and cheese",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://cookidoo.it/recipes/recipe/it/r320450",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "casunzei--img-4e75237e3f48d77e6bfa3b105660e6e9bcad8adeaca6816e700f6228cb05c1f3-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Casunzei"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Primi.pptx",
+    "slide": 12,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "-\nCASUNZEI\nIngredients:\n2\nS",
+    "sha256": "8694d99ab916b0acfa55ce80a5bf3c4e05ed856fab79aedc92f6a36539c39a06",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1",
+      "img-2200c8fb06fb6ea9aabfaef2a5f6f5bb6a7773b199479191717732138b6034b7"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

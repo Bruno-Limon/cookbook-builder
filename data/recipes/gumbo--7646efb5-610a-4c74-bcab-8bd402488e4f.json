@@ -1,0 +1,164 @@
+{
+  "id": "7646efb5-610a-4c74-bcab-8bd402488e4f",
+  "slug": "gumbo",
+  "name": "Gumbo",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "US",
+      "region": "Louisiana"
+    }
+  ],
+  "classification": {
+    "category": "soup",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Chicken",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Chicken",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Andouille",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Andouille",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Flour",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Flour",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Oil",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Oil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Celery",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Celery",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Bell pepper",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Bell pepper",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Stock",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Stock",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Rice",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Rice",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Cook flour and oil to a dark roux",
+      "group": null
+    },
+    {
+      "text": "Stir in vegetables and stock",
+      "group": null
+    },
+    {
+      "text": "Simmer with chicken and sausage",
+      "group": null
+    },
+    {
+      "text": "Serve over rice",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.youtube.com/watch?v=cK-bNjDESHs"
+  ],
+  "images": [
+    {
+      "asset_id": "gumbo--img-a82527ee704e3d031fe1a7a569098e8a5badbd521f871d34c27b72f68ee5c19f-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Gumbo"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Appetizers & soup.pptx",
+    "slide": 81,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "-\nGUMBO\nIngredients:\n2\nSea",
+    "sha256": "5521132d05364809c329e8baaac187997ec3ff3eb6856412331f57d0de12ad7e",
+    "symbols": [
+      "img-bf4623fa5b70747d58d7dddf4196182c1a7eae9aead40edafca37aeac0d4f0be",
+      "img-1bc6c9e19c26882d8148eba93dd5aa1a60fff90107dc9e61b775a6690b44930d"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

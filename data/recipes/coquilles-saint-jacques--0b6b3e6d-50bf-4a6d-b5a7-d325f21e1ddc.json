@@ -1,0 +1,132 @@
+{
+  "id": "0b6b3e6d-50bf-4a6d-b5a7-d325f21e1ddc",
+  "slug": "coquilles-saint-jacques",
+  "name": "Coquilles saint-jacques",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "FR",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Scallops",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Scallops",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Shallot",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Shallot",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "White wine",
+      "quantity": null,
+      "unit": null,
+      "original_text": "White wine",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Mushrooms",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Mushrooms",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cream",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cream",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Breadcrumbs",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Breadcrumbs",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Poach scallops in wine with shallot",
+      "group": null
+    },
+    {
+      "text": "Reduce liquid with mushrooms and cream",
+      "group": null
+    },
+    {
+      "text": "Spoon into shells, top with crumbs and broil",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.foodnetwork.com/recipes/coquilles-saint-jacques-1960268"
+  ],
+  "images": [
+    {
+      "asset_id": "coquilles-saint-jacques--img-f50b31bc99fc88698a46bd2c2fa831e555c386924f1dfd24776ebe7aba35a929-portrait-v1-left",
+      "role": "primary",
+      "alt_text": "Coquilles saint-jacques"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Mains, sides & sauces.pptx",
+    "slide": 29,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "coquilles\nsaint-jacques\nSavory swi\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "d814fec40e0aa1b7296cf4045d646a64700f135e10216ee98be4de616c733db2",
+    "symbols": [
+      "img-243ced5ab274b1b54e7eca4b8c2ce63ceb5adbe9e1c6bb49bb92828faddf6af4"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

@@ -1,0 +1,202 @@
+{
+  "id": "05ad2286-720e-48d0-9398-63acb5c1caaf",
+  "slug": "croquetas-de-huitlacoche",
+  "name": "Croquetas de huitlacoche",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Creamy croquettes filled with huitlacoche, a corn fungus with an earthy, truffle-like flavor",
+  "origins": [
+    {
+      "country": "MX",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "appetizer",
+    "course": [],
+    "tags": [
+      "vegetarian"
+    ]
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "huitlacoche",
+      "quantity": {
+        "min": 1.5,
+        "max": 2
+      },
+      "unit": "cup",
+      "original_text": "1½–2 cups huitlacoche",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "butter",
+      "quantity": 2,
+      "unit": "tbsp",
+      "original_text": "2 tbsp butter",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "all-purpose flour",
+      "quantity": 2,
+      "unit": "tbsp",
+      "original_text": "2 tbsp all-purpose flour",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "whole milk",
+      "quantity": {
+        "min": 0.75,
+        "max": 1
+      },
+      "unit": "cup",
+      "original_text": "¾–1 cup whole milk",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "chicken stock",
+      "quantity": 0.25,
+      "unit": "cup",
+      "original_text": "¼ cup chicken stock",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "small onion",
+      "quantity": 0.5,
+      "unit": null,
+      "original_text": "½ small onion, finely diced",
+      "preparation": "finely diced",
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "garlic",
+      "quantity": {
+        "min": 1,
+        "max": 2
+      },
+      "unit": "clove",
+      "original_text": "1–2 cloves garlic, minced",
+      "preparation": "minced",
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Ground cumin",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Ground cumin (optional)",
+      "preparation": null,
+      "group": null,
+      "optional": true
+    },
+    {
+      "name": "egg (for breading)",
+      "quantity": 1,
+      "unit": null,
+      "original_text": "1 egg (for breading)",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "breadcrumbs",
+      "quantity": {
+        "min": 1.5,
+        "max": 2
+      },
+      "unit": "cup",
+      "original_text": "1½–2 cups breadcrumbs",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Vegetable oil for deep frying",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Vegetable oil for deep frying",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Sauté onion and garlic in butter until soft",
+      "group": null
+    },
+    {
+      "text": "Add huitlacoche and cook until flavors combine",
+      "group": null
+    },
+    {
+      "text": "Make béchamel with butter, flour, and milk",
+      "group": null
+    },
+    {
+      "text": "Mix filling and chill until firm",
+      "group": null
+    },
+    {
+      "text": "Shape croquettes, coat with flour, egg, and breadcrumbs",
+      "group": null
+    },
+    {
+      "text": "Fry until golden and crispy",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "croquetas-de-huitlacoche--img-8aa7196a9a9ea74b85ff19d7a12279100eea0006bc79a5b91c383bcac8e77ff4-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Croquetas de huitlacoche"
+    }
+  ],
+  "dietary": {
+    "labels": [
+      "vegetarian"
+    ],
+    "allergens": null,
+    "review_status": "unverified"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Appetizers & soup.pptx",
+    "slide": 4,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "cROQUETAS DE\nhUITLACOCHE\nCreamy croquettes filled with huitlacoche, a corn fungus with an earthy, truffle-like flavor\n1½–2 cups huitlacoche\n2 tbsp butter\n2 tbsp all-purpose flour\n¾–1 cup whole milk\n¼ cup chicken stock\n½ small onion, finely diced\n1–2 cloves garlic, minced\nGround cumin (optional)\n1 egg (for breading)\n1½–2 cups breadcrumbs\nVegetable oil for deep frying\nSauté onion and garlic in butter until soft\nAdd huitlacoche and cook until flavors combine\nMake béchamel with butter, flour, and milk\nMix filling and chill until firm\nShape croquettes, coat with flour, egg, and breadcrumbs\nFry until golden and crispy",
+    "sha256": "5521132d05364809c329e8baaac187997ec3ff3eb6856412331f57d0de12ad7e",
+    "symbols": [
+      "img-1a3cb4a71b2760fc671a173ef6cd7f34ba537628c9bd5ea8fff928b78d98eac6",
+      "img-b6981ec9687142f46ba522bcb8677de91e11658a2c5f108f3aaca7237cabd994"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

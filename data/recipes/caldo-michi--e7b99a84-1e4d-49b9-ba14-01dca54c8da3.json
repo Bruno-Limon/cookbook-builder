@@ -1,0 +1,151 @@
+{
+  "id": "e7b99a84-1e4d-49b9-ba14-01dca54c8da3",
+  "slug": "caldo-michi",
+  "name": "Caldo michi",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Fish soup featuring catfish simmered with tomatoes, onions, chilies, and fresh herbs",
+  "origins": [
+    {
+      "country": "MX",
+      "region": "Jalisco"
+    }
+  ],
+  "classification": {
+    "category": "soup",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Catfish",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Catfish",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tomatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tomatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Corn",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Corn",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Zucchini",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Zucchini",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Carrot",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Carrot",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Lime",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Lime",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Simmer tomato, onion and garlic",
+      "group": null
+    },
+    {
+      "text": "Add corn and carrots, then zucchini",
+      "group": null
+    },
+    {
+      "text": "Poach fish in broth and finish with lime",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://tortilladigital.com/ricette/brodi-messicani/caldo-michi/"
+  ],
+  "images": [
+    {
+      "asset_id": "caldo-michi--img-1d1d73322bf8f9d1602ad8d36d38ed54e134471b81bc7634b67f8a8bcf60337a-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Caldo michi"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Appetizers & soup.pptx",
+    "slide": 63,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "CALDO\nMICHI\nIngredients:\n2\nFish soup featuring catfish simmered with tomatoes, onions, chilies, and fresh herbs",
+    "sha256": "5521132d05364809c329e8baaac187997ec3ff3eb6856412331f57d0de12ad7e",
+    "symbols": [
+      "img-1a3cb4a71b2760fc671a173ef6cd7f34ba537628c9bd5ea8fff928b78d98eac6",
+      "img-9e9494aa458934bd5ba65d3eea5d4e813c9dcfd72cf33e0b9105845a633907ba"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

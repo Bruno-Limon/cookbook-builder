@@ -1,0 +1,118 @@
+{
+  "id": "374502ad-5e19-4eb3-87d2-723804a33ca6",
+  "slug": "almond-crusted-salmon",
+  "name": "Almond crusted salmon",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Salmon",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Salmon",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Almonds",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Almonds",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Breadcrumbs",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Breadcrumbs",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Dijon mustard",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Dijon mustard",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Lemon",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Lemon",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Brush salmon with Dijon",
+      "group": null
+    },
+    {
+      "text": "Press on chopped almonds and crumbs",
+      "group": null
+    },
+    {
+      "text": "Bake until crust is golden and fish flakes",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://ma.kitchen/recipes/almond-crusted-salmon"
+  ],
+  "images": [
+    {
+      "asset_id": "almond-crusted-salmon--img-1802746c1226f6b13c767b6dde945f8512397efcc9e51841d236cedbe6ed2f7e-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Almond crusted salmon"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Mains, sides & sauces.pptx",
+    "slide": 46,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "almond\ncrusted salmon\nF\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "d814fec40e0aa1b7296cf4045d646a64700f135e10216ee98be4de616c733db2",
+    "symbols": [
+      "img-1c805a98d143373c18459bedc066cb61132192cf6d4defd12a06b16d1edc3e5f"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

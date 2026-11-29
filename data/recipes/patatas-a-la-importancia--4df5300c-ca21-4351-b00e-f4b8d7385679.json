@@ -1,0 +1,144 @@
+{
+  "id": "4df5300c-ca21-4351-b00e-f4b8d7385679",
+  "slug": "patatas-a-la-importancia",
+  "name": "Patatas a la importancia",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "ES",
+      "region": "CastileAndLeon"
+    }
+  ],
+  "classification": {
+    "category": "side",
+    "course": [],
+    "tags": [
+      "vegetarian"
+    ]
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Potatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Potatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Flour",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Flour",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Egg",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Egg",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Stock",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Stock",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Parsley",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Parsley",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Flour and egg thick potato slices and fry",
+      "group": null
+    },
+    {
+      "text": "Simmer in onion-garlic stock until tender",
+      "group": null
+    },
+    {
+      "text": "Finish with parsley",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.spain.info/es/receta/patatas-la-importancia/",
+    "Slide difficulty: 0.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "patatas-a-la-importancia--img-37a13cadacfb150903d72e01ef62708d0b24b6236165536973ca86df4012d8d4-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Patatas a la importancia"
+    }
+  ],
+  "dietary": {
+    "labels": [
+      "vegetarian"
+    ],
+    "allergens": null,
+    "review_status": "unverified"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Mains, sides & sauces.pptx",
+    "slide": 64,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Patatas a\nla importancia\nLorem ipsum dolor sit amet, consectetur adipiscing elit. Sed lorem augue, faucibus feugiat placerat vel, efficitur\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "d814fec40e0aa1b7296cf4045d646a64700f135e10216ee98be4de616c733db2",
+    "symbols": [
+      "img-a31f7f3b7532d52236667d73a2ae7c1a1df03d004c57f3630a1f30bd058d889b",
+      "img-c955aad007c16ac2a10071d8f25ee2a22472ed4e0bbe1609159899f6097d5296",
+      "img-b6981ec9687142f46ba522bcb8677de91e11658a2c5f108f3aaca7237cabd994"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

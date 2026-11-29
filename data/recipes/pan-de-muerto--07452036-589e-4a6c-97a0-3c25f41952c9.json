@@ -1,0 +1,142 @@
+{
+  "id": "07452036-589e-4a6c-97a0-3c25f41952c9",
+  "slug": "pan-de-muerto",
+  "name": "Pan de muerto",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Soft, sweet bread scented with orange blossom, topped with bone-shaped dough pieces and sugar",
+  "origins": [
+    {
+      "country": "MX",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "dessert",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Flour",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Flour",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Yeast",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Yeast",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Milk",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Milk",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Eggs",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Eggs",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Butter",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Butter",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Sugar",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Sugar",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Orange zest",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Orange zest",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Knead enriched dough and let rise",
+      "group": null
+    },
+    {
+      "text": "Shape rounds with bone-shaped strips",
+      "group": null
+    },
+    {
+      "text": "Proof and bake",
+      "group": null
+    },
+    {
+      "text": "Brush with butter and roll in sugar",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.fivesensespalate.com/wp-content/uploads/2020/11/Pan-de-muerto-Recipe.pdf",
+    "Slide difficulty: 0.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "pan-de-muerto--img-44465396a47d56a4eac75fa517d3ad4483240c6fd65e8be082c4b0ec2d1c9acf-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Pan de muerto"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Brunch, sandwiches & dessert.pptx",
+    "slide": 46,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "pAN de\nmUERTO\nIngredients:\n2\nSoft, sweet bread scented with orange blossom, topped with bone-shaped dough pieces and sugar",
+    "sha256": "8e888443f1687d8cc362f8331e4485066dbe84035581d0c34ab9449056a5f33c",
+    "symbols": [
+      "img-1a3cb4a71b2760fc671a173ef6cd7f34ba537628c9bd5ea8fff928b78d98eac6"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

@@ -1,0 +1,180 @@
+{
+  "id": "37422dd5-cd94-4114-bca5-1203d111f3c4",
+  "slug": "salade-landaise",
+  "name": "Salade landaise",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Crisp greens with rich smoked duck breast and gizzards. Finished with toasted bread, walnuts, and a tangy vinaigrette",
+  "origins": [
+    {
+      "country": "FR",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "salad-and-bowl",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Mixed greens",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Mixed greens",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Smoked duck breast",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Smoked duck breast",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Foie gras",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Foie gras (optional)",
+      "preparation": null,
+      "group": null,
+      "optional": true
+    },
+    {
+      "name": "Cherry tomatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cherry tomatoes (optional)",
+      "preparation": null,
+      "group": null,
+      "optional": true
+    },
+    {
+      "name": "Croutons",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Croutons",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Pine nuts or walnuts",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Pine nuts or walnuts",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Green beans or asparagus",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Green beans or asparagus (optional)",
+      "preparation": null,
+      "group": null,
+      "optional": true
+    },
+    {
+      "name": "walnut oil",
+      "quantity": 3,
+      "unit": "tbsp",
+      "original_text": "3 tbsp walnut oil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "sherry or red wine vinegar",
+      "quantity": 1,
+      "unit": "tbsp",
+      "original_text": "1 tbsp sherry or red wine vinegar",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Dijon mustard",
+      "quantity": 1,
+      "unit": "tsp",
+      "original_text": "1 tsp Dijon mustard",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "small shallot",
+      "quantity": 1,
+      "unit": null,
+      "original_text": "1 small shallot, finely minced (optional)",
+      "preparation": "finely minced",
+      "group": null,
+      "optional": true
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Prepare vegetables",
+      "group": null
+    },
+    {
+      "text": "Whisk oil, vinegar, mustard, salt, and pepper into a vinaigrette",
+      "group": null
+    },
+    {
+      "text": "Toss greens with vinaigrette and arrange tomatoes and duck breast on top",
+      "group": null
+    },
+    {
+      "text": "Add croutons, toasted nuts, duck breast  and optional foie gras; serve immediately",
+      "group": null
+    }
+  ],
+  "notes": [],
+  "images": [
+    {
+      "asset_id": "salade-landaise--img-0059957228898b14d15ef533ecccdcd227d8b63136c3fe8c93af3de892f78bcd-portrait-v1-left",
+      "role": "primary",
+      "alt_text": "Salade landaise"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "menu meats.pptx",
+    "slide": 3,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Salade\nlandaise\nCrisp greens with rich smoked duck breast and gizzards. Finished with toasted bread, walnuts, and a tangy vinaigrette\nMixed greens\nSmoked duck breast\nFoie gras (optional)\nCherry tomatoes (optional)\nCroutons\nPine nuts or walnuts\nGreen beans or asparagus (optional)\n3 tbsp walnut oil\n1 tbsp sherry or red wine vinegar\n1 tsp Dijon mustard\n1 small shallot, finely minced (optional)\nPrepare vegetables\nWhisk oil, vinegar, mustard, salt, and pepper into a vinaigrette\nToss greens with vinaigrette and arrange tomatoes and duck breast on top\nAdd croutons, toasted nuts, duck breast  and optional foie gras; serve immediately",
+    "sha256": "fbdea4b7322e9b79bb744e1bfcddf0f07eebddd46a774b75d532bd2adfc82097",
+    "symbols": [
+      "img-243ced5ab274b1b54e7eca4b8c2ce63ceb5adbe9e1c6bb49bb92828faddf6af4",
+      "img-c62c44fee297985b6020b68870c2fd6787af47d2bf07624a9be25061850bd9e1"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

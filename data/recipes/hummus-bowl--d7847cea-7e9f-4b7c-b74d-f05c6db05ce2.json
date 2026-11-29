@@ -1,0 +1,143 @@
+{
+  "id": "d7847cea-7e9f-4b7c-b74d-f05c6db05ce2",
+  "slug": "hummus-bowl",
+  "name": "Hummus bowl",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Creamy chickpea hummus topped with fresh vegetables, olives, and optional meat",
+  "origins": [],
+  "classification": {
+    "category": "salad-and-bowl",
+    "course": [],
+    "tags": [
+      "vegetarian",
+      "variations"
+    ]
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Hummus",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Hummus",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Chickpeas",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Chickpeas",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cucumber",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cucumber",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tomato",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tomato",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Olives",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Olives",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tahini",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tahini",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Pita",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Pita",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Spread hummus in a bowl",
+      "group": null
+    },
+    {
+      "text": "Add chickpeas and chopped vegetables",
+      "group": null
+    },
+    {
+      "text": "Drizzle with tahini and serve with pita",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.bbcgoodfood.com/recipes/quick-chicken-hummus-bowl"
+  ],
+  "images": [
+    {
+      "asset_id": "hummus-bowl--img-ba1a9bf1753bf851a365fd07b6a43b9d5ad9dda4216678100acdd667ab02bf25-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Hummus bowl"
+    }
+  ],
+  "dietary": {
+    "labels": [
+      "vegetarian"
+    ],
+    "allergens": null,
+    "review_status": "unverified"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "menu meats.pptx",
+    "slide": 9,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "hummus\nbowl\nCreamy chickpea hummus topped with fresh vegetables, olives, and optional meat\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "fbdea4b7322e9b79bb744e1bfcddf0f07eebddd46a774b75d532bd2adfc82097",
+    "symbols": [
+      "img-1c805a98d143373c18459bedc066cb61132192cf6d4defd12a06b16d1edc3e5f",
+      "img-b6981ec9687142f46ba522bcb8677de91e11658a2c5f108f3aaca7237cabd994",
+      "img-92f834d51aa5f9df8717ee8718829e822ee737dde49e3286d74e6ff12d74b5eb"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

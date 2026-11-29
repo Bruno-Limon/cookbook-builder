@@ -1,0 +1,106 @@
+{
+  "id": "b55eb38e-3b61-45c9-ba02-af94c6814e09",
+  "slug": "tortellini-in-brodo",
+  "name": "Tortellini in brodo",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": "Emilia-Romagna"
+    }
+  ],
+  "classification": {
+    "category": "first-course",
+    "course": [],
+    "tags": [
+      "winter"
+    ]
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Fresh meat tortellini",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Fresh meat tortellini",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Capon or beef broth",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Capon or beef broth",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Parmesan",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Parmesan",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Bring broth to a gentle simmer",
+      "group": null
+    },
+    {
+      "text": "Cook tortellini in broth until tender",
+      "group": null
+    },
+    {
+      "text": "Serve with Parmesan",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.lacucinaitaliana.it/ricetta/primi/tortellini-in-brodo/",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "tortellini-in-brodo--img-8c2235770c9bf0dde430f883cc2c7d4ff186669c9cafe94d9f9bdff82f5711e0-portrait-v1-left",
+      "role": "primary",
+      "alt_text": "Tortellini in brodo"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Primi.pptx",
+    "slide": 16,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Tortellini\nin brodo\nIngredients:\n2\nS",
+    "sha256": "8694d99ab916b0acfa55ce80a5bf3c4e05ed856fab79aedc92f6a36539c39a06",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1",
+      "img-46233b7a21e601a80e365c8acc0e562c91243e4ea954ac47f9067bf1c3f0452a",
+      "img-e73076053fe7f9c9a131f5091721ac7f9c7579d0bb5f3a17b30133b2739f629b"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

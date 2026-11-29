@@ -1,0 +1,148 @@
+{
+  "id": "10fdd070-6af0-495c-a9f5-f6e980330c49",
+  "slug": "caponata-di-pesce-spada",
+  "name": "Caponata di pesce spada",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": "Sicily"
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Swordfish",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Swordfish",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Eggplant",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Eggplant",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Celery",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Celery",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tomato",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tomato",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Olives",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Olives",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Capers",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Capers",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Vinegar",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Vinegar",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Sugar",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Sugar",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Fry eggplant and sear swordfish",
+      "group": null
+    },
+    {
+      "text": "Stew vegetables with olives and capers",
+      "group": null
+    },
+    {
+      "text": "Add vinegar and sugar, then fold in fish",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.siciliafan.it/wp-json/stampa-articoli/v1/pdf/93838",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "caponata-di-pesce-spada--img-aaf372efc5ec2f400022c1643f0dd9aedd8beb883265878dc8248e26f2e86c60-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Caponata di pesce spada"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Mains, sides & sauces.pptx",
+    "slide": 24,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Caponata di\npesce spada\nS\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "d814fec40e0aa1b7296cf4045d646a64700f135e10216ee98be4de616c733db2",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1",
+      "img-a16b8b26c6bc751cc3e9a573639a65afb126dde3bb9a28b2fc249dc3ee22bfde"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

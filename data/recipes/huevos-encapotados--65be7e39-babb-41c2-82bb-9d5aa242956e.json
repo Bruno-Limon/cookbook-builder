@@ -1,0 +1,177 @@
+{
+  "id": "65be7e39-babb-41c2-82bb-9d5aa242956e",
+  "slug": "huevos-encapotados",
+  "name": "Huevos encapotados",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Fried eggs coated in a thick béchamel, breaded, and fried until crisp and golden.",
+  "origins": [
+    {
+      "country": "ES",
+      "region": "Navarre"
+    }
+  ],
+  "classification": {
+    "category": "appetizer",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "eggs (fried)",
+      "quantity": {
+        "min": 2,
+        "max": 4
+      },
+      "unit": null,
+      "original_text": "2–4 eggs (fried)",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "butter",
+      "quantity": 2,
+      "unit": "tbsp",
+      "original_text": "2 tbsp butter",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "all-purpose flour",
+      "quantity": 2,
+      "unit": "tbsp",
+      "original_text": "2 tbsp all-purpose flour",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "whole milk",
+      "quantity": {
+        "min": 1,
+        "max": 1.25
+      },
+      "unit": "cup",
+      "original_text": "1–1¼ cups whole milk",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Pinch of nutmeg",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Pinch of nutmeg",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "all-purpose flour (for breading)",
+      "quantity": 0.5,
+      "unit": "cup",
+      "original_text": "½ cup all-purpose flour (for breading)",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "beaten eggs (for breading)",
+      "quantity": 2,
+      "unit": null,
+      "original_text": "2 beaten eggs (for breading)",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "breadcrumbs",
+      "quantity": {
+        "min": 1,
+        "max": 2
+      },
+      "unit": "cup",
+      "original_text": "1–2 cups breadcrumbs",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Olive oil or vegetable oil, for deep frying",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Olive oil or vegetable oil, for deep frying",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Fry eggs and set aside to cool",
+      "group": null
+    },
+    {
+      "text": "Prepare thick béchamel with butter, flour, and milk",
+      "group": null
+    },
+    {
+      "text": "Coat eggs completely with béchamel and chill",
+      "group": null
+    },
+    {
+      "text": "Bread with flour, egg, and breadcrumbs",
+      "group": null
+    },
+    {
+      "text": "Fry until golden and crisp",
+      "group": null
+    },
+    {
+      "text": "Serve warm",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "huevos-encapotados--img-43ccfb51d7557d3c2f478c1c54634149a4609b7a68a540f591c7d979b13704fa-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Huevos encapotados"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Appetizers & soup.pptx",
+    "slide": 14,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Huevos\nencapotados\nFried eggs coated in a thick béchamel, breaded, and fried until crisp and golden.\n2–4 eggs (fried)\n2 tbsp butter\n2 tbsp all-purpose flour\n1–1¼ cups whole milk\nPinch of nutmeg\n½ cup all-purpose flour (for breading)\n2 beaten eggs (for breading)\n1–2 cups breadcrumbs\nOlive oil or vegetable oil, for deep frying\nFry eggs and set aside to cool\nPrepare thick béchamel with butter, flour, and milk\nCoat eggs completely with béchamel and chill\nBread with flour, egg, and breadcrumbs\nFry until golden and crisp\nServe warm",
+    "sha256": "5521132d05364809c329e8baaac187997ec3ff3eb6856412331f57d0de12ad7e",
+    "symbols": [
+      "img-a31f7f3b7532d52236667d73a2ae7c1a1df03d004c57f3630a1f30bd058d889b",
+      "img-aaf63170d29b164556e817e630345e7abfb95173aa78192f5f631e1bd2046502"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

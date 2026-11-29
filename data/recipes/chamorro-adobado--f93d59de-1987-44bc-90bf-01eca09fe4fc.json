@@ -1,0 +1,132 @@
+{
+  "id": "f93d59de-1987-44bc-90bf-01eca09fe4fc",
+  "slug": "chamorro-adobado",
+  "name": "Chamorro adobado",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Pork shank marinated in a vibrant adobo of chiles, garlic, and spices, then slow-cooked until tender",
+  "origins": [
+    {
+      "country": "MX",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": [
+      "spicy"
+    ]
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Pork shanks",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Pork shanks",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Guajillo and ancho chiles",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Guajillo and ancho chiles",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cider vinegar",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cider vinegar",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cumin",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cumin",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Oregano",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Oregano",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Blend soaked chiles and seasonings into adobo",
+      "group": null
+    },
+    {
+      "text": "Rub over shanks",
+      "group": null
+    },
+    {
+      "text": "Roast covered until tender, uncover to brown",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://pantryhand.com/recipes/mexican-chamorro-adobado/",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "chamorro-adobado--img-8ce116782b0bde9618dde18b3ca197cb8996cb4780d462bd405244b5a6fabaab-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Chamorro adobado"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "menu meats.pptx",
+    "slide": 29,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "chamorro\nadobado\nPork shank marinated in a vibrant adobo of chiles, garlic, and spices, then slow-cooked until tender\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "fbdea4b7322e9b79bb744e1bfcddf0f07eebddd46a774b75d532bd2adfc82097",
+    "symbols": [
+      "img-1a3cb4a71b2760fc671a173ef6cd7f34ba537628c9bd5ea8fff928b78d98eac6",
+      "img-1516e15ed0dcd61b6dee1b2db39429dda043fe9f585eb3d5675e994760e96996"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

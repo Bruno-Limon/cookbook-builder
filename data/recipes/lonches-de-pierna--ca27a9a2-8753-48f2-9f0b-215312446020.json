@@ -1,0 +1,133 @@
+{
+  "id": "ca27a9a2-8753-48f2-9f0b-215312446020",
+  "slug": "lonches-de-pierna",
+  "name": "Lonches de pierna",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Crusty birote bread stuffed with roasted pork leg, sliced thin, with tomato, lettuce, and pickled jalapeños",
+  "origins": [
+    {
+      "country": "MX",
+      "region": "Jalisco"
+    }
+  ],
+  "classification": {
+    "category": "sandwich",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Bolillo rolls",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Bolillo rolls",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Pork leg",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Pork leg",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Oregano",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Oregano",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Mayonnaise",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Mayonnaise",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Pickled jalapeños",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Pickled jalapeños",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Roast seasoned pork until tender",
+      "group": null
+    },
+    {
+      "text": "Slice or shred",
+      "group": null
+    },
+    {
+      "text": "Fill rolls with pork, mayonnaise and jalapeños",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.youtube.com/watch?v=Ntj6JsWVs8s"
+  ],
+  "images": [
+    {
+      "asset_id": "lonches-de-pierna--img-929324ea7820f02892a73af8545cb2144ce790f26587ccf23aab07ada21fac68-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Lonches de pierna"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Brunch, sandwiches & dessert.pptx",
+    "slide": 23,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "LONCHES\nde pierna\nIngredients:\n2\nCrusty birote bread stuffed with roasted pork leg, sliced thin, with tomato, lettuce, and pickled jalapeños",
+    "sha256": "8e888443f1687d8cc362f8331e4485066dbe84035581d0c34ab9449056a5f33c",
+    "symbols": [
+      "img-1a3cb4a71b2760fc671a173ef6cd7f34ba537628c9bd5ea8fff928b78d98eac6",
+      "img-9e9494aa458934bd5ba65d3eea5d4e813c9dcfd72cf33e0b9105845a633907ba"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

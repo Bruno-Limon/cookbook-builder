@@ -1,0 +1,120 @@
+{
+  "id": "fbbfd916-a32d-4746-b5d4-0bc3a5df666c",
+  "slug": "broccoli-e-salsiccia",
+  "name": "Broccoli e salsiccia",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "first-course",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Pasta",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Pasta",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Broccoli",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Broccoli",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Italian sausage",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Italian sausage",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Chile",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Chile",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Boil broccoli and pasta",
+      "group": null
+    },
+    {
+      "text": "Brown sausage with garlic and chile",
+      "group": null
+    },
+    {
+      "text": "Toss together, crushing some broccoli into sauce",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.prodottitipicitoscani.it/ricette-con-pasta/ricetta-con-broccoli/pasta-broccoli-e-salsiccia",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "broccoli-e-salsiccia--img-4c6ceec44226fe1ba67310eb99d0139338cbd72e6ca839dba0b86eb903cab21b-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Broccoli e salsiccia"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Primi.pptx",
+    "slide": 93,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "broccoli\ne salsiccia\nIngredients:\n2\nPa",
+    "sha256": "8694d99ab916b0acfa55ce80a5bf3c4e05ed856fab79aedc92f6a36539c39a06",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

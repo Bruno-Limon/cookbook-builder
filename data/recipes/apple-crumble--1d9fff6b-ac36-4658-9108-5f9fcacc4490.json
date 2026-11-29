@@ -1,0 +1,132 @@
+{
+  "id": "1d9fff6b-ac36-4658-9108-5f9fcacc4490",
+  "slug": "apple-crumble",
+  "name": "Apple crumble",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "GB",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "dessert",
+    "course": [],
+    "tags": [
+      "variations"
+    ]
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Apples",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Apples",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Sugar",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Sugar",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cinnamon",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cinnamon",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Flour",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Flour",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Butter",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Butter",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Oats",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Oats",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Slice apples and toss with cinnamon",
+      "group": null
+    },
+    {
+      "text": "Rub butter into flour, sugar and oats",
+      "group": null
+    },
+    {
+      "text": "Scatter over fruit and bake until bubbling",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://learnenglish.britishcouncil.org/sites/podcasts/files/LearnEnglish-LearningHub-Apple-crumble-recipe.pdf",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "apple-crumble--img-a4ffc6c8f925e15c50ee8f196aaf3d1a2c7bd3b8982fc4bc532e2af068d0ba37-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Apple crumble"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Brunch, sandwiches & dessert.pptx",
+    "slide": 52,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "apple\ncrumble\nIngredients:\n2\nJ",
+    "sha256": "8e888443f1687d8cc362f8331e4485066dbe84035581d0c34ab9449056a5f33c",
+    "symbols": [
+      "img-e8ab1907b05a6888c135bc0e2c9ab60cdfc2278c8aa7e3af1c9f08e06f4f83f3",
+      "img-92f834d51aa5f9df8717ee8718829e822ee737dde49e3286d74e6ff12d74b5eb"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

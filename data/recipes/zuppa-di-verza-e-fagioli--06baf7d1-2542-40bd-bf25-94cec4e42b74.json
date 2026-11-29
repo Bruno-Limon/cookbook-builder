@@ -1,0 +1,141 @@
+{
+  "id": "06baf7d1-2542-40bd-bf25-94cec4e42b74",
+  "slug": "zuppa-di-verza-e-fagioli",
+  "name": "Zuppa di verza e fagioli",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "soup",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Savoy cabbage",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Savoy cabbage",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Beans",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Beans",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Carrot",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Carrot",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Celery",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Celery",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Stock",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Stock",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Olive oil",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Olive oil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Sauté aromatics",
+      "group": null
+    },
+    {
+      "text": "Simmer cabbage and beans in stock",
+      "group": null
+    },
+    {
+      "text": "Mash some beans to thicken and finish with oil",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.zymerex.it/wp-content/uploads/2022/03/Zymerex-gonfiore-fluid-ebook.pdf"
+  ],
+  "images": [
+    {
+      "asset_id": "zuppa-di-verza-e-fagioli--img-178e08d0ebc94db0d3f72325c9e724eec7eb28354adbe35178b1b08e1f5ff195-portrait-v1-left",
+      "role": "primary",
+      "alt_text": "Zuppa di verza e fagioli"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Appetizers & soup.pptx",
+    "slide": 73,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Zuppa di\nverza e fagioli\nIngredients:\n2\nC",
+    "sha256": "5521132d05364809c329e8baaac187997ec3ff3eb6856412331f57d0de12ad7e",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

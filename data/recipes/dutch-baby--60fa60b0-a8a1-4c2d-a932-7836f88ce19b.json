@@ -1,0 +1,124 @@
+{
+  "id": "60fa60b0-a8a1-4c2d-a932-7836f88ce19b",
+  "slug": "dutch-baby",
+  "name": "Dutch Baby",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Light, oven-baked pancake with crisp edges and a custardy center, made from a batter of eggs, flour, and milk",
+  "origins": [
+    {
+      "country": "US",
+      "region": "Pennsylvania"
+    }
+  ],
+  "classification": {
+    "category": "brunch",
+    "course": [],
+    "tags": [
+      "variations"
+    ]
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "eggs",
+      "quantity": 3,
+      "unit": null,
+      "original_text": "3 eggs",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "flour",
+      "quantity": 0.5,
+      "unit": "cup",
+      "original_text": "½ cup flour",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "milk",
+      "quantity": 0.5,
+      "unit": "cup",
+      "original_text": "½ cup milk",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Butter",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Butter",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Lemon",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Lemon",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Whisk eggs, flour and milk",
+      "group": null
+    },
+    {
+      "text": "Melt butter in a hot ovenproof pan",
+      "group": null
+    },
+    {
+      "text": "Pour batter and bake at 220°C until puffed",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.kingarthurbaking.com/recipes/classic-dutch-baby-recipe",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "dutch-baby--img-7e32a3c4bbb7af48aee3ea0c19fb8c19c20fa6b79e7db1c27d18e77f5a34adf0-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Dutch Baby"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Brunch, sandwiches & dessert.pptx",
+    "slide": 10,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Dutch\nBaby\nIngredients:\n2\nLight, oven-baked pancake with crisp edges and a custardy center, made from a batter of eggs, flour, and milk",
+    "sha256": "8e888443f1687d8cc362f8331e4485066dbe84035581d0c34ab9449056a5f33c",
+    "symbols": [
+      "img-bf4623fa5b70747d58d7dddf4196182c1a7eae9aead40edafca37aeac0d4f0be",
+      "img-cc46f81e5536212dcae0109f6a735818a14b1313b77006dbed70dbef897a0e54",
+      "img-92f834d51aa5f9df8717ee8718829e822ee737dde49e3286d74e6ff12d74b5eb"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

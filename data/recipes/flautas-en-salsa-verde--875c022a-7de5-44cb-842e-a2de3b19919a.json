@@ -1,0 +1,138 @@
+{
+  "id": "875c022a-7de5-44cb-842e-a2de3b19919a",
+  "slug": "flautas-en-salsa-verde",
+  "name": "Flautas en salsa verde",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Crispy rolled tortillas filled with shredded chicken, topped with a tangy green tomatillo sauce, cream, cheese",
+  "origins": [
+    {
+      "country": "MX",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "appetizer",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Corn tortillas",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Corn tortillas",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Shredded cooked chicken",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Shredded cooked chicken",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tomatillos",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tomatillos",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Serranos",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Serranos",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Crema",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Crema",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Queso fresco",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Queso fresco",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Simmer tomatillos and serranos, blend with onion",
+      "group": null
+    },
+    {
+      "text": "Roll chicken in tortillas and fry",
+      "group": null
+    },
+    {
+      "text": "Spoon over warm salsa and add crema and cheese",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.tvazteca.com/aztecauno/cocineros-mexicanos/recetas/notas/receta-flautas-ahogadas-en-salsa-verde?_amp=true",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "flautas-en-salsa-verde--img-1d325c061b56b1f9ffcbb1f3c24050cde0a8ae5adbedb49058384d5b942beb2c-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Flautas en salsa verde"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Appetizers & soup.pptx",
+    "slide": 12,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Flautas\nen salsa verde\nIngredients:\n2\nCrispy rolled tortillas filled with shredded chicken, topped with a tangy green tomatillo sauce, cream, cheese",
+    "sha256": "5521132d05364809c329e8baaac187997ec3ff3eb6856412331f57d0de12ad7e",
+    "symbols": [
+      "img-1a3cb4a71b2760fc671a173ef6cd7f34ba537628c9bd5ea8fff928b78d98eac6"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

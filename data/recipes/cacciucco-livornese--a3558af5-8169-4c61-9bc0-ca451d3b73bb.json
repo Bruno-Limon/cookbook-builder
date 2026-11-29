@@ -1,0 +1,142 @@
+{
+  "id": "a3558af5-8169-4c61-9bc0-ca451d3b73bb",
+  "slug": "cacciucco-livornese",
+  "name": "Cacciucco livornese",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Seafood stew with a mix of fish and shellfish simmered in a rich tomato and wine broth, served over toasted bread",
+  "origins": [
+    {
+      "country": "IT",
+      "region": "Tuscany"
+    }
+  ],
+  "classification": {
+    "category": "soup",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Mixed fish and seafood",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Mixed fish and seafood",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tomatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tomatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Red wine",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Red wine",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Chile",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Chile",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Fish stock",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Fish stock",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Rustic bread",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Rustic bread",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Braise octopus and squid with garlic, wine and tomato",
+      "group": null
+    },
+    {
+      "text": "Add stock, fish and shellfish in stages",
+      "group": null
+    },
+    {
+      "text": "Ladle over garlic toast",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://cucinaregionaleitaliana.it/portfolio-items/cacciucco-alla-livornese/"
+  ],
+  "images": [
+    {
+      "asset_id": "cacciucco-livornese--img-038bede38df872d6e28549a0978b3c495169c930e2b2ce01a1b48a8113faae70-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Cacciucco livornese"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Appetizers & soup.pptx",
+    "slide": 69,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "CACCIUCCO\nLIVORNESE\nIngredients:\n2\nSeafood stew with a mix of fish and shellfish simmered in a rich tomato and wine broth, served over toasted bread",
+    "sha256": "5521132d05364809c329e8baaac187997ec3ff3eb6856412331f57d0de12ad7e",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1",
+      "img-af7e92664bb3ec657b81b457f99c5d98940762bcbaab392a98b8b5a55b2c8d9f"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

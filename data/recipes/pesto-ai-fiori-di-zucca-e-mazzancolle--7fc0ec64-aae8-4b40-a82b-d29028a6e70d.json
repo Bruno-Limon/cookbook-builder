@@ -1,0 +1,138 @@
+{
+  "id": "7fc0ec64-aae8-4b40-a82b-d29028a6e70d",
+  "slug": "pesto-ai-fiori-di-zucca-e-mazzancolle",
+  "name": "Pesto ai fiori di zucca e mazzancolle",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "first-course",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Pasta",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Pasta",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Zucchini flowers",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Zucchini flowers",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Prawns",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Prawns",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Basil",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Basil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Almonds",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Almonds",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Olive oil",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Olive oil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Lemon",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Lemon",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Blend cleaned flowers, basil and almonds with oil",
+      "group": null
+    },
+    {
+      "text": "Sear prawns",
+      "group": null
+    },
+    {
+      "text": "Toss pasta off heat with pesto, prawns and lemon",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://corrierenet.com/pasta-con-pesto-ai-fiori-di-zucca-e-mazzancolle/",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "pesto-ai-fiori-di-zucca-e-mazzancolle--img-4b815e0ce1f1ce1ca2cf4d17b91a695fe480e935ac518f19569d8dc8acf37067-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Pesto ai fiori di zucca e mazzancolle"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Primi.pptx",
+    "slide": 82,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "pesto ai fiori di\nzucca e mazzancolle\nIngredients:\n2\nPa",
+    "sha256": "8694d99ab916b0acfa55ce80a5bf3c4e05ed856fab79aedc92f6a36539c39a06",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

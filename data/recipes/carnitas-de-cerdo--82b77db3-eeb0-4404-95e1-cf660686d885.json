@@ -1,0 +1,130 @@
+{
+  "id": "82b77db3-eeb0-4404-95e1-cf660686d885",
+  "slug": "carnitas-de-cerdo",
+  "name": "Carnitas de cerdo",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Tender pork slow-cooked in its own fat until crispy on the outside and juicy inside",
+  "origins": [
+    {
+      "country": "MX",
+      "region": "Michoacan"
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Pork shoulder",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Pork shoulder",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Lard",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Lard",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Orange",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Orange",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Bay leaf",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Bay leaf",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Salt",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Salt",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Cook salted pork slowly with lard, orange and aromatics until tender",
+      "group": null
+    },
+    {
+      "text": "Raise heat to crisp the edges",
+      "group": null
+    },
+    {
+      "text": "Shred or chop",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://nutrifoodindex.com/recipe/carnitas-de-cerdo",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "carnitas-de-cerdo--img-21b9a70cc7572e6a22f0da9ac5bfbd2c08bc7182c430e9080ed1385358d6c9c2-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Carnitas de cerdo"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "menu meats.pptx",
+    "slide": 26,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "carnitas\nDE cerdo\nTender pork slow-cooked in its own fat until crispy on the outside and juicy inside\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "fbdea4b7322e9b79bb744e1bfcddf0f07eebddd46a774b75d532bd2adfc82097",
+    "symbols": [
+      "img-1a3cb4a71b2760fc671a173ef6cd7f34ba537628c9bd5ea8fff928b78d98eac6",
+      "img-05ed2b01e2cd33d9e130fc31baf4645780b77a72bb9a50bfdd67103e70e4e512"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

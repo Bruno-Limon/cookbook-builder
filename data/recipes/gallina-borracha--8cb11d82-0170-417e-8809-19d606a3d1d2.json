@@ -1,0 +1,146 @@
+{
+  "id": "8cb11d82-0170-417e-8809-19d606a3d1d2",
+  "slug": "gallina-borracha",
+  "name": "Gallina borracha",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Hen stewed slowly in a sauce of dried chiles, nuts, spices, ham, chorizo and a splash of sherry",
+  "origins": [
+    {
+      "country": "MX",
+      "region": "Durango"
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": [
+      "spicy"
+    ]
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Chicken",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Chicken",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Sherry",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Sherry",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tomatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tomatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Raisins",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Raisins",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Almonds",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Almonds",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Brown chicken",
+      "group": null
+    },
+    {
+      "text": "Cook onion, garlic and tomato",
+      "group": null
+    },
+    {
+      "text": "Braise chicken in sauce with sherry",
+      "group": null
+    },
+    {
+      "text": "Finish with raisins and almonds",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.guiaturisticamexico.com/atractivo.php?id_blog=00583",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "gallina-borracha--img-e9b449eaeebf7dd3df7c7ba518fd9879f20443a38740eaaff357b583eefa6390-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Gallina borracha"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "menu meats.pptx",
+    "slide": 28,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "gallina\nborracha\nHen stewed slowly in a sauce of dried chiles, nuts, spices, ham, chorizo and a splash of sherry\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "fbdea4b7322e9b79bb744e1bfcddf0f07eebddd46a774b75d532bd2adfc82097",
+    "symbols": [
+      "img-1a3cb4a71b2760fc671a173ef6cd7f34ba537628c9bd5ea8fff928b78d98eac6",
+      "img-364bd7f9d6cdca1ceb07228f981d22c18323ff435a86d83ae93bad6495908150",
+      "img-1516e15ed0dcd61b6dee1b2db39429dda043fe9f585eb3d5675e994760e96996"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

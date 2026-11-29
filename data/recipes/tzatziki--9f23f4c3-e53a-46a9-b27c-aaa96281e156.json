@@ -1,0 +1,134 @@
+{
+  "id": "9f23f4c3-e53a-46a9-b27c-aaa96281e156",
+  "slug": "tzatziki",
+  "name": "Τζατζίκι tzatziki",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "GR",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "sauce",
+    "course": [],
+    "tags": [
+      "vegetarian"
+    ]
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Thick Greek yogurt",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Thick Greek yogurt",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cucumber",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cucumber",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Olive oil",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Olive oil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Lemon",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Lemon",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Dill",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Dill",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Grate cucumber and squeeze dry",
+      "group": null
+    },
+    {
+      "text": "Mix with yogurt, crushed garlic, oil, lemon and dill",
+      "group": null
+    },
+    {
+      "text": "Chill",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.youtube.com/watch?v=5kKhHUscmDk",
+    "Slide difficulty: 0.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "tzatziki--img-ac90555926b4a9cb12ab333d7a7724d8b16ea4488eb48953f6cca592e0ff2250-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Τζατζίκι tzatziki"
+    }
+  ],
+  "dietary": {
+    "labels": [
+      "vegetarian"
+    ],
+    "allergens": null,
+    "review_status": "unverified"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Mains, sides & sauces.pptx",
+    "slide": 85,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "τζατζίκι\nTZATZIKI\nLorem ipsum dolor sit amet, consectetur adipiscing elit. Sed lorem augue, faucibus feugiat placerat vel, efficitur\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "d814fec40e0aa1b7296cf4045d646a64700f135e10216ee98be4de616c733db2",
+    "symbols": [
+      "img-7abd56b33907643efd8188fec38f195bf911d95f7cea7b8809714ebec262fb9c",
+      "img-b6981ec9687142f46ba522bcb8677de91e11658a2c5f108f3aaca7237cabd994"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

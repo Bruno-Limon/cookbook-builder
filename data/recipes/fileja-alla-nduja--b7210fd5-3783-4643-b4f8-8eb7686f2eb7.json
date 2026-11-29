@@ -1,0 +1,121 @@
+{
+  "id": "b7210fd5-3783-4643-b4f8-8eb7686f2eb7",
+  "slug": "fileja-alla-nduja",
+  "name": "Fileja alla ‘nduja",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": "Calabria"
+    }
+  ],
+  "classification": {
+    "category": "first-course",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Fileja",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Fileja",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "’Nduja",
+      "quantity": null,
+      "unit": null,
+      "original_text": "’Nduja",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tomatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tomatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Red onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Red onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Pecorino",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Pecorino",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Soften onion and melt in ’nduja",
+      "group": null
+    },
+    {
+      "text": "Simmer tomatoes",
+      "group": null
+    },
+    {
+      "text": "Toss with fileja and pecorino",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.ndujasandonato.it/ricette-nduja-calabria/7-ricette/75-fileja-alla-nduja",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "fileja-alla-nduja--img-9acadbe31144dbdd728719621e6a9029f1e29c972e79c99be4a501288b6faff7-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Fileja alla ‘nduja"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Primi.pptx",
+    "slide": 59,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "FILEJA ALLA\n‘NDUJA\nIngredients:\n2\nS",
+    "sha256": "8694d99ab916b0acfa55ce80a5bf3c4e05ed856fab79aedc92f6a36539c39a06",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1",
+      "img-cddb89b5fc22a083c643c2faa9496931a6a63da305bcee40e06c69b2b9c95d72"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

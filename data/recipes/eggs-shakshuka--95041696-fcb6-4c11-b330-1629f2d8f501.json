@@ -1,0 +1,231 @@
+{
+  "id": "95041696-fcb6-4c11-b330-1629f2d8f501",
+  "slug": "eggs-shakshuka",
+  "name": "شكشوكة Eggs shakshuka",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Poached eggs simmered in a spiced tomato and pepper sauce, with hints of cumin, paprika, and garlic",
+  "origins": [
+    {
+      "country": "TN",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "brunch",
+    "course": [],
+    "tags": [
+      "spicy",
+      "vegetarian"
+    ]
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "olive oil",
+      "quantity": 2,
+      "unit": "tbsp",
+      "original_text": "2 tbs olive oil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "large onion",
+      "quantity": 1,
+      "unit": null,
+      "original_text": "1 large onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "red bell pepper",
+      "quantity": 1,
+      "unit": null,
+      "original_text": "1 red bell pepper",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "garlic",
+      "quantity": 3,
+      "unit": "clove",
+      "original_text": "3 cloves garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "fresh chilies",
+      "quantity": {
+        "min": 1,
+        "max": 2
+      },
+      "unit": null,
+      "original_text": "1-2 fresh chilies",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "ground cumin",
+      "quantity": 1,
+      "unit": "tsp",
+      "original_text": "1 tsp ground cumin",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "ground pepper",
+      "quantity": 1,
+      "unit": "tsp",
+      "original_text": "1 tsp ground pepper",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "smoked paprika",
+      "quantity": 1,
+      "unit": "tsp",
+      "original_text": "1 tsp smoked paprika",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "coriander seeds",
+      "quantity": 1,
+      "unit": "tsp",
+      "original_text": "1 tsp coriander seeds",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "chili powder",
+      "quantity": 0.5,
+      "unit": "tsp",
+      "original_text": "1/2 tsp chili powder",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "large tomatoes",
+      "quantity": 4,
+      "unit": null,
+      "original_text": "4 large tomatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "sugar",
+      "quantity": 0.5,
+      "unit": "tsp",
+      "original_text": "1/2 tsp sugar (optional)",
+      "preparation": null,
+      "group": null,
+      "optional": true
+    },
+    {
+      "name": "large eggs",
+      "quantity": {
+        "min": 4,
+        "max": 6
+      },
+      "unit": null,
+      "original_text": "4-6 large eggs",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Fresh parsley or cilantro",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Fresh parsley or cilantro",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Sauté onion, garlic & bell pepper until golden",
+      "group": null
+    },
+    {
+      "text": "Add spices and cook stirring until fragrant",
+      "group": null
+    },
+    {
+      "text": "Stir in tomatoes, correct acidity if necessary (sugar)",
+      "group": null
+    },
+    {
+      "text": "Simmer until thick",
+      "group": null
+    },
+    {
+      "text": "Poach eggs",
+      "group": null
+    },
+    {
+      "text": "Serve with flatbread",
+      "group": null
+    },
+    {
+      "text": "Top with cilantro/parsley and optional feta",
+      "group": null
+    }
+  ],
+  "notes": [],
+  "images": [
+    {
+      "asset_id": "eggs-shakshuka--img-f2cd906a48c8a95ae3bd264e56022f1b7e0739e48eaf66737330809a39d35877-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "شكشوكة Eggs shakshuka"
+    }
+  ],
+  "dietary": {
+    "labels": [
+      "vegetarian"
+    ],
+    "allergens": null,
+    "review_status": "unverified"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Brunch, sandwiches & dessert.pptx",
+    "slide": 13,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "شكشوكة\nEggs sHAKSHUKA\n2 tbs olive oil\n1 large onion\n1 red bell pepper\n3 cloves garlic\n1-2 fresh chilies\n1 tsp ground cumin\n1 tsp ground pepper\n1 tsp smoked paprika\n1 tsp coriander seeds\n1/2 tsp chili powder\n4 large tomatoes\n1/2 tsp sugar (optional)\n4-6 large eggs\nFresh parsley or cilantro\nPoached eggs simmered in a spiced tomato and pepper sauce, with hints of cumin, paprika, and garlic\nSauté onion, garlic & bell pepper until golden\nAdd spices and cook stirring until fragrant\nStir in tomatoes, correct acidity if necessary (sugar)\nSimmer until thick\nPoach eggs\nServe with flatbread\nTop with cilantro/parsley and optional feta",
+    "sha256": "8e888443f1687d8cc362f8331e4485066dbe84035581d0c34ab9449056a5f33c",
+    "symbols": [
+      "img-e4aa35aea581ded9118bbe617cbd28c3f796278e52d66d7a9958aadb08b7a997",
+      "img-1516e15ed0dcd61b6dee1b2db39429dda043fe9f585eb3d5675e994760e96996",
+      "img-b6981ec9687142f46ba522bcb8677de91e11658a2c5f108f3aaca7237cabd994"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

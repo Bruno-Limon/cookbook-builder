@@ -1,0 +1,105 @@
+{
+  "id": "42fedead-01d5-484f-9577-48311fc18155",
+  "slug": "sauce-veloute",
+  "name": "Sauce velouté",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "FR",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "sauce",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Butter",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Butter",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Flour",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Flour",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Light stock",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Light stock",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Cook butter and flour to a pale roux",
+      "group": null
+    },
+    {
+      "text": "Whisk in warm stock",
+      "group": null
+    },
+    {
+      "text": "Simmer until smooth and strain",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.ciaconsulting.org/wp-content/uploads/2026/01/Culinary-Essentials-for-Industry-Prof.-CG-v.100-CG.pdf"
+  ],
+  "images": [
+    {
+      "asset_id": "sauce-veloute--img-75c4cc3a0b9be1a4a970defc70d60b100ddbd074008ba13405a76bafdf1c0092-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Sauce velouté"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Mains, sides & sauces.pptx",
+    "slide": 92,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Sauce\nvelouté\nLorem ipsum dolor sit amet, consectetur adipiscing elit. Sed lorem augue, faucibus feugiat placerat vel, efficitur\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "d814fec40e0aa1b7296cf4045d646a64700f135e10216ee98be4de616c733db2",
+    "symbols": [
+      "img-243ced5ab274b1b54e7eca4b8c2ce63ceb5adbe9e1c6bb49bb92828faddf6af4"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

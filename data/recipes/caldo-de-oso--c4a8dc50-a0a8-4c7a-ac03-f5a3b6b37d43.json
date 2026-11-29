@@ -1,0 +1,151 @@
+{
+  "id": "c4a8dc50-a0a8-4c7a-ac03-f5a3b6b37d43",
+  "slug": "caldo-de-oso",
+  "name": "Caldo de oso",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Fish chunks simmered with the heads and bones, potatoes, carrots. onion and tomato, topped with herbs",
+  "origins": [
+    {
+      "country": "MX",
+      "region": "Chihuahua"
+    }
+  ],
+  "classification": {
+    "category": "soup",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Catfish",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Catfish",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tomatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tomatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Chile",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Chile",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Carrots",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Carrots",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Potatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Potatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Fish stock",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Fish stock",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Cook tomato and aromatics in stock",
+      "group": null
+    },
+    {
+      "text": "Simmer carrots and potatoes",
+      "group": null
+    },
+    {
+      "text": "Add catfish and cook just until it flakes",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.punchfork.com/recipe/Caldo-De-Oso-Epicurious"
+  ],
+  "images": [
+    {
+      "asset_id": "caldo-de-oso--img-e7cf2b2b8b34a0526861f7cab9e928af79c100eb49d22cfbdca6382fdc1b8b4a-portrait-v1-left",
+      "role": "primary",
+      "alt_text": "Caldo de oso"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Appetizers & soup.pptx",
+    "slide": 61,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "CALDO\nde OSO\nIngredients:\n2\nFish chunks simmered with the heads and bones, potatoes, carrots. onion and tomato, topped with herbs",
+    "sha256": "5521132d05364809c329e8baaac187997ec3ff3eb6856412331f57d0de12ad7e",
+    "symbols": [
+      "img-1a3cb4a71b2760fc671a173ef6cd7f34ba537628c9bd5ea8fff928b78d98eac6",
+      "img-852cd75587b4a937d49e42e1d4b3757eec7f7f8ecf0c1a90ea03eee6272f19be"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

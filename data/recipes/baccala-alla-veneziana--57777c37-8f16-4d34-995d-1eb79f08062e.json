@@ -1,0 +1,125 @@
+{
+  "id": "57777c37-8f16-4d34-995d-1eb79f08062e",
+  "slug": "baccala-alla-veneziana",
+  "name": "Baccalà alla veneziana",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": "Veneto"
+    }
+  ],
+  "classification": {
+    "category": "appetizer",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Salt cod",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Salt cod",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Olive oil",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Olive oil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Parsley",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Parsley",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Polenta",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Polenta",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Desalt and poach cod",
+      "group": null
+    },
+    {
+      "text": "Remove skin and bones",
+      "group": null
+    },
+    {
+      "text": "Beat in oil gradually until creamy",
+      "group": null
+    },
+    {
+      "text": "Serve with polenta and parsley",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.istra-istria.hr/media/filer_public/a9/09/a909b23d-25ea-4632-89f1-d257e8b3b883/tis_ovi_itl.pdf",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "baccala-alla-veneziana--img-417a4ef3b4f7aa1f81c4aa8455f5bcf98d8f970069101ddff79e6e5c7b5b4f9b-portrait-v1-left",
+      "role": "primary",
+      "alt_text": "Baccalà alla veneziana"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Appetizers & soup.pptx",
+    "slide": 40,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "baccalà\nalla veneziana\nIngredients:\n2\nS",
+    "sha256": "5521132d05364809c329e8baaac187997ec3ff3eb6856412331f57d0de12ad7e",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1",
+      "img-2200c8fb06fb6ea9aabfaef2a5f6f5bb6a7773b199479191717732138b6034b7"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

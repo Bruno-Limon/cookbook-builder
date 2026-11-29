@@ -1,0 +1,139 @@
+{
+  "id": "85b2e562-b854-4eee-b8fb-8aa1ea592a71",
+  "slug": "brasato-al-barolo",
+  "name": "Brasato al barolo",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": "Piedmont"
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Beef chuck",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Beef chuck",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Barolo",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Barolo",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Carrot",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Carrot",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Celery",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Celery",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Bay leaf",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Bay leaf",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Rosemary",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Rosemary",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Marinate beef with wine and aromatics",
+      "group": null
+    },
+    {
+      "text": "Brown beef and braise in marinade until tender",
+      "group": null
+    },
+    {
+      "text": "Strain and reduce sauce",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.lagostina.it/ricette/brasato-al-barolo",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "brasato-al-barolo--img-c138a85ac4acb375d1ad4d70f7fdb16f7d5e408afd8fd8da89305cc1a20f34ae-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Brasato al barolo"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "menu meats.pptx",
+    "slide": 31,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "brasato\nal barolo\nS\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "fbdea4b7322e9b79bb744e1bfcddf0f07eebddd46a774b75d532bd2adfc82097",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1",
+      "img-4e842a1e3eba231f86a046d05076b4ca141ca9b00fcf10b721bf3ee57eb5f426"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

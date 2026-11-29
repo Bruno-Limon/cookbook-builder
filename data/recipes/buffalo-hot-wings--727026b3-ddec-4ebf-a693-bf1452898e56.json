@@ -1,0 +1,124 @@
+{
+  "id": "727026b3-ddec-4ebf-a693-bf1452898e56",
+  "slug": "buffalo-hot-wings",
+  "name": "Buffalo hot wings",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "US",
+      "region": "NewYork"
+    }
+  ],
+  "classification": {
+    "category": "appetizer",
+    "course": [],
+    "tags": [
+      "variations"
+    ]
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Chicken wings",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Chicken wings",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Salt",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Salt",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Oil",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Oil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cayenne hot sauce",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cayenne hot sauce",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Butter",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Butter",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Salt wings and fry or bake until crisp",
+      "group": null
+    },
+    {
+      "text": "Warm hot sauce with butter",
+      "group": null
+    },
+    {
+      "text": "Toss wings and serve hot",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://bloximages.chicago2.vip.townnews.com/dailygazette.com/content/tncms/assets/v3/editorial/1/1f/11fd1438-e608-53fd-aeb0-47c77d8ff7cc/653958154b1af.file.pdf",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "buffalo-hot-wings--img-125f325e9ab97d0a93e150c3c083097c326a69c52ae7679f8df37c2e79cff0ad-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Buffalo hot wings"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Appetizers & soup.pptx",
+    "slide": 26,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "buffalo\nhot wings\nF\n12–16 piquillo peppers\n10–12 oz salt cod (desalted)\n2 tbsp butter\n2 tbsp olive oil\n½ onion, finely diced\n1–2 cloves garlic\n2 tbsp all-purpose flour\n1½ cups whole milk\n¼ cup fish stock\nPinch of nutmeg\n½ cup heavy cream\nDesalt and cook cod until tender\nSauté onion and garlic until soft\nPrepare cod béchamel filling\nStuff piquillo peppers with filling\nPrepare pepper sauce and simmer\nServe peppers covered with sauce",
+    "sha256": "5521132d05364809c329e8baaac187997ec3ff3eb6856412331f57d0de12ad7e",
+    "symbols": [
+      "img-bf4623fa5b70747d58d7dddf4196182c1a7eae9aead40edafca37aeac0d4f0be",
+      "img-7c47bcc2cc5cc1073094f0c473c559670731007b44dca04de7503d08588d07d9",
+      "img-92f834d51aa5f9df8717ee8718829e822ee737dde49e3286d74e6ff12d74b5eb"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

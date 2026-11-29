@@ -1,0 +1,140 @@
+{
+  "id": "3003cb65-a67c-4fe1-a6bc-122e722ff182",
+  "slug": "scarpaccia-di-zucchine",
+  "name": "Scarpaccia di zucchine",
+  "alternative_names": [],
+  "language": "en",
+  "description": "A thin, savory pancake topped with sliced zucchini, baked until golden and crispy",
+  "origins": [
+    {
+      "country": "IT",
+      "region": "Tuscany"
+    }
+  ],
+  "classification": {
+    "category": "side",
+    "course": [],
+    "tags": [
+      "vegetarian",
+      "variations"
+    ]
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Zucchini",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Zucchini",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Flour",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Flour",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Water",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Water",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Olive oil",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Olive oil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Salt",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Salt",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Slice zucchini and onion thinly",
+      "group": null
+    },
+    {
+      "text": "Mix into a light flour batter",
+      "group": null
+    },
+    {
+      "text": "Spread thinly on an oiled tray and bake until crisp",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.viaggiaeassaggia.com/ricette/scarpaccia-di-zucchine/"
+  ],
+  "images": [
+    {
+      "asset_id": "scarpaccia-di-zucchine--img-fe108b13cf7763d4036aa1f943a03f45bd815d9a742c307f5826f805875e99a8-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Scarpaccia di zucchine"
+    }
+  ],
+  "dietary": {
+    "labels": [
+      "vegetarian"
+    ],
+    "allergens": null,
+    "review_status": "unverified"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Mains, sides & sauces.pptx",
+    "slide": 54,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Scarpaccia\ndi zucchine\nA thin, savory pancake topped with sliced zucchini, baked until golden and crispy\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "d814fec40e0aa1b7296cf4045d646a64700f135e10216ee98be4de616c733db2",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1",
+      "img-af7e92664bb3ec657b81b457f99c5d98940762bcbaab392a98b8b5a55b2c8d9f",
+      "img-b6981ec9687142f46ba522bcb8677de91e11658a2c5f108f3aaca7237cabd994",
+      "img-92f834d51aa5f9df8717ee8718829e822ee737dde49e3286d74e6ff12d74b5eb"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

@@ -1,0 +1,130 @@
+{
+  "id": "a9588fb1-94de-472a-95b5-1039c74b0bc6",
+  "slug": "esqueixada",
+  "name": "Esqueixada",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "ES",
+      "region": "Catalonia"
+    }
+  ],
+  "classification": {
+    "category": "side",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Salt cod",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Salt cod",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tomatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tomatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Peppers",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Peppers",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Black olives",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Black olives",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Olive oil",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Olive oil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Desalt cod and shred",
+      "group": null
+    },
+    {
+      "text": "Toss with sliced vegetables and olives",
+      "group": null
+    },
+    {
+      "text": "Dress with oil and chill",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://canalcocina.es/receta/esqueixada/",
+    "Slide difficulty: 0.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "esqueixada--img-033c650e64f492bf4d2cbc0c497e1dd0362cb35e3e6c6de90257ac7551a59956-portrait-v1-left",
+      "role": "primary",
+      "alt_text": "Esqueixada"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Mains, sides & sauces.pptx",
+    "slide": 66,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "-\nEsqueixada\nLorem ipsum dolor sit amet, consectetur adipiscing elit. Sed lorem augue, faucibus feugiat placerat vel, efficitur\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "d814fec40e0aa1b7296cf4045d646a64700f135e10216ee98be4de616c733db2",
+    "symbols": [
+      "img-a31f7f3b7532d52236667d73a2ae7c1a1df03d004c57f3630a1f30bd058d889b",
+      "img-677efa67d97ae78be039288af1843dfa7014aaafc01daa29cd9886c006df9fa2"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

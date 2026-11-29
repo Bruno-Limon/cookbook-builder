@@ -1,0 +1,127 @@
+{
+  "id": "6e4d889c-b885-4023-a447-1488b3a27f78",
+  "slug": "chile-guero-relleno",
+  "name": "Chile güero relleno",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Mild yellow chile pepper stuffed  with cheese or seafood, often wrapped with bacon and then grilled",
+  "origins": [
+    {
+      "country": "MX",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "side",
+    "course": [],
+    "tags": [
+      "spicy",
+      "vegetarian"
+    ]
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Yellow güero peppers",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Yellow güero peppers",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Shrimp",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Shrimp",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Melting cheese",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Melting cheese",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tomato",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tomato",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Roast peppers and remove seeds",
+      "group": null
+    },
+    {
+      "text": "Sauté shrimp, onion and tomato",
+      "group": null
+    },
+    {
+      "text": "Stuff with shrimp and cheese and broil until melted",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://loveveg.mx/receta/chile-guero-relleno/",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "chile-guero-relleno--img-6b2f8a27d033f759a0cceb68ae804aa42adefc0e13bfadeaa9c70d15e4f1b113-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Chile güero relleno"
+    }
+  ],
+  "dietary": {
+    "labels": [
+      "vegetarian"
+    ],
+    "allergens": null,
+    "review_status": "unverified"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Mains, sides & sauces.pptx",
+    "slide": 53,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "CHILE GÜERO\nRELLENO\nMild yellow chile pepper stuffed  with cheese or seafood, often wrapped with bacon and then grilled\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "d814fec40e0aa1b7296cf4045d646a64700f135e10216ee98be4de616c733db2",
+    "symbols": [
+      "img-1a3cb4a71b2760fc671a173ef6cd7f34ba537628c9bd5ea8fff928b78d98eac6",
+      "img-1516e15ed0dcd61b6dee1b2db39429dda043fe9f585eb3d5675e994760e96996",
+      "img-b6981ec9687142f46ba522bcb8677de91e11658a2c5f108f3aaca7237cabd994"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

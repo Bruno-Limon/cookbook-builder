@@ -1,0 +1,134 @@
+{
+  "id": "2c602321-3fe1-4145-b991-5c64a8947447",
+  "slug": "pain-perdu",
+  "name": "Pain perdu",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "FR",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "brunch",
+    "course": [],
+    "tags": [
+      "vegetarian"
+    ]
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Stale brioche",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Stale brioche",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Eggs",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Eggs",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Milk",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Milk",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Sugar",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Sugar",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Vanilla",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Vanilla",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Butter",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Butter",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Whisk eggs with milk, sugar and vanilla",
+      "group": null
+    },
+    {
+      "text": "Soak bread",
+      "group": null
+    },
+    {
+      "text": "Fry in butter until golden",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.foodnetwork.com/recipes/pain-perdu-2042147",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "pain-perdu--img-27ebfa3e2d57dccfbc7c57bba47b92ad0b7b1e17666b2c10f268fd0394a60f92-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Pain perdu"
+    }
+  ],
+  "dietary": {
+    "labels": [
+      "vegetarian"
+    ],
+    "allergens": null,
+    "review_status": "unverified"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Brunch, sandwiches & dessert.pptx",
+    "slide": 18,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "PAIN\nPERDU\nIngredients:\n2\nS",
+    "sha256": "8e888443f1687d8cc362f8331e4485066dbe84035581d0c34ab9449056a5f33c",
+    "symbols": [
+      "img-243ced5ab274b1b54e7eca4b8c2ce63ceb5adbe9e1c6bb49bb92828faddf6af4",
+      "img-b6981ec9687142f46ba522bcb8677de91e11658a2c5f108f3aaca7237cabd994"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

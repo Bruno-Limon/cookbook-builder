@@ -1,0 +1,136 @@
+{
+  "id": "2fe2bdd4-c291-427b-869b-21a5a3232792",
+  "slug": "salsa-tatemada",
+  "name": "Salsa tatemada",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "MX",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "sauce",
+    "course": [],
+    "tags": [
+      "vegetarian",
+      "spicy"
+    ]
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Tomatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tomatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Jalapeños",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Jalapeños",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Salt",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Salt",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Lime",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Lime",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Char tomatoes, chiles and aromatics on a hot comal",
+      "group": null
+    },
+    {
+      "text": "Crush coarsely",
+      "group": null
+    },
+    {
+      "text": "Season with lime and salt",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://foodwise.org/recipes/salsa-tatemada/",
+    "Slide difficulty: 0.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "salsa-tatemada--img-3dadbd831ceaa1562a03d1ee6d5a2e06ab3f5edc07c48ea94e1c951245083b25-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Salsa tatemada"
+    }
+  ],
+  "dietary": {
+    "labels": [
+      "vegetarian"
+    ],
+    "allergens": null,
+    "review_status": "unverified"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Mains, sides & sauces.pptx",
+    "slide": 80,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Salsa\ntatemada\nLorem ipsum dolor sit amet, consectetur adipiscing elit. Sed lorem augue, faucibus feugiat placerat vel, efficitur\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "d814fec40e0aa1b7296cf4045d646a64700f135e10216ee98be4de616c733db2",
+    "symbols": [
+      "img-1a3cb4a71b2760fc671a173ef6cd7f34ba537628c9bd5ea8fff928b78d98eac6",
+      "img-b6981ec9687142f46ba522bcb8677de91e11658a2c5f108f3aaca7237cabd994",
+      "img-1516e15ed0dcd61b6dee1b2db39429dda043fe9f585eb3d5675e994760e96996"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

@@ -1,0 +1,123 @@
+{
+  "id": "fd913a33-e7ff-450c-9a57-2722fba84008",
+  "slug": "croque-monsieur",
+  "name": "Croque monsieur",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Toasted sandwich with ham and melted Gruyère, topped with béchamel and baked until golden",
+  "origins": [
+    {
+      "country": "FR",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "sandwich",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Sandwich bread",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Sandwich bread",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Ham",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Ham",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Gruyère",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Gruyère",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Béchamel",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Béchamel",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Butter",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Butter",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Layer ham and cheese",
+      "group": null
+    },
+    {
+      "text": "Toast both sides",
+      "group": null
+    },
+    {
+      "text": "Top with béchamel and cheese and broil",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.pbs.org/food/recipes/croque-monsieur"
+  ],
+  "images": [
+    {
+      "asset_id": "croque-monsieur--img-cd8a62cbdf96070bd20c04667ad42c337a1ab298abd55829097e14bf5aa904df-portrait-v1-left",
+      "role": "primary",
+      "alt_text": "Croque monsieur"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Brunch, sandwiches & dessert.pptx",
+    "slide": 36,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "CROQUE\nMONSIEUR\nIngredients:\n2\nToasted sandwich with ham and melted Gruyère, topped with béchamel and baked until golden",
+    "sha256": "8e888443f1687d8cc362f8331e4485066dbe84035581d0c34ab9449056a5f33c",
+    "symbols": [
+      "img-243ced5ab274b1b54e7eca4b8c2ce63ceb5adbe9e1c6bb49bb92828faddf6af4"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

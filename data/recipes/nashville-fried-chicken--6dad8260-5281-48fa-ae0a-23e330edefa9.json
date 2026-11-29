@@ -1,0 +1,142 @@
+{
+  "id": "6dad8260-5281-48fa-ae0a-23e330edefa9",
+  "slug": "nashville-fried-chicken",
+  "name": "Nashville fried chicken",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "US",
+      "region": "Tennessee"
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Chicken",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Chicken",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Buttermilk",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Buttermilk",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Flour",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Flour",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Frying oil",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Frying oil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cayenne",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cayenne",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Brown sugar",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Brown sugar",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Pickles",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Pickles",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Soak chicken in buttermilk",
+      "group": null
+    },
+    {
+      "text": "Dredge and fry until cooked through",
+      "group": null
+    },
+    {
+      "text": "Brush with hot cayenne oil and serve with pickles",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://nashvillefood.com/recipes/nashville-hot-chicken/"
+  ],
+  "images": [
+    {
+      "asset_id": "nashville-fried-chicken--img-f264378f314c9afaaaef1cb5d9a31559c56ab93d60108934ac0b116ddc40130a-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Nashville fried chicken"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "menu meats.pptx",
+    "slide": 65,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Nashville\nfried chicken\nC\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "fbdea4b7322e9b79bb744e1bfcddf0f07eebddd46a774b75d532bd2adfc82097",
+    "symbols": [
+      "img-bf4623fa5b70747d58d7dddf4196182c1a7eae9aead40edafca37aeac0d4f0be",
+      "img-3984eed165bdedb3064876f76472753aa9997469ef10045829381b52671ea5ce"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

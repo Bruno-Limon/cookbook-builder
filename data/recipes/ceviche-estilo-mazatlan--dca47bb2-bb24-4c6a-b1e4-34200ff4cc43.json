@@ -1,0 +1,144 @@
+{
+  "id": "dca47bb2-bb24-4c6a-b1e4-34200ff4cc43",
+  "slug": "ceviche-estilo-mazatlan",
+  "name": "Ceviche estilo mazatlán",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Fresh fish marinated in lime juice and clamato, mixed with tomatoes, onions, jalapeños, avocado and cilantro",
+  "origins": [
+    {
+      "country": "MX",
+      "region": "Sinaloa"
+    }
+  ],
+  "classification": {
+    "category": "appetizer",
+    "course": [],
+    "tags": [
+      "spicy",
+      "variations"
+    ]
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "White fish suitable for raw service",
+      "quantity": null,
+      "unit": null,
+      "original_text": "White fish suitable for raw service",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Lime",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Lime",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tomato",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tomato",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cucumber",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cucumber",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Red onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Red onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Serrano",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Serrano",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cilantro",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cilantro",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Dice fish and dress with lime and salt",
+      "group": null
+    },
+    {
+      "text": "Fold in chopped vegetables and cilantro",
+      "group": null
+    },
+    {
+      "text": "Serve chilled on tostadas",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://recetasmexicanasrapidas.com/ceviche-de-sierra-mazatlan-receta/",
+    "Slide difficulty: 0.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "ceviche-estilo-mazatlan--img-30658f6bcd232da669ba8daa2bb28a19fbc60456073bc0a9f6fe8f555c2a42f1-portrait-v1-left",
+      "role": "primary",
+      "alt_text": "Ceviche estilo mazatlán"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Appetizers & soup.pptx",
+    "slide": 34,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "CEVICHE ESTILO\nMAZATLÁN\nIngredients:\n2\nFresh fish marinated in lime juice and clamato, mixed with tomatoes, onions, jalapeños, avocado and cilantro",
+    "sha256": "5521132d05364809c329e8baaac187997ec3ff3eb6856412331f57d0de12ad7e",
+    "symbols": [
+      "img-1a3cb4a71b2760fc671a173ef6cd7f34ba537628c9bd5ea8fff928b78d98eac6",
+      "img-77e57574c263d7d1813631c0dc6d4bdd5743083d083f403b8861b5834508c669",
+      "img-1516e15ed0dcd61b6dee1b2db39429dda043fe9f585eb3d5675e994760e96996",
+      "img-92f834d51aa5f9df8717ee8718829e822ee737dde49e3286d74e6ff12d74b5eb"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

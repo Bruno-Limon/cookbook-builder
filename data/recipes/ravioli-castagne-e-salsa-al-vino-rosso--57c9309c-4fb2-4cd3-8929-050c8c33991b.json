@@ -1,0 +1,132 @@
+{
+  "id": "57c9309c-4fb2-4cd3-8929-050c8c33991b",
+  "slug": "ravioli-castagne-e-salsa-al-vino-rosso",
+  "name": "Ravioli castagne e salsa al vino rosso",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "first-course",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Egg pasta sheets",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Egg pasta sheets",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cooked chestnuts",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cooked chestnuts",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Ricotta",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Ricotta",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Parmesan",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Parmesan",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Red wine",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Red wine",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Shallot",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Shallot",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Butter",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Butter",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Mash chestnuts with ricotta and cheese",
+      "group": null
+    },
+    {
+      "text": "Fill and boil ravioli",
+      "group": null
+    },
+    {
+      "text": "Reduce wine with shallot, whisk in butter and serve",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.ricetteintv.com/e-sempre-mezzogiorno-ravioli-alle-castagne-con-salsa-alle-pere-di-gian-piero-fava/",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Primi.pptx",
+    "slide": 118,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "ravioli castagne\ne salsa al vino rosso\nIngredients:\n2\nPa",
+    "sha256": "8694d99ab916b0acfa55ce80a5bf3c4e05ed856fab79aedc92f6a36539c39a06",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

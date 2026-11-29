@@ -1,0 +1,132 @@
+{
+  "id": "023d3dd8-087c-4b73-b9f2-d6dda0712a70",
+  "slug": "gochujang-glazed-fish",
+  "name": "Gochujang glazed fish",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Fish fillets brushed with a spicy-sweet gochujang glaze, then grilled to caramelize",
+  "origins": [
+    {
+      "country": "KR",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "White fish",
+      "quantity": null,
+      "unit": null,
+      "original_text": "White fish",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Gochujang",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Gochujang",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Soy sauce",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Soy sauce",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Honey",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Honey",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Sesame oil",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Sesame oil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Scallions",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Scallions",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Mix gochujang, soy, honey and oil",
+      "group": null
+    },
+    {
+      "text": "Brush fish and broil until glazed and cooked",
+      "group": null
+    },
+    {
+      "text": "Add scallions",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.dinneralovestory.com/gochujang-glazed-fish/"
+  ],
+  "images": [
+    {
+      "asset_id": "gochujang-glazed-fish--img-dab39852da6c6056acd777edbb30195b60a7fda1453c6726a33842ab1158043f-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Gochujang glazed fish"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Mains, sides & sauces.pptx",
+    "slide": 45,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "gochujang\nglazed fish\nFish fillets brushed with a spicy-sweet gochujang glaze, then grilled to caramelize\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "d814fec40e0aa1b7296cf4045d646a64700f135e10216ee98be4de616c733db2",
+    "symbols": [
+      "img-b31bfe3616ec9d8d919a39455328ce227d3a287982f4c63ce4b4d86b7eb96d06"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

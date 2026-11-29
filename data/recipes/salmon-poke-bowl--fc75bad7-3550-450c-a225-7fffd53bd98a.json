@@ -1,0 +1,226 @@
+{
+  "id": "fc75bad7-3550-450c-a225-7fffd53bd98a",
+  "slug": "salmon-poke-bowl",
+  "name": "Salmon poke bowl",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Raw salmon, served over rice with fresh toppings like avocado, cucumber, and seaweed",
+  "origins": [
+    {
+      "country": "US",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "salad-and-bowl",
+    "course": [],
+    "tags": [
+      "variations"
+    ]
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Sushi rice",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Sushi rice",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Salmon",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Salmon",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Avocado",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Avocado",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cucumber",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cucumber",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Edamame",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Edamame",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Shredded carrots",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Shredded carrots",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Mango",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Mango",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Spring onions",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Spring onions",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Sesame seeds",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Sesame seeds",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Nori sheets",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Nori sheets",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "soy sauce",
+      "quantity": 3,
+      "unit": "tbsp",
+      "original_text": "3 tbsp soy sauce",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "sesame oil",
+      "quantity": 1,
+      "unit": "tbsp",
+      "original_text": "1 tbsp sesame oil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "rice vinegar",
+      "quantity": 1,
+      "unit": "tbsp",
+      "original_text": "1 tbsp rice vinegar",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "honey or sugar",
+      "quantity": 1,
+      "unit": "tsp",
+      "original_text": "1 tsp honey or sugar",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "fresh ginger",
+      "quantity": 1,
+      "unit": "tsp",
+      "original_text": "1 tsp fresh ginger",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Cook sushi rice and season lightly with rice vinegar",
+      "group": null
+    },
+    {
+      "text": "Dice salmon and toss with soy sauce, sesame oil, and ginger",
+      "group": null
+    },
+    {
+      "text": "Prepare avocado, cucumber, carrots, and edamame",
+      "group": null
+    },
+    {
+      "text": "Divide rice between bowls and arrange toppings",
+      "group": null
+    },
+    {
+      "text": "Add marinated salmon and drizzle with remaining dressing",
+      "group": null
+    },
+    {
+      "text": "Finish with sesame seeds, spring onions, and nori",
+      "group": null
+    }
+  ],
+  "notes": [],
+  "images": [
+    {
+      "asset_id": "salmon-poke-bowl--img-516f4b9d4cc204ff5cb7d19815adae682a17fce9931ab9570fd0fa6f2ba76e98-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Salmon poke bowl"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "menu meats.pptx",
+    "slide": 6,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Salmon\npoke BOWL\nRaw salmon, served over rice with fresh toppings like avocado, cucumber, and seaweed\nSushi rice\nSalmon\nAvocado\nCucumber\nEdamame\nShredded carrots\nMango\nSpring onions\nSesame seeds\nNori sheets\n3 tbsp soy sauce\n1 tbsp sesame oil\n1 tbsp rice vinegar\n1 tsp honey or sugar\n1 tsp fresh ginger\nCook sushi rice and season lightly with rice vinegar\nDice salmon and toss with soy sauce, sesame oil, and ginger\nPrepare avocado, cucumber, carrots, and edamame\nDivide rice between bowls and arrange toppings\nAdd marinated salmon and drizzle with remaining dressing\nFinish with sesame seeds, spring onions, and nori",
+    "sha256": "fbdea4b7322e9b79bb744e1bfcddf0f07eebddd46a774b75d532bd2adfc82097",
+    "symbols": [
+      "img-bf4623fa5b70747d58d7dddf4196182c1a7eae9aead40edafca37aeac0d4f0be",
+      "img-92f834d51aa5f9df8717ee8718829e822ee737dde49e3286d74e6ff12d74b5eb"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

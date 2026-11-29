@@ -1,0 +1,133 @@
+{
+  "id": "f06afe5f-5f66-4346-841e-c46be4a06da0",
+  "slug": "bacalao-a-la-riojana",
+  "name": "Bacalao a la riojana",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "ES",
+      "region": "LaRioja"
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Salt cod",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Salt cod",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tomatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tomatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Red peppers",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Red peppers",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Olive oil",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Olive oil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Desalt cod",
+      "group": null
+    },
+    {
+      "text": "Slowly cook onion, peppers and tomato",
+      "group": null
+    },
+    {
+      "text": "Nestle cod into sauce and cook gently",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.spain.info/es/receta/bacalao-la-riojana/"
+  ],
+  "images": [
+    {
+      "asset_id": "bacalao-a-la-riojana--img-858f7600b1b3a049f73cb51d9fde266f13443db124a2d49e3271e6a1b84f8e9a-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Bacalao a la riojana"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Mains, sides & sauces.pptx",
+    "slide": 39,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "bacalao\na la riojana\nTradition\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "d814fec40e0aa1b7296cf4045d646a64700f135e10216ee98be4de616c733db2",
+    "symbols": [
+      "img-a31f7f3b7532d52236667d73a2ae7c1a1df03d004c57f3630a1f30bd058d889b",
+      "img-0772f796fe8d322be2d6b5ca9ec55d619a64e3f79e15d4cabdcb54d4d3c71254"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

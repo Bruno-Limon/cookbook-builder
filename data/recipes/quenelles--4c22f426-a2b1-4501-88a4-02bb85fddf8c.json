@@ -1,0 +1,137 @@
+{
+  "id": "4c22f426-a2b1-4501-88a4-02bb85fddf8c",
+  "slug": "quenelles",
+  "name": "Quenelles",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "FR",
+      "region": "Auvergne-Rhone-Alpes"
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Pike or white fish",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Pike or white fish",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Milk",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Milk",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Flour",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Flour",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Butter",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Butter",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Eggs",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Eggs",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Nantua sauce",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Nantua sauce",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Cook a thick flour panade",
+      "group": null
+    },
+    {
+      "text": "Blend with fish and eggs",
+      "group": null
+    },
+    {
+      "text": "Shape and poach quenelles",
+      "group": null
+    },
+    {
+      "text": "Bake in Nantua sauce",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://it.wikisource.org/wiki/Scienza_in_cucina_e_l%27arte_di_mangiar_bene/Umidi/317._Quenelles"
+  ],
+  "images": [
+    {
+      "asset_id": "quenelles--img-a99b7184e119b28f8ed7d1e9761f28616d4da296812bc841ad499b3786d2e5b6-portrait-v1-left",
+      "role": "primary",
+      "alt_text": "Quenelles"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Mains, sides & sauces.pptx",
+    "slide": 30,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "-\nquenelles\nSavory swi\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "d814fec40e0aa1b7296cf4045d646a64700f135e10216ee98be4de616c733db2",
+    "symbols": [
+      "img-243ced5ab274b1b54e7eca4b8c2ce63ceb5adbe9e1c6bb49bb92828faddf6af4",
+      "img-a4f9134c3bab8753fef69e60a923586026abbe589a404fa77ef262c03da15c1c"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

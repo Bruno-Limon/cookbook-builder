@@ -1,0 +1,115 @@
+{
+  "id": "cdf32507-3ec0-41d1-9750-d18d6ba108f9",
+  "slug": "french-onion-pot-roast",
+  "name": "French onion pot roast",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Beef chuck",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Beef chuck",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onions",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onions",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Beef stock",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Beef stock",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Thyme",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Thyme",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Worcestershire",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Worcestershire",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Caramelize onions and sear beef",
+      "group": null
+    },
+    {
+      "text": "Add stock, thyme and Worcestershire",
+      "group": null
+    },
+    {
+      "text": "Braise covered until shreddable",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.ohiobeef.org/recipes/hey-slow-cookin/french-onion-pot-roast",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "french-onion-pot-roast--img-b22ef106dbfdc409761c0b7e7da24d2d5d13aa0803a0cd8554fb53796e997d9d-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "French onion pot roast"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "menu meats.pptx",
+    "slide": 100,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "french onion\npot roast\nChicke\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "fbdea4b7322e9b79bb744e1bfcddf0f07eebddd46a774b75d532bd2adfc82097",
+    "symbols": [
+      "img-1c805a98d143373c18459bedc066cb61132192cf6d4defd12a06b16d1edc3e5f"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

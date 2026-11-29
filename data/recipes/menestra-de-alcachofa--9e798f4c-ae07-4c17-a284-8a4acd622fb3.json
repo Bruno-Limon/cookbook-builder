@@ -1,0 +1,151 @@
+{
+  "id": "9e798f4c-ae07-4c17-a284-8a4acd622fb3",
+  "slug": "menestra-de-alcachofa",
+  "name": "Menestra de alcachofa",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "ES",
+      "region": "BasqueCountry"
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Artichokes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Artichokes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Peas",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Peas",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Carrots",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Carrots",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Asparagus",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Asparagus",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Flour",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Flour",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Stock",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Stock",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Trim and blanch vegetables separately",
+      "group": null
+    },
+    {
+      "text": "Make a light onion and garlic sauce with flour and stock",
+      "group": null
+    },
+    {
+      "text": "Simmer vegetables together briefly",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.museosdeandalucia.es/documents/1791636/1814711/La%2Bcocina%2Bdel%2Balcaucil/01a1cc3c-89e6-46c6-a123-1872a2382198"
+  ],
+  "images": [
+    {
+      "asset_id": "menestra-de-alcachofa--img-dff08075ac572c4ebd62dde58ab3debc7d79f832c272994dff58b68eeb0550d2-portrait-v1-left",
+      "role": "primary",
+      "alt_text": "Menestra de alcachofa"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "menu meats.pptx",
+    "slide": 58,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "menestra de\nalcachofa\nTradition\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "fbdea4b7322e9b79bb744e1bfcddf0f07eebddd46a774b75d532bd2adfc82097",
+    "symbols": [
+      "img-a31f7f3b7532d52236667d73a2ae7c1a1df03d004c57f3630a1f30bd058d889b",
+      "img-68cca640a4389ffb60a4c98dc63d31c38fadb9fedfeb8238ef5ba0b45e46b943"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

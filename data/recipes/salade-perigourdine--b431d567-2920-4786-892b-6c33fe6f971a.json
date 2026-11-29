@@ -1,0 +1,186 @@
+{
+  "id": "b431d567-2920-4786-892b-6c33fe6f971a",
+  "slug": "salade-perigourdine",
+  "name": "Salade périgourdine",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Fresh greens topped with smoked duck breast, strawberries, potatoes, walnuts, and foie gras, with a walnut vinaigrette.",
+  "origins": [
+    {
+      "country": "FR",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": null,
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "yield": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Mixed greens",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Mixed greens",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Smoked duck breast",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Smoked duck breast",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Foie gras",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Foie gras",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "New potatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "New potatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Strawberries",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Strawberries",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Croutons",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Croutons",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Walnuts",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Walnuts",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "walnut oil",
+      "quantity": 3,
+      "unit": "tbsp",
+      "original_text": "3 tbsp walnut oil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "sherry",
+      "quantity": 1,
+      "unit": "tbsp",
+      "original_text": "1 tbsp sherry",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "honey",
+      "quantity": 1,
+      "unit": "tsp",
+      "original_text": "1 tsp honey",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Dijon mustard",
+      "quantity": 1,
+      "unit": "tsp",
+      "original_text": "1 tsp Dijon mustard",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Prepare vegetables",
+      "group": null
+    },
+    {
+      "text": "Boil potatoes cut in half, let chill",
+      "group": null
+    },
+    {
+      "text": "Whisk oil, vinegar, mustard, salt, and pepper into a vinaigrette",
+      "group": null
+    },
+    {
+      "text": "Toss greens with vinaigrette and strawberries, potatoes",
+      "group": null
+    },
+    {
+      "text": "Add croutons, toasted nuts, duck breast and foie gras",
+      "group": null
+    }
+  ],
+  "notes": [],
+  "images": [
+    {
+      "asset_id": "salade-perigourdine--img-bd230993c8f1b8cc208dba9f2aee69d801d42a29e265d2c410a60a763bfad4d6-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Salade périgourdine"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "file",
+    "file": "Untitled presentation.pdf",
+    "slide": null,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Salade périgourdine\nFresh greens topped with smoked duck breast, strawberries, potatoes,\nwalnuts, and foie gras, with a walnut vinaigrette.\n● Mixed greens\n● Smoked duck breast\n● Foie gras\n● New potatoes\n● Strawberries\n● Croutons\n● Walnuts\n● 3 tbsp walnut oil\n● 1 tbsp sherry\n● 1 tsp honey\n● 1 tsp Dijon mustard\n● Prepare vegetables\n● Boil potatoes cut in half, let chill\n● Whisk oil, vinegar, mustard, salt,\nand pepper into a vinaigrette\n● Toss greens with vinaigrette and\nstrawberries, potatoes\n● Add croutons, toasted nuts, duck\nbreast and foie gras",
+    "page": 1,
+    "card": 1,
+    "sha256": "cb65c02b40d5e8ce70f079e9defd82fcecb368816dc912f54d5ca1e93634d4a3",
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    },
+    "symbols": [
+      "img-243ced5ab274b1b54e7eca4b8c2ce63ceb5adbe9e1c6bb49bb92828faddf6af4",
+      "img-c62c44fee297985b6020b68870c2fd6787af47d2bf07624a9be25061850bd9e1"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-28T23:14:11.827904Z",
+  "updated_at": "2026-11-29T21:31:37Z"
+}

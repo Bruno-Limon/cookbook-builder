@@ -1,0 +1,124 @@
+{
+  "id": "4c30aeeb-05d6-4734-8904-265ae453d098",
+  "slug": "mushroom-cream-chicken-and-bacon",
+  "name": "Mushroom cream chicken and bacon",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Chicken",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Chicken",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Bacon",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Bacon",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Mushrooms",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Mushrooms",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Stock",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Stock",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cream",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cream",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Crisp bacon, then sear chicken and mushrooms",
+      "group": null
+    },
+    {
+      "text": "Add garlic, stock and cream",
+      "group": null
+    },
+    {
+      "text": "Simmer chicken through and top with bacon",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.justapinch.com/recipes/main-course/chicken/chicken-w-mushroom-bacon-cream-sauce.html",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "mushroom-cream-chicken-and-bacon--img-d6ffefc257a8de8f2d8237aa87ad97414b93c2d44aff143debc802335e76afea-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Mushroom cream chicken and bacon"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "menu meats.pptx",
+    "slide": 101,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "mushroom cream\nchicken and bacon\nChicke\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "fbdea4b7322e9b79bb744e1bfcddf0f07eebddd46a774b75d532bd2adfc82097",
+    "symbols": [
+      "img-1c805a98d143373c18459bedc066cb61132192cf6d4defd12a06b16d1edc3e5f"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

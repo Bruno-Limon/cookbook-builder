@@ -1,0 +1,121 @@
+{
+  "id": "4fdc2621-23c9-4b8b-aaf6-a41d701f8112",
+  "slug": "tejuino",
+  "name": "Tejuino",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Fermented corn drink with piloncillo, lime juice, and salt. Served chilled topped with a scoop of lime sorbet",
+  "origins": [
+    {
+      "country": "MX",
+      "region": "Jalisco"
+    }
+  ],
+  "classification": {
+    "category": "beverage",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Masa harina",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Masa harina",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Piloncillo",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Piloncillo",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Water",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Water",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Lime",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Lime",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Salt",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Salt",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Simmer masa and piloncillo to a thin porridge",
+      "group": null
+    },
+    {
+      "text": "Cool and ferment until lightly tangy",
+      "group": null
+    },
+    {
+      "text": "Chill and serve with lime and salt",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://cdnc.heyzine.com/files/uploaded/3a9f12573995de4fc697747803eabbd99b2ad914.pdf",
+    "Slide difficulty: 0.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "tejuino--img-08b647d72f0579783d20cfd96dfa12ef82ef0bc5e6eb424fa41df59b7d2531a8-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Tejuino"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Brunch, sandwiches & dessert.pptx",
+    "slide": 58,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "-\ntEJUINO\nIngredients:\n2\nFermented corn drink with piloncillo, lime juice, and salt. Served chilled topped with a scoop of lime sorbet",
+    "sha256": "8e888443f1687d8cc362f8331e4485066dbe84035581d0c34ab9449056a5f33c",
+    "symbols": [
+      "img-1a3cb4a71b2760fc671a173ef6cd7f34ba537628c9bd5ea8fff928b78d98eac6",
+      "img-9e9494aa458934bd5ba65d3eea5d4e813c9dcfd72cf33e0b9105845a633907ba"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

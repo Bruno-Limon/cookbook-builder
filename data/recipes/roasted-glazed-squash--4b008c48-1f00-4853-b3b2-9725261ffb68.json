@@ -1,0 +1,123 @@
+{
+  "id": "4b008c48-1f00-4853-b3b2-9725261ffb68",
+  "slug": "roasted-glazed-squash",
+  "name": "Roasted glazed squash",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [],
+  "classification": {
+    "category": "side",
+    "course": [],
+    "tags": [
+      "vegetarian"
+    ]
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Winter squash",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Winter squash",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Maple syrup",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Maple syrup",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Olive oil",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Olive oil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Salt",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Salt",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Thyme",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Thyme",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Cut squash into wedges",
+      "group": null
+    },
+    {
+      "text": "Roast with oil and thyme",
+      "group": null
+    },
+    {
+      "text": "Brush with maple in the final minutes",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://medlineplus.gov/recipes/glazed-squash/"
+  ],
+  "images": [
+    {
+      "asset_id": "roasted-glazed-squash--img-f98ef81a6d785c3363f46fc3d304c26e36e1c345a9d9e05e61ab89dc9f1afbdd-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Roasted glazed squash"
+    }
+  ],
+  "dietary": {
+    "labels": [
+      "vegetarian"
+    ],
+    "allergens": null,
+    "review_status": "unverified"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Mains, sides & sauces.pptx",
+    "slide": 76,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Roasted\nglazed squash\nRoasted\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "d814fec40e0aa1b7296cf4045d646a64700f135e10216ee98be4de616c733db2",
+    "symbols": [
+      "img-1c805a98d143373c18459bedc066cb61132192cf6d4defd12a06b16d1edc3e5f",
+      "img-b6981ec9687142f46ba522bcb8677de91e11658a2c5f108f3aaca7237cabd994"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

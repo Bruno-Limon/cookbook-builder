@@ -1,0 +1,130 @@
+{
+  "id": "a7ef5a37-066b-4ece-8f40-ab8c5120a6d5",
+  "slug": "grostl",
+  "name": "Gröstl",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": "Trentino-AltoAdige"
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Boiled potatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Boiled potatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cooked beef or pork",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cooked beef or pork",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Butter",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Butter",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Eggs",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Eggs",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Chives",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Chives",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Fry sliced potatoes and onion until golden",
+      "group": null
+    },
+    {
+      "text": "Add diced meat and heat through",
+      "group": null
+    },
+    {
+      "text": "Serve with fried eggs and chives",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://masterchef.sky.it/ricette/2017/grostl",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "grostl--img-524d690ad8388fa1c60f30700979afe38e7e9967e4531ec44fed77a406db9635-portrait-v1-left",
+      "role": "primary",
+      "alt_text": "Gröstl"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "menu meats.pptx",
+    "slide": 49,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "-\nGröstl\nS\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "fbdea4b7322e9b79bb744e1bfcddf0f07eebddd46a774b75d532bd2adfc82097",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1",
+      "img-8279de3631e915a90efcc05841f414834e717caeffcc16f7470e0912131461fb"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

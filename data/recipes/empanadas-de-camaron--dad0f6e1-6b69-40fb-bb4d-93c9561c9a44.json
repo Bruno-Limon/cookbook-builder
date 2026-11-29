@@ -1,0 +1,130 @@
+{
+  "id": "dad0f6e1-6b69-40fb-bb4d-93c9561c9a44",
+  "slug": "empanadas-de-camaron",
+  "name": "Empanadas de camarón",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Crunchy, deep-fried corn empanadas stuffed with spiced shrimp, served with salsa and a squeeze of lime",
+  "origins": [
+    {
+      "country": "MX",
+      "region": "Nayarit"
+    }
+  ],
+  "classification": {
+    "category": "appetizer",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Masa harina",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Masa harina",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Water",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Water",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Shrimp",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Shrimp",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Dried ancho chile",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Dried ancho chile",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Oil",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Oil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Sauté shrimp with ancho and garlic",
+      "group": null
+    },
+    {
+      "text": "Prepare masa and press into rounds",
+      "group": null
+    },
+    {
+      "text": "Fill, seal and fry until golden",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.recetasnestlecam.com/recetas/empanadas-de-camarones",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "empanadas-de-camaron--img-4ce64c0fcedf1cc840286689e9dc2fa7a0e0adcdd178ef83305966b169613373-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Empanadas de camarón"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Appetizers & soup.pptx",
+    "slide": 28,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "EMPANADAS\nDE CAMARÓN\nIngredients:\n2\nCrunchy, deep-fried corn empanadas stuffed with spiced shrimp, served with salsa and a squeeze of lime",
+    "sha256": "5521132d05364809c329e8baaac187997ec3ff3eb6856412331f57d0de12ad7e",
+    "symbols": [
+      "img-1a3cb4a71b2760fc671a173ef6cd7f34ba537628c9bd5ea8fff928b78d98eac6",
+      "img-13dbb2c376f1fda5a8b8875cc65cbc846fc177a0e0ae033d24a4b5b490e0fa43"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

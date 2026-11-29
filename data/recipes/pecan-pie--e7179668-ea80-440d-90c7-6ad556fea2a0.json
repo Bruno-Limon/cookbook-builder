@@ -1,0 +1,133 @@
+{
+  "id": "e7179668-ea80-440d-90c7-6ad556fea2a0",
+  "slug": "pecan-pie",
+  "name": "Pecan pie",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "US",
+      "region": "Texas"
+    }
+  ],
+  "classification": {
+    "category": "dessert",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Pie shell",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Pie shell",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Pecans",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Pecans",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Eggs",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Eggs",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Corn syrup",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Corn syrup",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Brown sugar",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Brown sugar",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Butter",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Butter",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Whisk eggs, syrup, sugar and melted butter",
+      "group": null
+    },
+    {
+      "text": "Add pecans and fill shell",
+      "group": null
+    },
+    {
+      "text": "Bake until edges are set and centre barely moves",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.bonappetit.com/bon-appetit/recipe/bas-best-pecan-pie"
+  ],
+  "images": [
+    {
+      "asset_id": "pecan-pie--img-e37b10b005b71cc934db2663eefd78af8aa3abc56f9fc03b97efe80ab9439d3d-portrait-v1-left",
+      "role": "primary",
+      "alt_text": "Pecan pie"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Brunch, sandwiches & dessert.pptx",
+    "slide": 48,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "PECAN\nPIE\nIngredients:\n2\nS",
+    "sha256": "8e888443f1687d8cc362f8331e4485066dbe84035581d0c34ab9449056a5f33c",
+    "symbols": [
+      "img-bf4623fa5b70747d58d7dddf4196182c1a7eae9aead40edafca37aeac0d4f0be",
+      "img-017328a02bdc93ae839069217d4a7dc00e296b103f0c9c726a27997b3532c395"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

@@ -1,0 +1,138 @@
+{
+  "id": "e58bce22-cd46-4422-8435-a80dcf46a594",
+  "slug": "bamya",
+  "name": "تاتيانا الشخشير Bamya",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Okra and lamb stewed in a tomato-based sauce with garlic and spices",
+  "origins": [
+    {
+      "country": "EG",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Lamb",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Lamb",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Okra",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Okra",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tomatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tomatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Coriander",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Coriander",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Lemon",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Lemon",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Brown lamb and onion and simmer in tomato until tender",
+      "group": null
+    },
+    {
+      "text": "Add okra",
+      "group": null
+    },
+    {
+      "text": "Finish with fried garlic, coriander and lemon",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.touregypt.net/recipes/bamya1.htm",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "bamya--img-9427d7d32b687f5b64b8ef73c94c084458b6d68235e07cd8a734587f6bdfde52-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "تاتيانا الشخشير Bamya"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "menu meats.pptx",
+    "slide": 92,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "تاتيانا الشخشير\nBamya\nOkra and lamb stewed in a tomato-based sauce with garlic and spices\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "fbdea4b7322e9b79bb744e1bfcddf0f07eebddd46a774b75d532bd2adfc82097",
+    "symbols": [
+      "img-2be9f5b5d618a3ed72e36a4f18d4cadfcf57cbe3bd95b22ecad253d213bc6aba"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

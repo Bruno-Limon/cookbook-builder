@@ -1,0 +1,120 @@
+{
+  "id": "3e047d05-ff80-40d6-9909-0715adb7cd71",
+  "slug": "toad-in-a-hole",
+  "name": "Toad in a hole",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "GB",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Pork sausages",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Pork sausages",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "flour",
+      "quantity": 140,
+      "unit": "g",
+      "original_text": "140 g flour",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "eggs",
+      "quantity": 2,
+      "unit": null,
+      "original_text": "2 eggs",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "milk",
+      "quantity": 175,
+      "unit": "ml",
+      "original_text": "175 ml milk",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Oil",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Oil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Roast sausages in an oiled tin",
+      "group": null
+    },
+    {
+      "text": "Whisk batter and pour around sausages while tin is hot",
+      "group": null
+    },
+    {
+      "text": "Bake until puffed",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://git.macropus.org/bbc-food/www.bbc.co.uk/food/recipes/toadinthehole_83871.html",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "toad-in-a-hole--img-3ad6b51abeb24d6b119f563710608e86bb651b394f83b35ccfc16e301f84340b-portrait-v1-left",
+      "role": "primary",
+      "alt_text": "Toad in a hole"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "menu meats.pptx",
+    "slide": 81,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Toad in\na hole\nC\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "fbdea4b7322e9b79bb744e1bfcddf0f07eebddd46a774b75d532bd2adfc82097",
+    "symbols": [
+      "img-e8ab1907b05a6888c135bc0e2c9ab60cdfc2278c8aa7e3af1c9f08e06f4f83f3"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

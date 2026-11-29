@@ -1,0 +1,139 @@
+{
+  "id": "63334816-c48d-4d80-bc8f-06ba697ad0dc",
+  "slug": "soupe-vichyssoise",
+  "name": "Soupe vichyssoise",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Chilled, creamy soup blending puréed leeks, potatoes, and cream",
+  "origins": [
+    {
+      "country": "FR",
+      "region": "Auvergne-Rhone-Alpes"
+    }
+  ],
+  "classification": {
+    "category": "soup",
+    "course": [],
+    "tags": [
+      "vegetarian"
+    ]
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Leeks",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Leeks",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Potatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Potatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Butter",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Butter",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Chicken stock",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Chicken stock",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cream",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cream",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Chives",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Chives",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Sweat leeks in butter",
+      "group": null
+    },
+    {
+      "text": "Simmer potatoes in stock",
+      "group": null
+    },
+    {
+      "text": "Blend with cream",
+      "group": null
+    },
+    {
+      "text": "Chill and add chives",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.moulinex.fr/recette/detail/PRO/Soupe%2Bvichyssoise/123890",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "soupe-vichyssoise--img-a5aeeb3af942c3a1cc37427cb4f066e594404b5eda1c798fbb55215dd5e5c303-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Soupe vichyssoise"
+    }
+  ],
+  "dietary": {
+    "labels": [
+      "vegetarian"
+    ],
+    "allergens": null,
+    "review_status": "unverified"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Appetizers & soup.pptx",
+    "slide": 74,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Soupe\nVICHYSSOISE\nIngredients:\n2\nChilled, creamy soup blending puréed leeks, potatoes, and cream",
+    "sha256": "5521132d05364809c329e8baaac187997ec3ff3eb6856412331f57d0de12ad7e",
+    "symbols": [
+      "img-243ced5ab274b1b54e7eca4b8c2ce63ceb5adbe9e1c6bb49bb92828faddf6af4",
+      "img-a4f9134c3bab8753fef69e60a923586026abbe589a404fa77ef262c03da15c1c",
+      "img-b6981ec9687142f46ba522bcb8677de91e11658a2c5f108f3aaca7237cabd994"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

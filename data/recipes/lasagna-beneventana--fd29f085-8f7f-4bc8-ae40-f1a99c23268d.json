@@ -1,0 +1,121 @@
+{
+  "id": "fd29f085-8f7f-4bc8-ae40-f1a99c23268d",
+  "slug": "lasagna-beneventana",
+  "name": "Lasagna beneventana",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": "Campania"
+    }
+  ],
+  "classification": {
+    "category": "first-course",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Lasagne sheets",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Lasagne sheets",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Chicken broth",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Chicken broth",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tiny meatballs",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tiny meatballs",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Mozzarella",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Mozzarella",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Parmesan",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Parmesan",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Layer blanched sheets, meatballs and cheeses",
+      "group": null
+    },
+    {
+      "text": "Moisten with chicken broth",
+      "group": null
+    },
+    {
+      "text": "Bake until set and golden",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://beneventoceraunavolta.blogspot.com/2012/02/lasagna-beneventana.html",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "lasagna-beneventana--img-41b6e975c8eb4bd090672ced6fa7a3dda74403965fa37b6d7b9771106698a9b0-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Lasagna beneventana"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Primi.pptx",
+    "slide": 51,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "lasagna\nbeneventana\nIngredients:\n2\nS",
+    "sha256": "8694d99ab916b0acfa55ce80a5bf3c4e05ed856fab79aedc92f6a36539c39a06",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1",
+      "img-48658adbdd80a34298112c75971b6f59008e9d81c81cf00d7052d6d734f40074"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

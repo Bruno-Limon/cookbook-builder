@@ -1,0 +1,124 @@
+{
+  "id": "566083f7-ea0b-4fd5-ac41-e56f182600b4",
+  "slug": "chicken-bruschetta",
+  "name": "Chicken “Bruschetta”",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Chicken breasts",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Chicken breasts",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tomatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tomatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Basil",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Basil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Mozzarella",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Mozzarella",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Balsamic vinegar",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Balsamic vinegar",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Sear chicken and cook through",
+      "group": null
+    },
+    {
+      "text": "Melt mozzarella on top",
+      "group": null
+    },
+    {
+      "text": "Spoon over chopped tomato, garlic, basil and balsamic",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.youtube.com/watch?v=XhZ6CIolmaU",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "chicken-bruschetta--img-b3ab4e2963c477f2116b2771eb715f9677804e747140d3508cd0f475e2717646-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Chicken “Bruschetta”"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "menu meats.pptx",
+    "slide": 102,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Chicken\n“Bruschetta”\nChicke\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "fbdea4b7322e9b79bb744e1bfcddf0f07eebddd46a774b75d532bd2adfc82097",
+    "symbols": [
+      "img-1c805a98d143373c18459bedc066cb61132192cf6d4defd12a06b16d1edc3e5f"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

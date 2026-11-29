@@ -1,0 +1,200 @@
+{
+  "id": "d51cdc1b-3741-4567-b5a9-a14ae647b001",
+  "slug": "salade-nicoise",
+  "name": "Salade Niçoise",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Traditionally with tomatoes, hard-boiled eggs, anchovies, olives, and fresh vegetables. Often served with tuna in modern versions.",
+  "origins": [
+    {
+      "country": "FR",
+      "region": "Provence-Alpes-CoteDAzur"
+    }
+  ],
+  "classification": {
+    "category": "salad-and-bowl",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Ripe tomatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Ripe tomatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Lettuce",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Lettuce",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Hard-boiled eggs",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Hard-boiled eggs",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Canned tuna",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Canned tuna",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Anchovy fillets",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Anchovy fillets",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Black olives",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Black olives",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Bell pepper",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Bell pepper (optional)",
+      "preparation": null,
+      "group": null,
+      "optional": true
+    },
+    {
+      "name": "Green beans",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Green beans (optional)",
+      "preparation": null,
+      "group": null,
+      "optional": true
+    },
+    {
+      "name": "Red onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Red onion (optional)",
+      "preparation": null,
+      "group": null,
+      "optional": true
+    },
+    {
+      "name": "extra virgin olive oil",
+      "quantity": {
+        "min": 2,
+        "max": 3
+      },
+      "unit": "tbsp",
+      "original_text": "2–3 tbsp extra virgin olive oil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "red wine vinegar",
+      "quantity": 1,
+      "unit": "tbsp",
+      "original_text": "1 tbsp red wine vinegar",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Basil",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Basil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Boil eggs, cool, peel, and quarter",
+      "group": null
+    },
+    {
+      "text": "Cut tomatoes and prepare the vegetables",
+      "group": null
+    },
+    {
+      "text": "Arrange vegetables, olives, anchovies, and tuna on a platter",
+      "group": null
+    },
+    {
+      "text": "Add egg quarters and basil leaves",
+      "group": null
+    },
+    {
+      "text": "Drizzle with olive oil and vinegar",
+      "group": null
+    },
+    {
+      "text": "Season lightly and serve at room temperature",
+      "group": null
+    }
+  ],
+  "notes": [],
+  "images": [
+    {
+      "asset_id": "salade-nicoise--img-0e2757d565e0bc3f368f1dbca062cd305992ad9d3b10d15bd1ba30e646cf8eb5-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Salade Niçoise"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "menu meats.pptx",
+    "slide": 4,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Salade\nNiçoise\nTraditionally with tomatoes, hard-boiled eggs, anchovies, olives, and fresh vegetables. Often served with tuna in modern versions.\nRipe tomatoes\nLettuce\nHard-boiled eggs\nCanned tuna\nAnchovy fillets\nBlack olives\nBell pepper (optional)\nGreen beans (optional)\nRed onion (optional)\n2–3 tbsp extra virgin olive oil\n1 tbsp red wine vinegar\nBasil\nBoil eggs, cool, peel, and quarter\nCut tomatoes and prepare the vegetables\nArrange vegetables, olives, anchovies, and tuna on a platter\nAdd egg quarters and basil leaves\nDrizzle with olive oil and vinegar\nSeason lightly and serve at room temperature",
+    "sha256": "fbdea4b7322e9b79bb744e1bfcddf0f07eebddd46a774b75d532bd2adfc82097",
+    "symbols": [
+      "img-243ced5ab274b1b54e7eca4b8c2ce63ceb5adbe9e1c6bb49bb92828faddf6af4",
+      "img-c6da1fb73a61ba319fea7887ec53375593835740159fb95af5305f7c2b67a788"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

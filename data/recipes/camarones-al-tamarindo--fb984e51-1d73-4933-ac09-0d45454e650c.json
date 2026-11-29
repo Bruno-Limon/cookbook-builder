@@ -1,0 +1,129 @@
+{
+  "id": "fb984e51-1d73-4933-ac09-0d45454e650c",
+  "slug": "camarones-al-tamarindo",
+  "name": "Camarones al tamarindo",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Shrimp sautéed in a tangy-sweet tamarind sauce with hints of garlic and chili",
+  "origins": [
+    {
+      "country": "MX",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Shrimp",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Shrimp",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tamarind pulp",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tamarind pulp",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Chipotle",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Chipotle",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Brown sugar",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Brown sugar",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Lime",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Lime",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Simmer tamarind, chipotle and sugar to a glaze",
+      "group": null
+    },
+    {
+      "text": "Sauté shrimp with garlic",
+      "group": null
+    },
+    {
+      "text": "Toss with glaze and lime",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://laroussecocina.mx/palabra/camarones-al-tamarindo/",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "camarones-al-tamarindo--img-0f2b4cb7efe766aadb0f03cdc34e1e2a6d62224ba4e0c7d4385f05b319da6efd-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Camarones al tamarindo"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Mains, sides & sauces.pptx",
+    "slide": 9,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "camarones\nal tamarindo\nShrimp sautéed in a tangy-sweet tamarind sauce with hints of garlic and chili\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "d814fec40e0aa1b7296cf4045d646a64700f135e10216ee98be4de616c733db2",
+    "symbols": [
+      "img-1a3cb4a71b2760fc671a173ef6cd7f34ba537628c9bd5ea8fff928b78d98eac6"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

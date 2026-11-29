@@ -1,0 +1,120 @@
+{
+  "id": "3efd1d4d-56c9-4bcf-8cba-aab821e10505",
+  "slug": "frittelle-di-baccala",
+  "name": "Frittelle di baccalà",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "appetizer",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Salt cod",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Salt cod",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Flour",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Flour",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Sparkling water",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Sparkling water",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Parsley",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Parsley",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Frying oil",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Frying oil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Desalt and dry cod",
+      "group": null
+    },
+    {
+      "text": "Whisk flour and cold sparkling water with parsley",
+      "group": null
+    },
+    {
+      "text": "Coat cod and fry until golden",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://cookidoo.it/recipes/recipe/it-IT/r151447",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "frittelle-di-baccala--img-dab7963709b36fedaedc8f7eddb5e4c050231f19bf060fde500a5c4d52fb32ee-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Frittelle di baccalà"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Appetizers & soup.pptx",
+    "slide": 41,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Frittelle\ndi baccalà\nIngredients:\n2\nS",
+    "sha256": "5521132d05364809c329e8baaac187997ec3ff3eb6856412331f57d0de12ad7e",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

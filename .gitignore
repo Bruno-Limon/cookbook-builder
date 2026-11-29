@@ -14,8 +14,6 @@ test-results/
 .env.*
 !.env.example
 # Private data and local assets
-/data/recipes/*
-!/data/recipes/.gitkeep
 /data/cookbooks/*
 !/data/cookbooks/.gitkeep
 /assets/.manifest.lock

@@ -1,0 +1,143 @@
+{
+  "id": "7ca0a11e-246c-4527-8f15-9a10ddc39610",
+  "slug": "broeto",
+  "name": "Broeto",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": "Veneto"
+    }
+  ],
+  "classification": {
+    "category": "soup",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Mixed Adriatic fish",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Mixed Adriatic fish",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tomato",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tomato",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Vinegar",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Vinegar",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Fish stock",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Fish stock",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Bread",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Bread",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Sauté aromatics and reduce vinegar",
+      "group": null
+    },
+    {
+      "text": "Add tomatoes and stock",
+      "group": null
+    },
+    {
+      "text": "Simmer fish gently in order of firmness",
+      "group": null
+    },
+    {
+      "text": "Serve with bread",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.visitchioggia.com/it/da-gustare/cucina-chioggiotta/ricetta-broeto/",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "broeto--img-9556c9f1c122e24eabe6b2eccf4b685dcbe499dc49f7d8d7642ca4fec360306b-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Broeto"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Appetizers & soup.pptx",
+    "slide": 70,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "-\nBROETO\nIngredients:\n2\nS",
+    "sha256": "5521132d05364809c329e8baaac187997ec3ff3eb6856412331f57d0de12ad7e",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1",
+      "img-2200c8fb06fb6ea9aabfaef2a5f6f5bb6a7773b199479191717732138b6034b7"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

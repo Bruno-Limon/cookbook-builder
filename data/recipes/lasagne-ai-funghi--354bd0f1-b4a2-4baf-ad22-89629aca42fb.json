@@ -1,0 +1,120 @@
+{
+  "id": "354bd0f1-b4a2-4baf-ad22-89629aca42fb",
+  "slug": "lasagne-ai-funghi",
+  "name": "Lasagne ai funghi",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "first-course",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Lasagne sheets",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Lasagne sheets",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Mushrooms",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Mushrooms",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Béchamel",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Béchamel",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Parmesan",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Parmesan",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Brown mushrooms with garlic",
+      "group": null
+    },
+    {
+      "text": "Layer pasta, mushrooms, béchamel and cheese",
+      "group": null
+    },
+    {
+      "text": "Bake until golden",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://blog.giallozafferano.it/ricettepanedolci/lasagne-ai-funghi/",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "lasagne-ai-funghi--img-246be1658acf50bd98c87613e7df1d1187c57cda6c4a7a01458b1f3399acd6d2-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Lasagne ai funghi"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Primi.pptx",
+    "slide": 105,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "lasagne\nai funghi\nIngredients:\n2\nPa",
+    "sha256": "8694d99ab916b0acfa55ce80a5bf3c4e05ed856fab79aedc92f6a36539c39a06",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

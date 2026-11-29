@@ -1,0 +1,142 @@
+{
+  "id": "9f345607-8648-430d-9251-3e403b3ed24f",
+  "slug": "mejillones-tigre",
+  "name": "Mejillones Tigre",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Mussels stuffed with a creamy bechamel and chopped mussel filling, coated in breadcrumbs and fried until golden",
+  "origins": [
+    {
+      "country": "ES",
+      "region": "ValencianCommunity"
+    }
+  ],
+  "classification": {
+    "category": "appetizer",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 3,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Mussels",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Mussels",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Butter",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Butter",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Flour",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Flour",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Milk",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Milk",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Eggs",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Eggs",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Breadcrumbs",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Breadcrumbs",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Steam mussels, chop meat and reserve shells",
+      "group": null
+    },
+    {
+      "text": "Mix with thick onion béchamel",
+      "group": null
+    },
+    {
+      "text": "Fill shells, chill, coat in egg and crumbs and fry",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.rtve.es/television/20190424/receta-mejillones-tigre-dani-garcia/1927480.shtml"
+  ],
+  "images": [
+    {
+      "asset_id": "mejillones-tigre--img-95017efba6f7a9ffc94f026a94dda16a1cd0f6acbbc7ed8b357092f85f53f1b9-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Mejillones Tigre"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Appetizers & soup.pptx",
+    "slide": 47,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Mejillones\nTigre\nIngredients:\n100 g white wine\n50 g butter\n50 g flour\n500 g whole milk\nliquid from cooking the mussels\n100 g tomato sauce\n70 g prawns\n150 g mussel meat (from 750g of mussels with shells)\n3-4 anchovies\nParsley\nMussels stuffed with a creamy bechamel and chopped mussel filling, coated in breadcrumbs and fried until golden",
+    "sha256": "5521132d05364809c329e8baaac187997ec3ff3eb6856412331f57d0de12ad7e",
+    "symbols": [
+      "img-a31f7f3b7532d52236667d73a2ae7c1a1df03d004c57f3630a1f30bd058d889b",
+      "img-fdd7c38a00a44ce35d3b4372a846c8b569f5af031f69845b5501dbc2f608a87c"
+    ],
+    "original_difficulty": {
+      "filled": 2,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

@@ -1,0 +1,124 @@
+{
+  "id": "fec28bbc-8cc1-4174-8c57-0b710f5cac53",
+  "slug": "saltimbocca-alla-romana",
+  "name": "Saltimbocca alla romana",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": "Rome"
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Veal cutlets",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Veal cutlets",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Prosciutto",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Prosciutto",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Sage",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Sage",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Butter",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Butter",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "White wine",
+      "quantity": null,
+      "unit": null,
+      "original_text": "White wine",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Pin sage and prosciutto to veal",
+      "group": null
+    },
+    {
+      "text": "Sear quickly in butter",
+      "group": null
+    },
+    {
+      "text": "Deglaze with wine and spoon over",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://ambabuja.esteri.it/wp-content/uploads/2025/11/RICETTARIO_ITA_lowres.pdf"
+  ],
+  "images": [
+    {
+      "asset_id": "saltimbocca-alla-romana--img-35109371a54643d64f02667645e9c9aaf8cd9c233fca94924022241c90b49b8b-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Saltimbocca alla romana"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "menu meats.pptx",
+    "slide": 36,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "SALTIMBOCCA\nALLA ROMANA\nC\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "fbdea4b7322e9b79bb744e1bfcddf0f07eebddd46a774b75d532bd2adfc82097",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1",
+      "img-8ef4b282c06be99fc3156fa329a1d607a51b08f2e500e2288501779fa61ad854"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

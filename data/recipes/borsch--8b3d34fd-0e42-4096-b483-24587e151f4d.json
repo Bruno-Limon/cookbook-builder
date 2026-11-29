@@ -1,0 +1,158 @@
+{
+  "id": "8b3d34fd-0e42-4096-b483-24587e151f4d",
+  "slug": "borsch",
+  "name": "Борщ Borsch",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Beet-based soup simmered with cabbage, potatoes, and often beef, finished with a dollop of sour cream and dill",
+  "origins": [],
+  "classification": {
+    "category": "soup",
+    "course": [],
+    "tags": [
+      "winter"
+    ]
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Beets",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Beets",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cabbage",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cabbage",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Potatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Potatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Carrots",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Carrots",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Stock",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Stock",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Vinegar",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Vinegar",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Sour cream",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Sour cream",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Dill",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Dill",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Simmer potatoes and cabbage in stock",
+      "group": null
+    },
+    {
+      "text": "Sauté grated beets, carrot and onion",
+      "group": null
+    },
+    {
+      "text": "Add to broth with vinegar",
+      "group": null
+    },
+    {
+      "text": "Serve with sour cream and dill",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://i.citrus.world/uploads/files/recipe-ardesto-2023-ua-en-block-printpdf.pdf",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "borsch--img-c9eeef20ffd7f5bd230414a54b6028c41d12fe38f6462a2ce1b81658be5d45c6-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Борщ Borsch"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Appetizers & soup.pptx",
+    "slide": 83,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Борщ\nBorsch\nIngredients:\n2\nBeet-based soup simmered with cabbage, potatoes, and often beef, finished with a dollop of sour cream and dill",
+    "sha256": "5521132d05364809c329e8baaac187997ec3ff3eb6856412331f57d0de12ad7e",
+    "symbols": [
+      "img-bdce0ac19ff088d18d094b945fccd64442bc627f3e2c4d20d3f9ebfae5840a7b",
+      "img-e73076053fe7f9c9a131f5091721ac7f9c7579d0bb5f3a17b30133b2739f629b"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

@@ -1,0 +1,129 @@
+{
+  "id": "918439c7-16e2-4dba-92a3-99b13357a7a2",
+  "slug": "branzino-allarancia-e-finocchi-caramellati",
+  "name": "Branzino all’arancia E finocchi caramellati",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Sea bass",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Sea bass",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Fennel",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Fennel",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Orange",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Orange",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Butter",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Butter",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Sugar",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Sugar",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Olive oil",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Olive oil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Brown sliced fennel in butter and sugar",
+      "group": null
+    },
+    {
+      "text": "Add orange juice and reduce",
+      "group": null
+    },
+    {
+      "text": "Roast sea bass and serve with fennel and orange",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.youtube.com/watch?v=tk1Xa5qhg1c",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "branzino-allarancia-e-finocchi-caramellati--img-b42b347ad2721c14a7262f0bb0e271a0878d72118da2de2826c8153c06335178-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Branzino all’arancia E finocchi caramellati"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Mains, sides & sauces.pptx",
+    "slide": 27,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "BRANZINO ALL’ARANCIA\nE FINOCCHI CARAMELLATI\nS\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "d814fec40e0aa1b7296cf4045d646a64700f135e10216ee98be4de616c733db2",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

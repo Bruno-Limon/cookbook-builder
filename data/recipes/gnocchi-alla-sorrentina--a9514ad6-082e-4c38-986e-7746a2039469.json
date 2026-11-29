@@ -1,0 +1,121 @@
+{
+  "id": "a9514ad6-082e-4c38-986e-7746a2039469",
+  "slug": "gnocchi-alla-sorrentina",
+  "name": "Gnocchi alla sorrentina",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": "Campania"
+    }
+  ],
+  "classification": {
+    "category": "first-course",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Potato gnocchi",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Potato gnocchi",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tomato passata",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tomato passata",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Mozzarella",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Mozzarella",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Parmesan",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Parmesan",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Basil",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Basil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Simmer passata and basil",
+      "group": null
+    },
+    {
+      "text": "Toss in cooked gnocchi",
+      "group": null
+    },
+    {
+      "text": "Add cheeses and broil until bubbling",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.dececco.com/it_it/ricette/gnocchi-alla-sorrentina/",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "gnocchi-alla-sorrentina--img-839fad64312dcc145d88d5dbd4e749f3646230a7126ee9e70c8106129b0691cb-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Gnocchi alla sorrentina"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Primi.pptx",
+    "slide": 53,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Gnocchi\nalla sorrentina\nIngredients:\n2\nS",
+    "sha256": "8694d99ab916b0acfa55ce80a5bf3c4e05ed856fab79aedc92f6a36539c39a06",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1",
+      "img-48658adbdd80a34298112c75971b6f59008e9d81c81cf00d7052d6d734f40074"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

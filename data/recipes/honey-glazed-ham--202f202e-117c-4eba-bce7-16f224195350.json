@@ -1,0 +1,123 @@
+{
+  "id": "202f202e-117c-4eba-bce7-16f224195350",
+  "slug": "honey-glazed-ham",
+  "name": "Honey glazed ham",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "US",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Cooked ham",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cooked ham",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Honey",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Honey",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Brown sugar",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Brown sugar",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Dijon mustard",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Dijon mustard",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cloves",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cloves",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Score ham and bake covered until hot",
+      "group": null
+    },
+    {
+      "text": "Brush with honey, sugar and mustard",
+      "group": null
+    },
+    {
+      "text": "Bake uncovered to caramelize",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.hormelfoods.com/recipe/honey-glazed-ham/"
+  ],
+  "images": [
+    {
+      "asset_id": "honey-glazed-ham--img-158dcb80a477f9741f09744cd0b1d6d033b237e3d1c30ecbfe8c7abf0b4400cd-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Honey glazed ham"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "menu meats.pptx",
+    "slide": 66,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "honey\nglazed ham\nC\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "fbdea4b7322e9b79bb744e1bfcddf0f07eebddd46a774b75d532bd2adfc82097",
+    "symbols": [
+      "img-bf4623fa5b70747d58d7dddf4196182c1a7eae9aead40edafca37aeac0d4f0be"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

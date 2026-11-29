@@ -1,0 +1,136 @@
+{
+  "id": "62a9399e-36fd-41a4-a6a3-e015e607a3ba",
+  "slug": "agua-de-horchata",
+  "name": "Agua de horchata",
+  "alternative_names": [],
+  "language": "en",
+  "description": "A refreshing rice-based drink blended with cinnamon, vanilla, and milk",
+  "origins": [
+    {
+      "country": "MX",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "beverage",
+    "course": [],
+    "tags": [
+      "variations"
+    ]
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "White rice",
+      "quantity": null,
+      "unit": null,
+      "original_text": "White rice",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cinnamon",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cinnamon",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Water",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Water",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Milk",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Milk",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Sugar",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Sugar",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Vanilla",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Vanilla",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Soak rice and cinnamon",
+      "group": null
+    },
+    {
+      "text": "Blend with soaking water and strain",
+      "group": null
+    },
+    {
+      "text": "Stir in milk, sugar and vanilla",
+      "group": null
+    },
+    {
+      "text": "Serve cold",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://revistadelconsumidor.profeco.gob.mx/PDF/2018/RC496-JUNIO-2018.pdf",
+    "Slide difficulty: 0.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "agua-de-horchata--img-7e44e029531c8f8f51a75b40c9a6807b3a387bcc7aa27d7240803f657b533ae0-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Agua de horchata"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Brunch, sandwiches & dessert.pptx",
+    "slide": 60,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Agua de\nhorchata\nIngredients:\n2\nA refreshing rice-based drink blended with cinnamon, vanilla, and milk",
+    "sha256": "8e888443f1687d8cc362f8331e4485066dbe84035581d0c34ab9449056a5f33c",
+    "symbols": [
+      "img-1a3cb4a71b2760fc671a173ef6cd7f34ba537628c9bd5ea8fff928b78d98eac6",
+      "img-92f834d51aa5f9df8717ee8718829e822ee737dde49e3286d74e6ff12d74b5eb"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

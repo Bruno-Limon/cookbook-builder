@@ -1,0 +1,123 @@
+{
+  "id": "42e9be6d-5be5-4dfa-8212-1c11ef878dba",
+  "slug": "sauce-bechamel",
+  "name": "Sauce béchamel",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "FR",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "sauce",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "butter",
+      "quantity": 40,
+      "unit": "g",
+      "original_text": "40 g butter",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "flour",
+      "quantity": 40,
+      "unit": "g",
+      "original_text": "40 g flour",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "milk",
+      "quantity": 500,
+      "unit": "ml",
+      "original_text": "500 ml milk",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Salt",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Salt",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Nutmeg",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Nutmeg",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Cook butter and flour briefly",
+      "group": null
+    },
+    {
+      "text": "Whisk in milk gradually",
+      "group": null
+    },
+    {
+      "text": "Simmer until smooth and season",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.bbcgoodfood.com/recipes/white-sauce"
+  ],
+  "images": [
+    {
+      "asset_id": "sauce-bechamel--img-f04a15f6761c72cd6f6a8e24bb6e02df66db2475af62266258b8f53069f864f9-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Sauce béchamel"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Mains, sides & sauces.pptx",
+    "slide": 88,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "sauce\nbéchamel\nLorem ipsum dolor sit amet, consectetur adipiscing elit. Sed lorem augue, faucibus feugiat placerat vel, efficitur\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "d814fec40e0aa1b7296cf4045d646a64700f135e10216ee98be4de616c733db2",
+    "symbols": [
+      "img-243ced5ab274b1b54e7eca4b8c2ce63ceb5adbe9e1c6bb49bb92828faddf6af4"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

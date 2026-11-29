@@ -1,0 +1,131 @@
+{
+  "id": "64d0b7da-06d1-4b42-b324-cb45085ee1be",
+  "slug": "tuscan-shrimp",
+  "name": "“tuscan” shrimp",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Shrimp",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Shrimp",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Sun-dried tomatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Sun-dried tomatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Spinach",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Spinach",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cream",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cream",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Parmesan",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Parmesan",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Sear shrimp and set aside",
+      "group": null
+    },
+    {
+      "text": "Simmer garlic, tomatoes and cream",
+      "group": null
+    },
+    {
+      "text": "Add spinach and Parmesan",
+      "group": null
+    },
+    {
+      "text": "Return shrimp briefly",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://waterfordmi.gov/DocumentCenter/View/9202/TUSCAN-BUTTER-SHRIMP"
+  ],
+  "images": [
+    {
+      "asset_id": "tuscan-shrimp--img-a17ac7a01091451eb7ff6c05536eceb53921eced270f534d9effd2ecbe3501cf-portrait-v1-left",
+      "role": "primary",
+      "alt_text": "“tuscan” shrimp"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Mains, sides & sauces.pptx",
+    "slide": 48,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "“tuscan”\nshrimp\nF\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "d814fec40e0aa1b7296cf4045d646a64700f135e10216ee98be4de616c733db2",
+    "symbols": [
+      "img-1c805a98d143373c18459bedc066cb61132192cf6d4defd12a06b16d1edc3e5f"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

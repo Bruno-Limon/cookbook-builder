@@ -1,0 +1,140 @@
+{
+  "id": "982117a1-f965-4806-8023-630377fb694d",
+  "slug": "crema-de-poblano",
+  "name": "Crema de poblano",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Creamy soup made from roasted poblano peppers and blended with cream and spices",
+  "origins": [
+    {
+      "country": "MX",
+      "region": "Puebla"
+    }
+  ],
+  "classification": {
+    "category": "soup",
+    "course": [],
+    "tags": [
+      "vegetarian",
+      "winter"
+    ]
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Poblano peppers",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Poblano peppers",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Corn",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Corn",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Stock",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Stock",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cream",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cream",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Roast, peel and seed poblanos",
+      "group": null
+    },
+    {
+      "text": "Sauté aromatics and simmer with peppers and stock",
+      "group": null
+    },
+    {
+      "text": "Blend with cream and finish with corn",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.tvazteca.com/aztecauno/cocineros-mexicanos/entradas/notas/receta-crema-de-chile-poblano-y-elote"
+  ],
+  "images": [
+    {
+      "asset_id": "crema-de-poblano--img-76e75de7ea2e48e2581fc10ebe9d686d2e143546e592e9dae3fbe1762cc2aea1-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Crema de poblano"
+    }
+  ],
+  "dietary": {
+    "labels": [
+      "vegetarian"
+    ],
+    "allergens": null,
+    "review_status": "unverified"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Appetizers & soup.pptx",
+    "slide": 66,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "cREMA DE\npoblano\nIngredients:\n2\nCreamy soup made from roasted poblano peppers and blended with cream and spices",
+    "sha256": "5521132d05364809c329e8baaac187997ec3ff3eb6856412331f57d0de12ad7e",
+    "symbols": [
+      "img-1a3cb4a71b2760fc671a173ef6cd7f34ba537628c9bd5ea8fff928b78d98eac6",
+      "img-1a3d7f03d8d21f82c44db19f5b8fe911a8c9bb2cfb7c2fc0d67384d5e2f7123e",
+      "img-b6981ec9687142f46ba522bcb8677de91e11658a2c5f108f3aaca7237cabd994",
+      "img-e73076053fe7f9c9a131f5091721ac7f9c7579d0bb5f3a17b30133b2739f629b"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

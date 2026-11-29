@@ -1,0 +1,129 @@
+{
+  "id": "ad19d9c2-8baf-43ac-93b0-28d6bb39b18a",
+  "slug": "bangers-mash",
+  "name": "Bangers & mash",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "GB",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Pork sausages",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Pork sausages",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Potatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Potatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Butter",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Butter",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Milk",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Milk",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onions",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onions",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Stock",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Stock",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Brown sausages until cooked",
+      "group": null
+    },
+    {
+      "text": "Mash potatoes with milk and butter",
+      "group": null
+    },
+    {
+      "text": "Make onion gravy and serve together",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://git.macropus.org/bbc-food/www.bbc.co.uk/food/recipes/bangers_and_mash_58475.html",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "bangers-and-mash--img-286ef1f6b597e1a0f0c9c6d56b83d78fd5ba49446012c7ee0078d058e68384c3-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Bangers & mash"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "menu meats.pptx",
+    "slide": 84,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Bangers\n& mash\nS\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "fbdea4b7322e9b79bb744e1bfcddf0f07eebddd46a774b75d532bd2adfc82097",
+    "symbols": [
+      "img-e8ab1907b05a6888c135bc0e2c9ab60cdfc2278c8aa7e3af1c9f08e06f4f83f3"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

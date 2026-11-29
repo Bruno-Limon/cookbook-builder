@@ -1,0 +1,127 @@
+{
+  "id": "e3c16f0e-92bd-428a-b48b-03ebeb708023",
+  "slug": "beef-stroganoff",
+  "name": "Бефстроганов Beef Stroganoff",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Sautéed strips of beef in a creamy mushroom, onion and mustard sauce",
+  "origins": [],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": [
+      "winter"
+    ]
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Beef strips",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Beef strips",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Mushrooms",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Mushrooms",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Stock",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Stock",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Mustard",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Mustard",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Sour cream",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Sour cream",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Sear beef and set aside",
+      "group": null
+    },
+    {
+      "text": "Brown onion and mushrooms",
+      "group": null
+    },
+    {
+      "text": "Add stock and mustard, then stir in sour cream and beef",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://albertabeef.org/wp-content/uploads/2024/09/Skillet-Ground-Beef-Stroganoff.pdf",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "beef-stroganoff--img-3ccc008e4f12f7674d6d715658997af08559e25682379e6ecdcb217a694d9657-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Бефстроганов Beef Stroganoff"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "menu meats.pptx",
+    "slide": 69,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Бефстроганов\nBeef Stroganoff\nSautéed strips of beef in a creamy mushroom, onion and mustard sauce\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "fbdea4b7322e9b79bb744e1bfcddf0f07eebddd46a774b75d532bd2adfc82097",
+    "symbols": [
+      "img-bdce0ac19ff088d18d094b945fccd64442bc627f3e2c4d20d3f9ebfae5840a7b",
+      "img-e73076053fe7f9c9a131f5091721ac7f9c7579d0bb5f3a17b30133b2739f629b"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

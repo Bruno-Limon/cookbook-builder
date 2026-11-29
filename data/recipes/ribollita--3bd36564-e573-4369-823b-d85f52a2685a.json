@@ -1,0 +1,151 @@
+{
+  "id": "3bd36564-e573-4369-823b-d85f52a2685a",
+  "slug": "ribollita",
+  "name": "Ribollita",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": "Tuscany"
+    }
+  ],
+  "classification": {
+    "category": "soup",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Cannellini beans",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cannellini beans",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tuscan kale",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tuscan kale",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cabbage",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cabbage",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Carrot",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Carrot",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Celery",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Celery",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Stale bread",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Stale bread",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Olive oil",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Olive oil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Simmer vegetables with beans and bean broth",
+      "group": null
+    },
+    {
+      "text": "Layer with stale bread and rest",
+      "group": null
+    },
+    {
+      "text": "Reheat and finish with oil",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.worcestershire.gov.uk/lets-waste-less/foodsavvy/recipes/ribollita"
+  ],
+  "images": [
+    {
+      "asset_id": "ribollita--img-3605302d9dbf4236bf5932c05a7cd32897ea634b6929a36523b73a2c3683bc28-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Ribollita"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Appetizers & soup.pptx",
+    "slide": 72,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "-\nribollita\nIngredients:\n2\nC",
+    "sha256": "5521132d05364809c329e8baaac187997ec3ff3eb6856412331f57d0de12ad7e",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1",
+      "img-af7e92664bb3ec657b81b457f99c5d98940762bcbaab392a98b8b5a55b2c8d9f"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

@@ -1,0 +1,121 @@
+{
+  "id": "3fed1259-4ae8-4f17-84fc-93b26c052e6a",
+  "slug": "bruscitt",
+  "name": "Bruscitt",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": "Lombardy"
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Minced beef",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Minced beef",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Butter",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Butter",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Pancetta",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Pancetta",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Fennel seeds",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Fennel seeds",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Red wine",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Red wine",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Brown meat and pancetta in butter",
+      "group": null
+    },
+    {
+      "text": "Add fennel and cook gently until tender",
+      "group": null
+    },
+    {
+      "text": "Reduce with wine and serve with polenta",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://buonissimonatale.media.lacucinaitaliana.it/ricetta/bruscitt/",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "bruscitt--img-d44efe5ea651d0caaac938c29411e0fe509e7fa45dbc7cb68b52ae981c1bdf0b-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Bruscitt"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "menu meats.pptx",
+    "slide": 46,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "-\nBruscitt\nS\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "fbdea4b7322e9b79bb744e1bfcddf0f07eebddd46a774b75d532bd2adfc82097",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1",
+      "img-101a25166c361ebe9757cb4a5671d90e08c1fd75694e7f52a6111d1c01236c45"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

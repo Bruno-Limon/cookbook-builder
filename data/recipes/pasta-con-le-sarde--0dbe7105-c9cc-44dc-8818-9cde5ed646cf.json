@@ -1,0 +1,147 @@
+{
+  "id": "0dbe7105-c9cc-44dc-8818-9cde5ed646cf",
+  "slug": "pasta-con-le-sarde",
+  "name": "Pasta con le sarde",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": "Sicily"
+    }
+  ],
+  "classification": {
+    "category": "first-course",
+    "course": [],
+    "tags": [
+      "vegetarian"
+    ]
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Bucatini",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Bucatini",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Sardines",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Sardines",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Wild fennel",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Wild fennel",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Anchovies",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Anchovies",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Raisins",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Raisins",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Pine nuts",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Pine nuts",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Saffron",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Saffron",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Boil fennel and save water for pasta",
+      "group": null
+    },
+    {
+      "text": "Cook onion, anchovies, sardines and seasonings",
+      "group": null
+    },
+    {
+      "text": "Toss with pasta and fennel",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://ambabuja.esteri.it/wp-content/uploads/2025/11/RICETTARIO_ITA_lowres.pdf"
+  ],
+  "images": [
+    {
+      "asset_id": "pasta-con-le-sarde--img-29c34947f63d9bab6f23d9c154a2a5a5888adbc35acd501b094531cd8fce4515-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Pasta con le sarde"
+    }
+  ],
+  "dietary": {
+    "labels": [
+      "vegetarian"
+    ],
+    "allergens": null,
+    "review_status": "unverified"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Primi.pptx",
+    "slide": 64,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "PASTA CON\nLE SARDE\nIngredients:\n2\nP",
+    "sha256": "8694d99ab916b0acfa55ce80a5bf3c4e05ed856fab79aedc92f6a36539c39a06",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1",
+      "img-a16b8b26c6bc751cc3e9a573639a65afb126dde3bb9a28b2fc249dc3ee22bfde",
+      "img-b6981ec9687142f46ba522bcb8677de91e11658a2c5f108f3aaca7237cabd994"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

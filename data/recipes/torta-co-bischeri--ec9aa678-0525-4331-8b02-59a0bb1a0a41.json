@@ -1,0 +1,151 @@
+{
+  "id": "ec9aa678-0525-4331-8b02-59a0bb1a0a41",
+  "slug": "torta-co-bischeri",
+  "name": "Torta co’ bischeri",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": "Tuscany"
+    }
+  ],
+  "classification": {
+    "category": "dessert",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Shortcrust pastry",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Shortcrust pastry",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Rice",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Rice",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Milk",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Milk",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Eggs",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Eggs",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cocoa",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cocoa",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Raisins",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Raisins",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Pine nuts",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Pine nuts",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Candied fruit",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Candied fruit",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Cook rice in milk and cool",
+      "group": null
+    },
+    {
+      "text": "Mix with egg, cocoa, fruit and nuts",
+      "group": null
+    },
+    {
+      "text": "Fill pastry, pinch raised edges and bake",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.terredipisa.it/ricetta/torta-coi-bischeri/"
+  ],
+  "images": [
+    {
+      "asset_id": "torta-co-bischeri--img-b1c4aa87b7aee4b0afcf46d4d7ccdf91989029dc95c57777656a3e32ad844b0a-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Torta co’ bischeri"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Brunch, sandwiches & dessert.pptx",
+    "slide": 54,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "torta co’\nbischeri\nIngredients:\n2\nC",
+    "sha256": "8e888443f1687d8cc362f8331e4485066dbe84035581d0c34ab9449056a5f33c",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1",
+      "img-af7e92664bb3ec657b81b457f99c5d98940762bcbaab392a98b8b5a55b2c8d9f"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

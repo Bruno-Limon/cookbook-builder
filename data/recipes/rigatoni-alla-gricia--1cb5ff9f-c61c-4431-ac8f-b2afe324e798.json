@@ -1,0 +1,115 @@
+{
+  "id": "1cb5ff9f-c61c-4431-ac8f-b2afe324e798",
+  "slug": "rigatoni-alla-gricia",
+  "name": "Rigatoni alla gricia",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": "Rome"
+    }
+  ],
+  "classification": {
+    "category": "first-course",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Rigatoni",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Rigatoni",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Guanciale",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Guanciale",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Pecorino Romano",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Pecorino Romano",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Black pepper",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Black pepper",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Render guanciale until crisp",
+      "group": null
+    },
+    {
+      "text": "Toss pasta in fat with pasta water",
+      "group": null
+    },
+    {
+      "text": "Add cheese off heat and finish with pepper",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.frittelleditalia.it/Testi/02%20Pasta/Rigatoni%20alla%20Gricia.html"
+  ],
+  "images": [
+    {
+      "asset_id": "rigatoni-alla-gricia--img-b9e7895b867879edf94c89aabfbbda5115c6714282826daab92d556c8b75e958-portrait-v1-left",
+      "role": "primary",
+      "alt_text": "Rigatoni alla gricia"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Primi.pptx",
+    "slide": 39,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "RIGATONI\nALLA GRICIA\nIngredients:\n2\nC",
+    "sha256": "8694d99ab916b0acfa55ce80a5bf3c4e05ed856fab79aedc92f6a36539c39a06",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1",
+      "img-8ef4b282c06be99fc3156fa329a1d607a51b08f2e500e2288501779fa61ad854"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

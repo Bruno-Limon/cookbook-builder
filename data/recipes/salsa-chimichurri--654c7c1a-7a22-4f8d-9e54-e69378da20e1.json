@@ -1,0 +1,134 @@
+{
+  "id": "654c7c1a-7a22-4f8d-9e54-e69378da20e1",
+  "slug": "salsa-chimichurri",
+  "name": "Salsa chimichurri",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "AR",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "sauce",
+    "course": [],
+    "tags": [
+      "vegetarian"
+    ]
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Parsley",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Parsley",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Oregano",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Oregano",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Chile flakes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Chile flakes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Red wine vinegar",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Red wine vinegar",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Olive oil",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Olive oil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Chop parsley and garlic finely",
+      "group": null
+    },
+    {
+      "text": "Mix with oregano, chile, vinegar and oil",
+      "group": null
+    },
+    {
+      "text": "Rest before serving",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://migusto.migros.ch/it/ricette/salsa-chimichurri",
+    "Slide difficulty: 0.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "salsa-chimichurri--img-083ae31f7d77d123ea72802efe184f261f19eb22fa6008cf089ad1275c457352-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Salsa chimichurri"
+    }
+  ],
+  "dietary": {
+    "labels": [
+      "vegetarian"
+    ],
+    "allergens": null,
+    "review_status": "unverified"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Mains, sides & sauces.pptx",
+    "slide": 100,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "salsa\nchimichurri\nLorem ipsum dolor sit amet, consectetur adipiscing elit. Sed lorem augue, faucibus feugiat placerat vel, efficitur\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "d814fec40e0aa1b7296cf4045d646a64700f135e10216ee98be4de616c733db2",
+    "symbols": [
+      "img-71b0c5dc3af338052a59e2b964110f7f2a768588bfbef87422a0f6e1eb52cf83",
+      "img-b6981ec9687142f46ba522bcb8677de91e11658a2c5f108f3aaca7237cabd994"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

@@ -1,0 +1,151 @@
+{
+  "id": "0664adde-505b-4198-9585-6083aec51b81",
+  "slug": "coda-alla-vaccinara",
+  "name": "Coda alla vaccinara",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": "Rome"
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Oxtail",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Oxtail",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Pancetta",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Pancetta",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Celery",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Celery",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Carrot",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Carrot",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tomatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tomatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Wine",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Wine",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Stock",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Stock",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Brown oxtail and pancetta",
+      "group": null
+    },
+    {
+      "text": "Add soffritto, wine and tomato",
+      "group": null
+    },
+    {
+      "text": "Braise until tender and add celery near the end",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://public.citre.com/wp/project/coda-alla-vaccinara/"
+  ],
+  "images": [
+    {
+      "asset_id": "coda-alla-vaccinara--img-193312b03120dc16c24710e4a6de71376121530a55bca2fba9b5f5d5a709e9c3-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Coda alla vaccinara"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "menu meats.pptx",
+    "slide": 35,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "CODA ALLA\nVACCINARA\nC\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "fbdea4b7322e9b79bb744e1bfcddf0f07eebddd46a774b75d532bd2adfc82097",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1",
+      "img-8ef4b282c06be99fc3156fa329a1d607a51b08f2e500e2288501779fa61ad854"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

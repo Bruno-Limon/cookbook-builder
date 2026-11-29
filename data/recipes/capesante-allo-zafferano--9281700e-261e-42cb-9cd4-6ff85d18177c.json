@@ -1,0 +1,129 @@
+{
+  "id": "9281700e-261e-42cb-9cd4-6ff85d18177c",
+  "slug": "capesante-allo-zafferano",
+  "name": "Capesante allo zafferano",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "appetizer",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Scallops",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Scallops",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Saffron",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Saffron",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "White wine",
+      "quantity": null,
+      "unit": null,
+      "original_text": "White wine",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cream",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cream",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Butter",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Butter",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Shallot",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Shallot",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Sear scallops in butter and set aside",
+      "group": null
+    },
+    {
+      "text": "Reduce wine with shallot and saffron",
+      "group": null
+    },
+    {
+      "text": "Add cream and spoon over scallops",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.lacucinaitaliana.it/ricetta/antipasti/capesante-allo-zafferano-2/",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "capesante-allo-zafferano--img-533d4ec7da1d5b0b635797444c933c459a2834a8ce5791d04ee02552882cd978-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Capesante allo zafferano"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Appetizers & soup.pptx",
+    "slide": 46,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "capesante\nallo zafferano\nIngredients:\n2\nPa",
+    "sha256": "5521132d05364809c329e8baaac187997ec3ff3eb6856412331f57d0de12ad7e",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

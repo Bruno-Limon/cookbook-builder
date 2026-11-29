@@ -1,0 +1,129 @@
+{
+  "id": "55fbfd4d-a4c1-4280-b6fc-fd8556706a7e",
+  "slug": "pulpo-enamorado",
+  "name": "Pulpo enamorado",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Diced octopus mixed in a creamy, mildly spicy sauce with tomato, onion, cilantro, and lime",
+  "origins": [
+    {
+      "country": "MX",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "appetizer",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Cooked octopus",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cooked octopus",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Mayonnaise",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Mayonnaise",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Lime",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Lime",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Red onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Red onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Serrano",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Serrano",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cilantro",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cilantro",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Dice chilled octopus",
+      "group": null
+    },
+    {
+      "text": "Toss with onion, chile and cilantro",
+      "group": null
+    },
+    {
+      "text": "Dress with lime and mayonnaise",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://cookidoo.it/recipes/recipe/it-IT/r934028",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "pulpo-enamorado--img-0e241063b043c7035bddca52e27e90a9660963f750986b8b89496e032823e271-portrait-v1-left",
+      "role": "primary",
+      "alt_text": "Pulpo enamorado"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Appetizers & soup.pptx",
+    "slide": 32,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "pulpo\nenamorado\nIngredients:\n2\nDiced octopus mixed in a creamy, mildly spicy sauce with tomato, onion, cilantro, and lime",
+    "sha256": "5521132d05364809c329e8baaac187997ec3ff3eb6856412331f57d0de12ad7e",
+    "symbols": [
+      "img-1a3cb4a71b2760fc671a173ef6cd7f34ba537628c9bd5ea8fff928b78d98eac6"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

@@ -1,0 +1,156 @@
+{
+  "id": "5f61e327-59a0-4201-ad0a-3ab4c5f3a8e2",
+  "slug": "spaghetti-allo-scoglio",
+  "name": "Spaghetti allO scoglio",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": "Sicily"
+    }
+  ],
+  "classification": {
+    "category": "first-course",
+    "course": [],
+    "tags": [
+      "vegetarian"
+    ]
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Spaghetti",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Spaghetti",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Mussels",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Mussels",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Clams",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Clams",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Squid",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Squid",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Shrimp",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Shrimp",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tomatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tomatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Wine",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Wine",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Open mussels and clams, reserving liquor",
+      "group": null
+    },
+    {
+      "text": "Sauté squid, shrimp and tomatoes",
+      "group": null
+    },
+    {
+      "text": "Finish pasta in sauce and return shellfish",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.cucinare.it/ricetta/spaghetti-allo-scoglio"
+  ],
+  "images": [
+    {
+      "asset_id": "spaghetti-allo-scoglio--img-25e5c2ef3770a5bf190efa1f3351bfbcb68f118053b88f74591c09ca826a65e1-portrait-v1-left",
+      "role": "primary",
+      "alt_text": "Spaghetti allO scoglio"
+    }
+  ],
+  "dietary": {
+    "labels": [
+      "vegetarian"
+    ],
+    "allergens": null,
+    "review_status": "unverified"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Primi.pptx",
+    "slide": 63,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "SPAGHETTI\nallO SCOGLIO\nIngredients:\n2\nP",
+    "sha256": "8694d99ab916b0acfa55ce80a5bf3c4e05ed856fab79aedc92f6a36539c39a06",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1",
+      "img-a16b8b26c6bc751cc3e9a573639a65afb126dde3bb9a28b2fc249dc3ee22bfde",
+      "img-b6981ec9687142f46ba522bcb8677de91e11658a2c5f108f3aaca7237cabd994"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

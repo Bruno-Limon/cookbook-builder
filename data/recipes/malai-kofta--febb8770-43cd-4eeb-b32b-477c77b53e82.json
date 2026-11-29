@@ -1,0 +1,159 @@
+{
+  "id": "febb8770-43cd-4eeb-b32b-477c77b53e82",
+  "slug": "malai-kofta",
+  "name": "मलाई कोफ्ता रेसिपी malai kofta",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Potato and paneer dumplings cooked in a creamy, spiced tomato-based sauce",
+  "origins": [
+    {
+      "country": "IN",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": [
+      "spicy"
+    ]
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Paneer",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Paneer",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Potatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Potatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cornstarch",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cornstarch",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Oil",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Oil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tomatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tomatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cashews",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cashews",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cream",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cream",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garam masala",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garam masala",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Shape potato-paneer balls and fry",
+      "group": null
+    },
+    {
+      "text": "Simmer and blend tomato, onion, spices and cashews",
+      "group": null
+    },
+    {
+      "text": "Add cream and spoon over kofta",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.youtube.com/watch?v=xB3_NQgYQm8",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "malai-kofta--img-2ba1aa0ef7c44bb20ff0eb7e66fcfbd2cbe2f622384da057d78d751f5a580831-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "मलाई कोफ्ता रेसिपी malai kofta"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "menu meats.pptx",
+    "slide": 87,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "मलाई कोफ्ता रेसिपी\nMALAI KOFTA\nPotato and paneer dumplings cooked in a creamy, spiced tomato-based sauce\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "fbdea4b7322e9b79bb744e1bfcddf0f07eebddd46a774b75d532bd2adfc82097",
+    "symbols": [
+      "img-c77ddb8c1b05ae09b16d00060fcd3636c2ef167f0e588067da736ef71b8df5cc",
+      "img-1516e15ed0dcd61b6dee1b2db39429dda043fe9f585eb3d5675e994760e96996"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

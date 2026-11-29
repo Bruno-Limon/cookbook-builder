@@ -1,0 +1,150 @@
+{
+  "id": "d39b1ee6-3bf5-42a2-9768-0330c8d40071",
+  "slug": "orange-chicken",
+  "name": "Orange chicken",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Crispy fried chicken pieces tossed in a tangy and sweet orange glaze, with a hint of ginger and garlic",
+  "origins": [
+    {
+      "country": "CN",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Chicken thighs",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Chicken thighs",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cornstarch",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cornstarch",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Oil",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Oil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Orange juice and zest",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Orange juice and zest",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Soy sauce",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Soy sauce",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Rice vinegar",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Rice vinegar",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Sugar",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Sugar",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Coat chicken in starch and fry",
+      "group": null
+    },
+    {
+      "text": "Reduce orange, soy, vinegar, sugar and garlic to a glaze",
+      "group": null
+    },
+    {
+      "text": "Toss just before serving",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.epicurious.com/recipes/food/views/chinese-orange-chicken-51168000"
+  ],
+  "images": [
+    {
+      "asset_id": "orange-chicken--img-97157cd65323d5187b0dc4fc72ce47659fa27cf100f95be7fcae0c82a5bc64a1-portrait-v1-left",
+      "role": "primary",
+      "alt_text": "Orange chicken"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "menu meats.pptx",
+    "slide": 88,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "orange\nchicken\nCrispy fried chicken pieces tossed in a tangy and sweet orange glaze, with a hint of ginger and garlic\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "fbdea4b7322e9b79bb744e1bfcddf0f07eebddd46a774b75d532bd2adfc82097",
+    "symbols": [
+      "img-7951c789982fc5baaf96017d1ecd538161a79b4bacc520bd4c73865edd7a39a0"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

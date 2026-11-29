@@ -1,0 +1,129 @@
+{
+  "id": "1be5757e-caa7-4225-ae56-6de947d92e21",
+  "slug": "pesto-di-pistacchi-e-gamberi",
+  "name": "Pesto di pistacchi e gamberi",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "first-course",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Pasta",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Pasta",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Pistachios",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Pistachios",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Basil",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Basil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Olive oil",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Olive oil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Shrimp",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Shrimp",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Blend pistachios and basil with oil",
+      "group": null
+    },
+    {
+      "text": "Sauté shrimp and garlic",
+      "group": null
+    },
+    {
+      "text": "Toss pasta with pesto and shrimp",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://silviaparadisobiologanutrizionista.it/ricette/pasta-con-pesto-di-pistacchi-e-gamberi/",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "pesto-di-pistacchi-e-gamberi--img-265c5f044a44d3839465e53e978046a352b686b2e6d00b875f72991fe09c2e32-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Pesto di pistacchi e gamberi"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Primi.pptx",
+    "slide": 83,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "pesto di\npistacchi e gamberi\nIngredients:\n2\nPa",
+    "sha256": "8694d99ab916b0acfa55ce80a5bf3c4e05ed856fab79aedc92f6a36539c39a06",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

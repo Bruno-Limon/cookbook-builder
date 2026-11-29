@@ -1,0 +1,176 @@
+{
+  "id": "2c9ae209-54e4-4938-b4ee-6a0d48b29b4d",
+  "slug": "huarache",
+  "name": "Huarache",
+  "alternative_names": [],
+  "language": "en",
+  "description": "An oblong masa base topped with refried beans, meat (like beef or chorizo), lettuce, cheese, salsa, and crema",
+  "origins": [
+    {
+      "country": "MX",
+      "region": "MexicoCity"
+    }
+  ],
+  "classification": {
+    "category": "appetizer",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "masa harina",
+      "quantity": {
+        "min": 2,
+        "max": 2.5
+      },
+      "unit": "cup",
+      "original_text": "2–2½ cups masa harina",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "warm water",
+      "quantity": {
+        "min": 1.5,
+        "max": 2
+      },
+      "unit": "cup",
+      "original_text": "1½–2 cups warm water",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "refried beans",
+      "quantity": {
+        "min": 1,
+        "max": 1.5
+      },
+      "unit": "cup",
+      "original_text": "1–1½ cups refried beans",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "grilled steak, chicken, chorizo, or cecina",
+      "quantity": {
+        "min": 8,
+        "max": 10
+      },
+      "unit": "oz",
+      "original_text": "8–10 oz grilled steak, chicken, chorizo, or cecina",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Shredded lettuce",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Shredded lettuce",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Crumbled queso fresco",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Crumbled queso fresco",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Mexican crema",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Mexican crema",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Avocado",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Avocado",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Green or red salsa",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Green or red salsa",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Prepare masa dough and shape into oval bases",
+      "group": null
+    },
+    {
+      "text": "Cook masa bases on a hot griddle until firm",
+      "group": null
+    },
+    {
+      "text": "Spread with refried beans",
+      "group": null
+    },
+    {
+      "text": "Add grilled meat or chorizo on top",
+      "group": null
+    },
+    {
+      "text": "Finish with lettuce, cheese, crema, and salsa",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "huarache--img-2b75ca0ed045e1096303a08ad42f00565471f3f3bd726de1943c5519a9d084c5-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Huarache"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Appetizers & soup.pptx",
+    "slide": 6,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "-\nhuarache\nAn oblong masa base topped with refried beans, meat (like beef or chorizo), lettuce, cheese, salsa, and crema\n2–2½ cups masa harina\n1½–2 cups warm water\n1–1½ cups refried beans\n8–10 oz grilled steak, chicken, chorizo, or cecina\nShredded lettuce\nCrumbled queso fresco\nMexican crema\nAvocado\nGreen or red salsa\nPrepare masa dough and shape into oval bases\nCook masa bases on a hot griddle until firm\nSpread with refried beans\nAdd grilled meat or chorizo on top\nFinish with lettuce, cheese, crema, and salsa",
+    "sha256": "5521132d05364809c329e8baaac187997ec3ff3eb6856412331f57d0de12ad7e",
+    "symbols": [
+      "img-1a3cb4a71b2760fc671a173ef6cd7f34ba537628c9bd5ea8fff928b78d98eac6",
+      "img-3dd38e26d8da36f55bf05a0cbcd978972a99efe66568ba4d5b6cd7bf7ff38de7"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

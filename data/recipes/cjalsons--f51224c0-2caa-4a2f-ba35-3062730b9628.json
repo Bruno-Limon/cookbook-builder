@@ -1,0 +1,139 @@
+{
+  "id": "f51224c0-2caa-4a2f-ba35-3062730b9628",
+  "slug": "cjalsons",
+  "name": "Cjalsons",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": "Friuli-VeneziaGiulia"
+    }
+  ],
+  "classification": {
+    "category": "first-course",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Flour",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Flour",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Potatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Potatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Smoked ricotta",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Smoked ricotta",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Mint",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Mint",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cinnamon",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cinnamon",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Raisins",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Raisins",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Butter",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Butter",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Mash potato with ricotta, mint, cinnamon and raisins",
+      "group": null
+    },
+    {
+      "text": "Fill flour dough rounds",
+      "group": null
+    },
+    {
+      "text": "Boil and dress with melted butter",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.calendariodelciboitaliano.it/2024/10/21/giornat-nazionale-dei-cjarsons-cjalsons/",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "cjalsons--img-edb2558a93162787b9f9ced5735978c6a947893c47dfcff14e516e303d007c48-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Cjalsons"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Primi.pptx",
+    "slide": 13,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "-\nCjalsons\nIngredients:\n2\nS",
+    "sha256": "8694d99ab916b0acfa55ce80a5bf3c4e05ed856fab79aedc92f6a36539c39a06",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1",
+      "img-54951ea020f250d63822c5ac1e26c23d9565c291fdeb664284454f35d4d8cd5c"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

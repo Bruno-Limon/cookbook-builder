@@ -1,0 +1,142 @@
+{
+  "id": "683e2ad7-a488-4a9e-b003-993714b72ed6",
+  "slug": "po-boy",
+  "name": "Po’ boy",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Crispy French bread, filled with fried shrimp, dressed with lettuce, tomato, pickles, and mayo",
+  "origins": [
+    {
+      "country": "US",
+      "region": "Louisiana"
+    }
+  ],
+  "classification": {
+    "category": "sandwich",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Crusty French rolls",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Crusty French rolls",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Shrimp",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Shrimp",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Buttermilk",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Buttermilk",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cornmeal",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cornmeal",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Lettuce",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Lettuce",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tomato",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tomato",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Remoulade",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Remoulade",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Dip shrimp in buttermilk and seasoned cornmeal",
+      "group": null
+    },
+    {
+      "text": "Fry until crisp",
+      "group": null
+    },
+    {
+      "text": "Fill rolls with shrimp, vegetables and remoulade",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.maine.gov/doe/sites/maine.gov.doe/files/inline-files/Child%20Nutrition%20-%20Po%20Boy%20-%201.24.2025.pdf"
+  ],
+  "images": [
+    {
+      "asset_id": "po-boy--img-34c8ad3278767ab8fec1ab6cff268af7e245fb249f133dee9af3abec7785e646-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Po’ boy"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Brunch, sandwiches & dessert.pptx",
+    "slide": 28,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "PO’\nBOY\nIngredients:\n2\nCrispy French bread, filled with fried shrimp, dressed with lettuce, tomato, pickles, and mayo",
+    "sha256": "8e888443f1687d8cc362f8331e4485066dbe84035581d0c34ab9449056a5f33c",
+    "symbols": [
+      "img-bf4623fa5b70747d58d7dddf4196182c1a7eae9aead40edafca37aeac0d4f0be",
+      "img-1bc6c9e19c26882d8148eba93dd5aa1a60fff90107dc9e61b775a6690b44930d"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

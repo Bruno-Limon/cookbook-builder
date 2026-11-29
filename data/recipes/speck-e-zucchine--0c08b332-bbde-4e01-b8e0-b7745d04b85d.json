@@ -1,0 +1,123 @@
+{
+  "id": "0c08b332-bbde-4e01-b8e0-b7745d04b85d",
+  "slug": "speck-e-zucchine",
+  "name": "Speck E zucchine",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "first-course",
+    "course": [],
+    "tags": [
+      "variations"
+    ]
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Pasta",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Pasta",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Speck",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Speck",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Zucchini",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Zucchini",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Shallot",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Shallot",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Parmesan",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Parmesan",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Crisp speck",
+      "group": null
+    },
+    {
+      "text": "Sauté shallot and zucchini in the same pan",
+      "group": null
+    },
+    {
+      "text": "Toss pasta with both and Parmesan",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://blog.giallozafferano.it/lecosinedellacuoca/ricetta-pasta-speck-e-zucchine/",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "speck-e-zucchine--img-0deb5d3ab822eb2c7887f7838c85ab919d2fdbc0ef0897671318bf9baf71af94-portrait-v1-left",
+      "role": "primary",
+      "alt_text": "Speck E zucchine"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Primi.pptx",
+    "slide": 91,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Speck\nE zucchine\nIngredients:\n2\nPa",
+    "sha256": "8694d99ab916b0acfa55ce80a5bf3c4e05ed856fab79aedc92f6a36539c39a06",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1",
+      "img-92f834d51aa5f9df8717ee8718829e822ee737dde49e3286d74e6ff12d74b5eb"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

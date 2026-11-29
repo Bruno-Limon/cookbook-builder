@@ -1,0 +1,121 @@
+{
+  "id": "9728b13b-7c1e-4c6f-bced-29d7762d2a4f",
+  "slug": "maple-glazed-carrots",
+  "name": "Maple glazed carrots",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Carrots roasted and coated with a sweet maple syrup glaze, finished with a hint of butter and seasoning",
+  "origins": [
+    {
+      "country": "CA",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "side",
+    "course": [],
+    "tags": [
+      "vegetarian"
+    ]
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Carrots",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Carrots",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Maple syrup",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Maple syrup",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Butter",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Butter",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Salt",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Salt",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Thyme",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Thyme",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Toss carrots with maple, melted butter and thyme",
+      "group": null
+    },
+    {
+      "text": "Roast until tender and caramelized",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.wholefoodsmarket.com/recipes/maple-glazed-carrots",
+    "Slide difficulty: 0.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "maple-glazed-carrots--img-6ea56f664cfc5a7b76a56d37b173dee76b79cf21c01f0c0e1e9272706da20f29-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Maple glazed carrots"
+    }
+  ],
+  "dietary": {
+    "labels": [
+      "vegetarian"
+    ],
+    "allergens": null,
+    "review_status": "unverified"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Mains, sides & sauces.pptx",
+    "slide": 72,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Maple glazed\ncarrots\nCarrots roasted and coated with a sweet maple syrup glaze, finished with a hint of butter and seasoning\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "d814fec40e0aa1b7296cf4045d646a64700f135e10216ee98be4de616c733db2",
+    "symbols": [
+      "img-aa7cdf475c9655559f3a5777df439129e4f8a2b893f6de1fcd5c0064562e09b5",
+      "img-b6981ec9687142f46ba522bcb8677de91e11658a2c5f108f3aaca7237cabd994"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

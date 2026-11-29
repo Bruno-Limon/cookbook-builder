@@ -1,0 +1,136 @@
+{
+  "id": "308a6520-0652-4221-9603-16e0b5d356a4",
+  "slug": "pote-asturiano-de-castanas",
+  "name": "Pote asturiano de castañas",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "ES",
+      "region": "Asturias"
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": [
+      "winter"
+    ]
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Peeled chestnuts",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Peeled chestnuts",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Potatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Potatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Greens",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Greens",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Smoked pork",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Smoked pork",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Chorizo",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Chorizo",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Simmer smoked meats and onion",
+      "group": null
+    },
+    {
+      "text": "Add chestnuts and potatoes until tender",
+      "group": null
+    },
+    {
+      "text": "Stir in greens and serve thick",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://todoaclarado.es/recetas/pote-de-castanas/"
+  ],
+  "images": [
+    {
+      "asset_id": "pote-asturiano-de-castanas--img-72d27b8ac585844c7067fa9d1a4f996d42f7f462d5d3d76c2c4dc8096691c095-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Pote asturiano de castañas"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "menu meats.pptx",
+    "slide": 52,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Pote asturiano\nde castañas\nTraditional Asturian stew featuring chestnuts, potatoes, greens, and smoked pork\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "fbdea4b7322e9b79bb744e1bfcddf0f07eebddd46a774b75d532bd2adfc82097",
+    "symbols": [
+      "img-a31f7f3b7532d52236667d73a2ae7c1a1df03d004c57f3630a1f30bd058d889b",
+      "img-44a80c60e1fbbed178344aa6d3102eabbf7ad98a6e536abac0cb38f47b6307f4",
+      "img-e73076053fe7f9c9a131f5091721ac7f9c7579d0bb5f3a17b30133b2739f629b"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

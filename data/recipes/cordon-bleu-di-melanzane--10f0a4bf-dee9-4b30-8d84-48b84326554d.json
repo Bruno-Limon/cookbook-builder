@@ -1,0 +1,138 @@
+{
+  "id": "10f0a4bf-dee9-4b30-8d84-48b84326554d",
+  "slug": "cordon-bleu-di-melanzane",
+  "name": "Cordon bleu di melanzane",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "appetizer",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Eggplant",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Eggplant",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Ham",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Ham",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Mozzarella",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Mozzarella",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Flour",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Flour",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Eggs",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Eggs",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Breadcrumbs",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Breadcrumbs",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Oil",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Oil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Sandwich ham and mozzarella between eggplant slices",
+      "group": null
+    },
+    {
+      "text": "Coat in flour, egg and crumbs",
+      "group": null
+    },
+    {
+      "text": "Fry until crisp and tender",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://cookidoo.it/recipes/recipe/it-IT/r133185",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "cordon-bleu-di-melanzane--img-613064be2bf6e9bfcaf4dbec87d64831c809edfa14a82b09521eb418eb73600a-portrait-v1-left",
+      "role": "primary",
+      "alt_text": "Cordon bleu di melanzane"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Appetizers & soup.pptx",
+    "slide": 21,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Cordon bleu\ndi melanzane\nS\n12–16 piquillo peppers\n10–12 oz salt cod (desalted)\n2 tbsp butter\n2 tbsp olive oil\n½ onion, finely diced\n1–2 cloves garlic\n2 tbsp all-purpose flour\n1½ cups whole milk\n¼ cup fish stock\nPinch of nutmeg\n½ cup heavy cream\nDesalt and cook cod until tender\nSauté onion and garlic until soft\nPrepare cod béchamel filling\nStuff piquillo peppers with filling\nPrepare pepper sauce and simmer\nServe peppers covered with sauce",
+    "sha256": "5521132d05364809c329e8baaac187997ec3ff3eb6856412331f57d0de12ad7e",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

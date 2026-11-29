@@ -73,7 +73,7 @@ Recipes are authored as JSON and saved through the CLI. Photos are selected expl
 
 ## 8. Rendering and print
 
-Templates consume immutable recipe records and the resolved primary portrait. The classic sheet alternates a 2:3 portrait left, right and left across three bands. Each card has a two-tone title, five difficulty markers, a description and two columns for ingredients and instructions. Template files control typography, capitalization, margins and decoration. Escape user text, use local assets and fonts, and wait for fonts and images before measuring physical dimensions or exporting.
+Templates consume immutable recipe records and the resolved primary portrait. The classic sheet alternates a 2:3 portrait left, right and left across three bands. Each card has a two-tone title, five difficulty markers, a description and two columns for ingredients and instructions. Template files control typography, capitalization, margins and decoration. A reusable transparent PNG in `assets/img/effects/` masks the portrait at layout time. Escape user text, use local assets and fonts, and wait for fonts and images before measuring physical dimensions or exporting.
 
 Nominal card trim size: 210 × 99 mm; A4: 210 × 297 mm. Three exact cards tile a full-bleed sheet with no gutters. Typical home printers have nonprintable margins; offer a printable inset layout or larger stock/bleed when needed and clearly distinguish nominal from scaled dimensions. Verify PDF MediaBox and page count. Embed licensed fonts, retain vector text, and aim for source images sufficient for approximately 300 ppi at final crop where practical. The attached reference is a visual guide, not a source of licensed font files or original image bytes.
 

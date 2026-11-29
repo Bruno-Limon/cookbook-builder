@@ -1,0 +1,150 @@
+{
+  "id": "68cd95bf-3094-4553-bab3-5355e159d0a7",
+  "slug": "chilaquiles-verdes",
+  "name": "Chilaquiles verdes",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Crispy tortilla chips in a tangy tomatillo salsa, topped with cream, cheese & onions. Often served with eggs or chicken",
+  "origins": [
+    {
+      "country": "MX",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "brunch",
+    "course": [],
+    "tags": [
+      "spicy",
+      "vegetarian",
+      "variations"
+    ]
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Tortilla chips",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tortilla chips",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tomatillos",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tomatillos",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Serranos",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Serranos",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cilantro",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cilantro",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Crema",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Crema",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Queso fresco",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Queso fresco",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Simmer and blend tomatillos with chile and aromatics",
+      "group": null
+    },
+    {
+      "text": "Toss chips briefly in salsa",
+      "group": null
+    },
+    {
+      "text": "Finish with crema and cheese",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.foodnetwork.com/recipes/chilaquiles-verdes-18740967"
+  ],
+  "images": [
+    {
+      "asset_id": "chilaquiles-verdes--img-d5ba96de3b9f44e2518d485fdddaca857288bad6f8be76257e6c69010badc7b9-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Chilaquiles verdes"
+    }
+  ],
+  "dietary": {
+    "labels": [
+      "vegetarian"
+    ],
+    "allergens": null,
+    "review_status": "unverified"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Brunch, sandwiches & dessert.pptx",
+    "slide": 5,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "CHILAQUILES\nverdes\nIngredients:\n2\nCrispy tortilla chips in a tangy tomatillo salsa, topped with cream, cheese & onions. Often served with eggs or chicken",
+    "sha256": "8e888443f1687d8cc362f8331e4485066dbe84035581d0c34ab9449056a5f33c",
+    "symbols": [
+      "img-1a3cb4a71b2760fc671a173ef6cd7f34ba537628c9bd5ea8fff928b78d98eac6",
+      "img-1516e15ed0dcd61b6dee1b2db39429dda043fe9f585eb3d5675e994760e96996",
+      "img-b6981ec9687142f46ba522bcb8677de91e11658a2c5f108f3aaca7237cabd994",
+      "img-92f834d51aa5f9df8717ee8718829e822ee737dde49e3286d74e6ff12d74b5eb"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

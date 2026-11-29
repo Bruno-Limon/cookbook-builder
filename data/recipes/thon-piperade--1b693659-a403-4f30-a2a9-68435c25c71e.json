@@ -1,0 +1,133 @@
+{
+  "id": "1b693659-a403-4f30-a2a9-68435c25c71e",
+  "slug": "thon-piperade",
+  "name": "Thon piperade",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "FR",
+      "region": "Nouvelle-Aquitaine"
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Tuna steaks",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tuna steaks",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tomatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tomatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Red peppers",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Red peppers",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Espelette pepper",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Espelette pepper",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Stew peppers, onion and tomatoes with Espelette",
+      "group": null
+    },
+    {
+      "text": "Sear tuna",
+      "group": null
+    },
+    {
+      "text": "Finish briefly in piperade",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.editions-larousse.fr/recette/tournedos-de-thon-mi-cuit-en-piperade-de-legumes/"
+  ],
+  "images": [
+    {
+      "asset_id": "thon-piperade--img-c31900ef300d348b00c9ca2cd2cc382a53f419341f00c21b90adfd8dda17923b-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Thon piperade"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Mains, sides & sauces.pptx",
+    "slide": 33,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Thon\npiperade\nSavory swi\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "d814fec40e0aa1b7296cf4045d646a64700f135e10216ee98be4de616c733db2",
+    "symbols": [
+      "img-243ced5ab274b1b54e7eca4b8c2ce63ceb5adbe9e1c6bb49bb92828faddf6af4",
+      "img-f3ac3df17398e61672a6bbd687c20b1cbb59f51ad793a87d723b54c11214383c"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

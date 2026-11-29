@@ -1,0 +1,126 @@
+{
+  "id": "50ee0361-13a7-4a2a-93f5-f7da24c5c182",
+  "slug": "chicken-teriyaki",
+  "name": "チキン照り焼き Chicken teriyaki",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Grilled chicken glazed with a sweet and savory teriyaki sauce, garnished with sesame seeds",
+  "origins": [
+    {
+      "country": "JP",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": [
+      "variations"
+    ]
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Chicken thighs",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Chicken thighs",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Soy sauce",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Soy sauce",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Mirin",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Mirin",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Sake",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Sake",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Sugar",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Sugar",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Sear chicken skin-side down",
+      "group": null
+    },
+    {
+      "text": "Add soy, mirin, sake and sugar",
+      "group": null
+    },
+    {
+      "text": "Reduce to a glaze and slice",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.justonecookbook.com/chicken-teriyaki/"
+  ],
+  "images": [
+    {
+      "asset_id": "chicken-teriyaki--img-3a0d14c573789a745d91f1cfb3779532b36e82bbb1e39a63fbd259b828defabb-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "チキン照り焼き Chicken teriyaki"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "menu meats.pptx",
+    "slide": 99,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "チキン照り焼き\nChicken teriyaki\nGrilled chicken glazed with a sweet and savory teriyaki sauce, garnished with sesame seeds\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "fbdea4b7322e9b79bb744e1bfcddf0f07eebddd46a774b75d532bd2adfc82097",
+    "symbols": [
+      "img-42745036c1abf8dcbad3d85a5f71531f7967ac7e5a171d66774b7e51166c1c57",
+      "img-92f834d51aa5f9df8717ee8718829e822ee737dde49e3286d74e6ff12d74b5eb"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

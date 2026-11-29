@@ -1,0 +1,142 @@
+{
+  "id": "bf9e31c9-4a66-4432-87af-446678b87f78",
+  "slug": "fried-chicken-sandwich",
+  "name": "Fried chicken sandwich",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Crispy fried chicken tossed in fiery cayenne-based oil, served on a soft bun with pickles and creamy sauce",
+  "origins": [
+    {
+      "country": "US",
+      "region": "Tennessee"
+    }
+  ],
+  "classification": {
+    "category": "sandwich",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Chicken thighs",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Chicken thighs",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Buttermilk",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Buttermilk",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Flour",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Flour",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cayenne",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cayenne",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Pickles",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Pickles",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Buns",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Buns",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Mayonnaise",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Mayonnaise",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Marinate chicken in buttermilk",
+      "group": null
+    },
+    {
+      "text": "Dredge in seasoned flour and fry through",
+      "group": null
+    },
+    {
+      "text": "Serve with pickles and mayo",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.youtube.com/watch?v=Ge_GfU49jg8"
+  ],
+  "images": [
+    {
+      "asset_id": "fried-chicken-sandwich--img-0b6e04c9ffb384f6abe12960b291df622d93922e8e0020df9c9d5a55fc0735cd-portrait-v1-left",
+      "role": "primary",
+      "alt_text": "Fried chicken sandwich"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Brunch, sandwiches & dessert.pptx",
+    "slide": 33,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "fried chicken\nsandwich\nIngredients:\n2\nCrispy fried chicken tossed in fiery cayenne-based oil, served on a soft bun with pickles and creamy sauce",
+    "sha256": "8e888443f1687d8cc362f8331e4485066dbe84035581d0c34ab9449056a5f33c",
+    "symbols": [
+      "img-bf4623fa5b70747d58d7dddf4196182c1a7eae9aead40edafca37aeac0d4f0be",
+      "img-3984eed165bdedb3064876f76472753aa9997469ef10045829381b52671ea5ce"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

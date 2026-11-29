@@ -1,0 +1,132 @@
+{
+  "id": "5b4aae5c-3194-4460-8f72-0316879ce27b",
+  "slug": "camarones-al-mojo-de-ajo",
+  "name": "Camarones al mojo de ajo",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Shrimp sautéed in a fragrant garlic butter sauce with a hint of lime and chili",
+  "origins": [
+    {
+      "country": "MX",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Shrimp",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Shrimp",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Butter",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Butter",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Olive oil",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Olive oil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Lime",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Lime",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Parsley",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Parsley",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Gently fry sliced garlic in butter and oil",
+      "group": null
+    },
+    {
+      "text": "Sauté shrimp until opaque",
+      "group": null
+    },
+    {
+      "text": "Finish with lime and parsley",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.planmymeals.ai/mexican-recipes/camarones-al-mojo-de-ajo"
+  ],
+  "images": [
+    {
+      "asset_id": "camarones-al-mojo-de-ajo--img-6c038bc735fdbff3ac0a619c5aba231e7dc03b62fdd29a2cb5d6b63e2703f70f-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Camarones al mojo de ajo"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Mains, sides & sauces.pptx",
+    "slide": 4,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "CAMARONES AL\nMOJO DE AJO\nShrimp sautéed in a fragrant garlic butter sauce with a hint of lime and chili\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "d814fec40e0aa1b7296cf4045d646a64700f135e10216ee98be4de616c733db2",
+    "symbols": [
+      "img-1a3cb4a71b2760fc671a173ef6cd7f34ba537628c9bd5ea8fff928b78d98eac6"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

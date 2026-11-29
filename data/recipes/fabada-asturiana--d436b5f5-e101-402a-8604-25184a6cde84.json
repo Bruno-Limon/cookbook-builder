@@ -1,0 +1,127 @@
+{
+  "id": "d436b5f5-e101-402a-8604-25184a6cde84",
+  "slug": "fabada-asturiana",
+  "name": "Fabada asturiana",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "ES",
+      "region": "Asturias"
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": [
+      "winter"
+    ]
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Fabes beans",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Fabes beans",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Asturian chorizo",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Asturian chorizo",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Morcilla",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Morcilla",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Smoked pork belly",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Smoked pork belly",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Saffron",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Saffron",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Soak beans overnight",
+      "group": null
+    },
+    {
+      "text": "Simmer gently with meats and saffron until creamy",
+      "group": null
+    },
+    {
+      "text": "Slice meats and serve with beans",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.turismoasturias.es/it/descubre/gastronomia/recetas/fabada-asturiana-el-llar-de-viri"
+  ],
+  "images": [
+    {
+      "asset_id": "fabada-asturiana--img-9c14705db8f6d9c51c1f82f5f8945a38557ce33ea94502686fa0e7e0a28beb07-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Fabada asturiana"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "menu meats.pptx",
+    "slide": 53,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Fabada\nasturiana\nTraditional Asturian stew featuring chestnuts, potatoes, greens, and smoked pork\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "fbdea4b7322e9b79bb744e1bfcddf0f07eebddd46a774b75d532bd2adfc82097",
+    "symbols": [
+      "img-a31f7f3b7532d52236667d73a2ae7c1a1df03d004c57f3630a1f30bd058d889b",
+      "img-44a80c60e1fbbed178344aa6d3102eabbf7ad98a6e536abac0cb38f47b6307f4",
+      "img-e73076053fe7f9c9a131f5091721ac7f9c7579d0bb5f3a17b30133b2739f629b"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

@@ -1,0 +1,123 @@
+{
+  "id": "dee574a1-7f7e-4dd8-9b7f-53856adb77f6",
+  "slug": "huevos-con-papas-chorizo",
+  "name": "Huevos con papas & chorizo",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Scrambled eggs cooked with crispy potatoes and spicy Mexican chorizo, served with refried beans",
+  "origins": [
+    {
+      "country": "MX",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "brunch",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Potatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Potatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Mexican chorizo",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Mexican chorizo",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Eggs",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Eggs",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Oil",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Oil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Dice and fry potatoes until tender",
+      "group": null
+    },
+    {
+      "text": "Brown chorizo and onion",
+      "group": null
+    },
+    {
+      "text": "Fold in eggs and scramble",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.foodnetwork.com/recipes/chorizo-con-papas-y-huevos-recipe2-1970412"
+  ],
+  "images": [
+    {
+      "asset_id": "huevos-con-papas-and-chorizo--img-49db95c483ef939308a2e2ce4deb4dbe89e6ee88077cf4de506bad865fa1a5cc-portrait-v1-left",
+      "role": "primary",
+      "alt_text": "Huevos con papas & chorizo"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Brunch, sandwiches & dessert.pptx",
+    "slide": 6,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "HUEVOS con\npapas & chorizo\nIngredients:\n2\nScrambled eggs cooked with crispy potatoes and spicy Mexican chorizo, served with refried beans",
+    "sha256": "8e888443f1687d8cc362f8331e4485066dbe84035581d0c34ab9449056a5f33c",
+    "symbols": [
+      "img-1a3cb4a71b2760fc671a173ef6cd7f34ba537628c9bd5ea8fff928b78d98eac6"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

@@ -1,0 +1,134 @@
+{
+  "id": "abac4e26-a5bb-4912-a7d5-b72230c9d042",
+  "slug": "pasta-e-patate",
+  "name": "Pasta E patate",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": "Campania"
+    }
+  ],
+  "classification": {
+    "category": "first-course",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Mixed short pasta",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Mixed short pasta",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Potatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Potatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Soffritto",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Soffritto",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tomato",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tomato",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Stock",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Stock",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Smoked provola",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Smoked provola",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Sweat soffritto and diced potatoes",
+      "group": null
+    },
+    {
+      "text": "Add tomato and stock",
+      "group": null
+    },
+    {
+      "text": "Simmer pasta directly in the pot",
+      "group": null
+    },
+    {
+      "text": "Melt provola off heat",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.lacucinaitaliana.it/tutorial/i-consigli/come-fare-pasta-patate-e-provola-ricetta/",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "pasta-e-patate--img-807973d4e8ef154df63c0826daa77544a1376146d8f5b928e9ddb9177e261b55-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Pasta E patate"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Primi.pptx",
+    "slide": 47,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "PASTA E\nPATATE\nIngredients:\n2\nS",
+    "sha256": "8694d99ab916b0acfa55ce80a5bf3c4e05ed856fab79aedc92f6a36539c39a06",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1",
+      "img-48658adbdd80a34298112c75971b6f59008e9d81c81cf00d7052d6d734f40074"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

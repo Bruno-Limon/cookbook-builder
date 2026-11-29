@@ -1,0 +1,147 @@
+{
+  "id": "a51e653f-3a37-4a63-b2fb-6027b3fcd5e4",
+  "slug": "chicken-pot-pie",
+  "name": "Chicken pot pie",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Chicken, carrots, peas, and potatoes in a creamy sauce, baked beneath a flaky golden crust",
+  "origins": [
+    {
+      "country": "GB",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Cooked chicken",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cooked chicken",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Peas",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Peas",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Carrots",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Carrots",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Butter",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Butter",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Flour",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Flour",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Stock",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Stock",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Puff pastry",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Puff pastry",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Make thick gravy with butter, flour and stock",
+      "group": null
+    },
+    {
+      "text": "Fold in chicken and vegetables",
+      "group": null
+    },
+    {
+      "text": "Top with pastry and bake",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.bbcgoodfood.com/recipes/chicken-pot-pie",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "chicken-pot-pie--img-2028a78a301d1cee6958441d664ef56c394c5363e6d9c75aeac5f1adb325676d-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Chicken pot pie"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "menu meats.pptx",
+    "slide": 82,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "chicken\npot pie\nChicken, carrots, peas, and potatoes in a creamy sauce, baked beneath a flaky golden crust\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "fbdea4b7322e9b79bb744e1bfcddf0f07eebddd46a774b75d532bd2adfc82097",
+    "symbols": [
+      "img-e8ab1907b05a6888c135bc0e2c9ab60cdfc2278c8aa7e3af1c9f08e06f4f83f3"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

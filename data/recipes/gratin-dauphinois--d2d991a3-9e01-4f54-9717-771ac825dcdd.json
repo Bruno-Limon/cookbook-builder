@@ -1,0 +1,138 @@
+{
+  "id": "d2d991a3-9e01-4f54-9717-771ac825dcdd",
+  "slug": "gratin-dauphinois",
+  "name": "Gratin dauphinois",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "FR",
+      "region": "Auvergne-Rhone-Alpes"
+    }
+  ],
+  "classification": {
+    "category": "side",
+    "course": [],
+    "tags": [
+      "vegetarian"
+    ]
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Potatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Potatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cream",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cream",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Milk",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Milk",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Butter",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Butter",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Nutmeg",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Nutmeg",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Slice potatoes thinly and simmer briefly in dairy",
+      "group": null
+    },
+    {
+      "text": "Transfer to a buttered dish rubbed with garlic",
+      "group": null
+    },
+    {
+      "text": "Bake until tender",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://static1.squarespace.com/static/6109e64cfe878a0cad199515/t/6201d62f25b30e6220504629/1644287536508/Gratin%2BDauphinois.pdf"
+  ],
+  "images": [
+    {
+      "asset_id": "gratin-dauphinois--img-2e6a9fc631a06b7f8512df9b44af0f7550fad425c186f01eec6ea14f9f4832cb-portrait-v1-left",
+      "role": "primary",
+      "alt_text": "Gratin dauphinois"
+    }
+  ],
+  "dietary": {
+    "labels": [
+      "vegetarian"
+    ],
+    "allergens": null,
+    "review_status": "unverified"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Mains, sides & sauces.pptx",
+    "slide": 61,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "GRATIN\nDAUPHINOIS\nSa\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "d814fec40e0aa1b7296cf4045d646a64700f135e10216ee98be4de616c733db2",
+    "symbols": [
+      "img-243ced5ab274b1b54e7eca4b8c2ce63ceb5adbe9e1c6bb49bb92828faddf6af4",
+      "img-a4f9134c3bab8753fef69e60a923586026abbe589a404fa77ef262c03da15c1c",
+      "img-b6981ec9687142f46ba522bcb8677de91e11658a2c5f108f3aaca7237cabd994"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

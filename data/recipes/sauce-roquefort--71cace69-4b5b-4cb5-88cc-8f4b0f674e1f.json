@@ -1,0 +1,114 @@
+{
+  "id": "71cace69-4b5b-4cb5-88cc-8f4b0f674e1f",
+  "slug": "sauce-roquefort",
+  "name": "Sauce roquefort",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "FR",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "sauce",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Roquefort",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Roquefort",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cream",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cream",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Butter",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Butter",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Black pepper",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Black pepper",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Warm cream and butter",
+      "group": null
+    },
+    {
+      "text": "Melt in crumbled Roquefort over low heat",
+      "group": null
+    },
+    {
+      "text": "Season with pepper",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://philippeetchebest.com/recettes/sauce-roquefort/"
+  ],
+  "images": [
+    {
+      "asset_id": "sauce-roquefort--img-96d463668cb5d7d0efb036e2298713d7e1ef1f92ce563397ba278100b1172d96-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Sauce roquefort"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Mains, sides & sauces.pptx",
+    "slide": 87,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Sauce\nroquefort\nLorem ipsum dolor sit amet, consectetur adipiscing elit. Sed lorem augue, faucibus feugiat placerat vel, efficitur\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "d814fec40e0aa1b7296cf4045d646a64700f135e10216ee98be4de616c733db2",
+    "symbols": [
+      "img-243ced5ab274b1b54e7eca4b8c2ce63ceb5adbe9e1c6bb49bb92828faddf6af4"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

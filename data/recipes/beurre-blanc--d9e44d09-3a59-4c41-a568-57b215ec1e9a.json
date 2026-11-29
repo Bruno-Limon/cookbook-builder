@@ -1,0 +1,114 @@
+{
+  "id": "d9e44d09-3a59-4c41-a568-57b215ec1e9a",
+  "slug": "beurre-blanc",
+  "name": "Beurre blanc",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "FR",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "sauce",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Shallot",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Shallot",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "White wine",
+      "quantity": null,
+      "unit": null,
+      "original_text": "White wine",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "White wine vinegar",
+      "quantity": null,
+      "unit": null,
+      "original_text": "White wine vinegar",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cold butter",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cold butter",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Reduce shallot, wine and vinegar almost dry",
+      "group": null
+    },
+    {
+      "text": "Whisk in cold butter gradually over gentle heat",
+      "group": null
+    },
+    {
+      "text": "Season and strain",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.jamesbeard.org/recipes/beurre-blanc"
+  ],
+  "images": [
+    {
+      "asset_id": "beurre-blanc--img-a959bc0e1111da896456e73b65334e7bc8483b66515696f9cd449f0bf9a90332-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Beurre blanc"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Mains, sides & sauces.pptx",
+    "slide": 86,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "beurre\nblanc\nLorem ipsum dolor sit amet, consectetur adipiscing elit. Sed lorem augue, faucibus feugiat placerat vel, efficitur\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "d814fec40e0aa1b7296cf4045d646a64700f135e10216ee98be4de616c733db2",
+    "symbols": [
+      "img-243ced5ab274b1b54e7eca4b8c2ce63ceb5adbe9e1c6bb49bb92828faddf6af4"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

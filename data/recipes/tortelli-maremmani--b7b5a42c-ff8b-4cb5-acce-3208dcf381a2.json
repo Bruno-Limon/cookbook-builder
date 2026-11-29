@@ -1,0 +1,138 @@
+{
+  "id": "b7b5a42c-ff8b-4cb5-acce-3208dcf381a2",
+  "slug": "tortelli-maremmani",
+  "name": "Tortelli maremmani",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": "Tuscany"
+    }
+  ],
+  "classification": {
+    "category": "first-course",
+    "course": [],
+    "tags": [
+      "vegetarian"
+    ]
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Egg pasta sheets",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Egg pasta sheets",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Ricotta",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Ricotta",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Spinach",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Spinach",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Parmesan",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Parmesan",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Nutmeg",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Nutmeg",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Ragù",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Ragù",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Mix drained spinach, ricotta, Parmesan and nutmeg",
+      "group": null
+    },
+    {
+      "text": "Fill large pasta squares",
+      "group": null
+    },
+    {
+      "text": "Boil and serve with ragù",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.ilcavallino.it/it/ricette/primi-piatti/tortelli-maremmani/"
+  ],
+  "images": [
+    {
+      "asset_id": "tortelli-maremmani--img-24089c769fa0f9ccd79f79892161d259b230bca3739212664728ec96aedddda8-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Tortelli maremmani"
+    }
+  ],
+  "dietary": {
+    "labels": [
+      "vegetarian"
+    ],
+    "allergens": null,
+    "review_status": "unverified"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Primi.pptx",
+    "slide": 29,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "TORTELLI\nMAREMMANI\nIngredients:\n2\nC",
+    "sha256": "8694d99ab916b0acfa55ce80a5bf3c4e05ed856fab79aedc92f6a36539c39a06",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1",
+      "img-af7e92664bb3ec657b81b457f99c5d98940762bcbaab392a98b8b5a55b2c8d9f",
+      "img-b6981ec9687142f46ba522bcb8677de91e11658a2c5f108f3aaca7237cabd994"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

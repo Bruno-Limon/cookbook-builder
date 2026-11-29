@@ -1,0 +1,141 @@
+{
+  "id": "99a6b2e8-ad71-4bdf-8aae-94fae871a46d",
+  "slug": "burrito-bowl",
+  "name": "Burrito bowl",
+  "alternative_names": [],
+  "language": "en",
+  "description": "All the essentials of a burrito, served without the tortilla and instead over rice",
+  "origins": [
+    {
+      "country": "US",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "salad-and-bowl",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Rice",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Rice",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Black beans",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Black beans",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Grilled chicken",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Grilled chicken",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Corn",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Corn",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Salsa",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Salsa",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Avocado",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Avocado",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Lime",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Lime",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Season and grill chicken",
+      "group": null
+    },
+    {
+      "text": "Layer rice, beans and corn",
+      "group": null
+    },
+    {
+      "text": "Top with sliced chicken, salsa, avocado and lime",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.ucd.ie/healthyucd/t4media/UCD%20starter%20kit%20HEAL%20week.pdf"
+  ],
+  "images": [
+    {
+      "asset_id": "burrito-bowl--img-8de0359c3bcf4c474fd57fbcc2fcf15455edf4aa59d83fba4b4af352c73db86d-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Burrito bowl"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "menu meats.pptx",
+    "slide": 7,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "BURRITO\nBOWL\nAll the essentials of a burrito, served without the tortilla and instead over rice\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "fbdea4b7322e9b79bb744e1bfcddf0f07eebddd46a774b75d532bd2adfc82097",
+    "symbols": [
+      "img-bf4623fa5b70747d58d7dddf4196182c1a7eae9aead40edafca37aeac0d4f0be"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

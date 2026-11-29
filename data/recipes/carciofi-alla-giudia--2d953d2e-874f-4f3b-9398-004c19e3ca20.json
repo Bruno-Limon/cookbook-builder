@@ -1,0 +1,135 @@
+{
+  "id": "2d953d2e-874f-4f3b-9398-004c19e3ca20",
+  "slug": "carciofi-alla-giudia",
+  "name": "Carciofi alla giudia",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Artichokes fried whole until the outer leaves become crisp and golden while the inside stays tender.",
+  "origins": [
+    {
+      "country": "IT",
+      "region": "Rome"
+    }
+  ],
+  "classification": {
+    "category": "appetizer",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "globe artichokes",
+      "quantity": {
+        "min": 4,
+        "max": 6
+      },
+      "unit": null,
+      "original_text": "4–6 globe artichokes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "lemons",
+      "quantity": {
+        "min": 1,
+        "max": 2
+      },
+      "unit": null,
+      "original_text": "1–2 lemons",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Extra virgin olive oil (for frying)",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Extra virgin olive oil (for frying)",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Fresh parsley or mint",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Fresh parsley or mint (optional)",
+      "preparation": null,
+      "group": null,
+      "optional": true
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Clean artichokes, remove tough leaves, and trim stems",
+      "group": null
+    },
+    {
+      "text": "Soak in lemon water to prevent browning",
+      "group": null
+    },
+    {
+      "text": "Season with salt and pepper, opening the leaves slightly",
+      "group": null
+    },
+    {
+      "text": "Fry slowly until tender inside",
+      "group": null
+    },
+    {
+      "text": "Press and open leaves to create a flower shape",
+      "group": null
+    },
+    {
+      "text": "Fry again at higher heat until crispy and golden",
+      "group": null
+    },
+    {
+      "text": "Drain and serve warm",
+      "group": null
+    }
+  ],
+  "notes": [],
+  "images": [
+    {
+      "asset_id": "carciofi-alla-giudia--img-855e9ca2f164cf301a04aa46e910449063b5cfcc98eca2522f8f419bfebea017-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Carciofi alla giudia"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Appetizers & soup.pptx",
+    "slide": 18,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "CARCIOFI\nALLA GIUDIA\nArtichokes fried whole until the outer leaves become crisp and golden while the inside stays tender.\n4–6 globe artichokes\n1–2 lemons\nExtra virgin olive oil (for frying)\nFresh parsley or mint (optional)\nClean artichokes, remove tough leaves, and trim stems\nSoak in lemon water to prevent browning\nSeason with salt and pepper, opening the leaves slightly\nFry slowly until tender inside\nPress and open leaves to create a flower shape\nFry again at higher heat until crispy and golden\nDrain and serve warm",
+    "sha256": "5521132d05364809c329e8baaac187997ec3ff3eb6856412331f57d0de12ad7e",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1",
+      "img-8ef4b282c06be99fc3156fa329a1d607a51b08f2e500e2288501779fa61ad854"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

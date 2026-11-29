@@ -1,0 +1,174 @@
+{
+  "id": "7869bd30-e91e-49b2-bd1c-14b06258a72d",
+  "slug": "molotes-de-papa-con-chorizo",
+  "name": "Molotes de papa con chorizo",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Crispy masa pastries filled with mashed potatoes and spicy chorizo, fried until crunchy",
+  "origins": [
+    {
+      "country": "MX",
+      "region": "Puebla"
+    }
+  ],
+  "classification": {
+    "category": "appetizer",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "medium potatoes",
+      "quantity": {
+        "min": 2,
+        "max": 3
+      },
+      "unit": null,
+      "original_text": "2–3 medium potatoes, peeled and boiled",
+      "preparation": "peeled and boiled",
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Mexican chorizo",
+      "quantity": {
+        "min": 8,
+        "max": 10
+      },
+      "unit": "oz",
+      "original_text": "8–10 oz Mexican chorizo",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "masa harina",
+      "quantity": {
+        "min": 2,
+        "max": 2.5
+      },
+      "unit": "cup",
+      "original_text": "2–2½ cups masa harina",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "warm water",
+      "quantity": {
+        "min": 1.5,
+        "max": 2
+      },
+      "unit": "cup",
+      "original_text": "1½–2 cups warm water",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "lard (for the dough)",
+      "quantity": 1,
+      "unit": "tbsp",
+      "original_text": "1 tbsp lard (for the dough)",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "small onion",
+      "quantity": 1,
+      "unit": null,
+      "original_text": "1 small onion, finely diced",
+      "preparation": "finely diced",
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "garlic",
+      "quantity": {
+        "min": 1,
+        "max": 2
+      },
+      "unit": "clove",
+      "original_text": "1–2 cloves garlic, minced",
+      "preparation": "minced",
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Vegetable oil for deep frying",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Vegetable oil for deep frying",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Cook potatoes and mash until smooth",
+      "group": null
+    },
+    {
+      "text": "Fry chorizo with onion and garlic until cooked",
+      "group": null
+    },
+    {
+      "text": "Mix potato filling with chorizo and season",
+      "group": null
+    },
+    {
+      "text": "Prepare masa dough and form oval pockets",
+      "group": null
+    },
+    {
+      "text": "Fill, seal, and shape molotes",
+      "group": null
+    },
+    {
+      "text": "Fry until golden and serve with salsa",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "molotes-de-papa-con-chorizo--img-558549834b4bc09ee82b6aa771239bc0677946f7e755c0a04627003911b37d2b-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Molotes de papa con chorizo"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Appetizers & soup.pptx",
+    "slide": 5,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Molotes de\npapa con chorizo\nCrispy masa pastries filled with mashed potatoes and spicy chorizo, fried until crunchy\n2–3 medium potatoes, peeled and boiled\n8–10 oz Mexican chorizo\n2–2½ cups masa harina\n1½–2 cups warm water\n1 tbsp lard (for the dough)\n1 small onion, finely diced\n1–2 cloves garlic, minced\nVegetable oil for deep frying\nCook potatoes and mash until smooth\nFry chorizo with onion and garlic until cooked\nMix potato filling with chorizo and season\nPrepare masa dough and form oval pockets\nFill, seal, and shape molotes\nFry until golden and serve with salsa",
+    "sha256": "5521132d05364809c329e8baaac187997ec3ff3eb6856412331f57d0de12ad7e",
+    "symbols": [
+      "img-1a3cb4a71b2760fc671a173ef6cd7f34ba537628c9bd5ea8fff928b78d98eac6",
+      "img-1a3d7f03d8d21f82c44db19f5b8fe911a8c9bb2cfb7c2fc0d67384d5e2f7123e"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

@@ -1,0 +1,118 @@
+{
+  "id": "b43dc462-3453-45e2-997d-f5e9191f0f7c",
+  "slug": "blueberry-pie",
+  "name": "Blueberry pie",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Flaky crust filled with blueberries cooked until bubbling and tender. Often served warm with a scoop of vanilla ice cream",
+  "origins": [],
+  "classification": {
+    "category": "dessert",
+    "course": [],
+    "tags": [
+      "variations"
+    ]
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Pie pastry",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Pie pastry",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Blueberries",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Blueberries",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Sugar",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Sugar",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cornstarch",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cornstarch",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Lemon",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Lemon",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Toss berries with sugar, starch and lemon",
+      "group": null
+    },
+    {
+      "text": "Fill pastry and add lattice",
+      "group": null
+    },
+    {
+      "text": "Bake until juices bubble through",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.kingarthurbaking.com/recipes/fresh-blueberry-pie-recipe",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "blueberry-pie--img-897d05f165b813b624be0260dfa2279712f1b4e3b0eb773713b9cba684fad515-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Blueberry pie"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Brunch, sandwiches & dessert.pptx",
+    "slide": 53,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "BLUEBERRY\nPIE\nIngredients:\n2\nFlaky crust filled with blueberries cooked until bubbling and tender. Often served warm with a scoop of vanilla ice cream",
+    "sha256": "8e888443f1687d8cc362f8331e4485066dbe84035581d0c34ab9449056a5f33c",
+    "symbols": [
+      "img-1c805a98d143373c18459bedc066cb61132192cf6d4defd12a06b16d1edc3e5f",
+      "img-92f834d51aa5f9df8717ee8718829e822ee737dde49e3286d74e6ff12d74b5eb"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

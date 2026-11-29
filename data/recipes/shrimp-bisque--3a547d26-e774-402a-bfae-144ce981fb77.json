@@ -1,0 +1,141 @@
+{
+  "id": "3a547d26-e774-402a-bfae-144ce981fb77",
+  "slug": "shrimp-bisque",
+  "name": "Shrimp bisque",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "FR",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "soup",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Shell-on shrimp",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Shell-on shrimp",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Carrot",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Carrot",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tomato paste",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tomato paste",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Brandy",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Brandy",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Stock",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Stock",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cream",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cream",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Sauté shells and aromatics",
+      "group": null
+    },
+    {
+      "text": "Add paste, brandy and stock, simmer and strain",
+      "group": null
+    },
+    {
+      "text": "Add shrimp and cream and heat gently",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.jamesbeard.org/recipes/shrimp-bisque"
+  ],
+  "images": [
+    {
+      "asset_id": "shrimp-bisque--img-2bf85aaea1eeaf3685d9616652d12cafed5ce932045b2b45523e6a1040c54f80-portrait-v1-left",
+      "role": "primary",
+      "alt_text": "Shrimp bisque"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Appetizers & soup.pptx",
+    "slide": 75,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "SHRIMP\nBISQUE\nIngredients:\n2\nCr",
+    "sha256": "5521132d05364809c329e8baaac187997ec3ff3eb6856412331f57d0de12ad7e",
+    "symbols": [
+      "img-243ced5ab274b1b54e7eca4b8c2ce63ceb5adbe9e1c6bb49bb92828faddf6af4"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

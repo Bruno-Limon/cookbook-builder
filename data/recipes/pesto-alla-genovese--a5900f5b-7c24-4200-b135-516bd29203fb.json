@@ -1,0 +1,135 @@
+{
+  "id": "a5900f5b-7c24-4200-b135-516bd29203fb",
+  "slug": "pesto-alla-genovese",
+  "name": "Pesto alla genovese",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": "Liguria"
+    }
+  ],
+  "classification": {
+    "category": "sauce",
+    "course": [],
+    "tags": [
+      "vegetarian"
+    ]
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Basil",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Basil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Pine nuts",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Pine nuts",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Parmesan",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Parmesan",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Pecorino",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Pecorino",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Olive oil",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Olive oil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Pound garlic and pine nuts",
+      "group": null
+    },
+    {
+      "text": "Work in basil and cheese",
+      "group": null
+    },
+    {
+      "text": "Loosen with olive oil",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.report.rai.it/dl/portali/site/articolo/ContentItem-f074807b-e873-4e37-a973-21450171f489.html",
+    "Slide difficulty: 0.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "pesto-alla-genovese--img-c9a4222f777ebadb3c9924622224945b004254245f2a1199c6c91e0c5aefc16e-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Pesto alla genovese"
+    }
+  ],
+  "dietary": {
+    "labels": [
+      "vegetarian"
+    ],
+    "allergens": null,
+    "review_status": "unverified"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Mains, sides & sauces.pptx",
+    "slide": 101,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "pesto alla\ngenovese\nLorem ipsum dolor sit amet, consectetur adipiscing elit. Sed lorem augue, faucibus feugiat placerat vel, efficitur\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "d814fec40e0aa1b7296cf4045d646a64700f135e10216ee98be4de616c733db2",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1",
+      "img-c06442ff963aceb970a151dc722c208c6eb7dd5551e0002284393a428282c9f0",
+      "img-b6981ec9687142f46ba522bcb8677de91e11658a2c5f108f3aaca7237cabd994"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

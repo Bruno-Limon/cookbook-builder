@@ -1,0 +1,130 @@
+{
+  "id": "5283cbc4-7416-4e98-b7ef-72e1452e203e",
+  "slug": "orecchiette-alla-materana",
+  "name": "Orecchiette alla materana",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": "Basilicata"
+    }
+  ],
+  "classification": {
+    "category": "first-course",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Orecchiette",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Orecchiette",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tomatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tomatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Lamb",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Lamb",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Mozzarella",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Mozzarella",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Pecorino",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Pecorino",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Brown lamb with onion and simmer in tomato",
+      "group": null
+    },
+    {
+      "text": "Layer cooked orecchiette with ragù and both cheeses",
+      "group": null
+    },
+    {
+      "text": "Bake until bubbling",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.lacucinaitaliana.it/tutorial/i-consigli/come-fare-casa-orecchiette-materane/",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "orecchiette-alla-materana--img-13e7ee932a630103d30fdf593bb8b474aafdb021123f3aa8bf44e569f1d96217-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Orecchiette alla materana"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Primi.pptx",
+    "slide": 61,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "orecchiette\nalla materana\nIngredients:\n2\nS",
+    "sha256": "8694d99ab916b0acfa55ce80a5bf3c4e05ed856fab79aedc92f6a36539c39a06",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1",
+      "img-e3a14ddc47cfd037b4d068747fca41cd988e0e37d8c102919f79e2625b837ab0"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

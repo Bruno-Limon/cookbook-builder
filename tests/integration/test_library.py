@@ -1,4 +1,7 @@
+from random import Random
+
 import pytest
+from PIL import Image
 
 from src.models.recipe import Conflict, CookbookError
 from src.repositories.assets import PORTRAIT
@@ -43,6 +46,8 @@ def test_repair_missing_portrait(workspace, saved, photo):
     relative = photo.relative_to(workspace.assets.root).as_posix()
     assert workspace.assets.optimize_photo(relative, "right") == saved.primary.asset_id
     assert workspace.assets.resolve(saved.primary.asset_id, PORTRAIT).content == original.content
+    portrait_id = (workspace.assets.root / original.metadata.path).stem
+    assert workspace.assets.resolve(portrait_id, PORTRAIT) == original
 
 
 def test_publication_uses_saved_reviewed_content(workspace, contracts, saved):
@@ -55,3 +60,16 @@ def test_publication_uses_saved_reviewed_content(workspace, contracts, saved):
         workspace.library.save(change(reviewed, status="published", name="Different dish"), update=True)
     published = workspace.library.save(change(reviewed, status="published"), update=True)
     assert published.status == "published" and workspace.recipes.get(saved.id) == published
+
+
+def test_recompresses_jpeg_when_full_chroma_would_grow_the_file(workspace):
+    relative = "img/original/noise.jpg"
+    path = workspace.assets.root / relative
+    path.parent.mkdir(parents=True)
+    pixels = Random(734).randbytes(800 * 1200 * 3)
+    Image.frombytes("RGB", (800, 1200), pixels).save(path, quality=85, optimize=True)
+
+    asset_id = workspace.assets.optimize_photo(relative)
+    portrait = workspace.assets.resolve(asset_id, PORTRAIT)
+    assert portrait.metadata.byte_size < path.stat().st_size
+    assert (portrait.metadata.width, portrait.metadata.height) == (800, 1200)

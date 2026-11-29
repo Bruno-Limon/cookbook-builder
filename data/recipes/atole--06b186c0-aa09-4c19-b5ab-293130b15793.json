@@ -1,0 +1,114 @@
+{
+  "id": "06b186c0-aa09-4c19-b5ab-293130b15793",
+  "slug": "atole",
+  "name": "Atole",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Warm, thick drink made from corn masa, piloncillo, cinnamon, and milk. Can be flavored",
+  "origins": [
+    {
+      "country": "MX",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "beverage",
+    "course": [],
+    "tags": [
+      "variations"
+    ]
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Masa harina",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Masa harina",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Milk or water",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Milk or water",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Piloncillo",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Piloncillo",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cinnamon",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cinnamon",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Whisk masa into cold liquid",
+      "group": null
+    },
+    {
+      "text": "Add piloncillo and cinnamon",
+      "group": null
+    },
+    {
+      "text": "Simmer, stirring, until smooth and thick",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.rickbayless.com/recipe/atole/",
+    "Slide difficulty: 0.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "atole--img-8a159708417d6dd5f04ee8916c5edb53a066f0c8b1cb3141d271cb2ec0e9a20b-portrait-v1-left",
+      "role": "primary",
+      "alt_text": "Atole"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Brunch, sandwiches & dessert.pptx",
+    "slide": 65,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "-\nAtole\nIngredients:\n2\nWarm, thick drink made from corn masa, piloncillo, cinnamon, and milk. Can be flavored",
+    "sha256": "8e888443f1687d8cc362f8331e4485066dbe84035581d0c34ab9449056a5f33c",
+    "symbols": [
+      "img-1a3cb4a71b2760fc671a173ef6cd7f34ba537628c9bd5ea8fff928b78d98eac6",
+      "img-92f834d51aa5f9df8717ee8718829e822ee737dde49e3286d74e6ff12d74b5eb"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

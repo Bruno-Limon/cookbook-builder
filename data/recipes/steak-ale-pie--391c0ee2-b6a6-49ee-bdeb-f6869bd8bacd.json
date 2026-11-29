@@ -1,0 +1,138 @@
+{
+  "id": "391c0ee2-b6a6-49ee-bdeb-f6869bd8bacd",
+  "slug": "steak-ale-pie",
+  "name": "Steak & ale pie",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "GB",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Stewing beef",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Stewing beef",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Mushrooms",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Mushrooms",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Dark ale",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Dark ale",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Stock",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Stock",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Flour",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Flour",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Pastry",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Pastry",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Brown beef and vegetables",
+      "group": null
+    },
+    {
+      "text": "Add flour, ale and stock and braise until thick",
+      "group": null
+    },
+    {
+      "text": "Cool, cover with pastry and bake",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.agfg.com.au/recipe/steak-and-ale-pie",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "steak-and-ale-pie--img-0491da16952cc448da684f58a25b5f873ec60ab9bacdfcf2fa9cd031bc1a96ce-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Steak & ale pie"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "menu meats.pptx",
+    "slide": 83,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Steak &\nale pie\nS\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "fbdea4b7322e9b79bb744e1bfcddf0f07eebddd46a774b75d532bd2adfc82097",
+    "symbols": [
+      "img-e8ab1907b05a6888c135bc0e2c9ab60cdfc2278c8aa7e3af1c9f08e06f4f83f3"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

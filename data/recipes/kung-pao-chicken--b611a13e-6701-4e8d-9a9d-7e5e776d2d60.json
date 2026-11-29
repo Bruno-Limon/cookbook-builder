@@ -1,0 +1,150 @@
+{
+  "id": "b611a13e-6701-4e8d-9a9d-7e5e776d2d60",
+  "slug": "kung-pao-chicken",
+  "name": "Kung pao chicken",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Stir-fried chicken with peanuts or cashews, dried chili peppers, and a savory & sweet soy-based sauce",
+  "origins": [
+    {
+      "country": "CN",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Chicken",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Chicken",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Peanuts",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Peanuts",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Dried chiles",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Dried chiles",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Sichuan pepper",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Sichuan pepper",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Scallions",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Scallions",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Soy sauce",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Soy sauce",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Black vinegar",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Black vinegar",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cornstarch",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cornstarch",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Stir-fry chiles, pepper and diced chicken",
+      "group": null
+    },
+    {
+      "text": "Add soy-vinegar sauce thickened with starch",
+      "group": null
+    },
+    {
+      "text": "Toss with peanuts and scallions",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.pbs.org/food/recipes/kung-pao-chicken"
+  ],
+  "images": [
+    {
+      "asset_id": "kung-pao-chicken--img-5bf6c5268f729aef4f65816dc10a0b44239fa5e0a9b41d4acba089e717cd990d-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Kung pao chicken"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "menu meats.pptx",
+    "slide": 89,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "KUNG PAO\nchicken\nStir-fried chicken with peanuts or cashews, dried chili peppers, and a savory & sweet soy-based sauce\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "fbdea4b7322e9b79bb744e1bfcddf0f07eebddd46a774b75d532bd2adfc82097",
+    "symbols": [
+      "img-7951c789982fc5baaf96017d1ecd538161a79b4bacc520bd4c73865edd7a39a0"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

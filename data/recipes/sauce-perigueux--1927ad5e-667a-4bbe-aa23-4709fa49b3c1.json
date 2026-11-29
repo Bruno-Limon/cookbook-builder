@@ -1,0 +1,114 @@
+{
+  "id": "1927ad5e-667a-4bbe-aa23-4709fa49b3c1",
+  "slug": "sauce-perigueux",
+  "name": "Sauce Périgueux",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "FR",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "sauce",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Demi-glace",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Demi-glace",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Madeira",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Madeira",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Black truffle",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Black truffle",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Butter",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Butter",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Reduce Madeira and add demi-glace",
+      "group": null
+    },
+    {
+      "text": "Stir in chopped truffle",
+      "group": null
+    },
+    {
+      "text": "Finish with butter",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://app.ckbk.com/recipe/robe21467c02s001ss006r010/sauce-perigueux"
+  ],
+  "images": [
+    {
+      "asset_id": "sauce-perigueux--img-1d2974f63cbfd180eea1895092588e4c29d4d4d40371c6a5d70f7a13fd98c95b-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Sauce Périgueux"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Mains, sides & sauces.pptx",
+    "slide": 97,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Sauce\nPérigueux\nLorem ipsum dolor sit amet, consectetur adipiscing elit. Sed lorem augue, faucibus feugiat placerat vel, efficitur\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "d814fec40e0aa1b7296cf4045d646a64700f135e10216ee98be4de616c733db2",
+    "symbols": [
+      "img-243ced5ab274b1b54e7eca4b8c2ce63ceb5adbe9e1c6bb49bb92828faddf6af4"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

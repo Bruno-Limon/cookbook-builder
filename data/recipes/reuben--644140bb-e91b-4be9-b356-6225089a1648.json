@@ -1,0 +1,129 @@
+{
+  "id": "644140bb-e91b-4be9-b356-6225089a1648",
+  "slug": "reuben",
+  "name": "Reuben",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Griddled rye sandwich layered with corned beef, Swiss cheese, sauerkraut, and Russian dressing",
+  "origins": [
+    {
+      "country": "US",
+      "region": "NewYork"
+    }
+  ],
+  "classification": {
+    "category": "sandwich",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Rye bread",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Rye bread",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Corned beef",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Corned beef",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Swiss cheese",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Swiss cheese",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Sauerkraut",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Sauerkraut",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Russian dressing",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Russian dressing",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Butter",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Butter",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Layer meat, cheese, drained kraut and dressing",
+      "group": null
+    },
+    {
+      "text": "Butter outside and griddle until crisp",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.foodnetwork.com/recipes/reuben-recipe-1957664"
+  ],
+  "images": [
+    {
+      "asset_id": "reuben--img-7b6b1d387603cac0322deef25f97f8de9b872325e019fce0b124c2d340f634af-portrait-v1-left",
+      "role": "primary",
+      "alt_text": "Reuben"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Brunch, sandwiches & dessert.pptx",
+    "slide": 27,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "-\nReuben\nIngredients:\n2\nGriddled rye sandwich layered with corned beef, Swiss cheese, sauerkraut, and Russian dressing",
+    "sha256": "8e888443f1687d8cc362f8331e4485066dbe84035581d0c34ab9449056a5f33c",
+    "symbols": [
+      "img-bf4623fa5b70747d58d7dddf4196182c1a7eae9aead40edafca37aeac0d4f0be",
+      "img-7c47bcc2cc5cc1073094f0c473c559670731007b44dca04de7503d08588d07d9"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

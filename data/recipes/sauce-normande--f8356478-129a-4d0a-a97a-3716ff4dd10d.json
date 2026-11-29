@@ -1,0 +1,132 @@
+{
+  "id": "f8356478-129a-4d0a-a97a-3716ff4dd10d",
+  "slug": "sauce-normande",
+  "name": "Sauce normande",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "FR",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "sauce",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Fish velouté",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Fish velouté",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Fish cooking liquor",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Fish cooking liquor",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Mushroom liquor",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Mushroom liquor",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Egg yolks",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Egg yolks",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cream",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cream",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Butter",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Butter",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Reduce velouté with strained liquors",
+      "group": null
+    },
+    {
+      "text": "Temper yolks and cream and stir in gently",
+      "group": null
+    },
+    {
+      "text": "Finish with butter",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://app.ckbk.com/recipe/dail27723c11s001ss001r005/sauce-normande"
+  ],
+  "images": [
+    {
+      "asset_id": "sauce-normande--img-7f23981cba650dc838efe0d56b6c43476468c7b715bbc20ab8791ccf032e769d-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Sauce normande"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Mains, sides & sauces.pptx",
+    "slide": 94,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Sauce\nnormande\nLorem ipsum dolor sit amet, consectetur adipiscing elit. Sed lorem augue, faucibus feugiat placerat vel, efficitur\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "d814fec40e0aa1b7296cf4045d646a64700f135e10216ee98be4de616c733db2",
+    "symbols": [
+      "img-243ced5ab274b1b54e7eca4b8c2ce63ceb5adbe9e1c6bb49bb92828faddf6af4"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

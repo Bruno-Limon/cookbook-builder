@@ -1,0 +1,136 @@
+{
+  "id": "25c80cbb-f712-42dc-9a65-85f18067c675",
+  "slug": "chiles-rellenos",
+  "name": "Chiles rellenos",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Poblano chiles stuffed with cheese, battered and fried, then served in a warm tomato-based broth",
+  "origins": [
+    {
+      "country": "MX",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": [
+      "spicy",
+      "vegetarian"
+    ]
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Poblanos",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Poblanos",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Melting cheese",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Melting cheese",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Eggs",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Eggs",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Flour",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Flour",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tomato sauce",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tomato sauce",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Oil",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Oil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Roast, peel and stuff peppers",
+      "group": null
+    },
+    {
+      "text": "Dust with flour and dip in whipped egg batter",
+      "group": null
+    },
+    {
+      "text": "Fry and serve in warm tomato sauce",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.foodnetwork.com/recipes/chiles-rellenos-recipe-1969109",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "chiles-rellenos--img-0d9c9d0008c39637d661355a51e36aee42a88a670178c17fb5d2456658fd520f-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Chiles rellenos"
+    }
+  ],
+  "dietary": {
+    "labels": [
+      "vegetarian"
+    ],
+    "allergens": null,
+    "review_status": "unverified"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "menu meats.pptx",
+    "slide": 21,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Chiles\nrellenos\nPoblano chiles stuffed with cheese, battered and fried, then served in a warm tomato-based broth\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "fbdea4b7322e9b79bb744e1bfcddf0f07eebddd46a774b75d532bd2adfc82097",
+    "symbols": [
+      "img-1a3cb4a71b2760fc671a173ef6cd7f34ba537628c9bd5ea8fff928b78d98eac6",
+      "img-1516e15ed0dcd61b6dee1b2db39429dda043fe9f585eb3d5675e994760e96996",
+      "img-b6981ec9687142f46ba522bcb8677de91e11658a2c5f108f3aaca7237cabd994"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

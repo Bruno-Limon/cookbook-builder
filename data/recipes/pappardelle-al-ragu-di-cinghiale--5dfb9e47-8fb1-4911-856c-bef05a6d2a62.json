@@ -1,0 +1,155 @@
+{
+  "id": "5dfb9e47-8fb1-4911-856c-bef05a6d2a62",
+  "slug": "pappardelle-al-ragu-di-cinghiale",
+  "name": "Pappardelle al ragù di cinghiale",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": "Tuscany"
+    }
+  ],
+  "classification": {
+    "category": "first-course",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Pappardelle",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Pappardelle",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Wild boar",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Wild boar",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Red wine",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Red wine",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Carrot",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Carrot",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Celery",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Celery",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tomato",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tomato",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Juniper",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Juniper",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Marinate boar with wine and herbs",
+      "group": null
+    },
+    {
+      "text": "Brown with soffritto",
+      "group": null
+    },
+    {
+      "text": "Braise in tomato and wine until tender",
+      "group": null
+    },
+    {
+      "text": "Toss with pasta",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://cookidoo.it/recipes/recipe/it/r751059"
+  ],
+  "images": [
+    {
+      "asset_id": "pappardelle-al-ragu-di-cinghiale--img-006cb21bee89e02a4e7d3ef4c42c795d9c5e9350d1e87fe0c8cf0d16ff53c4f3-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Pappardelle al ragù di cinghiale"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Primi.pptx",
+    "slide": 27,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "pappardelle al\nragù di cinghiale\nIngredients:\n2\nC",
+    "sha256": "8694d99ab916b0acfa55ce80a5bf3c4e05ed856fab79aedc92f6a36539c39a06",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1",
+      "img-af7e92664bb3ec657b81b457f99c5d98940762bcbaab392a98b8b5a55b2c8d9f"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

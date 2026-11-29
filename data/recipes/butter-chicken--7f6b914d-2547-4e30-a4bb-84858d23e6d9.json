@@ -1,0 +1,150 @@
+{
+  "id": "7f6b914d-2547-4e30-a4bb-84858d23e6d9",
+  "slug": "butter-chicken",
+  "name": "मुरग़ मक्खनी butter chicken",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Chicken simmered in a creamy tomato and butter sauce, spiced with garam masala, ginger, and garlic",
+  "origins": [
+    {
+      "country": "IN",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": [
+      "spicy"
+    ]
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Chicken thighs",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Chicken thighs",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Yogurt",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Yogurt",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Ginger",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Ginger",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garam masala",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garam masala",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tomatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tomatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Butter",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Butter",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cream",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cream",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Marinate chicken in yogurt and spices, then roast or sear",
+      "group": null
+    },
+    {
+      "text": "Blend simmered tomato sauce",
+      "group": null
+    },
+    {
+      "text": "Add butter, cream and chicken",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://kitchen2mytable.com/view_recipe_data.php?id=2478",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "butter-chicken--img-408390db20078b7bb562727b0180d6e3a1479fe808b4ac5496e693d501344cd0-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "मुरग़ मक्खनी butter chicken"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "menu meats.pptx",
+    "slide": 86,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "मुरग़ मक्खनी\nbutter chicken\nChicken simmered in a creamy tomato and butter sauce, spiced with garam masala, ginger, and garlic\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "fbdea4b7322e9b79bb744e1bfcddf0f07eebddd46a774b75d532bd2adfc82097",
+    "symbols": [
+      "img-c77ddb8c1b05ae09b16d00060fcd3636c2ef167f0e588067da736ef71b8df5cc",
+      "img-1516e15ed0dcd61b6dee1b2db39429dda043fe9f585eb3d5675e994760e96996"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

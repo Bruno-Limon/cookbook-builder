@@ -1,0 +1,119 @@
+{
+  "id": "43843cad-f4a5-49a9-929b-a810f27a201a",
+  "slug": "tuna-tataki",
+  "name": "キハダ鮪のたたき tuna tataki",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Lightly seared tuna with a crisp crust, served thinly sliced with ponzu sauce",
+  "origins": [
+    {
+      "country": "JP",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Tuna suitable for raw service",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tuna suitable for raw service",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Soy sauce",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Soy sauce",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Ponzu",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Ponzu",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Ginger",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Ginger",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Scallions",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Scallions",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Sear tuna very briefly on all sides",
+      "group": null
+    },
+    {
+      "text": "Cool, slice and dress with ponzu, ginger and scallions",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.justonecookbook.com/tuna-tataki/"
+  ],
+  "images": [
+    {
+      "asset_id": "tuna-tataki--img-6df3ab6c676e6221fc34b86ad78b3d53de94f71234b18e8049f35032a24defa0-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "キハダ鮪のたたき tuna tataki"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Mains, sides & sauces.pptx",
+    "slide": 43,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "キハダ鮪のたたき\nTUNA tataki\nLightly seared tuna with a crisp crust, served thinly sliced with ponzu sauce\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "d814fec40e0aa1b7296cf4045d646a64700f135e10216ee98be4de616c733db2",
+    "symbols": [
+      "img-42745036c1abf8dcbad3d85a5f71531f7967ac7e5a171d66774b7e51166c1c57"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

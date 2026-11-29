@@ -1,0 +1,150 @@
+{
+  "id": "c6983d4a-802c-4bcc-aedf-469f2fa4b531",
+  "slug": "swedish-meatballs",
+  "name": "Swedish meatballs",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Meatballs made with beef and pork, simmered in gravy and served with mashed potatoes and lingonberry sauce",
+  "origins": [
+    {
+      "country": "SE",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": [
+      "winter"
+    ]
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Ground beef and pork",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Ground beef and pork",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Breadcrumbs",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Breadcrumbs",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Milk",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Milk",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Egg",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Egg",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Allspice",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Allspice",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Stock",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Stock",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cream",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cream",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Soak crumbs in milk and mix with meat, egg and seasonings",
+      "group": null
+    },
+    {
+      "text": "Shape and brown",
+      "group": null
+    },
+    {
+      "text": "Simmer in stock and cream",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://zincstorestorage.blob.core.windows.net/landmark/Assets/565/859?t=20210629115046",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "swedish-meatballs--img-0c2d0b05d5d4ed6e044a6aa413fffe7dd0fd206e525dc8663664f448f696d279-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Swedish meatballs"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "menu meats.pptx",
+    "slide": 68,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "SWEDISH\nMEATBALLS\nMeatballs made with beef and pork, simmered in gravy and served with mashed potatoes and lingonberry sauce\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "fbdea4b7322e9b79bb744e1bfcddf0f07eebddd46a774b75d532bd2adfc82097",
+    "symbols": [
+      "img-4a1a7c49a36cb8d98e93e14c14eda91a64e3c08473519d3a7fac958469710149",
+      "img-e73076053fe7f9c9a131f5091721ac7f9c7579d0bb5f3a17b30133b2739f629b"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

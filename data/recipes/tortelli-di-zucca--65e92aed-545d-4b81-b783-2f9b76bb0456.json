@@ -1,0 +1,148 @@
+{
+  "id": "65e92aed-545d-4b81-b783-2f9b76bb0456",
+  "slug": "tortelli-di-zucca",
+  "name": "Tortelli di zucca",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": "Lombardy"
+    }
+  ],
+  "classification": {
+    "category": "first-course",
+    "course": [],
+    "tags": [
+      "vegetarian",
+      "winter",
+      "variations"
+    ]
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Egg pasta sheets",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Egg pasta sheets",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Roasted pumpkin",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Roasted pumpkin",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Amaretti",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Amaretti",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Mostarda",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Mostarda",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Parmesan",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Parmesan",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Butter",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Butter",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Sage",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Sage",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Mash pumpkin with amaretti, mostarda and cheese",
+      "group": null
+    },
+    {
+      "text": "Fill and seal pasta",
+      "group": null
+    },
+    {
+      "text": "Boil and toss in sage butter",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://archivio.comune.mantova.it/area-documentale/turismo-allegati/3210-mantovagustosa-2025/file",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "tortelli-di-zucca--img-7c6628a7219524abba915d03af66a7d0afccee7e350f678b37ce259d942a6d08-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Tortelli di zucca"
+    }
+  ],
+  "dietary": {
+    "labels": [
+      "vegetarian"
+    ],
+    "allergens": null,
+    "review_status": "unverified"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Primi.pptx",
+    "slide": 5,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "TORTELLI\ndi zucca\nIngredients:\n2\nC",
+    "sha256": "8694d99ab916b0acfa55ce80a5bf3c4e05ed856fab79aedc92f6a36539c39a06",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1",
+      "img-101a25166c361ebe9757cb4a5671d90e08c1fd75694e7f52a6111d1c01236c45",
+      "img-b6981ec9687142f46ba522bcb8677de91e11658a2c5f108f3aaca7237cabd994",
+      "img-e73076053fe7f9c9a131f5091721ac7f9c7579d0bb5f3a17b30133b2739f629b",
+      "img-92f834d51aa5f9df8717ee8718829e822ee737dde49e3286d74e6ff12d74b5eb"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

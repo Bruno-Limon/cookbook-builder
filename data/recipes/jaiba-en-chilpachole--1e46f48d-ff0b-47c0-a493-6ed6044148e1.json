@@ -1,0 +1,154 @@
+{
+  "id": "1e46f48d-ff0b-47c0-a493-6ed6044148e1",
+  "slug": "jaiba-en-chilpachole",
+  "name": "Jaiba en chilpachole",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Blue crab cooked in a thick, spicy broth made with tomatoes, garlic, dried chilies, and masa",
+  "origins": [
+    {
+      "country": "MX",
+      "region": "Veracruz"
+    }
+  ],
+  "classification": {
+    "category": "soup",
+    "course": [],
+    "tags": [
+      "spicy"
+    ]
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Crab",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Crab",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tomatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tomatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Dried guajillo",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Dried guajillo",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Crab stock",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Crab stock",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Masa harina",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Masa harina",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Epazote",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Epazote",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Blend softened chile with tomato, onion and garlic",
+      "group": null
+    },
+    {
+      "text": "Simmer in stock and thicken lightly with masa",
+      "group": null
+    },
+    {
+      "text": "Add crab and epazote",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://bibliotecadelconsumidor.profeco.gob.mx/media/revistas/RC-301%20Marzo%202002.pdf"
+  ],
+  "images": [
+    {
+      "asset_id": "jaiba-en-chilpachole--img-f148e7806daedd8770c845da5bf1d5e02902bb67dd012f4f82f606cc6570912c-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Jaiba en chilpachole"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Appetizers & soup.pptx",
+    "slide": 64,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "JAIBA EN\nCHILPACHOLE\nIngredients:\n2\nBlue crab cooked in a thick, spicy broth made with tomatoes, garlic, dried chilies, and masa",
+    "sha256": "5521132d05364809c329e8baaac187997ec3ff3eb6856412331f57d0de12ad7e",
+    "symbols": [
+      "img-1a3cb4a71b2760fc671a173ef6cd7f34ba537628c9bd5ea8fff928b78d98eac6",
+      "img-c03ac2deb3f0c9019d3f7b3365065b3e43c617cf8de3e6545b4edf0adbfe3952",
+      "img-1516e15ed0dcd61b6dee1b2db39429dda043fe9f585eb3d5675e994760e96996"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

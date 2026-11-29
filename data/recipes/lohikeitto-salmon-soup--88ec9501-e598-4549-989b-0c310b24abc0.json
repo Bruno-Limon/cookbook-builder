@@ -1,0 +1,144 @@
+{
+  "id": "88ec9501-e598-4549-989b-0c310b24abc0",
+  "slug": "lohikeitto-salmon-soup",
+  "name": "Lohikeitto Salmon soup",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Creamy soup made with tender chunks of salmon, potatoes, carrots, leeks, and dill",
+  "origins": [
+    {
+      "country": "FI",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "soup",
+    "course": [],
+    "tags": [
+      "winter"
+    ]
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Salmon",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Salmon",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Potatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Potatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Leek",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Leek",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Carrots",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Carrots",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Fish stock",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Fish stock",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cream",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cream",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Dill",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Dill",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Sweat leek and simmer potatoes and carrots in stock",
+      "group": null
+    },
+    {
+      "text": "Add salmon and cream and cook gently",
+      "group": null
+    },
+    {
+      "text": "Finish with dill",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://mydearkitcheninhelsinki.com/wp-content/uploads/2016/10/lohikeitto-e28093-finnish-salmon-soup.pdf"
+  ],
+  "images": [
+    {
+      "asset_id": "lohikeitto-salmon-soup--img-44956cd760f664b53fdeb00f72def3e87d07e2370c529a10d33204845492aefa-portrait-v1-left",
+      "role": "primary",
+      "alt_text": "Lohikeitto Salmon soup"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Appetizers & soup.pptx",
+    "slide": 84,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Lohikeitto\nSalmon soup\nIngredients:\n2\nCreamy soup made with tender chunks of salmon, potatoes, carrots, leeks, and dill",
+    "sha256": "5521132d05364809c329e8baaac187997ec3ff3eb6856412331f57d0de12ad7e",
+    "symbols": [
+      "img-2ec5fab7e2ac26ff5849efeabab7a2fd498d49a0c737ec2075670b21060a557b",
+      "img-e73076053fe7f9c9a131f5091721ac7f9c7579d0bb5f3a17b30133b2739f629b"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

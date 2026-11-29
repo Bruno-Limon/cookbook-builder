@@ -1,0 +1,146 @@
+{
+  "id": "7d1b8b33-7e5e-4729-b8b6-e6bc9d9962f3",
+  "slug": "eggs-spinach",
+  "name": "بَيْض وَ سَبَانِخ eggs & spinach",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Eggs cooked with sautéed spinach, onions, and olive oil, often finished with a hint of lemon, mint/parsley and feta",
+  "origins": [
+    {
+      "country": "TR",
+      "region": null
+    },
+    {
+      "country": "LB",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "brunch",
+    "course": [],
+    "tags": [
+      "vegetarian"
+    ]
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Eggs",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Eggs",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Spinach",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Spinach",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Olive oil",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Olive oil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Lemon",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Lemon",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Soften onion and garlic",
+      "group": null
+    },
+    {
+      "text": "Wilt spinach and drain excess liquid",
+      "group": null
+    },
+    {
+      "text": "Add eggs and cover until set",
+      "group": null
+    },
+    {
+      "text": "Finish with lemon",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://moh.gov.om/media/faci0ip3/%D9%88%D8%B5%D9%81%D8%A7%D8%AA-%D9%84%D9%88%D8%AC%D8%A8%D8%A7%D8%AA-%D9%82%D9%84%D9%8A%D9%84%D8%A9-%D8%A7%D9%84%D9%83%D8%B1%D8%A8%D9%88%D9%87%D9%8A%D8%AF%D8%B1%D8%A7%D8%AA.pdf"
+  ],
+  "images": [
+    {
+      "asset_id": "eggs-and-spinach--img-7c8e2d60f1e440c6df05d4d72ca7c310ca0e0441abd49ddfbbe179ecb508654f-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "بَيْض وَ سَبَانِخ eggs & spinach"
+    }
+  ],
+  "dietary": {
+    "labels": [
+      "vegetarian"
+    ],
+    "allergens": null,
+    "review_status": "unverified"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Brunch, sandwiches & dessert.pptx",
+    "slide": 15,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "بَيْض وَ سَبَانِخ\neggs & spinach\nIngredients:\n2\nEggs cooked with sautéed spinach, onions, and olive oil, often finished with a hint of lemon, mint/parsley and feta",
+    "sha256": "8e888443f1687d8cc362f8331e4485066dbe84035581d0c34ab9449056a5f33c",
+    "symbols": [
+      "img-8d620b0031a49cc57b1ef3515b3f11275f9d7bdd3173881b881a59d87bf34996",
+      "img-dfe930516ac572b99027afbad9e936243bea7843453f10db492aee6e8fbffc24",
+      "img-b6981ec9687142f46ba522bcb8677de91e11658a2c5f108f3aaca7237cabd994"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

@@ -1,0 +1,136 @@
+{
+  "id": "1757fafd-66dd-4378-a50c-b368c19891b7",
+  "slug": "caldillo-de-machaca",
+  "name": "Caldillo de machaca",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Soup with shredded dried beef, tomatoes, onions, and chilies, simmered into a rich, flavorful broth",
+  "origins": [
+    {
+      "country": "MX",
+      "region": "Sonora"
+    }
+  ],
+  "classification": {
+    "category": "soup",
+    "course": [],
+    "tags": [
+      "spicy"
+    ]
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Machaca",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Machaca",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tomatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tomatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Potatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Potatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Green chile",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Green chile",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Beef broth",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Beef broth",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Sauté onion and chile",
+      "group": null
+    },
+    {
+      "text": "Add tomato and machaca",
+      "group": null
+    },
+    {
+      "text": "Add broth and diced potatoes and simmer until tender",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://elgourmet.com/recetas/caldillo-de-machaca/pdf"
+  ],
+  "images": [
+    {
+      "asset_id": "caldillo-de-machaca--img-744d03a7b9a2bf2d275c8e797fc31ba98f698155f1ea4a765ac8ac0e0a8d56bf-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Caldillo de machaca"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Appetizers & soup.pptx",
+    "slide": 58,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "CALDILLO DE\nMACHACA\nIngredients:\n2\nSoup with shredded dried beef, tomatoes, onions, and chilies, simmered into a rich, flavorful broth",
+    "sha256": "5521132d05364809c329e8baaac187997ec3ff3eb6856412331f57d0de12ad7e",
+    "symbols": [
+      "img-1a3cb4a71b2760fc671a173ef6cd7f34ba537628c9bd5ea8fff928b78d98eac6",
+      "img-ae755959fd2733a3d98f19c7baaf127aa0e91f4d5f1dd293e48ebc91d924f319",
+      "img-1516e15ed0dcd61b6dee1b2db39429dda043fe9f585eb3d5675e994760e96996"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

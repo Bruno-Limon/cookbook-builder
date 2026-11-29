@@ -1,0 +1,141 @@
+{
+  "id": "9dd80274-a586-4d23-b4f1-2009a37a09bd",
+  "slug": "huevos-rancheros",
+  "name": "Huevos Rancheros",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Fried eggs on corn tortillas, topped with tomato-chili sauce. Accompanied by beans, avocado, cream and cheese",
+  "origins": [
+    {
+      "country": "MX",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "brunch",
+    "course": [],
+    "tags": [
+      "spicy",
+      "vegetarian",
+      "variations"
+    ]
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Corn tortillas",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Corn tortillas",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Eggs",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Eggs",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tomatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tomatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Serrano",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Serrano",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Refried beans",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Refried beans",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Blend cooked tomato, chile and onion and simmer",
+      "group": null
+    },
+    {
+      "text": "Fry tortillas and eggs",
+      "group": null
+    },
+    {
+      "text": "Serve with beans and warm salsa",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.waitrose.com/ecom/recipe/huevos-rancheros"
+  ],
+  "images": [
+    {
+      "asset_id": "huevos-rancheros--img-cd7591a3b110623d7cd5d410f83ff05ad6e93e7c0239a489c19c4580903d13db-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Huevos Rancheros"
+    }
+  ],
+  "dietary": {
+    "labels": [
+      "vegetarian"
+    ],
+    "allergens": null,
+    "review_status": "unverified"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Brunch, sandwiches & dessert.pptx",
+    "slide": 4,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "HUEVOS\nRancheros\nIngredients:\n2\nFried eggs on corn tortillas, topped with tomato-chili sauce. Accompanied by beans, avocado, cream and cheese",
+    "sha256": "8e888443f1687d8cc362f8331e4485066dbe84035581d0c34ab9449056a5f33c",
+    "symbols": [
+      "img-1a3cb4a71b2760fc671a173ef6cd7f34ba537628c9bd5ea8fff928b78d98eac6",
+      "img-1516e15ed0dcd61b6dee1b2db39429dda043fe9f585eb3d5675e994760e96996",
+      "img-b6981ec9687142f46ba522bcb8677de91e11658a2c5f108f3aaca7237cabd994",
+      "img-92f834d51aa5f9df8717ee8718829e822ee737dde49e3286d74e6ff12d74b5eb"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

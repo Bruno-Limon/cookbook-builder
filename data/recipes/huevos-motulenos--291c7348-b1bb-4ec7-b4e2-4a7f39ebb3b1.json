@@ -1,0 +1,142 @@
+{
+  "id": "291c7348-b1bb-4ec7-b4e2-4a7f39ebb3b1",
+  "slug": "huevos-motulenos",
+  "name": "Huevos motuleños",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Fried eggs over crispy tortillas spread with black beans, topped with  tomato sauce, peas, ham and plantains",
+  "origins": [
+    {
+      "country": "MX",
+      "region": "Yucatan"
+    }
+  ],
+  "classification": {
+    "category": "brunch",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Corn tortillas",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Corn tortillas",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Refried black beans",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Refried black beans",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Eggs",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Eggs",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tomato salsa",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tomato salsa",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Ham",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Ham",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Peas",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Peas",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Plantain",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Plantain",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Fry tortillas and plantain",
+      "group": null
+    },
+    {
+      "text": "Spread beans on tortillas and top with fried eggs",
+      "group": null
+    },
+    {
+      "text": "Add warm salsa, ham and peas",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://ficticia.com/storage/products/249/pages/leer_249.pdf"
+  ],
+  "images": [
+    {
+      "asset_id": "huevos-motulenos--img-5211149c68b6616915f0e02d8eb4972eaaaba73ca2cf9f4587a62bce3e4b94c3-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Huevos motuleños"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Brunch, sandwiches & dessert.pptx",
+    "slide": 8,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "HUEVOS\nmotuleños\nIngredients:\n2\nFried eggs over crispy tortillas spread with black beans, topped with  tomato sauce, peas, ham and plantains",
+    "sha256": "8e888443f1687d8cc362f8331e4485066dbe84035581d0c34ab9449056a5f33c",
+    "symbols": [
+      "img-1a3cb4a71b2760fc671a173ef6cd7f34ba537628c9bd5ea8fff928b78d98eac6",
+      "img-02ab992f668a4f4ed2aacffcd263ae70addb852bec155796ec989a98e65be150"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

@@ -1,0 +1,133 @@
+{
+  "id": "26f1dddf-45a2-41c8-b71a-e5ae1f75fbf7",
+  "slug": "chanfaina-extremena",
+  "name": "Chanfaina extremeña",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "ES",
+      "region": "Extremadura"
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Lamb offal",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Lamb offal",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Paprika",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Paprika",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Wine",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Wine",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Bay leaf",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Bay leaf",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Clean and parboil offal, then dice",
+      "group": null
+    },
+    {
+      "text": "Sauté with onion, garlic and paprika",
+      "group": null
+    },
+    {
+      "text": "Braise in wine and broth until tender",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://torreorgaz.net/extremadura/recetario/chanfaina-extremena/"
+  ],
+  "images": [
+    {
+      "asset_id": "chanfaina-extremena--img-bc959f714a773efede95a950e8af859770536c6a16b5fba7d347dbb579814462-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Chanfaina extremeña"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "menu meats.pptx",
+    "slide": 62,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "chanfaina\nextremeña\nTr\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "fbdea4b7322e9b79bb744e1bfcddf0f07eebddd46a774b75d532bd2adfc82097",
+    "symbols": [
+      "img-a31f7f3b7532d52236667d73a2ae7c1a1df03d004c57f3630a1f30bd058d889b",
+      "img-6c71144efdde46bdd5c207af9c446a15a1e7fb9857d26eb48ceb0468259e42ac"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

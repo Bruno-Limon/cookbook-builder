@@ -1,0 +1,144 @@
+{
+  "id": "a3009508-301a-4b14-b078-41cc3dfe1c68",
+  "slug": "pizzoccheri",
+  "name": "Pizzoccheri",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": "Lombardy"
+    }
+  ],
+  "classification": {
+    "category": "first-course",
+    "course": [],
+    "tags": [
+      "vegetarian"
+    ]
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Buckwheat pizzoccheri",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Buckwheat pizzoccheri",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Potatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Potatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Savoy cabbage",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Savoy cabbage",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Valtellina Casera",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Valtellina Casera",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Parmesan",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Parmesan",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Butter",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Butter",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Boil potatoes and cabbage, then add pasta",
+      "group": null
+    },
+    {
+      "text": "Layer drained mixture with cheese",
+      "group": null
+    },
+    {
+      "text": "Pour over hot garlic butter",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://blog.giallozafferano.it/ortaggichepassionebysara/pizzoccheri-ricetta/",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "pizzoccheri--img-00a6ebb2116b6126f525e4c211e880f8e22c38b72c7ed44ceafda846ae60316d-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Pizzoccheri"
+    }
+  ],
+  "dietary": {
+    "labels": [
+      "vegetarian"
+    ],
+    "allergens": null,
+    "review_status": "unverified"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Primi.pptx",
+    "slide": 6,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "-\nPIZZOCCHERI\nIngredients:\n2\nC",
+    "sha256": "8694d99ab916b0acfa55ce80a5bf3c4e05ed856fab79aedc92f6a36539c39a06",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1",
+      "img-101a25166c361ebe9757cb4a5671d90e08c1fd75694e7f52a6111d1c01236c45",
+      "img-b6981ec9687142f46ba522bcb8677de91e11658a2c5f108f3aaca7237cabd994"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

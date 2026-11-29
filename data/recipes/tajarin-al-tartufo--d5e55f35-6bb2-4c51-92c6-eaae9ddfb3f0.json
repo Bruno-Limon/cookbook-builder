@@ -1,0 +1,117 @@
+{
+  "id": "d5e55f35-6bb2-4c51-92c6-eaae9ddfb3f0",
+  "slug": "tajarin-al-tartufo",
+  "name": "Tajarin al tartufo",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": "Piedmont"
+    }
+  ],
+  "classification": {
+    "category": "first-course",
+    "course": [],
+    "tags": [
+      "vegetarian"
+    ]
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Fresh tajarin",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Fresh tajarin",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Butter",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Butter",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "White truffle",
+      "quantity": null,
+      "unit": null,
+      "original_text": "White truffle",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Salt",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Salt",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Boil pasta briefly",
+      "group": null
+    },
+    {
+      "text": "Toss with melted butter and a little pasta water",
+      "group": null
+    },
+    {
+      "text": "Shave truffle over each serving",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://cookidoo.it/recipes/recipe/it-it/r818751",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "tajarin-al-tartufo--img-b380e0ca2352e881c3e3edfb138d63b9b8841370127992da3763f1e9d9867cf6-portrait-v1-left",
+      "role": "primary",
+      "alt_text": "Tajarin al tartufo"
+    }
+  ],
+  "dietary": {
+    "labels": [
+      "vegetarian"
+    ],
+    "allergens": null,
+    "review_status": "unverified"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Primi.pptx",
+    "slide": 24,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Tajarin\nal tartufo\nIngredients:\n2\nS",
+    "sha256": "8694d99ab916b0acfa55ce80a5bf3c4e05ed856fab79aedc92f6a36539c39a06",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1",
+      "img-4e842a1e3eba231f86a046d05076b4ca141ca9b00fcf10b721bf3ee57eb5f426",
+      "img-b6981ec9687142f46ba522bcb8677de91e11658a2c5f108f3aaca7237cabd994"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

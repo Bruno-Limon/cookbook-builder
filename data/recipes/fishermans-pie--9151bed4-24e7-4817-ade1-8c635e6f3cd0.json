@@ -1,0 +1,138 @@
+{
+  "id": "9151bed4-24e7-4817-ade1-8c635e6f3cd0",
+  "slug": "fishermans-pie",
+  "name": "Fisherman’s pie",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Seafood in a creamy white sauce, topped with mashed potatoes and baked until golden",
+  "origins": [
+    {
+      "country": "GB",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "White fish",
+      "quantity": null,
+      "unit": null,
+      "original_text": "White fish",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Smoked haddock",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Smoked haddock",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Potatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Potatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Milk",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Milk",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Butter",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Butter",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Flour",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Flour",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Peas",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Peas",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Make mashed potatoes",
+      "group": null
+    },
+    {
+      "text": "Poach fish in milk and use it for a white sauce",
+      "group": null
+    },
+    {
+      "text": "Add fish and peas, top with mash and bake",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://mds.culinarymedicine.org/recipes/maincourse/fish/fishermanspie.shtml",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "fishermans-pie--img-194c13c4c36329f79cf20f3e5cff3604010bb923aba0963bdd0640e5e022030b-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Fisherman’s pie"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Mains, sides & sauces.pptx",
+    "slide": 41,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "FISHERMAN’S\nPIE\nSeafood in a creamy white sauce, topped with mashed potatoes and baked until golden\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "d814fec40e0aa1b7296cf4045d646a64700f135e10216ee98be4de616c733db2",
+    "symbols": [
+      "img-e8ab1907b05a6888c135bc0e2c9ab60cdfc2278c8aa7e3af1c9f08e06f4f83f3"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

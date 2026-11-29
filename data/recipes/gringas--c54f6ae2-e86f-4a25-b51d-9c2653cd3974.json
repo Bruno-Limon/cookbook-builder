@@ -1,0 +1,133 @@
+{
+  "id": "c54f6ae2-e86f-4a25-b51d-9c2653cd3974",
+  "slug": "gringas",
+  "name": "Gringas",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Flour tortilla filled with al pastor and melted cheese, grilled until golden and served with pineapple and salsa",
+  "origins": [
+    {
+      "country": "MX",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "appetizer",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Flour tortillas",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Flour tortillas",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Al pastor pork",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Al pastor pork",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Melting cheese",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Melting cheese",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Pineapple",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Pineapple",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cilantro",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cilantro",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Sear pork and pineapple",
+      "group": null
+    },
+    {
+      "text": "Fill tortillas with cheese, pork and pineapple",
+      "group": null
+    },
+    {
+      "text": "Griddle until melted",
+      "group": null
+    },
+    {
+      "text": "Serve with onion and cilantro",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.sbs.com.au/food/recipe/gringas/5t54j3zjn",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "gringas--img-63117d20d885720440eb384265f31bc8e751d3cfcb76ac7dac234e00080647a7-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Gringas"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Appetizers & soup.pptx",
+    "slide": 9,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "-\ngringas\nIngredients:\n2\nFlour tortilla filled with al pastor and melted cheese, grilled until golden and served with pineapple and salsa",
+    "sha256": "5521132d05364809c329e8baaac187997ec3ff3eb6856412331f57d0de12ad7e",
+    "symbols": [
+      "img-1a3cb4a71b2760fc671a173ef6cd7f34ba537628c9bd5ea8fff928b78d98eac6"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

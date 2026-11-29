@@ -1,0 +1,120 @@
+{
+  "id": "83aceccf-1675-40fa-8481-47292c58eadd",
+  "slug": "zucca-e-salsiccia",
+  "name": "Zucca e salsiccia",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "first-course",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Pasta",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Pasta",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Pumpkin",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Pumpkin",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Italian sausage",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Italian sausage",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Parmesan",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Parmesan",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Roast or simmer pumpkin and mash",
+      "group": null
+    },
+    {
+      "text": "Brown sausage and onion",
+      "group": null
+    },
+    {
+      "text": "Add pumpkin and toss pasta with Parmesan",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.pastafrescamorena.it/ricette/le-vostre-ricette/scheda-ricetta/pasta-zucca-e-salsiccia",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "zucca-e-salsiccia--img-1f339b5322291bf94055d1d1aa1ebf3ec039ce9b25384910110db8eed501f94f-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Zucca e salsiccia"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Primi.pptx",
+    "slide": 99,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "zucca\ne salsiccia\nIngredients:\n2\nPa",
+    "sha256": "8694d99ab916b0acfa55ce80a5bf3c4e05ed856fab79aedc92f6a36539c39a06",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

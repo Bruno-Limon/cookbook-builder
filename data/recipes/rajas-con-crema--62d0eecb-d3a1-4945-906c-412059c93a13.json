@@ -1,0 +1,125 @@
+{
+  "id": "62d0eecb-d3a1-4945-906c-412059c93a13",
+  "slug": "rajas-con-crema",
+  "name": "Rajas con crema",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Roasted poblano strips simmered with onion, corn, and cream",
+  "origins": [
+    {
+      "country": "MX",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "side",
+    "course": [],
+    "tags": [
+      "vegetarian"
+    ]
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Poblanos",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Poblanos",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Corn",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Corn",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Mexican crema",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Mexican crema",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Oil",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Oil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Roast, peel and slice poblanos",
+      "group": null
+    },
+    {
+      "text": "Sauté with onion and corn",
+      "group": null
+    },
+    {
+      "text": "Stir in crema and warm gently",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.planmymeals.ai/mexican-recipes/rajas-con-crema",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "rajas-con-crema--img-f05cccfe0e9ede968d20e4348b9948df9ae8427f1a8f5c53e652425108f7b44c-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Rajas con crema"
+    }
+  ],
+  "dietary": {
+    "labels": [
+      "vegetarian"
+    ],
+    "allergens": null,
+    "review_status": "unverified"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Mains, sides & sauces.pptx",
+    "slide": 52,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "RAJAS\nCON CREMA\nRoasted poblano strips simmered with onion, corn, and cream\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "d814fec40e0aa1b7296cf4045d646a64700f135e10216ee98be4de616c733db2",
+    "symbols": [
+      "img-1a3cb4a71b2760fc671a173ef6cd7f34ba537628c9bd5ea8fff928b78d98eac6",
+      "img-b6981ec9687142f46ba522bcb8677de91e11658a2c5f108f3aaca7237cabd994"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

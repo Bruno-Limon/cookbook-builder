@@ -1,0 +1,150 @@
+{
+  "id": "6066ff20-9b04-4b92-9798-34a24606c5e9",
+  "slug": "chivito",
+  "name": "Chivito",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Hearty sandwich stacked with grilled beef, ham, melted cheese, lettuce, tomato, peppers, and a fried egg",
+  "origins": [
+    {
+      "country": "UY",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "sandwich",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Rolls",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Rolls",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Thin steak",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Thin steak",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Ham",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Ham",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Mozzarella",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Mozzarella",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Eggs",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Eggs",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Lettuce",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Lettuce",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tomato",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tomato",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Mayonnaise",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Mayonnaise",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Sear steak and fry eggs",
+      "group": null
+    },
+    {
+      "text": "Melt cheese on the steak",
+      "group": null
+    },
+    {
+      "text": "Stack with ham, vegetables and mayo",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://groceree.app/it/recipes/chivito/"
+  ],
+  "images": [
+    {
+      "asset_id": "chivito--img-c0c349ddd07b1790fd454f94a1199cdd682357c86c9b7f2d146123e8c9c38960-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Chivito"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Brunch, sandwiches & dessert.pptx",
+    "slide": 38,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "-\nCHIVITO\nIngredients:\n2\nHearty sandwich stacked with grilled beef, ham, melted cheese, lettuce, tomato, peppers, and a fried egg",
+    "sha256": "8e888443f1687d8cc362f8331e4485066dbe84035581d0c34ab9449056a5f33c",
+    "symbols": [
+      "img-d7d284a7e680f1f5746ba107f4e630a83731d7ca62751bd8abc37ffe1007d318"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

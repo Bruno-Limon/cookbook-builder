@@ -1,0 +1,138 @@
+{
+  "id": "c4c5efc7-127e-4267-99ef-653a3616ae8b",
+  "slug": "gazpacho-andaluz",
+  "name": "Gazpacho andaluz",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "ES",
+      "region": "Andalusia"
+    }
+  ],
+  "classification": {
+    "category": "soup",
+    "course": [],
+    "tags": [
+      "vegetarian"
+    ]
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Ripe tomatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Ripe tomatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cucumber",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cucumber",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Green pepper",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Green pepper",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Olive oil",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Olive oil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Sherry vinegar",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Sherry vinegar",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Blend vegetables with vinegar and salt",
+      "group": null
+    },
+    {
+      "text": "Stream in oil",
+      "group": null
+    },
+    {
+      "text": "Strain if desired and chill",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.foodnetwork.com/recipes/gazpacho-andaluz-recipe0-1938458"
+  ],
+  "images": [
+    {
+      "asset_id": "gazpacho-andaluz--img-dd36c5e0c30b28b4dfaf138de950fe6ad53884675ac9430425504e765f5ceca8-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Gazpacho andaluz"
+    }
+  ],
+  "dietary": {
+    "labels": [
+      "vegetarian"
+    ],
+    "allergens": null,
+    "review_status": "unverified"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Appetizers & soup.pptx",
+    "slide": 67,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Gazpacho\nandaluz\nIngredients:\n2\nTr",
+    "sha256": "5521132d05364809c329e8baaac187997ec3ff3eb6856412331f57d0de12ad7e",
+    "symbols": [
+      "img-a31f7f3b7532d52236667d73a2ae7c1a1df03d004c57f3630a1f30bd058d889b",
+      "img-fd4d26d9dbe9bab6e6f1a986a5c86cd35c2e18217f0ea06bf4783261d1feb79e",
+      "img-b6981ec9687142f46ba522bcb8677de91e11658a2c5f108f3aaca7237cabd994"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

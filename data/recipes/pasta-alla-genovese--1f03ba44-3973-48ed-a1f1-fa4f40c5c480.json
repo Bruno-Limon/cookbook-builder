@@ -1,0 +1,146 @@
+{
+  "id": "1f03ba44-3973-48ed-a1f1-fa4f40c5c480",
+  "slug": "pasta-alla-genovese",
+  "name": "Pasta alLA genovese",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": "Campania"
+    }
+  ],
+  "classification": {
+    "category": "first-course",
+    "course": [],
+    "tags": [
+      "variations"
+    ]
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Ziti",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Ziti",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Beef chuck",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Beef chuck",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Lots of onions",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Lots of onions",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Carrot",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Carrot",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Celery",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Celery",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "White wine",
+      "quantity": null,
+      "unit": null,
+      "original_text": "White wine",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Parmesan",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Parmesan",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Brown beef and soffritto",
+      "group": null
+    },
+    {
+      "text": "Add onions and wine",
+      "group": null
+    },
+    {
+      "text": "Braise until onions melt and beef shreds",
+      "group": null
+    },
+    {
+      "text": "Toss ziti with sauce",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.lacucinaitaliana.it/ricetta/primi/pasta-alla-genovese/",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "pasta-alla-genovese--img-aedb44e63afe84e4bc512327283a353314c1831a75c666302403640f7474681b-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Pasta alLA genovese"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Primi.pptx",
+    "slide": 52,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "pasta alLA\ngenovese\nIngredients:\n2\n** Di Polpo",
+    "sha256": "8694d99ab916b0acfa55ce80a5bf3c4e05ed856fab79aedc92f6a36539c39a06",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1",
+      "img-48658adbdd80a34298112c75971b6f59008e9d81c81cf00d7052d6d734f40074",
+      "img-92f834d51aa5f9df8717ee8718829e822ee737dde49e3286d74e6ff12d74b5eb"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

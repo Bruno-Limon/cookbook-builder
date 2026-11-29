@@ -1,0 +1,147 @@
+{
+  "id": "c15517f8-73d2-4ddd-b43b-49b2985d1762",
+  "slug": "caldillo-duranguense",
+  "name": "Caldillo duranguense",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Beef stew, slow-cooked with tomatoes, potato, onions, garlic, and chilies",
+  "origins": [
+    {
+      "country": "MX",
+      "region": "Durango"
+    }
+  ],
+  "classification": {
+    "category": "soup",
+    "course": [],
+    "tags": [
+      "spicy",
+      "winter"
+    ]
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Beef",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Beef",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Roasted poblano",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Roasted poblano",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tomatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tomatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Potatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Potatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Beef stock",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Beef stock",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Brown beef with onion and garlic",
+      "group": null
+    },
+    {
+      "text": "Add tomato and stock",
+      "group": null
+    },
+    {
+      "text": "Simmer until tender, then add potatoes and poblano",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://oem.com.mx/elsoldedurango/local/que-ingredientes-lleva-el-caldillo-duranguense-y-como-se-prepara-29492151"
+  ],
+  "images": [
+    {
+      "asset_id": "caldillo-duranguense--img-7cc7ab87fc23afdef59bc1803a4d1cbd5857dd0d212a16dfac022cceb3cf4c63-portrait-v1-left",
+      "role": "primary",
+      "alt_text": "Caldillo duranguense"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Appetizers & soup.pptx",
+    "slide": 59,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "CALDILLO\nDURANGUENSE\nIngredients:\n2\nBeef stew, slow-cooked with tomatoes, potato, onions, garlic, and chilies",
+    "sha256": "5521132d05364809c329e8baaac187997ec3ff3eb6856412331f57d0de12ad7e",
+    "symbols": [
+      "img-1a3cb4a71b2760fc671a173ef6cd7f34ba537628c9bd5ea8fff928b78d98eac6",
+      "img-364bd7f9d6cdca1ceb07228f981d22c18323ff435a86d83ae93bad6495908150",
+      "img-1516e15ed0dcd61b6dee1b2db39429dda043fe9f585eb3d5675e994760e96996",
+      "img-e73076053fe7f9c9a131f5091721ac7f9c7579d0bb5f3a17b30133b2739f629b"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

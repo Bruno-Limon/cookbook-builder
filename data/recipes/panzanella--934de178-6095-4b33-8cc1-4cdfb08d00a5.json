@@ -1,0 +1,173 @@
+{
+  "id": "934de178-6095-4b33-8cc1-4cdfb08d00a5",
+  "slug": "panzanella",
+  "name": "Panzanella",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Bread salad made with rustic stale bread, tomatoes, and fresh vegetables. The bread absorbs the flavors of olive oil and vinegar",
+  "origins": [
+    {
+      "country": "IT",
+      "region": "Tuscany"
+    }
+  ],
+  "classification": {
+    "category": "appetizer",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "stale rustic bread",
+      "quantity": {
+        "min": 4,
+        "max": 6
+      },
+      "unit": "slice",
+      "original_text": "4–6 slices stale rustic bread",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "ripe tomatoes",
+      "quantity": {
+        "min": 3,
+        "max": 4
+      },
+      "unit": null,
+      "original_text": "3–4 ripe tomatoes, chopped",
+      "preparation": "chopped",
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "cucumber",
+      "quantity": 1,
+      "unit": null,
+      "original_text": "1 cucumber, sliced",
+      "preparation": "sliced",
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "red onion",
+      "quantity": 0.5,
+      "unit": null,
+      "original_text": "½ red onion, thinly sliced",
+      "preparation": "thinly sliced",
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "handful fresh basil leaves",
+      "quantity": 1,
+      "unit": null,
+      "original_text": "1 handful fresh basil leaves",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "extra virgin olive oil",
+      "quantity": {
+        "min": 3,
+        "max": 4
+      },
+      "unit": "tbsp",
+      "original_text": "3–4 tbsp extra virgin olive oil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "white wine vinegar",
+      "quantity": {
+        "min": 1,
+        "max": 2
+      },
+      "unit": "tbsp",
+      "original_text": "1–2 tbsp white wine vinegar",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Capers or olives",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Capers or olives (optional)",
+      "preparation": null,
+      "group": null,
+      "optional": true
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Soak stale bread briefly and squeeze out excess water",
+      "group": null
+    },
+    {
+      "text": "Chop tomatoes, cucumber, and onion",
+      "group": null
+    },
+    {
+      "text": "Toss vegetables with olive oil, vinegar, salt, and pepper",
+      "group": null
+    },
+    {
+      "text": "Tear bread into pieces and mix with vegetables",
+      "group": null
+    },
+    {
+      "text": "Add basil and adjust seasoning",
+      "group": null
+    },
+    {
+      "text": "Rest before serving to blend flavors",
+      "group": null
+    }
+  ],
+  "notes": [],
+  "images": [
+    {
+      "asset_id": "panzanella--img-a83e74c038f12789f6161631fb4036a54927f5669b901ecd69d981abd6f4162a-portrait-v1-left",
+      "role": "primary",
+      "alt_text": "Panzanella"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Appetizers & soup.pptx",
+    "slide": 17,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "-\npanzanella\nBread salad made with rustic stale bread, tomatoes, and fresh vegetables. The bread absorbs the flavors of olive oil and vinegar\n4–6 slices stale rustic bread\n3–4 ripe tomatoes, chopped\n1 cucumber, sliced\n½ red onion, thinly sliced\n1 handful fresh basil leaves\n3–4 tbsp extra virgin olive oil\n1–2 tbsp white wine vinegar\nCapers or olives (optional)\nSoak stale bread briefly and squeeze out excess water\nChop tomatoes, cucumber, and onion\nToss vegetables with olive oil, vinegar, salt, and pepper\nTear bread into pieces and mix with vegetables\nAdd basil and adjust seasoning\nRest before serving to blend flavors",
+    "sha256": "5521132d05364809c329e8baaac187997ec3ff3eb6856412331f57d0de12ad7e",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1",
+      "img-af7e92664bb3ec657b81b457f99c5d98940762bcbaab392a98b8b5a55b2c8d9f"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

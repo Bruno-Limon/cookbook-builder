@@ -1,0 +1,132 @@
+{
+  "id": "ecbf2751-24ff-4477-aaee-e3aca941e66d",
+  "slug": "salmone-affumicato-e-patate",
+  "name": "Salmone affumicato e patate",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "first-course",
+    "course": [],
+    "tags": [
+      "variations"
+    ]
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Pasta",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Pasta",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Smoked salmon",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Smoked salmon",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Potatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Potatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Leek",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Leek",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cream",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cream",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Dill",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Dill",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Soften leek and simmer diced potatoes until tender",
+      "group": null
+    },
+    {
+      "text": "Stir in cream",
+      "group": null
+    },
+    {
+      "text": "Toss with pasta and add salmon and dill off heat",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.ilcucinologo.com/ricette/pasta-con-salmone-e-patate/",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "salmone-affumicato-e-patate--img-e294750728b850f2d7a45ddcaabd1484e9cbdc94e283a42cc246a766769a4160-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Salmone affumicato e patate"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Primi.pptx",
+    "slide": 79,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "salmone\naffumicato e patate\nIngredients:\n2\nPa",
+    "sha256": "8694d99ab916b0acfa55ce80a5bf3c4e05ed856fab79aedc92f6a36539c39a06",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1",
+      "img-92f834d51aa5f9df8717ee8718829e822ee737dde49e3286d74e6ff12d74b5eb"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

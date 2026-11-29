@@ -1,0 +1,141 @@
+{
+  "id": "e3e582ce-f95d-4898-a5b6-431e95b70f0b",
+  "slug": "mixiotes",
+  "name": "Mixiotes",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Marinated and seasoned meat (typically lamb), wrapped in maguey skin or parchment and slow-steamed",
+  "origins": [
+    {
+      "country": "MX",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": [
+      "spicy"
+    ]
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Lamb or chicken",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Lamb or chicken",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Guajillo",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Guajillo",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Ancho",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Ancho",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Vinegar",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Vinegar",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Nopales",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Nopales",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Parchment",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Parchment",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Blend soaked chiles with garlic and vinegar",
+      "group": null
+    },
+    {
+      "text": "Marinate meat",
+      "group": null
+    },
+    {
+      "text": "Seal portions with nopales in parchment and steam until tender",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://chopped.com/recipe/mixiotes/",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "mixiotes--img-c30dc02301d3a8a18cd2dd673b86779e4005f1fb7b3061e916d187ba455a86c1-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Mixiotes"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "menu meats.pptx",
+    "slide": 22,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "-\nMIXIOTES\nMarinated and seasoned meat (typically lamb), wrapped in maguey skin or parchment and slow-steamed\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "fbdea4b7322e9b79bb744e1bfcddf0f07eebddd46a774b75d532bd2adfc82097",
+    "symbols": [
+      "img-1a3cb4a71b2760fc671a173ef6cd7f34ba537628c9bd5ea8fff928b78d98eac6",
+      "img-1516e15ed0dcd61b6dee1b2db39429dda043fe9f585eb3d5675e994760e96996"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

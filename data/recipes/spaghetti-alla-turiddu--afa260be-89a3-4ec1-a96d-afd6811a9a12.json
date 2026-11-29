@@ -1,0 +1,130 @@
+{
+  "id": "afa260be-89a3-4ec1-a96d-afd6811a9a12",
+  "slug": "spaghetti-alla-turiddu",
+  "name": "Spaghetti alla turiddu",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": "Sicily"
+    }
+  ],
+  "classification": {
+    "category": "first-course",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Spaghetti",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Spaghetti",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tomatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tomatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Chile",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Chile",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Oregano",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Oregano",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Breadcrumbs",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Breadcrumbs",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Simmer tomatoes with garlic, chile and oregano",
+      "group": null
+    },
+    {
+      "text": "Toast crumbs in oil",
+      "group": null
+    },
+    {
+      "text": "Toss pasta and sprinkle crumbs",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.lacucinaitaliana.it/article/spaghetti-alla-turiddu-primo-gustoso-veloce-economico/",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "spaghetti-alla-turiddu--img-bc51e2f08b2cf99a2425a66022c1a2ca8ae0a81a0783e8097c4604390544cba8-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Spaghetti alla turiddu"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Primi.pptx",
+    "slide": 68,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "SPAGHETTI\nALLA TURIDDU\nIngredients:\n2\nS",
+    "sha256": "8694d99ab916b0acfa55ce80a5bf3c4e05ed856fab79aedc92f6a36539c39a06",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1",
+      "img-a16b8b26c6bc751cc3e9a573639a65afb126dde3bb9a28b2fc249dc3ee22bfde"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

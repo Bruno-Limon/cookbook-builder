@@ -1,0 +1,123 @@
+{
+  "id": "7de513df-9319-42b5-85c6-7139ea59b67a",
+  "slug": "croque-madame",
+  "name": "Croque Madame",
+  "alternative_names": [],
+  "language": "en",
+  "description": "The classic Croque Monsieur, ham, Gruyère, and béchamel, topped with a fried egg",
+  "origins": [
+    {
+      "country": "FR",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "sandwich",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Sandwich bread",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Sandwich bread",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Ham",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Ham",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Gruyère",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Gruyère",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Béchamel",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Béchamel",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Eggs",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Eggs",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Grill ham and cheese sandwiches",
+      "group": null
+    },
+    {
+      "text": "Top with béchamel and broil",
+      "group": null
+    },
+    {
+      "text": "Add a fried egg",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.tesco.com/recipes/en-GB/recipe/croque-madame"
+  ],
+  "images": [
+    {
+      "asset_id": "croque-madame--img-e18e8877078c06c013d62489b113b2ee0151a697bfabe93711149e12812b1485-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Croque Madame"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Brunch, sandwiches & dessert.pptx",
+    "slide": 37,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "CROQUE\nMadame\nIngredients:\n2\nThe classic Croque Monsieur, ham, Gruyère, and béchamel, topped with a fried egg",
+    "sha256": "8e888443f1687d8cc362f8331e4485066dbe84035581d0c34ab9449056a5f33c",
+    "symbols": [
+      "img-243ced5ab274b1b54e7eca4b8c2ce63ceb5adbe9e1c6bb49bb92828faddf6af4"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

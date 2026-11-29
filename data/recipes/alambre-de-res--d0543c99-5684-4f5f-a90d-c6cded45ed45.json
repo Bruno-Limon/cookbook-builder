@@ -1,0 +1,130 @@
+{
+  "id": "d0543c99-5684-4f5f-a90d-c6cded45ed45",
+  "slug": "alambre-de-res",
+  "name": "Alambre de res",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Grilled strips of beef sautéed with bacon, bell peppers, onions, and melted cheese, served sizzling",
+  "origins": [
+    {
+      "country": "MX",
+      "region": "NuevoLeon"
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Thin beef steak",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Thin beef steak",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Bacon",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Bacon",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Bell peppers",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Bell peppers",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Oaxaca cheese",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Oaxaca cheese",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tortillas",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tortillas",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Fry bacon and brown steak",
+      "group": null
+    },
+    {
+      "text": "Sauté peppers and onion",
+      "group": null
+    },
+    {
+      "text": "Combine, melt cheese on top and serve with tortillas",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.te.gob.mx/sites/default/files/avisos/LPN-025-2016_0.pdf",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "alambre-de-res--img-e495407d92ad201c97560a107485e4bd2198530a683c5a253c77f8746776ded6-portrait-v1-left",
+      "role": "primary",
+      "alt_text": "Alambre de res"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "menu meats.pptx",
+    "slide": 24,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "ALAMBRE\nDE RES\nGrilled strips of beef sautéed with bacon, bell peppers, onions, and melted cheese, served sizzling\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "fbdea4b7322e9b79bb744e1bfcddf0f07eebddd46a774b75d532bd2adfc82097",
+    "symbols": [
+      "img-1a3cb4a71b2760fc671a173ef6cd7f34ba537628c9bd5ea8fff928b78d98eac6",
+      "img-73ab1faee41e8944f5e6f7230668513db77318d397d8eb89c92cdd42efbca2fb"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

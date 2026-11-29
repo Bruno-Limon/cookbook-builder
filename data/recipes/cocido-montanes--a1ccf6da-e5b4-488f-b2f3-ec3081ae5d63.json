@@ -1,0 +1,124 @@
+{
+  "id": "a1ccf6da-e5b4-488f-b2f3-ec3081ae5d63",
+  "slug": "cocido-montanes",
+  "name": "Cocido montañés",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "ES",
+      "region": "Cantabria"
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "White beans",
+      "quantity": null,
+      "unit": null,
+      "original_text": "White beans",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Collard greens",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Collard greens",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Pork ribs",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Pork ribs",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Chorizo",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Chorizo",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Morcilla",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Morcilla",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Simmer soaked beans with ribs and chorizo",
+      "group": null
+    },
+    {
+      "text": "Add greens and morcilla",
+      "group": null
+    },
+    {
+      "text": "Cook until beans and greens are tender",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://aytoselaya.org/municipio/gastronomia/cocido-montanes/"
+  ],
+  "images": [
+    {
+      "asset_id": "cocido-montanes--img-2cd76cb54c3c5aa53884a04a81ea58fa6194143105b8ac803180b8c9e98bc4a2-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Cocido montañés"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "menu meats.pptx",
+    "slide": 56,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "cocido\nmontañés\nTradition\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "fbdea4b7322e9b79bb744e1bfcddf0f07eebddd46a774b75d532bd2adfc82097",
+    "symbols": [
+      "img-a31f7f3b7532d52236667d73a2ae7c1a1df03d004c57f3630a1f30bd058d889b",
+      "img-b983b36bc039be6f5ce977ea2b93c56bd1f6580ac91f3db8bc8209f584aec385"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

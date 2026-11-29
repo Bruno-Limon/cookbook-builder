@@ -1,0 +1,132 @@
+{
+  "id": "9bddcdc3-6752-490b-8174-5c288b907b78",
+  "slug": "raspberry-scones",
+  "name": "Raspberry scones",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "GB",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "brunch",
+    "course": [],
+    "tags": [
+      "variations"
+    ]
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Flour",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Flour",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Baking powder",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Baking powder",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cold butter",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cold butter",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Sugar",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Sugar",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cream",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cream",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Raspberries",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Raspberries",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Rub butter into dry ingredients",
+      "group": null
+    },
+    {
+      "text": "Add cream and berries gently",
+      "group": null
+    },
+    {
+      "text": "Cut and bake at 200°C until golden",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.pantryrecipefinder.com/recipes/raspberry-scones",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "raspberry-scones--img-9a251621177069060a23516262b9307012d3fc7bf9d1b5c7caf455d82934126c-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Raspberry scones"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Brunch, sandwiches & dessert.pptx",
+    "slide": 20,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "raspberry\nscones\nIngredients:\n2\nLi",
+    "sha256": "8e888443f1687d8cc362f8331e4485066dbe84035581d0c34ab9449056a5f33c",
+    "symbols": [
+      "img-e8ab1907b05a6888c135bc0e2c9ab60cdfc2278c8aa7e3af1c9f08e06f4f83f3",
+      "img-92f834d51aa5f9df8717ee8718829e822ee737dde49e3286d74e6ff12d74b5eb"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

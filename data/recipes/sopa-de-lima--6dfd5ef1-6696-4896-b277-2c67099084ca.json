@@ -1,0 +1,149 @@
+{
+  "id": "6dfd5ef1-6696-4896-b277-2c67099084ca",
+  "slug": "sopa-de-lima",
+  "name": "Sopa de lima",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Chicken broth flavored with lime juice, shredded chicken, fried tortilla strips, and aromatic spices",
+  "origins": [
+    {
+      "country": "MX",
+      "region": "Yucatan"
+    }
+  ],
+  "classification": {
+    "category": "soup",
+    "course": [],
+    "tags": [
+      "spicy"
+    ]
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Chicken",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Chicken",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Stock",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Stock",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tomato",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tomato",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Sweet pepper",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Sweet pepper",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Yucatecan lime",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Yucatecan lime",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Corn tortillas",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Corn tortillas",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Poach and shred chicken",
+      "group": null
+    },
+    {
+      "text": "Sauté tomato, onion and pepper",
+      "group": null
+    },
+    {
+      "text": "Simmer with stock and chicken",
+      "group": null
+    },
+    {
+      "text": "Add lime and fried tortilla strips",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.foodnetwork.com/recipes/sopa-de-lima-12252406"
+  ],
+  "images": [
+    {
+      "asset_id": "sopa-de-lima--img-36951a4f9034c1f64151be4cc81e069b90c9502fed4b011c843cb7a2ea24b57d-portrait-v1-left",
+      "role": "primary",
+      "alt_text": "Sopa de lima"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Appetizers & soup.pptx",
+    "slide": 57,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "sOPA\nde LIMA\nIngredients:\n2\nChicken broth flavored with lime juice, shredded chicken, fried tortilla strips, and aromatic spices",
+    "sha256": "5521132d05364809c329e8baaac187997ec3ff3eb6856412331f57d0de12ad7e",
+    "symbols": [
+      "img-1a3cb4a71b2760fc671a173ef6cd7f34ba537628c9bd5ea8fff928b78d98eac6",
+      "img-02ab992f668a4f4ed2aacffcd263ae70addb852bec155796ec989a98e65be150",
+      "img-1516e15ed0dcd61b6dee1b2db39429dda043fe9f585eb3d5675e994760e96996"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

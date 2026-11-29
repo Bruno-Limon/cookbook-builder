@@ -1,0 +1,151 @@
+{
+  "id": "46f96b89-0805-429b-a51d-58f75b4432bf",
+  "slug": "merlu-koskera",
+  "name": "Merlu koskera",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "FR",
+      "region": "Nouvelle-Aquitaine"
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Hake",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Hake",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Parsley",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Parsley",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Flour",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Flour",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Fish stock",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Fish stock",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Peas",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Peas",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Clams",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Clams",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Eggs",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Eggs",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Make a light garlic-flour sauce with stock",
+      "group": null
+    },
+    {
+      "text": "Gently cook hake and clams",
+      "group": null
+    },
+    {
+      "text": "Finish with peas, parsley and boiled egg",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://merludeligne.fr/recettes/merlu-koskera/"
+  ],
+  "images": [
+    {
+      "asset_id": "merlu-koskera--img-6804e818d6a1172752a53435cf3d208c9304ab7a38a780240681117a09182fc6-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Merlu koskera"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Mains, sides & sauces.pptx",
+    "slide": 32,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Merlu\nkoskera\nSavory swi\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "d814fec40e0aa1b7296cf4045d646a64700f135e10216ee98be4de616c733db2",
+    "symbols": [
+      "img-243ced5ab274b1b54e7eca4b8c2ce63ceb5adbe9e1c6bb49bb92828faddf6af4",
+      "img-f3ac3df17398e61672a6bbd687c20b1cbb59f51ad793a87d723b54c11214383c"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

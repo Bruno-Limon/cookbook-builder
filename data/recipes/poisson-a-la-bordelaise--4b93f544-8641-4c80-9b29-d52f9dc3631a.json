@@ -1,0 +1,133 @@
+{
+  "id": "4b93f544-8641-4c80-9b29-d52f9dc3631a",
+  "slug": "poisson-a-la-bordelaise",
+  "name": "Poisson à la bordelaise",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "FR",
+      "region": "Nouvelle-Aquitaine"
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "White fish fillets",
+      "quantity": null,
+      "unit": null,
+      "original_text": "White fish fillets",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Shallot",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Shallot",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "White wine",
+      "quantity": null,
+      "unit": null,
+      "original_text": "White wine",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Breadcrumbs",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Breadcrumbs",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Parsley",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Parsley",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Butter",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Butter",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Soften shallot and reduce with wine",
+      "group": null
+    },
+    {
+      "text": "Mix with crumbs and parsley",
+      "group": null
+    },
+    {
+      "text": "Spread over fish and bake",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.mangerbouger.fr/manger-mieux/la-fabrique-a-menus/recettes/1223-poisson-a-la-bordelaise"
+  ],
+  "images": [
+    {
+      "asset_id": "poisson-a-la-bordelaise--img-bf658ce2ec43a08d614def6da43bd0ce337767e69c25737e5168584cf0e5f596-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Poisson à la bordelaise"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Mains, sides & sauces.pptx",
+    "slide": 31,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Poisson à la\nbordelaise\nSavory swi\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "d814fec40e0aa1b7296cf4045d646a64700f135e10216ee98be4de616c733db2",
+    "symbols": [
+      "img-243ced5ab274b1b54e7eca4b8c2ce63ceb5adbe9e1c6bb49bb92828faddf6af4",
+      "img-f3ac3df17398e61672a6bbd687c20b1cbb59f51ad793a87d723b54c11214383c"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

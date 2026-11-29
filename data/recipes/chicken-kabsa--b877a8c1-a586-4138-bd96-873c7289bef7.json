@@ -1,0 +1,153 @@
+{
+  "id": "b877a8c1-a586-4138-bd96-873c7289bef7",
+  "slug": "chicken-kabsa",
+  "name": "Chicken kabsa",
+  "alternative_names": [
+    "كَبْسَة دجاج"
+  ],
+  "language": "en",
+  "description": "Fragrant rice cooked with tender chicken, aromatic spices like cinnamon and cardamom, tomatoes, and nuts",
+  "origins": [
+    {
+      "country": "EG",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Chicken",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Chicken",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Basmati rice",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Basmati rice",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tomato",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tomato",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cardamom",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cardamom",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cinnamon",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cinnamon",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Dried lime",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Dried lime",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Almonds",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Almonds",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Brown chicken and onion",
+      "group": null
+    },
+    {
+      "text": "Simmer with tomatoes and spices",
+      "group": null
+    },
+    {
+      "text": "Cook rice in measured broth",
+      "group": null
+    },
+    {
+      "text": "Serve with chicken and almonds",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://img1.wsimg.com/blobby/go/9dd6da9d-7493-49ca-8d1a-8013f7b5b159/HH%20Recipe%20Guide%20Book%20Two.pdf",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "chicken-kabsa--img-2e28fc99dbfdb615b856531e845652d35037bfdb64dee12a91d3eb357e18306a-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Chicken kabsa"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "menu meats.pptx",
+    "slide": 94,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "كَبْسَة دجاج\nChicken kabsa\nFragrant rice cooked with tender chicken, aromatic spices like cinnamon and cardamom, tomatoes, and nuts\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "fbdea4b7322e9b79bb744e1bfcddf0f07eebddd46a774b75d532bd2adfc82097",
+    "symbols": [
+      "img-2be9f5b5d618a3ed72e36a4f18d4cadfcf57cbe3bd95b22ecad253d213bc6aba"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

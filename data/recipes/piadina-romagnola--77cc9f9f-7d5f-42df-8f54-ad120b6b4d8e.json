@@ -1,0 +1,147 @@
+{
+  "id": "77cc9f9f-7d5f-42df-8f54-ad120b6b4d8e",
+  "slug": "piadina-romagnola",
+  "name": "Piadina romagnola",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Thin, griddled Italian flatbread folded around prosciutto, cheese, and arugula. Fillings may vary",
+  "origins": [
+    {
+      "country": "IT",
+      "region": "Emilia-Romagna"
+    }
+  ],
+  "classification": {
+    "category": "sandwich",
+    "course": [],
+    "tags": [
+      "vegetarian"
+    ]
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Flour",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Flour",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Lard or olive oil",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Lard or olive oil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Water",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Water",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Salt",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Salt",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Prosciutto",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Prosciutto",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Squacquerone",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Squacquerone",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Arugula",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Arugula",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Knead flour, fat, water and salt",
+      "group": null
+    },
+    {
+      "text": "Rest and roll thin",
+      "group": null
+    },
+    {
+      "text": "Cook on a dry griddle and fold around filling",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.consorziopiadinaromagnola.it/ricetta-piadina-romagnola-igp/"
+  ],
+  "images": [
+    {
+      "asset_id": "piadina-romagnola--img-76b607bb7fb180384117b767287751b9258a0dea737c715710a7e0fde51a6d15-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Piadina romagnola"
+    }
+  ],
+  "dietary": {
+    "labels": [
+      "vegetarian"
+    ],
+    "allergens": null,
+    "review_status": "unverified"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Brunch, sandwiches & dessert.pptx",
+    "slide": 42,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Piadina\nromagnola\nIngredients:\n2\nThin, griddled Italian flatbread folded around prosciutto, cheese, and arugula. Fillings may vary",
+    "sha256": "8e888443f1687d8cc362f8331e4485066dbe84035581d0c34ab9449056a5f33c",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1",
+      "img-46233b7a21e601a80e365c8acc0e562c91243e4ea954ac47f9067bf1c3f0452a",
+      "img-b6981ec9687142f46ba522bcb8677de91e11658a2c5f108f3aaca7237cabd994"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

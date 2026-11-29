@@ -1,0 +1,114 @@
+{
+  "id": "edc6efad-0e8c-4643-a0e2-a811bcf43356",
+  "slug": "tarte-flambee",
+  "name": "Tarte flambée",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "FR",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "appetizer",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Thin flatbread dough",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Thin flatbread dough",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Crème fraîche",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Crème fraîche",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Bacon lardons",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Bacon lardons",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Roll dough very thin",
+      "group": null
+    },
+    {
+      "text": "Spread with crème fraîche and scatter onions and lardons",
+      "group": null
+    },
+    {
+      "text": "Bake on a hot tray at 250°C until crisp",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.pbs.org/food/recipes/tarte-flambee"
+  ],
+  "images": [
+    {
+      "asset_id": "tarte-flambee--img-e5b230e0a1ebff6e4f756b8a595e7fec4f1fd5b339d767c62d88916a50a9e051-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Tarte flambée"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Appetizers & soup.pptx",
+    "slide": 24,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "-\ntarte flambée\nSavory swi\n12–16 piquillo peppers\n10–12 oz salt cod (desalted)\n2 tbsp butter\n2 tbsp olive oil\n½ onion, finely diced\n1–2 cloves garlic\n2 tbsp all-purpose flour\n1½ cups whole milk\n¼ cup fish stock\nPinch of nutmeg\n½ cup heavy cream\nDesalt and cook cod until tender\nSauté onion and garlic until soft\nPrepare cod béchamel filling\nStuff piquillo peppers with filling\nPrepare pepper sauce and simmer\nServe peppers covered with sauce",
+    "sha256": "5521132d05364809c329e8baaac187997ec3ff3eb6856412331f57d0de12ad7e",
+    "symbols": [
+      "img-243ced5ab274b1b54e7eca4b8c2ce63ceb5adbe9e1c6bb49bb92828faddf6af4"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

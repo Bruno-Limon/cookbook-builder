@@ -1,0 +1,187 @@
+{
+  "id": "987e20ef-88f0-4c17-91e6-6f368fef4b5f",
+  "slug": "tlacoyos",
+  "name": "Tlacoyos",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Thick oval masa cakes stuffed with beans, fava beans, or cheese, griddled and topped with nopales and cheese",
+  "origins": [
+    {
+      "country": "MX",
+      "region": "MexicoCity"
+    }
+  ],
+  "classification": {
+    "category": "appetizer",
+    "course": [],
+    "tags": [
+      "vegetarian"
+    ]
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "masa harina (white or blue)",
+      "quantity": {
+        "min": 2,
+        "max": 2.5
+      },
+      "unit": "cup",
+      "original_text": "2–2½ cups masa harina (white or blue)",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "warm water",
+      "quantity": {
+        "min": 1.5,
+        "max": 2
+      },
+      "unit": "cup",
+      "original_text": "1½–2 cups warm water",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "refried black or fava beans",
+      "quantity": {
+        "min": 1,
+        "max": 1.5
+      },
+      "unit": "cup",
+      "original_text": "1–1½ cups refried black or fava beans",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Steamed nopales",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Steamed nopales",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Crumbled queso fresco",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Crumbled queso fresco",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Mexican crema",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Mexican crema",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "White onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "White onion, finely chopped",
+      "preparation": "finely chopped",
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Green or red salsa",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Green or red salsa",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Fresh cilantro",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Fresh cilantro",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Sliced avocado",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Sliced avocado (optional)",
+      "preparation": null,
+      "group": null,
+      "optional": true
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Prepare masa dough and divide into portions",
+      "group": null
+    },
+    {
+      "text": "Fill with beans, fava beans, or cheese",
+      "group": null
+    },
+    {
+      "text": "Shape into oval cakes and seal edges",
+      "group": null
+    },
+    {
+      "text": "Cook on a hot griddle until lightly browned",
+      "group": null
+    },
+    {
+      "text": "Top with nopales, cheese, crema, and salsa",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "tlacoyos--img-e5bf2621389fedb1bd69c37c8b568781be6b52ec85cac094909b838cec97b49f-portrait-v1-left",
+      "role": "primary",
+      "alt_text": "Tlacoyos"
+    }
+  ],
+  "dietary": {
+    "labels": [
+      "vegetarian"
+    ],
+    "allergens": null,
+    "review_status": "unverified"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Appetizers & soup.pptx",
+    "slide": 7,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "-\ntlacoyos\nThick oval masa cakes stuffed with beans, fava beans, or cheese, griddled and topped with nopales and cheese\n2–2½ cups masa harina (white or blue)\n1½–2 cups warm water\n1–1½ cups refried black or fava beans\nSteamed nopales\nCrumbled queso fresco\nMexican crema\nWhite onion, finely chopped\nGreen or red salsa\nFresh cilantro\nSliced avocado (optional)\nPrepare masa dough and divide into portions\nFill with beans, fava beans, or cheese\nShape into oval cakes and seal edges\nCook on a hot griddle until lightly browned\nTop with nopales, cheese, crema, and salsa",
+    "sha256": "5521132d05364809c329e8baaac187997ec3ff3eb6856412331f57d0de12ad7e",
+    "symbols": [
+      "img-1a3cb4a71b2760fc671a173ef6cd7f34ba537628c9bd5ea8fff928b78d98eac6",
+      "img-3dd38e26d8da36f55bf05a0cbcd978972a99efe66568ba4d5b6cd7bf7ff38de7",
+      "img-b6981ec9687142f46ba522bcb8677de91e11658a2c5f108f3aaca7237cabd994"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

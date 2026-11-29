@@ -1,0 +1,121 @@
+{
+  "id": "6e988c29-d3d5-424e-b913-1be6f354f9c7",
+  "slug": "gnocchi-alla-valdostana",
+  "name": "Gnocchi alla valdostana",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": "AostaValley"
+    }
+  ],
+  "classification": {
+    "category": "first-course",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Potato gnocchi",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Potato gnocchi",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Fontina",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Fontina",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Milk",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Milk",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Butter",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Butter",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Parmesan",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Parmesan",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Melt Fontina gently with milk and butter",
+      "group": null
+    },
+    {
+      "text": "Boil gnocchi",
+      "group": null
+    },
+    {
+      "text": "Coat with sauce and gratinate with Parmesan",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.gustourconad.it/ricette/gnocchi-alla-valdostana",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "gnocchi-alla-valdostana--img-63588add7161f0a2892d49c1ca08c8a4f5f69e00a17879931903631b3ed8fe2f-portrait-v1-left",
+      "role": "primary",
+      "alt_text": "Gnocchi alla valdostana"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Primi.pptx",
+    "slide": 22,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "GNOCCHI\nALLA VALDOSTANA\nIngredients:\n2\nS",
+    "sha256": "8694d99ab916b0acfa55ce80a5bf3c4e05ed856fab79aedc92f6a36539c39a06",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1",
+      "img-3948693359ff62e1510a92882d0da0d31098f105548197459c9e84a627c6c60e"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

@@ -1,0 +1,129 @@
+{
+  "id": "8f85eedc-840d-40f3-8b6b-afad597a5224",
+  "slug": "penne-alla-vodka",
+  "name": "Penne alla vodka",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "first-course",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Penne",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Penne",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tomato passata",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tomato passata",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Vodka",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Vodka",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cream",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cream",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Parmesan",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Parmesan",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Soften onion and reduce vodka",
+      "group": null
+    },
+    {
+      "text": "Simmer tomato and stir in cream",
+      "group": null
+    },
+    {
+      "text": "Toss with penne and Parmesan",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://foodesia.com/it/recipes/penne-alla-vodka",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "penne-alla-vodka--img-a4ec40cdc15a0f75b8ad6fb257d5ca8d739b144142a93245f4b98ed481ff7a1c-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Penne alla vodka"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Primi.pptx",
+    "slide": 90,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "penne\nalla vodka\nIngredients:\n2\nPa",
+    "sha256": "8694d99ab916b0acfa55ce80a5bf3c4e05ed856fab79aedc92f6a36539c39a06",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

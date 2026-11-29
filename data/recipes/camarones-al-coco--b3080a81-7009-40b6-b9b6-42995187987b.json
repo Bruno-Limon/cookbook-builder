@@ -1,0 +1,125 @@
+{
+  "id": "b3080a81-7009-40b6-b9b6-42995187987b",
+  "slug": "camarones-al-coco",
+  "name": "Camarones al coco",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Crispy, golden shrimp coated in a coconut batter, fried and served with a sweet and tangy dipping sauce",
+  "origins": [
+    {
+      "country": "MX",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Shrimp",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Shrimp",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Flour",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Flour",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Eggs",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Eggs",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Shredded coconut",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Shredded coconut",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Breadcrumbs",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Breadcrumbs",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Oil",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Oil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Coat shrimp in flour, egg, then coconut and crumbs",
+      "group": null
+    },
+    {
+      "text": "Fry until golden and drain",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.recetasnestle.com.mx/sites/default/files/2022-03/RN_Recetario_Camarones_compressed.pdf",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "camarones-al-coco--img-33fe35713ba3c751d8900681094df0289897d20973f98fca21b27310eb0ecfce-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Camarones al coco"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Mains, sides & sauces.pptx",
+    "slide": 7,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "CAMARONES\nAL COCO\nCrispy, golden shrimp coated in a coconut batter, fried and served with a sweet and tangy dipping sauce\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "d814fec40e0aa1b7296cf4045d646a64700f135e10216ee98be4de616c733db2",
+    "symbols": [
+      "img-1a3cb4a71b2760fc671a173ef6cd7f34ba537628c9bd5ea8fff928b78d98eac6"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

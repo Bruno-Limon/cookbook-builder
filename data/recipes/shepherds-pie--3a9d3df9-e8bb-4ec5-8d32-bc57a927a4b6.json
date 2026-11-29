@@ -1,0 +1,147 @@
+{
+  "id": "3a9d3df9-e8bb-4ec5-8d32-bc57a927a4b6",
+  "slug": "shepherds-pie",
+  "name": "Shepherd’s pie",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "GB",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Ground lamb",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Ground lamb",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Carrots",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Carrots",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Peas",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Peas",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tomato paste",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tomato paste",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Stock",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Stock",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Potatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Potatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Butter",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Butter",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Brown lamb with vegetables",
+      "group": null
+    },
+    {
+      "text": "Simmer with paste and stock",
+      "group": null
+    },
+    {
+      "text": "Cover with mash and bake until golden",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.tefal.com/medias/TEFAL-Livre-recettes-ingenio-tarte.pdf?context=bWFzdGVyfHJvb3R8MzIxODE0fGFwcGxpY2F0aW9uL3BkZnxoOTYvaGVjLzk4MjYxNzk1NDcxNjYucGRmfGE3MGMxNDJiYzIzNTQwMDExYjgzYmZmYjM2Y2IxN2ZhYWVhODk4NTZiNmRmNGEzMTk0OWQ1OTI0OTA4OGUyNjY",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "shepherds-pie--img-69d4f0b137e4c116406f67b51420670fb89eb4922b52e4b138cba6dfd051f926-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Shepherd’s pie"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "menu meats.pptx",
+    "slide": 79,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "shepherd’s\npie\nCasserole of ground lamb and vegetables in gravy, topped with mashed potatoes and baked until golden\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "fbdea4b7322e9b79bb744e1bfcddf0f07eebddd46a774b75d532bd2adfc82097",
+    "symbols": [
+      "img-e8ab1907b05a6888c135bc0e2c9ab60cdfc2278c8aa7e3af1c9f08e06f4f83f3"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

@@ -1,0 +1,130 @@
+{
+  "id": "448327c1-2553-4936-bea1-5a1f7f189350",
+  "slug": "falsomagro",
+  "name": "Falsomagro",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": "Sicily"
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Thin beef sheet",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Thin beef sheet",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Sausage",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Sausage",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Hard-boiled eggs",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Hard-boiled eggs",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Caciocavallo",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Caciocavallo",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tomato sauce",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tomato sauce",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Wine",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Wine",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Layer beef with sausage, eggs and cheese",
+      "group": null
+    },
+    {
+      "text": "Roll and tie",
+      "group": null
+    },
+    {
+      "text": "Brown and braise in tomato and wine",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.gamberorosso.it/ricette/secondi/falsomagro-alla-siciliana/",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "falsomagro--img-695a491df9381cd81a6ac47054a024520030281ec627f3d4af9be150479613bf-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Falsomagro"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "menu meats.pptx",
+    "slide": 37,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "-\nfalsomagro\nS\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "fbdea4b7322e9b79bb744e1bfcddf0f07eebddd46a774b75d532bd2adfc82097",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1",
+      "img-a16b8b26c6bc751cc3e9a573639a65afb126dde3bb9a28b2fc249dc3ee22bfde"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

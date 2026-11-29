@@ -1,0 +1,143 @@
+{
+  "id": "337d6a91-e5aa-4bde-b8ff-c35e8c1740b0",
+  "slug": "tacos-dorados",
+  "name": "Tacos dorados",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Corn tortillas filled with beans or potatoes, fried until crispy, then topped with lettuce, cream, cheese, and salsa",
+  "origins": [
+    {
+      "country": "MX",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "appetizer",
+    "course": [],
+    "tags": [
+      "vegetarian"
+    ]
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Corn tortillas",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Corn tortillas",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Refried beans or mashed potato",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Refried beans or mashed potato",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Oil",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Oil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Lettuce",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Lettuce",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Crema",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Crema",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Queso fresco",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Queso fresco",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Salsa",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Salsa",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Warm tortillas, fill and roll tightly",
+      "group": null
+    },
+    {
+      "text": "Fry seam-side down until crisp",
+      "group": null
+    },
+    {
+      "text": "Top with lettuce, crema, cheese and salsa",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.mccotter.org/Recipes/Mexican/Crispy%20Tacos%20%28Tacos%20Dorados%29%20_%20Americas%20Test%20Kitchen.pdf",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "tacos-dorados--img-e40dbf84b661224db81f25c876c34978512353ed2eeb06a4312bd9d522d432c0-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Tacos dorados"
+    }
+  ],
+  "dietary": {
+    "labels": [
+      "vegetarian"
+    ],
+    "allergens": null,
+    "review_status": "unverified"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Appetizers & soup.pptx",
+    "slide": 11,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "tacos\ndorados\nIngredients:\n2\nCorn tortillas filled with beans or potatoes, fried until crispy, then topped with lettuce, cream, cheese, and salsa",
+    "sha256": "5521132d05364809c329e8baaac187997ec3ff3eb6856412331f57d0de12ad7e",
+    "symbols": [
+      "img-1a3cb4a71b2760fc671a173ef6cd7f34ba537628c9bd5ea8fff928b78d98eac6",
+      "img-b6981ec9687142f46ba522bcb8677de91e11658a2c5f108f3aaca7237cabd994"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

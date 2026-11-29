@@ -1,0 +1,133 @@
+{
+  "id": "295f6eac-c726-4bbc-9cf6-f03961035962",
+  "slug": "salmorejo",
+  "name": "Salmorejo",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "ES",
+      "region": "Andalusia"
+    }
+  ],
+  "classification": {
+    "category": "soup",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Ripe tomatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Ripe tomatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Stale white bread",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Stale white bread",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Olive oil",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Olive oil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Hard-boiled egg",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Hard-boiled egg",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Jamón",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Jamón",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Blend tomatoes, bread and garlic",
+      "group": null
+    },
+    {
+      "text": "Stream in oil until thick",
+      "group": null
+    },
+    {
+      "text": "Chill and top with egg and jamón",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.spain.info/en/recipe/salmorejo/"
+  ],
+  "images": [
+    {
+      "asset_id": "salmorejo--img-40c455f3bfcc0db853c6cac4231528e8e501c7ab262473db43e9ed6ef5865bc1-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Salmorejo"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Appetizers & soup.pptx",
+    "slide": 68,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "-\nsalmorejo\nIngredients:\n2\nTr",
+    "sha256": "5521132d05364809c329e8baaac187997ec3ff3eb6856412331f57d0de12ad7e",
+    "symbols": [
+      "img-a31f7f3b7532d52236667d73a2ae7c1a1df03d004c57f3630a1f30bd058d889b",
+      "img-fd4d26d9dbe9bab6e6f1a986a5c86cd35c2e18217f0ea06bf4783261d1feb79e"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

@@ -1,0 +1,234 @@
+{
+  "id": "8448b90f-aee4-41af-b337-9dc50f609233",
+  "slug": "vitel-tonne",
+  "name": "Vitel tonné",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Thinly sliced tender veal served cold with a creamy tuna and caper sauce",
+  "origins": [
+    {
+      "country": "IT",
+      "region": "Piedmont"
+    }
+  ],
+  "classification": {
+    "category": "appetizer",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "veal eye round or top round",
+      "quantity": {
+        "min": 2,
+        "max": 3
+      },
+      "unit": "lb",
+      "original_text": "2–3 lb veal eye round or top round",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "carrots",
+      "quantity": {
+        "min": 1,
+        "max": 2
+      },
+      "unit": null,
+      "original_text": "1–2 carrots",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "celery stalk",
+      "quantity": 1,
+      "unit": null,
+      "original_text": "1 celery stalk",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "onion, quartered",
+      "quantity": 1,
+      "unit": null,
+      "original_text": "1 onion, quartered",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "bay leaves",
+      "quantity": {
+        "min": 2,
+        "max": 3
+      },
+      "unit": null,
+      "original_text": "2–3 bay leaves",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "dry white wine",
+      "quantity": 1,
+      "unit": "cup",
+      "original_text": "1 cup dry white wine",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Beef broth",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Beef broth",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Black peppercorns",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Black peppercorns",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "cans tuna",
+      "quantity": {
+        "min": 1,
+        "max": 2
+      },
+      "unit": null,
+      "original_text": "1–2 cans tuna",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "anchovy fillets",
+      "quantity": {
+        "min": 2,
+        "max": 3
+      },
+      "unit": null,
+      "original_text": "2–3 anchovy fillets",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "capers",
+      "quantity": {
+        "min": 2,
+        "max": 3
+      },
+      "unit": "tbsp",
+      "original_text": "2–3 tbsp capers",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "egg yolks",
+      "quantity": 2,
+      "unit": null,
+      "original_text": "2 egg yolks",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "extra virgin olive oil",
+      "quantity": {
+        "min": 0.5,
+        "max": 1
+      },
+      "unit": "cup",
+      "original_text": "½–1 cup extra virgin olive oil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Lemon juice",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Lemon juice",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Simmer veal with vegetables, wine, and broth until tender",
+      "group": null
+    },
+    {
+      "text": "Cool meat in its cooking liquid, then slice thinly",
+      "group": null
+    },
+    {
+      "text": "Blend tuna, anchovies, capers, and egg yolks",
+      "group": null
+    },
+    {
+      "text": "Add olive oil and lemon to create a creamy sauce",
+      "group": null
+    },
+    {
+      "text": "Cover veal slices with tuna sauce",
+      "group": null
+    },
+    {
+      "text": "Chill before serving with extra capers",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "vitel-tonne--img-43160463eec5c7263a967364ed5d011ed6b260a4e561502a4084b5dbe9e9bb2e-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Vitel tonné"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Appetizers & soup.pptx",
+    "slide": 19,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "vitel\ntonné\nThinly sliced tender veal served cold with a creamy tuna and caper sauce\n2–3 lb veal eye round or top round\n1–2 carrots\n1 celery stalk\n1 onion, quartered\n2–3 bay leaves\n1 cup dry white wine\nBeef broth\nBlack peppercorns\n1–2 cans tuna\n2–3 anchovy fillets\n2–3 tbsp capers\n2 egg yolks\n½–1 cup extra virgin olive oil\nLemon juice\nSimmer veal with vegetables, wine, and broth until tender\nCool meat in its cooking liquid, then slice thinly\nBlend tuna, anchovies, capers, and egg yolks\nAdd olive oil and lemon to create a creamy sauce\nCover veal slices with tuna sauce\nChill before serving with extra capers",
+    "sha256": "5521132d05364809c329e8baaac187997ec3ff3eb6856412331f57d0de12ad7e",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1",
+      "img-4e842a1e3eba231f86a046d05076b4ca141ca9b00fcf10b721bf3ee57eb5f426"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

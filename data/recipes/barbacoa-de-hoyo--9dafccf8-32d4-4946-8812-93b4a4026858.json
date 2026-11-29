@@ -1,0 +1,130 @@
+{
+  "id": "9dafccf8-32d4-4946-8812-93b4a4026858",
+  "slug": "barbacoa-de-hoyo",
+  "name": "Barbacoa de hoyo",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Pit-roasted meat, marinated with chilies and spices, then slow-cooked underground until tender and smoky",
+  "origins": [
+    {
+      "country": "MX",
+      "region": "Hidalgo"
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Lamb shoulder",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Lamb shoulder",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Guajillo",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Guajillo",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Vinegar",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Vinegar",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Agave or banana leaves",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Agave or banana leaves",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Blend soaked chiles with garlic and vinegar",
+      "group": null
+    },
+    {
+      "text": "Coat lamb and wrap in leaves",
+      "group": null
+    },
+    {
+      "text": "Slow-roast covered until shreddable",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.culturaspopulareseindigenas.gob.mx/pdf/2020/recetarios/AS%C3%8D%20SE%20COME%20EN%20TLAXCALA.pdf",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "barbacoa-de-hoyo--img-837426f2a6331b953015bdf6841d4efd573570827f4811cd6e1f1b1b8916d844-portrait-v1-left",
+      "role": "primary",
+      "alt_text": "Barbacoa de hoyo"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "menu meats.pptx",
+    "slide": 18,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "barbacoa\nde hoyo\nPit-roasted meat, marinated with chilies and spices, then slow-cooked underground until tender and smoky\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "fbdea4b7322e9b79bb744e1bfcddf0f07eebddd46a774b75d532bd2adfc82097",
+    "symbols": [
+      "img-1a3cb4a71b2760fc671a173ef6cd7f34ba537628c9bd5ea8fff928b78d98eac6",
+      "img-9998cf36ae8288a7e3047bb574a912132c584e1447e40d99a22376bdc6b67f7d"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

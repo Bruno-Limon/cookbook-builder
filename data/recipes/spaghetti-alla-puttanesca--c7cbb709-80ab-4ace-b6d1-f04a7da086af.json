@@ -1,0 +1,139 @@
+{
+  "id": "c7cbb709-80ab-4ace-b6d1-f04a7da086af",
+  "slug": "spaghetti-alla-puttanesca",
+  "name": "Spaghetti alla puttanesca",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": "Campania"
+    }
+  ],
+  "classification": {
+    "category": "first-course",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Spaghetti",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Spaghetti",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tomatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tomatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Anchovies",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Anchovies",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Olives",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Olives",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Capers",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Capers",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Chile",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Chile",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Dissolve anchovies in garlic oil",
+      "group": null
+    },
+    {
+      "text": "Simmer tomatoes, olives, capers and chile",
+      "group": null
+    },
+    {
+      "text": "Toss with pasta",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.ant.it/wp-content/uploads/2015/06/Alimentazione_e_salute_ANT.pdf",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "spaghetti-alla-puttanesca--img-b8e1614eb5385da6295ac29f46361fd9982219a1009b1e71d95a9ec135449587-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Spaghetti alla puttanesca"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Primi.pptx",
+    "slide": 54,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "sPAGHETTI\nALLA PUTTANESCA\nIngredients:\n2\nS",
+    "sha256": "8694d99ab916b0acfa55ce80a5bf3c4e05ed856fab79aedc92f6a36539c39a06",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1",
+      "img-48658adbdd80a34298112c75971b6f59008e9d81c81cf00d7052d6d734f40074"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

@@ -1,0 +1,129 @@
+{
+  "id": "3ea0b437-f44a-4711-b7c3-46d0421fb8b4",
+  "slug": "polpo-ubriaco",
+  "name": "Polpo ubriaco",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Octopus",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Octopus",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Red wine",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Red wine",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Bay leaf",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Bay leaf",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Chile",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Chile",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Olive oil",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Olive oil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Sauté garlic and octopus",
+      "group": null
+    },
+    {
+      "text": "Add wine, bay and chile",
+      "group": null
+    },
+    {
+      "text": "Cover and simmer until tender, then reduce sauce",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.butterodargento.it/it/in-cucina/ricette/secondi-piatti/item/polpo-ubriaco.html",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "polpo-ubriaco--img-22d9a6a4686304b57228f9c4705bf1f8286f6e64abf3a9380ff0acce58b50174-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Polpo ubriaco"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Mains, sides & sauces.pptx",
+    "slide": 15,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "polpo\nubriaco\nS\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "d814fec40e0aa1b7296cf4045d646a64700f135e10216ee98be4de616c733db2",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

@@ -1,0 +1,130 @@
+{
+  "id": "fe8310f3-215e-422b-a456-e53c6b1fdc9b",
+  "slug": "acciughe-al-verde",
+  "name": "Acciughe al verde",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": "Piedmont"
+    }
+  ],
+  "classification": {
+    "category": "appetizer",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Salted anchovies",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Salted anchovies",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Parsley",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Parsley",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Stale bread",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Stale bread",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Wine vinegar",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Wine vinegar",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Olive oil",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Olive oil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Rinse, debone and dry anchovies",
+      "group": null
+    },
+    {
+      "text": "Blend parsley, garlic and vinegar-soaked bread with oil",
+      "group": null
+    },
+    {
+      "text": "Layer with anchovies and chill",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://italiasquisita.net/it/ricette/acciughe-al-verde",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "acciughe-al-verde--img-ffae138c7001ec554988c909a98d3f8f4dfd7e10c0acf248462c334b972108f9-portrait-v1-left",
+      "role": "primary",
+      "alt_text": "Acciughe al verde"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Appetizers & soup.pptx",
+    "slide": 39,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "acciughe\nal verde\nIngredients:\n2\nS",
+    "sha256": "5521132d05364809c329e8baaac187997ec3ff3eb6856412331f57d0de12ad7e",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1",
+      "img-4e842a1e3eba231f86a046d05076b4ca141ca9b00fcf10b721bf3ee57eb5f426"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

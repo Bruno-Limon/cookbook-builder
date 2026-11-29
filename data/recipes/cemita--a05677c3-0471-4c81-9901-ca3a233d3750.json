@@ -1,0 +1,133 @@
+{
+  "id": "a05677c3-0471-4c81-9901-ca3a233d3750",
+  "slug": "cemita",
+  "name": "Cemita",
+  "alternative_names": [],
+  "language": "en",
+  "description": "A sesame-seeded roll filled with chicken or pork cutlet, avocado, string cheese, chipotle, and papalo",
+  "origins": [
+    {
+      "country": "MX",
+      "region": "Puebla"
+    }
+  ],
+  "classification": {
+    "category": "sandwich",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Sesame cemita rolls",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Sesame cemita rolls",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Breaded chicken cutlets",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Breaded chicken cutlets",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Oaxaca cheese",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Oaxaca cheese",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Avocado",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Avocado",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Pápalo",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Pápalo",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Chipotles",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Chipotles",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Fry cutlets until golden and cooked through",
+      "group": null
+    },
+    {
+      "text": "Fill rolls with cutlet, avocado and cheese",
+      "group": null
+    },
+    {
+      "text": "Add pápalo and chipotle",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.turismo.cdmx.gob.mx/storage/app/media/inf_2024/Guia_Gastronomica_CP-CDMX-digital.pdf"
+  ],
+  "images": [
+    {
+      "asset_id": "cemita--img-6f865c78ee10c57d4671379360dcf8224576b67d194cacac791c7ce2dff11922-portrait-v1-left",
+      "role": "primary",
+      "alt_text": "Cemita"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Brunch, sandwiches & dessert.pptx",
+    "slide": 25,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "-\nCEMITA\nIngredients:\n2\nA sesame-seeded roll filled with chicken or pork cutlet, avocado, string cheese, chipotle, and papalo",
+    "sha256": "8e888443f1687d8cc362f8331e4485066dbe84035581d0c34ab9449056a5f33c",
+    "symbols": [
+      "img-1a3cb4a71b2760fc671a173ef6cd7f34ba537628c9bd5ea8fff928b78d98eac6",
+      "img-1a3d7f03d8d21f82c44db19f5b8fe911a8c9bb2cfb7c2fc0d67384d5e2f7123e"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

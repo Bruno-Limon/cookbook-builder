@@ -1,0 +1,138 @@
+{
+  "id": "7aa7d836-d99d-49c1-8a51-6808568747ec",
+  "slug": "cream-of-mushroom",
+  "name": "Cream of mushroom",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Earthy soup made with sautéed mushrooms, onions, and cream, blended to a smooth consistency",
+  "origins": [],
+  "classification": {
+    "category": "soup",
+    "course": [],
+    "tags": [
+      "winter",
+      "vegetarian"
+    ]
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Mushrooms",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Mushrooms",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Shallot",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Shallot",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Butter",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Butter",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Flour",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Flour",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Stock",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Stock",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cream",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cream",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Brown mushrooms and shallot",
+      "group": null
+    },
+    {
+      "text": "Stir in flour, then stock",
+      "group": null
+    },
+    {
+      "text": "Simmer and blend partly",
+      "group": null
+    },
+    {
+      "text": "Add cream",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.carnationmilk.ca/export-recipe-document?id=5654"
+  ],
+  "images": [
+    {
+      "asset_id": "cream-of-mushroom--img-78ae89a1f8bf207562a4209619a588a966cd4d6f9467e783f539af3622482a28-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Cream of mushroom"
+    }
+  ],
+  "dietary": {
+    "labels": [
+      "vegetarian"
+    ],
+    "allergens": null,
+    "review_status": "unverified"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Appetizers & soup.pptx",
+    "slide": 88,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Cream of\nmushroom\nIngredients:\n2\nEarthy soup made with sautéed mushrooms, onions, and cream, blended to a smooth consistency",
+    "sha256": "5521132d05364809c329e8baaac187997ec3ff3eb6856412331f57d0de12ad7e",
+    "symbols": [
+      "img-1c805a98d143373c18459bedc066cb61132192cf6d4defd12a06b16d1edc3e5f",
+      "img-e73076053fe7f9c9a131f5091721ac7f9c7579d0bb5f3a17b30133b2739f629b",
+      "img-b6981ec9687142f46ba522bcb8677de91e11658a2c5f108f3aaca7237cabd994"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

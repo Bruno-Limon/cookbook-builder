@@ -1,0 +1,128 @@
+{
+  "id": "2e884490-9889-43c8-9352-6409eefad35c",
+  "slug": "cal-ceannann-colcannon",
+  "name": "Cál ceannann Colcannon",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Mashed potatoes mixed with sautéed cabbage or kale and scallions, topped with butter",
+  "origins": [
+    {
+      "country": "IE",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "side",
+    "course": [],
+    "tags": [
+      "vegetarian"
+    ]
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Floury potatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Floury potatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Kale or cabbage",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Kale or cabbage",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Butter",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Butter",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Milk",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Milk",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Scallions",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Scallions",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Boil and mash potatoes",
+      "group": null
+    },
+    {
+      "text": "Wilt greens in butter",
+      "group": null
+    },
+    {
+      "text": "Stir into mash with warm milk and scallions",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://transceltic.com/irish/colcannon-cal-ceannann"
+  ],
+  "images": [
+    {
+      "asset_id": "cal-ceannann-colcannon--img-07dfe7344cf88b505a08bf3023000144911577c83e7c541cb5a7f2e794dfdcc5-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Cál ceannann Colcannon"
+    }
+  ],
+  "dietary": {
+    "labels": [
+      "vegetarian"
+    ],
+    "allergens": null,
+    "review_status": "unverified"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Mains, sides & sauces.pptx",
+    "slide": 69,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "cál ceannann\nColcannon\nMashed potatoes mixed with sautéed cabbage or kale and scallions, topped with butter\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "d814fec40e0aa1b7296cf4045d646a64700f135e10216ee98be4de616c733db2",
+    "symbols": [
+      "img-da581f60310482cfe9ec60238bde32ddaedff5f335ee274834fc6714b55a3fce",
+      "img-b6981ec9687142f46ba522bcb8677de91e11658a2c5f108f3aaca7237cabd994"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

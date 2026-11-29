@@ -1,0 +1,138 @@
+{
+  "id": "b8a7f7cf-83ff-4d42-8094-ee7b8ff086e3",
+  "slug": "gnocchi-alla-romana",
+  "name": "Gnocchi alla romana",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": "Rome"
+    }
+  ],
+  "classification": {
+    "category": "first-course",
+    "course": [],
+    "tags": [
+      "vegetarian"
+    ]
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Semolina",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Semolina",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Milk",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Milk",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Butter",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Butter",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Egg yolks",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Egg yolks",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Parmesan",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Parmesan",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Nutmeg",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Nutmeg",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Cook semolina in milk until thick",
+      "group": null
+    },
+    {
+      "text": "Stir in yolks, butter and cheese",
+      "group": null
+    },
+    {
+      "text": "Spread, cut rounds and bake with more Parmesan",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.regione.piemonte.it/web/media/8254/download"
+  ],
+  "images": [
+    {
+      "asset_id": "gnocchi-alla-romana--img-e17b514d690cde38ab84d36cfd5bc3472dba6ebeb14966b04f54725fb7e8e0ca-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Gnocchi alla romana"
+    }
+  ],
+  "dietary": {
+    "labels": [
+      "vegetarian"
+    ],
+    "allergens": null,
+    "review_status": "unverified"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Primi.pptx",
+    "slide": 37,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Gnocchi\nALLA romana\nIngredients:\n2\nC",
+    "sha256": "8694d99ab916b0acfa55ce80a5bf3c4e05ed856fab79aedc92f6a36539c39a06",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1",
+      "img-8ef4b282c06be99fc3156fa329a1d607a51b08f2e500e2288501779fa61ad854",
+      "img-b6981ec9687142f46ba522bcb8677de91e11658a2c5f108f3aaca7237cabd994"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

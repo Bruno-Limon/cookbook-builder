@@ -1,0 +1,145 @@
+{
+  "id": "22204f32-b544-46f0-9b23-92bb44d1b1e4",
+  "slug": "enchiladas-verdes",
+  "name": "Enchiladas verdes",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Tortillas filled with chicken or cheese, rolled and covered in a tomatillo sauce, topped with cream, cheese, and onions",
+  "origins": [
+    {
+      "country": "MX",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": [
+      "spicy",
+      "vegetarian"
+    ]
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Corn tortillas",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Corn tortillas",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Shredded chicken",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Shredded chicken",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tomatillos",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tomatillos",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Serranos",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Serranos",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Crema",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Crema",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Queso fresco",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Queso fresco",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Simmer and blend tomatillos with serranos and onion",
+      "group": null
+    },
+    {
+      "text": "Roll chicken in warm tortillas",
+      "group": null
+    },
+    {
+      "text": "Cover with salsa, crema and cheese",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.tttkjk.com/cookbook/Main%20Dishes/Authentic%20Enchiladas%20Verdes.pdf",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "enchiladas-verdes--img-ec2569ee1a0201e3caad7ac0b183bfd1a7427ccc4d3eb3432291c4616fe42fc2-portrait-v1-left",
+      "role": "primary",
+      "alt_text": "Enchiladas verdes"
+    }
+  ],
+  "dietary": {
+    "labels": [
+      "vegetarian"
+    ],
+    "allergens": null,
+    "review_status": "unverified"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "menu meats.pptx",
+    "slide": 20,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "eNCHILADAS\nverdes\nTortillas filled with chicken or cheese, rolled and covered in a tomatillo sauce, topped with cream, cheese, and onions\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "fbdea4b7322e9b79bb744e1bfcddf0f07eebddd46a774b75d532bd2adfc82097",
+    "symbols": [
+      "img-1a3cb4a71b2760fc671a173ef6cd7f34ba537628c9bd5ea8fff928b78d98eac6",
+      "img-1516e15ed0dcd61b6dee1b2db39429dda043fe9f585eb3d5675e994760e96996",
+      "img-b6981ec9687142f46ba522bcb8677de91e11658a2c5f108f3aaca7237cabd994"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

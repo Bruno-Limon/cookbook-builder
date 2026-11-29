@@ -1,0 +1,151 @@
+{
+  "id": "06bb6a55-8d0d-4f81-a27c-17b50f8a5e37",
+  "slug": "sopa-de-guias",
+  "name": "Sopa de guías",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Squash vine soup made with tender shoots, squash, corn, and chochoyotes (masa dumplings)",
+  "origins": [
+    {
+      "country": "MX",
+      "region": "Oaxaca"
+    }
+  ],
+  "classification": {
+    "category": "soup",
+    "course": [],
+    "tags": [
+      "vegetarian"
+    ]
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Squash shoots and blossoms",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Squash shoots and blossoms",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Corn",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Corn",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Summer squash",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Summer squash",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Chepil or epazote",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Chepil or epazote",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Masa dumplings",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Masa dumplings",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Simmer corn and aromatics",
+      "group": null
+    },
+    {
+      "text": "Add squash, shoots and herbs",
+      "group": null
+    },
+    {
+      "text": "Cook masa dumplings in broth",
+      "group": null
+    },
+    {
+      "text": "Add blossoms last",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.turismo.cdmx.gob.mx/storage/app/media/inf_2024/Guia_Gastronomica_CP-CDMX-digital.pdf"
+  ],
+  "images": [
+    {
+      "asset_id": "sopa-de-guias--img-928432da07e019d03a5688b70bcde19ad0fa3ea0569ae273ce78bc9404a7b3f8-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Sopa de guías"
+    }
+  ],
+  "dietary": {
+    "labels": [
+      "vegetarian"
+    ],
+    "allergens": null,
+    "review_status": "unverified"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Appetizers & soup.pptx",
+    "slide": 56,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "sopa de\nguías\nIngredients:\n2\nSquash vine soup made with tender shoots, squash, corn, and chochoyotes (masa dumplings)",
+    "sha256": "5521132d05364809c329e8baaac187997ec3ff3eb6856412331f57d0de12ad7e",
+    "symbols": [
+      "img-1a3cb4a71b2760fc671a173ef6cd7f34ba537628c9bd5ea8fff928b78d98eac6",
+      "img-e196485847f5d072abbfbd7ff4df9578481a818769a05f58862d9f8a344cc4d4",
+      "img-b6981ec9687142f46ba522bcb8677de91e11658a2c5f108f3aaca7237cabd994"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

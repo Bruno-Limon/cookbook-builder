@@ -1,0 +1,137 @@
+{
+  "id": "700a20c0-e8ee-4275-848a-6af45bac4e55",
+  "slug": "hummus",
+  "name": "Hummus",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Smooth chickpea puree blended with tahini, fresh lemon juice, and garlic, drizzled with olive oil and paprika",
+  "origins": [
+    {
+      "country": "LB",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "side",
+    "course": [],
+    "tags": [
+      "vegetarian"
+    ]
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Chickpeas",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Chickpeas",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tahini",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tahini",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Lemon",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Lemon",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Olive oil",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Olive oil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cumin",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cumin",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Blend chickpeas, tahini, lemon and garlic",
+      "group": null
+    },
+    {
+      "text": "Loosen with cold water",
+      "group": null
+    },
+    {
+      "text": "Finish with oil and cumin",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.ages.at/en/human/nutrition-food/nutrition-recommendations/recipes-to-cook/detail/hummus"
+  ],
+  "images": [
+    {
+      "asset_id": "hummus--img-5e45877814c184ece53d43b6eb3718bb24460c06bf38f4291c00cab1afe4ce08-portrait-v1-left",
+      "role": "primary",
+      "alt_text": "Hummus"
+    }
+  ],
+  "dietary": {
+    "labels": [
+      "vegetarian"
+    ],
+    "allergens": null,
+    "review_status": "unverified"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Mains, sides & sauces.pptx",
+    "slide": 73,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "-\nhummus\nSmooth chickpea puree blended with tahini, fresh lemon juice, and garlic, drizzled with olive oil and paprika\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "d814fec40e0aa1b7296cf4045d646a64700f135e10216ee98be4de616c733db2",
+    "symbols": [
+      "img-dfe930516ac572b99027afbad9e936243bea7843453f10db492aee6e8fbffc24",
+      "img-b6981ec9687142f46ba522bcb8677de91e11658a2c5f108f3aaca7237cabd994"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

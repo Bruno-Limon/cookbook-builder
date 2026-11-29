@@ -1,0 +1,125 @@
+{
+  "id": "fec25848-80a3-42f5-b53b-ac282a28524c",
+  "slug": "miso-soup",
+  "name": "味噌汁 miso soup",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Light Japanese broth made from fermented soybean paste, typically served with tofu, seaweed, and scallions",
+  "origins": [
+    {
+      "country": "JP",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "soup",
+    "course": [],
+    "tags": [
+      "vegetarian"
+    ]
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Dashi",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Dashi",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Miso paste",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Miso paste",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tofu",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tofu",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Wakame",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Wakame",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Scallions",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Scallions",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Heat dashi with tofu and wakame",
+      "group": null
+    },
+    {
+      "text": "Dissolve miso in a ladle of broth and return off heat",
+      "group": null
+    },
+    {
+      "text": "Add scallions",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.youtube.com/watch?v=X0S7VkotDaE",
+    "Slide difficulty: 0.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "miso-soup--img-cc96eb828b02d211fc37180668c8a8531b7d183f57a0ce0d1e379baa70b1c015-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "味噌汁 miso soup"
+    }
+  ],
+  "dietary": {
+    "labels": [
+      "vegetarian"
+    ],
+    "allergens": null,
+    "review_status": "unverified"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Appetizers & soup.pptx",
+    "slide": 85,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "味噌汁\nMISO soup\nIngredients:\n2\nLight Japanese broth made from fermented soybean paste, typically served with tofu, seaweed, and scallions",
+    "sha256": "5521132d05364809c329e8baaac187997ec3ff3eb6856412331f57d0de12ad7e",
+    "symbols": [
+      "img-42745036c1abf8dcbad3d85a5f71531f7967ac7e5a171d66774b7e51166c1c57",
+      "img-b6981ec9687142f46ba522bcb8677de91e11658a2c5f108f3aaca7237cabd994"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

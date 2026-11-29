@@ -1,0 +1,124 @@
+{
+  "id": "fd0124cc-1dbb-43be-9142-85b334113595",
+  "slug": "tartiflette",
+  "name": "Tartiflette",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "FR",
+      "region": "Auvergne-Rhone-Alpes"
+    }
+  ],
+  "classification": {
+    "category": "side",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Potatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Potatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Reblochon",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Reblochon",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Lardons",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Lardons",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "White wine",
+      "quantity": null,
+      "unit": null,
+      "original_text": "White wine",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Parboil sliced potatoes",
+      "group": null
+    },
+    {
+      "text": "Fry onions and lardons, then add wine",
+      "group": null
+    },
+    {
+      "text": "Layer with Reblochon and bake until bubbling",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.tesco.com/recipes/en-GB/recipe/tartiflette"
+  ],
+  "images": [
+    {
+      "asset_id": "tartiflette--img-32201b819e64b8bec4664aa04e641b4ac3499a0834ee368b08dc299e9114e63a-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Tartiflette"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Mains, sides & sauces.pptx",
+    "slide": 60,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "-\ntartiflette\nSav\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "d814fec40e0aa1b7296cf4045d646a64700f135e10216ee98be4de616c733db2",
+    "symbols": [
+      "img-243ced5ab274b1b54e7eca4b8c2ce63ceb5adbe9e1c6bb49bb92828faddf6af4",
+      "img-a4f9134c3bab8753fef69e60a923586026abbe589a404fa77ef262c03da15c1c"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

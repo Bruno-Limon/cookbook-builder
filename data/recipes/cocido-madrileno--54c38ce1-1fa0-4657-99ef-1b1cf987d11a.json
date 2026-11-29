@@ -1,0 +1,151 @@
+{
+  "id": "54c38ce1-1fa0-4657-99ef-1b1cf987d11a",
+  "slug": "cocido-madrileno",
+  "name": "Cocido madrileño",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "ES",
+      "region": "MadridCity"
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Chickpeas",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Chickpeas",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Beef shank",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Beef shank",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Chicken",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Chicken",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Chorizo",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Chorizo",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Bacon",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Bacon",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Potatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Potatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cabbage",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cabbage",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Noodles",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Noodles",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Simmer soaked chickpeas and meats until tender",
+      "group": null
+    },
+    {
+      "text": "Cook vegetables in broth",
+      "group": null
+    },
+    {
+      "text": "Serve noodle soup first, then chickpeas, vegetables and meats",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.spain.info/es/receta/cocido-madrileno/"
+  ],
+  "images": [
+    {
+      "asset_id": "cocido-madrileno--img-a366df10796c976c0d3ec6084987b26c56fb0495ca1eb08aa1d08f0a235073c3-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Cocido madrileño"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "menu meats.pptx",
+    "slide": 51,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Cocido\nmadrileño\nCrispy frie\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "fbdea4b7322e9b79bb744e1bfcddf0f07eebddd46a774b75d532bd2adfc82097",
+    "symbols": [
+      "img-a31f7f3b7532d52236667d73a2ae7c1a1df03d004c57f3630a1f30bd058d889b",
+      "img-d1dfe2856223661ac5a7ca0b547b9530370e1a07a17cea24e1559e77a931f2d2"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

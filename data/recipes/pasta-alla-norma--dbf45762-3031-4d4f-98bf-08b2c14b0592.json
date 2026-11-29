@@ -1,0 +1,138 @@
+{
+  "id": "dbf45762-3031-4d4f-98bf-08b2c14b0592",
+  "slug": "pasta-alla-norma",
+  "name": "Pasta alla norma",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Pasta tossed with a rich tomato sauce, fried eggplant, fresh basil, and salty ricotta salata",
+  "origins": [
+    {
+      "country": "IT",
+      "region": "Sicily"
+    }
+  ],
+  "classification": {
+    "category": "first-course",
+    "course": [],
+    "tags": [
+      "vegetarian"
+    ]
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Short pasta",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Short pasta",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Eggplant",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Eggplant",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tomato",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tomato",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Basil",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Basil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Ricotta salata",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Ricotta salata",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Fry eggplant, then simmer garlic and tomato",
+      "group": null
+    },
+    {
+      "text": "Toss pasta with sauce and eggplant",
+      "group": null
+    },
+    {
+      "text": "Add basil and ricotta salata",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.galasupermercati.it/magazine/pasta-alla-norma"
+  ],
+  "images": [
+    {
+      "asset_id": "pasta-alla-norma--img-cafa6d679b560dea7542ec74340b65ec73d8453bf86f5b55dae6478df8cdc51e-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Pasta alla norma"
+    }
+  ],
+  "dietary": {
+    "labels": [
+      "vegetarian"
+    ],
+    "allergens": null,
+    "review_status": "unverified"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Primi.pptx",
+    "slide": 62,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "pasta\nalla norma\nIngredients:\n2\nPasta tossed with a rich tomato sauce, fried eggplant, fresh basil, and salty ricotta salata",
+    "sha256": "8694d99ab916b0acfa55ce80a5bf3c4e05ed856fab79aedc92f6a36539c39a06",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1",
+      "img-a16b8b26c6bc751cc3e9a573639a65afb126dde3bb9a28b2fc249dc3ee22bfde",
+      "img-b6981ec9687142f46ba522bcb8677de91e11658a2c5f108f3aaca7237cabd994"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

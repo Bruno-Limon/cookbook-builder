@@ -1,0 +1,148 @@
+{
+  "id": "1e8ed707-80be-445e-b804-b6cfb83947cb",
+  "slug": "tagliatelle-al-ragu",
+  "name": "Tagliatelle al ragú",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": "Emilia-Romagna"
+    }
+  ],
+  "classification": {
+    "category": "first-course",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Tagliatelle",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tagliatelle",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Minced beef and pork",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Minced beef and pork",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Carrot",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Carrot",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Celery",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Celery",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tomato",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tomato",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Wine",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Wine",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Milk",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Milk",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Brown meat with soffritto",
+      "group": null
+    },
+    {
+      "text": "Reduce wine and simmer slowly with tomato",
+      "group": null
+    },
+    {
+      "text": "Add milk near the end and toss with pasta",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://bastachesiapasta.it/my-recipes/6963fee7a576b6406732a5fa",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "tagliatelle-al-ragu--img-87a24912e01442a91016c22ab669c63861f130c00afe7538cdde3b519c726b00-portrait-v1-left",
+      "role": "primary",
+      "alt_text": "Tagliatelle al ragú"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Primi.pptx",
+    "slide": 20,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "TAGLIATELLE\nAL RAGÚ\nIngredients:\n2\nS",
+    "sha256": "8694d99ab916b0acfa55ce80a5bf3c4e05ed856fab79aedc92f6a36539c39a06",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1",
+      "img-46233b7a21e601a80e365c8acc0e562c91243e4ea954ac47f9067bf1c3f0452a"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

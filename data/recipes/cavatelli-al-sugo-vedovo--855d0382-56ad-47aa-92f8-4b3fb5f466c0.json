@@ -1,0 +1,133 @@
+{
+  "id": "855d0382-56ad-47aa-92f8-4b3fb5f466c0",
+  "slug": "cavatelli-al-sugo-vedovo",
+  "name": "Cavatelli al sugo vedovo",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": "Molise"
+    }
+  ],
+  "classification": {
+    "category": "first-course",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Cavatelli",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cavatelli",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tomatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tomatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Olive oil",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Olive oil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Basil",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Basil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Pecorino",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Pecorino",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Sauté garlic and simmer tomatoes until thick",
+      "group": null
+    },
+    {
+      "text": "Toss with boiled cavatelli",
+      "group": null
+    },
+    {
+      "text": "Finish with basil and pecorino",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://cucinaregionaleitaliana.it/portfolio-items/cavatelli-al-sugo-vedovo-la-ricetta-tradizionale/"
+  ],
+  "images": [
+    {
+      "asset_id": "cavatelli-al-sugo-vedovo--img-deb5823aa99bfc64e46fabcc1c6bbebcfbfe13b1de65688fe1ce6497ac675f3e-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Cavatelli al sugo vedovo"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Primi.pptx",
+    "slide": 44,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Cavatelli al\nsugo vedovo\nIngredients:\n2\nC",
+    "sha256": "8694d99ab916b0acfa55ce80a5bf3c4e05ed856fab79aedc92f6a36539c39a06",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1",
+      "img-e0084c2b3c3ae06602510331ab6c792434d196a54f7637b0721cfc6d7e21733d"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

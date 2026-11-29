@@ -1,0 +1,150 @@
+{
+  "id": "e661b93b-dff1-4291-b505-7dbd6effa58d",
+  "slug": "bouillabaisse",
+  "name": "Bouillabaisse",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "FR",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "soup",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Mixed firm fish",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Mixed firm fish",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Fish stock",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Fish stock",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tomato",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tomato",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Fennel",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Fennel",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Leek",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Leek",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Saffron",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Saffron",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Rouille",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Rouille",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Cook aromatics and tomato, then add stock and saffron",
+      "group": null
+    },
+    {
+      "text": "Poach fish in stages",
+      "group": null
+    },
+    {
+      "text": "Serve broth with toast and rouille",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.lns.cornell.edu/~leclair/RecipesKey.pdf"
+  ],
+  "images": [
+    {
+      "asset_id": "bouillabaisse--img-73e61c2e14dd9fe885038385696f69fbfcc911722a39cab5a80f9c45135cd5ad-portrait-v1-left",
+      "role": "primary",
+      "alt_text": "Bouillabaisse"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Appetizers & soup.pptx",
+    "slide": 79,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "-\nbOUILLABAISSE\nIngredients:\n2\nCr",
+    "sha256": "5521132d05364809c329e8baaac187997ec3ff3eb6856412331f57d0de12ad7e",
+    "symbols": [
+      "img-243ced5ab274b1b54e7eca4b8c2ce63ceb5adbe9e1c6bb49bb92828faddf6af4"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

@@ -1,0 +1,114 @@
+{
+  "id": "50b48aed-999e-4435-a7f4-d2e8389b12a3",
+  "slug": "sauce-mornay",
+  "name": "Sauce mornay",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "FR",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "sauce",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Béchamel",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Béchamel",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Gruyère",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Gruyère",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Parmesan",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Parmesan",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Butter",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Butter",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Warm béchamel",
+      "group": null
+    },
+    {
+      "text": "Stir in grated cheese off direct heat",
+      "group": null
+    },
+    {
+      "text": "Finish with butter",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://quartermaster.army.mil/jccoe/Joint_Culinary_Training_Directorate/acstc/ACSTC%20Recipe%20Book.pdf"
+  ],
+  "images": [
+    {
+      "asset_id": "sauce-mornay--img-30be0a9dfbfb49256037c3c624c069dc715523ecc128f6189e36d8ebe0a049b2-portrait-v1-left",
+      "role": "primary",
+      "alt_text": "Sauce mornay"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Mains, sides & sauces.pptx",
+    "slide": 91,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Sauce\nMORNAY\nLorem ipsum dolor sit amet, consectetur adipiscing elit. Sed lorem augue, faucibus feugiat placerat vel, efficitur\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "d814fec40e0aa1b7296cf4045d646a64700f135e10216ee98be4de616c733db2",
+    "symbols": [
+      "img-243ced5ab274b1b54e7eca4b8c2ce63ceb5adbe9e1c6bb49bb92828faddf6af4"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

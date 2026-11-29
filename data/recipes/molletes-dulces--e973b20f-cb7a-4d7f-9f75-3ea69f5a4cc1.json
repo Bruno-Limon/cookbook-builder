@@ -1,0 +1,119 @@
+{
+  "id": "e973b20f-cb7a-4d7f-9f75-3ea69f5a4cc1",
+  "slug": "molletes-dulces",
+  "name": "Molletes dulces",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Toasted bolillo halves served with butter and a dusting of sugar, jam, cinnamon or any sweet topping",
+  "origins": [
+    {
+      "country": "MX",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "brunch",
+    "course": [],
+    "tags": [
+      "vegetarian"
+    ]
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Bolillos",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Bolillos",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Butter",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Butter",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Sugar",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Sugar",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cinnamon",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cinnamon",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Split rolls and spread with butter",
+      "group": null
+    },
+    {
+      "text": "Sprinkle sugar and cinnamon",
+      "group": null
+    },
+    {
+      "text": "Toast until crisp",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.saborencristal.com/2017/04/molletes-dulces.html?m=0"
+  ],
+  "images": [
+    {
+      "asset_id": "molletes-dulces--img-3bb56eb00c0a6bd3823b505f62094237477a001c24a13a605290d8db3c2cba8e-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Molletes dulces"
+    }
+  ],
+  "dietary": {
+    "labels": [
+      "vegetarian"
+    ],
+    "allergens": null,
+    "review_status": "unverified"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Brunch, sandwiches & dessert.pptx",
+    "slide": 17,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "molletes\nDULCES\nIngredients:\n2\nToasted bolillo halves served with butter and a dusting of sugar, jam, cinnamon or any sweet topping",
+    "sha256": "8e888443f1687d8cc362f8331e4485066dbe84035581d0c34ab9449056a5f33c",
+    "symbols": [
+      "img-1a3cb4a71b2760fc671a173ef6cd7f34ba537628c9bd5ea8fff928b78d98eac6",
+      "img-b6981ec9687142f46ba522bcb8677de91e11658a2c5f108f3aaca7237cabd994"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

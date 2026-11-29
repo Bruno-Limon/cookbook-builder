@@ -1,0 +1,114 @@
+{
+  "id": "cb145918-2443-4d98-a99d-547a1eba15e0",
+  "slug": "tepache",
+  "name": "Tepache",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Lightly fermented drink made from pineapple rinds, piloncillo, and spices. Served chilled",
+  "origins": [
+    {
+      "country": "MX",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "beverage",
+    "course": [],
+    "tags": [
+      "variations"
+    ]
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Pineapple peel",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Pineapple peel",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Piloncillo",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Piloncillo",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cinnamon",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cinnamon",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Water",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Water",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Mix in a clean vessel with water and dissolved piloncillo",
+      "group": null
+    },
+    {
+      "text": "Cover loosely and ferment until lightly fizzy",
+      "group": null
+    },
+    {
+      "text": "Strain and chill",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.bonappetit.com/recipe/tepache",
+    "Slide difficulty: 0.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "tepache--img-c5c9b94e8ba1b540fd76b8706418cb317d9db8b1416451274ab85d36f9656e81-portrait-v1-left",
+      "role": "primary",
+      "alt_text": "Tepache"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Brunch, sandwiches & dessert.pptx",
+    "slide": 62,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "-\ntEPACHE\nIngredients:\n2\nLightly fermented drink made from pineapple rinds, piloncillo, and spices. Served chilled",
+    "sha256": "8e888443f1687d8cc362f8331e4485066dbe84035581d0c34ab9449056a5f33c",
+    "symbols": [
+      "img-1a3cb4a71b2760fc671a173ef6cd7f34ba537628c9bd5ea8fff928b78d98eac6",
+      "img-92f834d51aa5f9df8717ee8718829e822ee737dde49e3286d74e6ff12d74b5eb"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

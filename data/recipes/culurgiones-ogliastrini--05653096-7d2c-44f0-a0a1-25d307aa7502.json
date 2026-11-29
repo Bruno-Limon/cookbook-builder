@@ -1,0 +1,143 @@
+{
+  "id": "05653096-7d2c-44f0-a0a1-25d307aa7502",
+  "slug": "culurgiones-ogliastrini",
+  "name": "Culurgiones ogliastrini",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": "Sardinia"
+    }
+  ],
+  "classification": {
+    "category": "first-course",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Semolina",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Semolina",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Water",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Water",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Potatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Potatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Pecorino",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Pecorino",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Mint",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Mint",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tomato sauce",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tomato sauce",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Knead dough",
+      "group": null
+    },
+    {
+      "text": "Mash potatoes with cheese, mint and garlic",
+      "group": null
+    },
+    {
+      "text": "Fill rounds and pinch into a braid",
+      "group": null
+    },
+    {
+      "text": "Boil and serve with sauce",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.dissapore.com/ricette/culurgiones-ogliastrini/",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "culurgiones-ogliastrini--img-e828857a08f035a339ea2bf6c68fe5de9d88b4ef3b378490c683c101dfc0579a-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Culurgiones ogliastrini"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Primi.pptx",
+    "slide": 73,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Culurgiones\nogliastrini\nIngredients:\n2\nPa",
+    "sha256": "8694d99ab916b0acfa55ce80a5bf3c4e05ed856fab79aedc92f6a36539c39a06",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1",
+      "img-9fe639b75af80dc1c6f33c803dcc05787e5034d7da4092482080b60678e4e74f"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

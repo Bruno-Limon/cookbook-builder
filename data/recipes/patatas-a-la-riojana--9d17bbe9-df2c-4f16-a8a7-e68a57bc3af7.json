@@ -1,0 +1,133 @@
+{
+  "id": "9d17bbe9-df2c-4f16-a8a7-e68a57bc3af7",
+  "slug": "patatas-a-la-riojana",
+  "name": "Patatas a la riojana",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "ES",
+      "region": "LaRioja"
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Potatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Potatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Chorizo",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Chorizo",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Choricero pepper",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Choricero pepper",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Paprika",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Paprika",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Sauté onion, garlic and chorizo",
+      "group": null
+    },
+    {
+      "text": "Add roughly broken potatoes, pepper and paprika",
+      "group": null
+    },
+    {
+      "text": "Cover with water and simmer until thick",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.spain.info/es/receta/patatas-la-riojana/"
+  ],
+  "images": [
+    {
+      "asset_id": "patatas-a-la-riojana--img-e9e14ecbad57cacbcc55eef2c700588af5d886a148910cb3c51c50bfd30d5960-portrait-v1-left",
+      "role": "primary",
+      "alt_text": "Patatas a la riojana"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "menu meats.pptx",
+    "slide": 54,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "patatas\na la riojana\nTradition\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "fbdea4b7322e9b79bb744e1bfcddf0f07eebddd46a774b75d532bd2adfc82097",
+    "symbols": [
+      "img-a31f7f3b7532d52236667d73a2ae7c1a1df03d004c57f3630a1f30bd058d889b",
+      "img-0772f796fe8d322be2d6b5ca9ec55d619a64e3f79e15d4cabdcb54d4d3c71254"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

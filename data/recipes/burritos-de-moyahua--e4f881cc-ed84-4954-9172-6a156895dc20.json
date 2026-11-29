@@ -1,0 +1,121 @@
+{
+  "id": "e4f881cc-ed84-4954-9172-6a156895dc20",
+  "slug": "burritos-de-moyahua",
+  "name": "Burritos de moyahua",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Flour tortillas wrapped around simple, homestyle fillings like refried beans, eggs, or stewed meats",
+  "origins": [
+    {
+      "country": "MX",
+      "region": "Zacatecas"
+    }
+  ],
+  "classification": {
+    "category": "appetizer",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Flour tortillas",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Flour tortillas",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Refried beans",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Refried beans",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Eggs",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Eggs",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Salsa",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Salsa",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Oil",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Oil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Scramble eggs in oil and stir in salsa",
+      "group": null
+    },
+    {
+      "text": "Warm tortillas",
+      "group": null
+    },
+    {
+      "text": "Spread with beans, add eggs and roll",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://oem.com.mx/elsoldezacatecas/local/los-burritos-de-moyahua-una-tradicion-muy-zacatecana-20894174",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "burritos-de-moyahua--img-7d993502780ea9094508222d238f0209938f90adae00cabd3c732e0bf1abfb0e-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Burritos de moyahua"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Appetizers & soup.pptx",
+    "slide": 13,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "burritos\nde moyahua\nIngredients:\n2\nFlour tortillas wrapped around simple, homestyle fillings like refried beans, eggs, or stewed meats",
+    "sha256": "5521132d05364809c329e8baaac187997ec3ff3eb6856412331f57d0de12ad7e",
+    "symbols": [
+      "img-1a3cb4a71b2760fc671a173ef6cd7f34ba537628c9bd5ea8fff928b78d98eac6",
+      "img-7e4d6bc4a0cb64aa319ead78490a3013e7956f93109dc7e2e5e667b028f77b71"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

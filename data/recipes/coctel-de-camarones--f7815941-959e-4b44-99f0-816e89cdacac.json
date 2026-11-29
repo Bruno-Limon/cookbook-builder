@@ -1,0 +1,153 @@
+{
+  "id": "f7815941-959e-4b44-99f0-816e89cdacac",
+  "slug": "coctel-de-camarones",
+  "name": "Coctel de camarones",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Chilled shrimp tossed in a tangy tomato and citrus sauce, mixed with onions, cilantro, and avocado",
+  "origins": [
+    {
+      "country": "MX",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "appetizer",
+    "course": [],
+    "tags": [
+      "variations"
+    ]
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Cooked shrimp",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cooked shrimp",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tomato juice",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tomato juice",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Ketchup",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Ketchup",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Lime",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Lime",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cucumber",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cucumber",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cilantro",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cilantro",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Avocado",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Avocado",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Mix tomato juice, ketchup and lime",
+      "group": null
+    },
+    {
+      "text": "Fold in chilled shrimp and chopped vegetables",
+      "group": null
+    },
+    {
+      "text": "Finish with avocado",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://mirex.gob.do/wp-content/uploads/2024/04/Sabor_-Color-y-Calor-para-el-Mundo-Gastronomia-Dominicana.pdf"
+  ],
+  "images": [
+    {
+      "asset_id": "coctel-de-camarones--img-c2f4d520907f3fd9e97fbf77f4e52b3b3dc6fee13c9c46e8db7cb12e36206624-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Coctel de camarones"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Appetizers & soup.pptx",
+    "slide": 29,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "COCTEL DE\nCAMARONES\nIngredients:\n2\nChilled shrimp tossed in a tangy tomato and citrus sauce, mixed with onions, cilantro, and avocado",
+    "sha256": "5521132d05364809c329e8baaac187997ec3ff3eb6856412331f57d0de12ad7e",
+    "symbols": [
+      "img-1a3cb4a71b2760fc671a173ef6cd7f34ba537628c9bd5ea8fff928b78d98eac6",
+      "img-92f834d51aa5f9df8717ee8718829e822ee737dde49e3286d74e6ff12d74b5eb"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

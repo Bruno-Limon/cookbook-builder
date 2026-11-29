@@ -1,7 +1,9 @@
 from dataclasses import dataclass
 from io import BytesIO
 from pathlib import Path
+import re
 from typing import Literal
+from unicodedata import normalize
 
 from filelock import FileLock
 from PIL import Image, ImageOps
@@ -51,23 +53,45 @@ def inspect_image(data: bytes, path: str) -> ImageFile:
                          width=im.width, height=im.height, byte_size=len(data))
 
 
-def _portrait(data: bytes, asset_id: str, focus: str) -> tuple[ImageFile, bytes]:
+def _portrait(data: bytes, path: str, focus: str,
+              crop_box: tuple[int, int, int, int] | None) -> tuple[ImageFile, bytes]:
     """Crop at native resolution first. Encoded derivatives contain no source EXIF."""
     centering = {"left": 0.0, "center": 0.5, "right": 1.0}
     if focus not in centering:
         raise CookbookError("choose a crop focus of left, center or right")
     with Image.open(BytesIO(data)) as im:
         oriented = ImageOps.exif_transpose(im)
-        unit = min(400, oriented.width // 2, oriented.height // 3)
+        photo = oriented.convert("RGB")
+        if crop_box is not None:
+            left, top, right, bottom = crop_box
+            if not (0 <= left < right <= photo.width and 0 <= top < bottom <= photo.height):
+                raise CookbookError("crop box must lie inside the oriented original")
+            photo = photo.crop(crop_box)
+        unit = min(400, photo.width // 2, photo.height // 3)
         if not unit:
             raise CookbookError("photo is too small for a 2:3 portrait")
-        result = ImageOps.fit(oriented.convert("RGB"), (2 * unit, 3 * unit), Image.Resampling.LANCZOS,
-                              centering=(centering[focus], 0.5))
+        size = (2 * unit, 3 * unit)
+        if crop_box is None:
+            result = ImageOps.fit(photo, size, Image.Resampling.LANCZOS, centering=(centering[focus], 0.5))
+        else:
+            result = photo.resize(size, Image.Resampling.LANCZOS)
         result.info.clear()
         buffer = BytesIO()
-        result.save(buffer, format="JPEG", quality=91, subsampling=0, optimize=True)
+        try:
+            result.save(buffer, format="JPEG", quality=91, subsampling=0, optimize=True)
+        except OSError:
+            if im.format != "JPEG":
+                raise
+            buffer = BytesIO()
+        if im.format == "JPEG" and (buffer.tell() == 0 or buffer.tell() >= len(data)):
+            for quality in (91, 86, 80):
+                buffer.seek(0)
+                buffer.truncate()
+                result.save(buffer, format="JPEG", quality=quality, subsampling=2, optimize=True)
+                if buffer.tell() < len(data):
+                    break
     encoded = buffer.getvalue()
-    return inspect_image(encoded, f"img/optimized/{asset_id}-{PORTRAIT}-{focus}.jpg"), encoded
+    return inspect_image(encoded, path), encoded
 
 
 class AssetStore:
@@ -84,7 +108,8 @@ class AssetStore:
             raise CookbookError("duplicate asset IDs in manifest")
         return assets
 
-    def optimize_photo(self, relative: str, focus: str = "center") -> str:
+    def optimize_photo(self, relative: str, focus: str = "center",
+                       crop_box: tuple[int, int, int, int] | None = None) -> str:
         """Register an original and write its print portrait before publishing the manifest."""
         if not relative.startswith("img/") or relative.split("/")[1].lower() in {
                 "optimized", "thumbnails"}:
@@ -92,17 +117,26 @@ class AssetStore:
         data = read_bytes(within(self.root, relative), MAX_IMAGE_BYTES)
         original = inspect_image(data, relative)
         asset_id = "img-" + original.sha256
-        variant, encoded = _portrait(data, asset_id, focus)
+        name = normalize("NFKD", Path(relative).stem).encode("ascii", "ignore").decode().lower()
+        label = re.sub(r"[^a-z0-9]+", "-", name).strip("-")[:100].rstrip("-") or "photo"
+        legacy_path = f"img/optimized/{asset_id}-{PORTRAIT}-{focus}.jpg"
+        portrait_path = f"img/optimized/{label}--{asset_id}-{PORTRAIT}-{focus}.jpg"
+        variant, encoded = _portrait(data, portrait_path, focus, crop_box)
 
         with FileLock(self.root / ".manifest.lock", timeout=10):
             inventory = self.inventory()
             existing = inventory.get(asset_id)
             variants = dict(existing.variants) if existing else {}
-            if PORTRAIT in variants and variants[PORTRAIT] != variant:
+            previous_portrait = variants.get(PORTRAIT)
+            if (previous_portrait is not None and previous_portrait != variant
+                    and not (previous_portrait.path == legacy_path
+                             and (crop_box is not None or previous_portrait.sha256 == variant.sha256))):
                 raise Conflict(f"asset already has a different {PORTRAIT} crop")
             variants[PORTRAIT] = variant
             previous = existing.document() if existing else {
                 **original.document(), "id": asset_id, "rights": None, "attribution": None}
+            if not within(self.root, previous["path"]).is_file():
+                previous["path"] = relative
             inventory[asset_id] = Asset.model_validate({**previous, "variants": variants})
 
             path = within(self.root, variant.path)
@@ -116,7 +150,15 @@ class AssetStore:
         return asset_id
 
     def resolve(self, asset_id: str, profile: str | None = None) -> ResolvedImage:
-        asset = self.inventory().get(asset_id)
+        inventory = self.inventory()
+        asset = inventory.get(asset_id)
+        if asset is None:
+            for candidate in inventory.values():
+                portrait = candidate.variants.get(PORTRAIT)
+                if portrait is not None and Path(portrait.path).stem == asset_id:
+                    asset = candidate
+                    profile = profile or PORTRAIT
+                    break
         if asset is None:
             raise NotFound(f"unresolved asset: {asset_id}")
         metadata = asset if profile is None else asset.variants.get(profile)

@@ -17,18 +17,13 @@ body { color: var(--ink); font-family: CardText, sans-serif; -webkit-print-color
 .sheet:last-child { break-after: auto; }
 .single .sheet { height: 99mm; }
 .card { position: relative; width: 210mm; height: 99mm; break-inside: avoid; }
-.photo { position: absolute; inset: 0 auto auto 0; width: 66mm; height: 99mm; margin: 0; }
-.photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.photo::after {
-  content: ""; position: absolute; right: -0.1mm; top: 0; bottom: 0; width: 3.1mm;
-  background: var(--paper);
-  clip-path: polygon(100% 0, 84% 0, 70% 1%, 59% 3%, 45% 4%, 50% 5%, 35% 8%, 39% 13%,
-    28% 16%, 37% 20%, 23% 22%, 34% 24%, 28% 29%, 42% 32%, 32% 37%, 35% 39%, 19% 43%,
-    30% 44%, 23% 48%, 35% 52%, 27% 55%, 19% 58%, 25% 63%, 12% 66%, 19% 69%, 9% 72%,
-    22% 75%, 12% 77%, 27% 81%, 29% 84%, 50% 87%, 45% 89%, 62% 91%, 54% 93%, 77% 96%, 91% 100%, 100% 100%);
+.photo {
+  position: absolute; inset: 0 auto auto 0; width: 66mm; height: 99mm; margin: 0;
+  mask: var(--photo-mask) 0 0 / 100% 100% no-repeat;
 }
+.photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .image-right .photo { left: auto; right: 0; }
-.image-right .photo::after { right: auto; left: -0.1mm; transform: scaleX(-1); }
+.image-right .photo, .image-right .photo img { transform: scaleX(-1); }
 .copy {
   --display: 44pt; --description: 12pt; --body: 11pt;
   position: absolute; top: 3.9mm; bottom: 2.3mm; left: 72.7mm; right: 3.8mm;

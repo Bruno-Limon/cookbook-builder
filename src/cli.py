@@ -9,7 +9,7 @@ from pypdf.errors import PdfReadError
 
 from src.models.recipe import Conflict, CookbookError
 from src.renderers.classic import ClassicRenderer
-from src.repositories.assets import AssetStore
+from src.repositories.assets import PORTRAIT, AssetStore
 from src.repositories.books import BookRepository
 from src.repositories.contracts import Contracts
 from src.repositories.files import atomic_write, json_bytes, read_json
@@ -27,6 +27,8 @@ def parser() -> argparse.ArgumentParser:
     optimize = commands.add_parser("optimize", help="register an original photo and prepare its print portrait")
     optimize.add_argument("photo", help="original photo path relative to assets/, such as img/original/photo.jpg")
     optimize.add_argument("--focus", choices=("left", "center", "right"), default="center")
+    optimize.add_argument("--crop-box", nargs=4, type=int, metavar=("LEFT", "TOP", "RIGHT", "BOTTOM"),
+                          help="fit this pixel box from the oriented original to the print frame")
     for name in ("validate", "create", "update"):
         cmd = commands.add_parser(name)
         cmd.add_argument("file", type=Path)
@@ -58,7 +60,10 @@ def run(args: argparse.Namespace) -> dict | list:
     builder = CookbookBuilder(library, books, contracts)
     match args.command:
         case "optimize":
-            return {"asset_id": library.assets.optimize_photo(args.photo, args.focus)}
+            crop_box = tuple(args.crop_box) if args.crop_box is not None else None
+            asset_id = library.assets.optimize_photo(args.photo, args.focus, crop_box)
+            portrait = Path(library.assets.resolve(asset_id, PORTRAIT).metadata.path)
+            return {"asset_id": portrait.stem, "file": portrait.as_posix()}
         case "validate" | "create" | "update":
             recipe = contracts.recipe(read_json(args.file))
             if args.command == "validate":

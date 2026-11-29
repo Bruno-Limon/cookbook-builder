@@ -1,0 +1,112 @@
+{
+  "id": "9eadda4b-1970-4354-ad00-a59390fcf264",
+  "slug": "cabrito",
+  "name": "Cabrito",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Young goat slow-roasted over open flame, seasoned simply with salt and garlic to highlight its tender meat",
+  "origins": [
+    {
+      "country": "MX",
+      "region": "NuevoLeon"
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Kid goat",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Kid goat",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Salt",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Salt",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Oil",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Oil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Lime",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Lime",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Salt and lightly oil goat",
+      "group": null
+    },
+    {
+      "text": "Grill slowly over indirect heat until cooked and tender",
+      "group": null
+    },
+    {
+      "text": "Brown over direct heat and serve with lime",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.ieb.org.es/images/publicaciones/digitales/FogonesBercianos/PorLosFogonesBercianos.pdf",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "cabrito--img-e477fe709fd210c689f6c4a47a1c7537cdcf859396cb8d266cd4b1d3d941b41c-portrait-v1-left",
+      "role": "primary",
+      "alt_text": "Cabrito"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "menu meats.pptx",
+    "slide": 25,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "-\ncabrito\nYoung goat slow-roasted over open flame, seasoned simply with salt and garlic to highlight its tender meat\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "fbdea4b7322e9b79bb744e1bfcddf0f07eebddd46a774b75d532bd2adfc82097",
+    "symbols": [
+      "img-1a3cb4a71b2760fc671a173ef6cd7f34ba537628c9bd5ea8fff928b78d98eac6",
+      "img-73ab1faee41e8944f5e6f7230668513db77318d397d8eb89c92cdd42efbca2fb"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

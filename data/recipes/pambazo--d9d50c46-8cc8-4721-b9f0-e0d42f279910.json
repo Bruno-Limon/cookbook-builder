@@ -1,0 +1,142 @@
+{
+  "id": "d9d50c46-8cc8-4721-b9f0-e0d42f279910",
+  "slug": "pambazo",
+  "name": "Pambazo",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Soft bread dipped in chile sauce, filled with potatoes and chorizo, griddled until crisp, with lettuce, crema, and cheese",
+  "origins": [
+    {
+      "country": "MX",
+      "region": "MexicoCity"
+    }
+  ],
+  "classification": {
+    "category": "sandwich",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Pambazo rolls",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Pambazo rolls",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Potatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Potatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Chorizo",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Chorizo",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Guajillo sauce",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Guajillo sauce",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Lettuce",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Lettuce",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Crema",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Crema",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Queso fresco",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Queso fresco",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Brown chorizo and mix with cooked potato",
+      "group": null
+    },
+    {
+      "text": "Dip rolls in guajillo sauce and fry",
+      "group": null
+    },
+    {
+      "text": "Fill and top with lettuce, crema and cheese",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://bibliotecadelconsumidor.profeco.gob.mx/media/revistas/RC-487%20Septiembre%202017.pdf"
+  ],
+  "images": [
+    {
+      "asset_id": "pambazo--img-acd549c147c3ab7e3fc3674c6e182f75c994a6d9d9826b92693f0890e6c664fc-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Pambazo"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Brunch, sandwiches & dessert.pptx",
+    "slide": 26,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "-\nPAMBAZO\nIngredients:\n2\nSoft bread dipped in chile sauce, filled with potatoes and chorizo, griddled until crisp, with lettuce, crema, and cheese",
+    "sha256": "8e888443f1687d8cc362f8331e4485066dbe84035581d0c34ab9449056a5f33c",
+    "symbols": [
+      "img-1a3cb4a71b2760fc671a173ef6cd7f34ba537628c9bd5ea8fff928b78d98eac6",
+      "img-3dd38e26d8da36f55bf05a0cbcd978972a99efe66568ba4d5b6cd7bf7ff38de7"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

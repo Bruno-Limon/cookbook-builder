@@ -1,0 +1,120 @@
+{
+  "id": "3834c3b7-5878-4491-a27a-f944032ebbaa",
+  "slug": "saumon-beurre-blanc",
+  "name": "Saumon beurre blanc",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Pan-seared salmon served with a silky butter sauce made from white wine, shallots, and lemon",
+  "origins": [
+    {
+      "country": "FR",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Salmon",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Salmon",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Shallot",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Shallot",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "White wine",
+      "quantity": null,
+      "unit": null,
+      "original_text": "White wine",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "White wine vinegar",
+      "quantity": null,
+      "unit": null,
+      "original_text": "White wine vinegar",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cold butter",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cold butter",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Roast or poach salmon",
+      "group": null
+    },
+    {
+      "text": "Reduce shallot, wine and vinegar",
+      "group": null
+    },
+    {
+      "text": "Whisk in cold butter off high heat and serve",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.jamesbeard.org/recipes/poached-salmon-with-beurre-blanc",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "saumon-beurre-blanc--img-47328b7a6f27b132a60eb9da4ae4050b3304349e0238062b8f96b0e962c9b386-portrait-v1-left",
+      "role": "primary",
+      "alt_text": "Saumon beurre blanc"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Mains, sides & sauces.pptx",
+    "slide": 35,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "SAUMON\nbeurre blanc\nPan-seared salmon served with a silky butter sauce made from white wine, shallots, and lemon\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "d814fec40e0aa1b7296cf4045d646a64700f135e10216ee98be4de616c733db2",
+    "symbols": [
+      "img-243ced5ab274b1b54e7eca4b8c2ce63ceb5adbe9e1c6bb49bb92828faddf6af4"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

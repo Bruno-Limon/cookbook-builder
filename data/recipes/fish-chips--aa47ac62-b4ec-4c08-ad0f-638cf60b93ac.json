@@ -1,0 +1,129 @@
+{
+  "id": "aa47ac62-b4ec-4c08-ad0f-638cf60b93ac",
+  "slug": "fish-chips",
+  "name": "Fish & chips",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "GB",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "White fish",
+      "quantity": null,
+      "unit": null,
+      "original_text": "White fish",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Flour",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Flour",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cold beer",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cold beer",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Baking powder",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Baking powder",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Potatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Potatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Frying oil",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Frying oil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Fry chips until crisp",
+      "group": null
+    },
+    {
+      "text": "Whisk cold beer into flour and baking powder",
+      "group": null
+    },
+    {
+      "text": "Batter fish and fry until golden",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.nhs.uk/healthier-families/recipes/homemade-fish-and-chips/",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "fish-and-chips--img-a168086542c8ff95fee01e2b4c3af7c369393287316e1ee5cbbf86308c85b0e5-portrait-v1-left",
+      "role": "primary",
+      "alt_text": "Fish & chips"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "menu meats.pptx",
+    "slide": 80,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Fish &\nchips\nCasserole of ground lamb and vegetables in gravy, topped with mashed potatoes and baked until golden\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "fbdea4b7322e9b79bb744e1bfcddf0f07eebddd46a774b75d532bd2adfc82097",
+    "symbols": [
+      "img-e8ab1907b05a6888c135bc0e2c9ab60cdfc2278c8aa7e3af1c9f08e06f4f83f3"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

@@ -1,0 +1,139 @@
+{
+  "id": "efc25e28-0dc2-4c3c-81d9-0d100d723e25",
+  "slug": "spatzle-agli-spinaci",
+  "name": "Spätzle Agli spinaci",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": "Trentino-AltoAdige"
+    }
+  ],
+  "classification": {
+    "category": "first-course",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Spinach",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Spinach",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Flour",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Flour",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Eggs",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Eggs",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Water",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Water",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Speck",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Speck",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Butter",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Butter",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cream",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cream",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Blend spinach with eggs and water",
+      "group": null
+    },
+    {
+      "text": "Mix in flour and press batter into boiling water",
+      "group": null
+    },
+    {
+      "text": "Toss with browned speck and cream",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.gallorosso.it/it/agriturismo/delizie-al-maso/ricette-alto-adige/ricetta/spaetzle-agli-spinaci",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "spatzle-agli-spinaci--img-244d91a3b44df3872372846fd7fa1cec7274c1d7d6e9c2af2943865439f1b905-portrait-v1-left",
+      "role": "primary",
+      "alt_text": "Spätzle Agli spinaci"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Primi.pptx",
+    "slide": 15,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Spätzle\nAgli spinaci\nIngredients:\n2\nS",
+    "sha256": "8694d99ab916b0acfa55ce80a5bf3c4e05ed856fab79aedc92f6a36539c39a06",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1",
+      "img-8279de3631e915a90efcc05841f414834e717caeffcc16f7470e0912131461fb"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

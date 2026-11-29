@@ -1,0 +1,132 @@
+{
+  "id": "3baa18b2-6245-48f1-ba00-0ecd49bd5307",
+  "slug": "camarones-a-la-diabla",
+  "name": "Camarones A la diabla",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Shrimp cooked in a fiery, smoky red chili sauce with garlic and spices",
+  "origins": [
+    {
+      "country": "MX",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": [
+      "spicy"
+    ]
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Shrimp",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Shrimp",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Guajillo",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Guajillo",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Árbol chiles",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Árbol chiles",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tomatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tomatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Soak chiles and blend with tomato and aromatics",
+      "group": null
+    },
+    {
+      "text": "Fry and simmer sauce",
+      "group": null
+    },
+    {
+      "text": "Add shrimp and cook just through",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.foodnetwork.com/recipes/camarones-a-la-diabla-recipe-1949388",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "camarones-a-la-diabla--img-20775c2e35fbb75e7a38194715664a4c3f97e185482774183b3226dc961fd8a6-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Camarones A la diabla"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Mains, sides & sauces.pptx",
+    "slide": 5,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "CAMARONES A\nLA DIABLA\nShrimp cooked in a fiery, smoky red chili sauce with garlic and spices\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "d814fec40e0aa1b7296cf4045d646a64700f135e10216ee98be4de616c733db2",
+    "symbols": [
+      "img-1a3cb4a71b2760fc671a173ef6cd7f34ba537628c9bd5ea8fff928b78d98eac6",
+      "img-1516e15ed0dcd61b6dee1b2db39429dda043fe9f585eb3d5675e994760e96996"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

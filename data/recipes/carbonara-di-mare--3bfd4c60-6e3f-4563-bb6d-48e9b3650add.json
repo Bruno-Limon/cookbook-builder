@@ -1,0 +1,120 @@
+{
+  "id": "3bfd4c60-6e3f-4563-bb6d-48e9b3650add",
+  "slug": "carbonara-di-mare",
+  "name": "Carbonara di mare",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "first-course",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Spaghetti",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Spaghetti",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Mixed seafood",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Mixed seafood",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Egg yolks",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Egg yolks",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Parmesan",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Parmesan",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Black pepper",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Black pepper",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Sauté seafood briefly",
+      "group": null
+    },
+    {
+      "text": "Whisk yolks with cheese and pepper",
+      "group": null
+    },
+    {
+      "text": "Toss hot pasta with seafood and yolks off heat",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.salepepe.it/ricette/primi/pasta-fresca/carbonara-mare/",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "carbonara-di-mare--img-e24688f19b21fbc1cfabbfc1cd8f67fae6a44e52319b9e96b9fce7d2d99f020f-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Carbonara di mare"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Primi.pptx",
+    "slide": 81,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "carbonara\ndi mare\nIngredients:\n2\nPa",
+    "sha256": "8694d99ab916b0acfa55ce80a5bf3c4e05ed856fab79aedc92f6a36539c39a06",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

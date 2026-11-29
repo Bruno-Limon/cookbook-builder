@@ -1,0 +1,121 @@
+{
+  "id": "85a888e0-a1a6-465d-b3e1-247a3ee08edc",
+  "slug": "linguine-con-la-bottarga",
+  "name": "Linguine con la bottarga",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": "Sardinia"
+    }
+  ],
+  "classification": {
+    "category": "first-course",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Linguine",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Linguine",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Bottarga",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Bottarga",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Olive oil",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Olive oil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Lemon zest",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Lemon zest",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Warm garlic in oil",
+      "group": null
+    },
+    {
+      "text": "Toss cooked linguine with pasta water",
+      "group": null
+    },
+    {
+      "text": "Finish off heat with grated bottarga and zest",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.gustipregiati.com/ricette/linguine-con-bottarga",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "linguine-con-la-bottarga--img-2c08833998612b46db0845fc2cc8b7f13a1d9f7d60cecac71f0285315bed467a-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Linguine con la bottarga"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Primi.pptx",
+    "slide": 74,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Linguine\ncon la bottarga\nIngredients:\n2\nPa",
+    "sha256": "8694d99ab916b0acfa55ce80a5bf3c4e05ed856fab79aedc92f6a36539c39a06",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1",
+      "img-9fe639b75af80dc1c6f33c803dcc05787e5034d7da4092482080b60678e4e74f"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

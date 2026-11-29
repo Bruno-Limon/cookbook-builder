@@ -1,0 +1,120 @@
+{
+  "id": "59df6671-b32d-4c03-a32c-8a7dbc294eb1",
+  "slug": "crema-di-porri-e-speck",
+  "name": "Crema di porri e speck",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "first-course",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Pasta",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Pasta",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Leeks",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Leeks",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Speck",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Speck",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Stock",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Stock",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Parmesan",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Parmesan",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Sweat leeks and blend with stock",
+      "group": null
+    },
+    {
+      "text": "Crisp speck",
+      "group": null
+    },
+    {
+      "text": "Toss pasta with leek cream and Parmesan and top with speck",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.moulinex.it/ricette/detail/PRO/orecchiette-cotte-in-crema-di-porri-e-speck/1420552",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "crema-di-porri-e-speck--img-7cd8f12258d82b3bf7a5e7554b8d24cb3468fb608bc33bd7fbbcd419042c56a3-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Crema di porri e speck"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Primi.pptx",
+    "slide": 95,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "crema di porri\ne speck\nIngredients:\n2\nPa",
+    "sha256": "8694d99ab916b0acfa55ce80a5bf3c4e05ed856fab79aedc92f6a36539c39a06",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

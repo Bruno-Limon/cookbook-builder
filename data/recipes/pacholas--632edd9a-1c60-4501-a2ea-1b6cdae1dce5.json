@@ -1,0 +1,130 @@
+{
+  "id": "632edd9a-1c60-4501-a2ea-1b6cdae1dce5",
+  "slug": "pacholas",
+  "name": "Pacholas",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Thin, spiced ground beef patties blended with chile ancho and garlic, traditionally stone-ground and pan-fried",
+  "origins": [
+    {
+      "country": "MX",
+      "region": "Jalisco"
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Ground beef",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Ground beef",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Dried ancho",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Dried ancho",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cumin",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cumin",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Breadcrumbs",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Breadcrumbs",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Egg",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Egg",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Soak ancho and grind with garlic and cumin",
+      "group": null
+    },
+    {
+      "text": "Mix with beef, crumbs and egg",
+      "group": null
+    },
+    {
+      "text": "Flatten into thin patties and fry",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.tvazteca.com/aztecauno/cocineros-mexicanos/recetas/notas/receta-pacholas",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "pacholas--img-52cedf62829d3ba0224c4e60f3345ecfc644b176b241ad85360277562c26fc49-portrait-v1-left",
+      "role": "primary",
+      "alt_text": "Pacholas"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "menu meats.pptx",
+    "slide": 14,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "-\nPACHOLAS\nThin, spiced ground beef patties blended with chile ancho and garlic, traditionally stone-ground and pan-fried\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "fbdea4b7322e9b79bb744e1bfcddf0f07eebddd46a774b75d532bd2adfc82097",
+    "symbols": [
+      "img-1a3cb4a71b2760fc671a173ef6cd7f34ba537628c9bd5ea8fff928b78d98eac6",
+      "img-9e9494aa458934bd5ba65d3eea5d4e813c9dcfd72cf33e0b9105845a633907ba"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

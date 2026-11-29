@@ -1,0 +1,137 @@
+{
+  "id": "1c1fb4d3-8d1a-4da7-8f09-c5b9964a6816",
+  "slug": "kartoffelsalat",
+  "name": "Kartoffelsalat",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "DE",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "side",
+    "course": [],
+    "tags": [
+      "vegetarian"
+    ]
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Waxy potatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Waxy potatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Stock",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Stock",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Vinegar",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Vinegar",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Mustard",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Mustard",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Oil",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Oil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Boil and slice potatoes while warm",
+      "group": null
+    },
+    {
+      "text": "Toss with hot onion stock, vinegar and mustard",
+      "group": null
+    },
+    {
+      "text": "Add oil and let absorb",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.italia57.com/recipes/german-cuisine/swabian-kartoffelsalat-german-potato-salad/"
+  ],
+  "images": [
+    {
+      "asset_id": "kartoffelsalat--img-f2c11197a702f4a651c826a59d72139fdf04dae4923a1ac8baf665a21ecda56a-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Kartoffelsalat"
+    }
+  ],
+  "dietary": {
+    "labels": [
+      "vegetarian"
+    ],
+    "allergens": null,
+    "review_status": "unverified"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Mains, sides & sauces.pptx",
+    "slide": 68,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "-\nKARTOFFELSALAT\nM\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "d814fec40e0aa1b7296cf4045d646a64700f135e10216ee98be4de616c733db2",
+    "symbols": [
+      "img-df6400d659e9570458d7bdef007cce4835853977bbd4f12570c4203e204f87fd",
+      "img-b6981ec9687142f46ba522bcb8677de91e11658a2c5f108f3aaca7237cabd994"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

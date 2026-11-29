@@ -1,0 +1,132 @@
+{
+  "id": "f4c31398-e256-44b2-b5c3-4d1ab68ef35b",
+  "slug": "chocolate-cheesecake",
+  "name": "Chocolate “cheesecake”",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [],
+  "classification": {
+    "category": "dessert",
+    "course": [],
+    "tags": [
+      "vegetarian"
+    ]
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Chocolate cookie crumbs",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Chocolate cookie crumbs",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Butter",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Butter",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cream cheese",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cream cheese",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Dark chocolate",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Dark chocolate",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cream",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cream",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Sugar",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Sugar",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Press crumbs and butter into tin",
+      "group": null
+    },
+    {
+      "text": "Beat cheese with chocolate, cream and sugar",
+      "group": null
+    },
+    {
+      "text": "Spoon over crust and chill",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.kingarthurbaking.com/recipes/easy-chocolate-cheesecake-recipe"
+  ],
+  "images": [
+    {
+      "asset_id": "chocolate-cheesecake--img-0f155188f34163531cf6ea56135b962a07259cffdc60d10c18f973a59b34bd29-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Chocolate “cheesecake”"
+    }
+  ],
+  "dietary": {
+    "labels": [
+      "vegetarian"
+    ],
+    "allergens": null,
+    "review_status": "unverified"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Brunch, sandwiches & dessert.pptx",
+    "slide": 56,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "chocolate\n“cheesecake”\nIngredients:\n1 greek yogurt\n1 cottage cheese\n2 eggs\n1 tbsp cocoa\n1 tsp flour\nC",
+    "sha256": "8e888443f1687d8cc362f8331e4485066dbe84035581d0c34ab9449056a5f33c",
+    "symbols": [
+      "img-1c805a98d143373c18459bedc066cb61132192cf6d4defd12a06b16d1edc3e5f",
+      "img-b6981ec9687142f46ba522bcb8677de91e11658a2c5f108f3aaca7237cabd994"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

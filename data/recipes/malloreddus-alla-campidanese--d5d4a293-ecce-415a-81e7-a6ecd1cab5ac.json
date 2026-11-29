@@ -1,0 +1,130 @@
+{
+  "id": "d5d4a293-ecce-415a-81e7-a6ecd1cab5ac",
+  "slug": "malloreddus-alla-campidanese",
+  "name": "Malloreddus alla campidanese",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": "Sardinia"
+    }
+  ],
+  "classification": {
+    "category": "first-course",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Malloreddus",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Malloreddus",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Sardinian sausage",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Sardinian sausage",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tomatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tomatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Saffron",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Saffron",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Pecorino",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Pecorino",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Brown sausage and onion",
+      "group": null
+    },
+    {
+      "text": "Simmer in tomato and saffron",
+      "group": null
+    },
+    {
+      "text": "Toss malloreddus with sauce and pecorino",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.moulinex.it/ricette/detail/PRO/Malloreddus%20alla%20campidanese/1081",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "malloreddus-alla-campidanese--img-3e009c19d74a0e9f78b9fd8090e8fb9e630b7e3da113737a630e14a575f0f0c9-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Malloreddus alla campidanese"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Primi.pptx",
+    "slide": 72,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Malloreddus\nalla campidanese\nIngredients:\n2\nPa",
+    "sha256": "8694d99ab916b0acfa55ce80a5bf3c4e05ed856fab79aedc92f6a36539c39a06",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1",
+      "img-9fe639b75af80dc1c6f33c803dcc05787e5034d7da4092482080b60678e4e74f"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

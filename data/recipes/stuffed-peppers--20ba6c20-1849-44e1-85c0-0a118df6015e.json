@@ -1,0 +1,124 @@
+{
+  "id": "20ba6c20-1849-44e1-85c0-0a118df6015e",
+  "slug": "stuffed-peppers",
+  "name": "Stuffed peppers",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [],
+  "classification": {
+    "category": "side",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Bell peppers",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Bell peppers",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Ground beef",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Ground beef",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Rice",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Rice",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tomato",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tomato",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cheese",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cheese",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Brown onion and beef",
+      "group": null
+    },
+    {
+      "text": "Mix with cooked rice and tomato",
+      "group": null
+    },
+    {
+      "text": "Fill peppers, top with cheese and bake until tender",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.bettycrocker.com/recipes/stuffed-peppers/63e29e18-903e-467c-aec5-fba4ce3a138f",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "stuffed-peppers--img-2b88697c93bd4ca20cca009cc79985e9d0f49fa54c7969d564fbadf7c6f429f9-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Stuffed peppers"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Mains, sides & sauces.pptx",
+    "slide": 77,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "stuffed\npeppers\nMild\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "d814fec40e0aa1b7296cf4045d646a64700f135e10216ee98be4de616c733db2",
+    "symbols": [
+      "img-1c805a98d143373c18459bedc066cb61132192cf6d4defd12a06b16d1edc3e5f"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

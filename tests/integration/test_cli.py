@@ -10,6 +10,8 @@ def test_first_run_via_cli_exports_only_requested_pdf(workspace, sample, photo, 
         return json.loads(capsys.readouterr().out)
     relative = photo.relative_to(workspace.assets.root).as_posix()
     asset = command("optimize", relative, "--focus", "right")
+    assert asset["asset_id"].startswith("demo-cafe--img-")
+    assert asset["file"] == f'img/optimized/{asset["asset_id"]}.jpg'
     sample.update(name="Demo café", images=[{"asset_id": asset["asset_id"], "role": "primary"}])
     source = workspace.root / "recipe.json"
     source.write_bytes(json_bytes(sample))

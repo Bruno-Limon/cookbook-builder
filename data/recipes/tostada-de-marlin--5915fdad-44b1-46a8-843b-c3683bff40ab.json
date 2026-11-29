@@ -1,0 +1,132 @@
+{
+  "id": "5915fdad-44b1-46a8-843b-c3683bff40ab",
+  "slug": "tostada-de-marlin",
+  "name": "Tostada de marlín",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Crispy tostada with smoked shredded marlin in a spicy tomato-based stew, garnished with avocado and lime",
+  "origins": [
+    {
+      "country": "MX",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "appetizer",
+    "course": [],
+    "tags": [
+      "spicy"
+    ]
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Smoked marlin",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Smoked marlin",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tomato",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tomato",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Serrano",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Serrano",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tostadas",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tostadas",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Avocado",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Avocado",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Sauté onion, tomato and serrano",
+      "group": null
+    },
+    {
+      "text": "Stir in flaked marlin and cook until dry",
+      "group": null
+    },
+    {
+      "text": "Spoon onto tostadas with avocado",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://recetasmexas.com/receta/tostadas-de-marlin",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "tostada-de-marlin--img-c677b26e6f9369c77b164c94648458d695974e52de739de4c7a186482d2c734a-portrait-v1-left",
+      "role": "primary",
+      "alt_text": "Tostada de marlín"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Appetizers & soup.pptx",
+    "slide": 31,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "TOSTADA\nDE MARLÍN\nIngredients:\n2\nCrispy tostada with smoked shredded marlin in a spicy tomato-based stew, garnished with avocado and lime",
+    "sha256": "5521132d05364809c329e8baaac187997ec3ff3eb6856412331f57d0de12ad7e",
+    "symbols": [
+      "img-1a3cb4a71b2760fc671a173ef6cd7f34ba537628c9bd5ea8fff928b78d98eac6",
+      "img-1516e15ed0dcd61b6dee1b2db39429dda043fe9f585eb3d5675e994760e96996"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

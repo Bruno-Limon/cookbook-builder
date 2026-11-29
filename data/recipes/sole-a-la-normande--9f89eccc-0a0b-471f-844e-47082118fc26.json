@@ -1,0 +1,133 @@
+{
+  "id": "9f89eccc-0a0b-471f-844e-47082118fc26",
+  "slug": "sole-a-la-normande",
+  "name": "Sole à la Normande",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "FR",
+      "region": "Normandy"
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Sole",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Sole",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Mussels",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Mussels",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Mushrooms",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Mushrooms",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Fish stock",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Fish stock",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cider or white wine",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cider or white wine",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cream",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cream",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Poach fish and mussels",
+      "group": null
+    },
+    {
+      "text": "Reduce strained cooking liquid",
+      "group": null
+    },
+    {
+      "text": "Add mushrooms and cream and spoon over fish",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.youtube.com/watch?v=Q26bnOLlLEs"
+  ],
+  "images": [
+    {
+      "asset_id": "sole-a-la-normande--img-251b9336cd6e0e2ef3f0502c7a8516a0ead7b8b3e8b7cbb156cd257b599d108c-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Sole à la Normande"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Mains, sides & sauces.pptx",
+    "slide": 34,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Sole à la\nNormande\nSavory swi\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "d814fec40e0aa1b7296cf4045d646a64700f135e10216ee98be4de616c733db2",
+    "symbols": [
+      "img-243ced5ab274b1b54e7eca4b8c2ce63ceb5adbe9e1c6bb49bb92828faddf6af4",
+      "img-95c7ba11f567b520a60d56a2abd41b68c6a7f261147dbebe7cedd847686475cc"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

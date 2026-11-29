@@ -1,0 +1,189 @@
+{
+  "id": "d661d766-91ad-4091-bca8-a4c3fb7def36",
+  "slug": "carne-en-su-jugo",
+  "name": "Carne en su jugo",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Thin beef slices simmered in their own juices with pinto beans, crispy bacon, and a tomatillo-based broth",
+  "origins": [
+    {
+      "country": "MX",
+      "region": "Jalisco"
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "thinly sliced beef",
+      "quantity": {
+        "min": 1.5,
+        "max": 2
+      },
+      "unit": "lb",
+      "original_text": "1½–2 lb thinly sliced beef",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "tomatillos",
+      "quantity": {
+        "min": 5,
+        "max": 6
+      },
+      "unit": null,
+      "original_text": "5–6 tomatillos",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "serrano peppers",
+      "quantity": {
+        "min": 2,
+        "max": 3
+      },
+      "unit": null,
+      "original_text": "2–3 serrano peppers",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "white onion",
+      "quantity": 0.25,
+      "unit": null,
+      "original_text": "¼ white onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "garlic",
+      "quantity": {
+        "min": 2,
+        "max": 3
+      },
+      "unit": "clove",
+      "original_text": "2–3 cloves garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "beef broth or water",
+      "quantity": {
+        "min": 3,
+        "max": 4
+      },
+      "unit": "cup",
+      "original_text": "3–4 cups beef broth or water",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "ground cumin",
+      "quantity": 0.5,
+      "unit": "tsp",
+      "original_text": "½ tsp ground cumin",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "bacon",
+      "quantity": {
+        "min": 5,
+        "max": 6
+      },
+      "unit": "slice",
+      "original_text": "5–6 slices bacon, chopped",
+      "preparation": "chopped",
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "cooked pinto beans",
+      "quantity": {
+        "min": 1.5,
+        "max": 2
+      },
+      "unit": "cup",
+      "original_text": "1½–2 cups cooked pinto beans",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Cook bacon until crisp; reserve some for topping",
+      "group": null
+    },
+    {
+      "text": "Sear thinly sliced beef in the bacon fat",
+      "group": null
+    },
+    {
+      "text": "Blend tomatillos, serranos, onion, and garlic into a green salsa",
+      "group": null
+    },
+    {
+      "text": "Add salsa, beef broth, and cumin; simmer until beef is tender",
+      "group": null
+    },
+    {
+      "text": "Stir in cooked pinto beans and their liquid; simmer briefly",
+      "group": null
+    },
+    {
+      "text": "Serve hot with bacon, onion, cilantro, radishes, lime, and tortillas",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "carne-en-su-jugo--img-60a560bf49b3258831032826884033faac41e27845dedef8cea43af5c42c2e00-portrait-v1-left",
+      "role": "primary",
+      "alt_text": "Carne en su jugo"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "menu meats.pptx",
+    "slide": 13,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Carne en\nsu jugo\nThin beef slices simmered in their own juices with pinto beans, crispy bacon, and a tomatillo-based broth\n1½–2 lb thinly sliced beef\n5–6 tomatillos\n2–3 serrano peppers\n¼ white onion\n2–3 cloves garlic\n3–4 cups beef broth or water\n½ tsp ground cumin\n5–6 slices bacon, chopped\n1½–2 cups cooked pinto beans\nCook bacon until crisp; reserve some for topping\nSear thinly sliced beef in the bacon fat\nBlend tomatillos, serranos, onion, and garlic into a green salsa\nAdd salsa, beef broth, and cumin; simmer until beef is tender\nStir in cooked pinto beans and their liquid; simmer briefly\nServe hot with bacon, onion, cilantro, radishes, lime, and tortillas",
+    "sha256": "fbdea4b7322e9b79bb744e1bfcddf0f07eebddd46a774b75d532bd2adfc82097",
+    "symbols": [
+      "img-1a3cb4a71b2760fc671a173ef6cd7f34ba537628c9bd5ea8fff928b78d98eac6",
+      "img-9e9494aa458934bd5ba65d3eea5d4e813c9dcfd72cf33e0b9105845a633907ba"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

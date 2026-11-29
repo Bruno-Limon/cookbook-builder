@@ -1,0 +1,151 @@
+{
+  "id": "b5fde3e2-10ec-41b6-b2fb-32d69b7cc935",
+  "slug": "tacos-estilo-baja",
+  "name": "Tacos estilo baja",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Taco with crispy beer-battered fish, topped with an array of fresh salads like coleslaw or pico de gallo",
+  "origins": [
+    {
+      "country": "MX",
+      "region": "BajaCalifornia"
+    }
+  ],
+  "classification": {
+    "category": "appetizer",
+    "course": [],
+    "tags": [
+      "variations"
+    ]
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "White fish",
+      "quantity": null,
+      "unit": null,
+      "original_text": "White fish",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Flour",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Flour",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Beer",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Beer",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Baking powder",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Baking powder",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Corn tortillas",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Corn tortillas",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cabbage",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cabbage",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Lime",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Lime",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Crema",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Crema",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Whisk flour, baking powder and cold beer",
+      "group": null
+    },
+    {
+      "text": "Batter and fry fish until crisp",
+      "group": null
+    },
+    {
+      "text": "Serve in tortillas with cabbage, lime and crema",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.ccgm.mx/ccgm/wp-content/uploads/2020/11/Recetario-DESDE-LA-COCINA-A-LA-MESA.pdf",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "tacos-estilo-baja--img-f4fda83cac15e2f6eb21dd272347b86b741881dba133355b8ea4e700f1f4b64e-portrait-v1-left",
+      "role": "primary",
+      "alt_text": "Tacos estilo baja"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Appetizers & soup.pptx",
+    "slide": 35,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "TACOS ESTILO\nBAJA\nIngredients:\n2\nTaco with crispy beer-battered fish, topped with an array of fresh salads like coleslaw or pico de gallo",
+    "sha256": "5521132d05364809c329e8baaac187997ec3ff3eb6856412331f57d0de12ad7e",
+    "symbols": [
+      "img-1a3cb4a71b2760fc671a173ef6cd7f34ba537628c9bd5ea8fff928b78d98eac6",
+      "img-eb8a360d659676ae0fa78cd4893de55dbd33156c4d2e84273e2a5dc5e6efdf63",
+      "img-92f834d51aa5f9df8717ee8718829e822ee737dde49e3286d74e6ff12d74b5eb"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

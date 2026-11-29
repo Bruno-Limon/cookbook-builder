@@ -1,0 +1,142 @@
+{
+  "id": "e51ad508-55bb-4b43-b2cb-a0bf65290c36",
+  "slug": "pici-alla-norcina",
+  "name": "Pici alla norcina",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": "Tuscany"
+    }
+  ],
+  "classification": {
+    "category": "first-course",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Pici",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Pici",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Umbrian sausage",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Umbrian sausage",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Shallot",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Shallot",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "White wine",
+      "quantity": null,
+      "unit": null,
+      "original_text": "White wine",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cream",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cream",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Black truffle",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Black truffle",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Pecorino",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Pecorino",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Brown sausage and shallot",
+      "group": null
+    },
+    {
+      "text": "Deglaze with wine and add cream",
+      "group": null
+    },
+    {
+      "text": "Toss with pici, cheese and truffle",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.giuliagodeassi.it/pici-alla-norcina/"
+  ],
+  "images": [
+    {
+      "asset_id": "pici-alla-norcina--img-e17c74f72ac3e340e8b4c356e3256caa356e5a1f82711739767f184c0706fc73-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Pici alla norcina"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Primi.pptx",
+    "slide": 28,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Pici alla\nnorcina\nIngredients:\n2\nC",
+    "sha256": "8694d99ab916b0acfa55ce80a5bf3c4e05ed856fab79aedc92f6a36539c39a06",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1",
+      "img-af7e92664bb3ec657b81b457f99c5d98940762bcbaab392a98b8b5a55b2c8d9f"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

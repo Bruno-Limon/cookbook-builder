@@ -8,7 +8,7 @@ Run `python -m src.cli --help` from the checkout. Put the optional `--workspace 
 
 | Command | Behavior |
 | --- | --- |
-| `optimize img/original/photo.jpg [--focus right]` | Register the selected photo and prepare its print portrait. Returns `asset_id` for the recipe's primary image reference. Use a path relative to `assets/` with forward slashes. Focus defaults to center. |
+| `optimize img/original/photo.jpg [--focus right] [--crop-box LEFT TOP RIGHT BOTTOM]` | Register the original and write a named JPEG. Returns `asset_id` for the recipe's primary image and `file` for the JPEG's path. Use a path relative to `assets/` with forward slashes. |
 | `validate FILE` | Check the recipe contract and semantic rules. Drafts can return `asset_issues`. Unresolved references on a reviewed or published record cause an error. |
 | `create FILE` | Store a new recipe with the supplied UUID. The repository assigns UTC timestamps. |
 | `list [--query TEXT] [--offset N] [--limit N]` | List a deterministic page of records. The query searches recipe names case-insensitively. |
@@ -46,11 +46,15 @@ Each build reads the latest saved recipe for each UUID. Keep exported PDFs for e
 
 The visible photo in the top reference card measures approximately 184.5 × 277 PDF points. The template uses that 2:3 portrait proportion throughout. Its frame is 66 × 99 mm. The first and third slots place it against the left edge and the middle slot places it against the right edge.
 
-The optimizer applies EXIF orientation, crops with a declared left, center or right focus, resamples with Lanczos and strips source metadata. The portrait limit is 800 × 1200 px, about 308 ppi at trim size. Small originals produce a smaller exact 2:3 pixel grid. The renderer verifies the optimized file's checksum and dimensions before reading it. Restore a missing portrait by rerunning `optimize` with the same original and focus.
+The optimizer applies EXIF orientation, crops with a declared left, center or right focus, resamples with Lanczos and strips source metadata. The portrait limit is 800 × 1200 px, about 308 ppi at trim size. Small originals produce a smaller exact 2:3 pixel grid. If a JPEG re-encode grows the file at full color resolution, the optimizer tries chroma subsampling and lower quality. The renderer verifies the optimized file's checksum and dimensions before reading it. Restore a missing portrait by rerunning `optimize` with the same original and focus.
+
+The JPEG filename uses `<photo-name>--img-<SHA-256>-portrait-v1-<focus>.jpg`. Use the returned `asset_id` (the filename without `.jpg`) in a recipe. Older references can still use the stable `img-<SHA-256>` ID. For a deck that already defines a crop, `--crop-box` fits the specified pixel bounds of the oriented original into the 2:3 print frame. The Salade périgourdine pilot uses `--focus right --crop-box 878 0 1900 1200`. Include the same pixel bounds when restoring that portrait.
+
+For the existing deck photos, the crop comes from the matching PowerPoint picture's saved crop percentages. Include any clipping at the slide boundary and round to source pixels within the original photo. This preserves the deck's framing in the rectangular print image.
 
 The primary recipe image is the only artwork on a new card. Text and difficulty come from the structured recipe fields. Existing `source.symbols` values are accepted as historical metadata. The original artwork can be stored with other originals in `assets/img/original/` using its normal manifest entry.
 
-The [sheet template](../templates/books/classic.html) and [card styles](../templates/cards/classic.css) define the warm paper color, orange accents, title, difficulty row, photo edge and two text columns. User text is escaped. Headless Chromium runs offline, waits for the images and fonts and measures each card. The body starts at 11 pt and can step down to 9 pt. Persistent overflow reports the recipe and offending region and stops the build before publishing any files.
+The [sheet template](../templates/books/classic.html) and [card styles](../templates/cards/classic.css) define the layout. The reusable [torn-paper PNG](../assets/img/effects/torn-paper.png) masks the photo at print time and mirrors on the right-hand slot. JPEGs stay rectangular for reuse. User text is escaped. Headless Chromium runs offline, waits for the images and fonts and measures each card. The body starts at 11 pt and can step down to 9 pt. Persistent overflow reports the recipe and offending region and stops the build before publishing any files.
 
 The font stack tries the reference faces, Bebas Neue and Didact Gothic, if installed. It then tries suitable local faces. PDF text includes Unicode mappings.
 

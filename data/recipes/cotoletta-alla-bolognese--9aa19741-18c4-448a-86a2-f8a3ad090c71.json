@@ -1,0 +1,130 @@
+{
+  "id": "9aa19741-18c4-448a-86a2-f8a3ad090c71",
+  "slug": "cotoletta-alla-bolognese",
+  "name": "Cotoletta alLA bolognese",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": "Emilia-Romagna"
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Veal cutlets",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Veal cutlets",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Eggs",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Eggs",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Breadcrumbs",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Breadcrumbs",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Prosciutto",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Prosciutto",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Parmesan",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Parmesan",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Stock",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Stock",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Bread and fry veal",
+      "group": null
+    },
+    {
+      "text": "Top with prosciutto and Parmesan",
+      "group": null
+    },
+    {
+      "text": "Add a splash of stock, cover and melt cheese",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.bolognawelcome.com/en/other/recipes-and-typical-products/cotoletta-alla-bolognese-en",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "cotoletta-alla-bolognese--img-fd21e58beb0d39f6897a140fce8c64fcdcb0ab5b9b28e6ca1fee20c7554eb084-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Cotoletta alLA bolognese"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "menu meats.pptx",
+    "slide": 48,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Cotoletta\nalLA bolognese\nS\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "fbdea4b7322e9b79bb744e1bfcddf0f07eebddd46a774b75d532bd2adfc82097",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1",
+      "img-46233b7a21e601a80e365c8acc0e562c91243e4ea954ac47f9067bf1c3f0452a"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

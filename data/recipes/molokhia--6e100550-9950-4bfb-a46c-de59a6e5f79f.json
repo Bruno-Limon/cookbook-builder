@@ -1,0 +1,122 @@
+{
+  "id": "6e100550-9950-4bfb-a46c-de59a6e5f79f",
+  "slug": "molokhia",
+  "name": "Molokhia",
+  "alternative_names": [
+    "ملوخية"
+  ],
+  "language": "en",
+  "description": "Stew made from finely chopped jute leaves, simmered with garlic and coriander, earthy, slightly mucilaginous",
+  "origins": [
+    {
+      "country": "EG",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Chopped molokhia leaves",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Chopped molokhia leaves",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Chicken stock",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Chicken stock",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Ground coriander",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Ground coriander",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Ghee",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Ghee",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Heat molokhia gently in stock",
+      "group": null
+    },
+    {
+      "text": "Fry garlic and coriander in ghee",
+      "group": null
+    },
+    {
+      "text": "Stir into stew and serve with rice",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.nutriton-sante.com/en/recipes/molokhia-recipe/",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "molokhia--img-bff84b06631507e88672a6bb41c7e0aa632418e1e27ca1cef88ee759070dc1a4-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Molokhia"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "menu meats.pptx",
+    "slide": 95,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "ملوخية\nMulukhiyah\nStew made from finely chopped jute leaves, simmered with garlic and coriander, earthy, slightly mucilaginous\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "fbdea4b7322e9b79bb744e1bfcddf0f07eebddd46a774b75d532bd2adfc82097",
+    "symbols": [
+      "img-2be9f5b5d618a3ed72e36a4f18d4cadfcf57cbe3bd95b22ecad253d213bc6aba"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

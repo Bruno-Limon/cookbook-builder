@@ -1,0 +1,192 @@
+{
+  "id": "99d25449-240f-4867-82d9-db48422c1ca3",
+  "slug": "salade-de-chevre-chaud",
+  "name": "Salade de chèvre chaud",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Warm goat cheese on toasted baguette slices, served over fresh greens. Finished with a tangy vinaigrette, walnuts, and honey.",
+  "origins": [
+    {
+      "country": "FR",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "salad-and-bowl",
+    "course": [],
+    "tags": [
+      "vegetarian"
+    ]
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Mixed greens, or lettuce",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Mixed greens, or lettuce",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Baguette",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Baguette",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "goat cheese",
+      "quantity": 2,
+      "unit": "slice",
+      "original_text": "2 slices goat cheese",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "walnuts",
+      "quantity": {
+        "min": 0.25,
+        "max": 0.5
+      },
+      "unit": "cup",
+      "original_text": "¼–½ cup walnuts",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "honey",
+      "quantity": {
+        "min": 1,
+        "max": 2
+      },
+      "unit": "tbsp",
+      "original_text": "1–2 tbsp honey (optional)",
+      "preparation": null,
+      "group": null,
+      "optional": true
+    },
+    {
+      "name": "olive oil (for toasts)",
+      "quantity": {
+        "min": 1,
+        "max": 2
+      },
+      "unit": "tbsp",
+      "original_text": "1–2 tbsp olive oil (for toasts)",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Vinegar of choice",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Vinegar of choice",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Dijon mustard",
+      "quantity": 1,
+      "unit": "tsp",
+      "original_text": "1 tsp Dijon mustard",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Herbs",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Herbs (optional)",
+      "preparation": null,
+      "group": null,
+      "optional": true
+    },
+    {
+      "name": "small shallot",
+      "quantity": 1,
+      "unit": null,
+      "original_text": "1 small shallot, finely minced (optional)",
+      "preparation": "finely minced",
+      "group": null,
+      "optional": true
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Slice baguette and top with goat cheese",
+      "group": null
+    },
+    {
+      "text": "Drizzle with olive oil and grill or bake until golden and melted",
+      "group": null
+    },
+    {
+      "text": "Whisk olive oil, vinegar, mustard, salt, and pepper",
+      "group": null
+    },
+    {
+      "text": "Toss greens with vinaigrette",
+      "group": null
+    },
+    {
+      "text": "Top with warm goat cheese toasts and walnuts",
+      "group": null
+    },
+    {
+      "text": "Finish with honey and serve immediately",
+      "group": null
+    }
+  ],
+  "notes": [],
+  "images": [
+    {
+      "asset_id": "salade-de-chevre-chaud--img-bd5676cff35d7e9549c184ff455341262777cdafbc091f41f95b99af97c176de-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Salade de chèvre chaud"
+    }
+  ],
+  "dietary": {
+    "labels": [
+      "vegetarian"
+    ],
+    "allergens": null,
+    "review_status": "unverified"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "menu meats.pptx",
+    "slide": 5,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Salade de\nchèvre chaud\nWarm goat cheese on toasted baguette slices, served over fresh greens. Finished with a tangy vinaigrette, walnuts, and honey.\nMixed greens, or lettuce\nBaguette\n2 slices goat cheese\n¼–½ cup walnuts\n1–2 tbsp honey (optional)\n1–2 tbsp olive oil (for toasts)\nVinegar of choice\n1 tsp Dijon mustard\nHerbs (optional)\n1 small shallot, finely minced (optional)\nSlice baguette and top with goat cheese\nDrizzle with olive oil and grill or bake until golden and melted\nWhisk olive oil, vinegar, mustard, salt, and pepper\nToss greens with vinaigrette\nTop with warm goat cheese toasts and walnuts\nFinish with honey and serve immediately",
+    "sha256": "fbdea4b7322e9b79bb744e1bfcddf0f07eebddd46a774b75d532bd2adfc82097",
+    "symbols": [
+      "img-243ced5ab274b1b54e7eca4b8c2ce63ceb5adbe9e1c6bb49bb92828faddf6af4",
+      "img-b6981ec9687142f46ba522bcb8677de91e11658a2c5f108f3aaca7237cabd994"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

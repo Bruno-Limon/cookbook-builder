@@ -1,0 +1,159 @@
+{
+  "id": "dee9d3e1-28a9-4b2f-9243-ae1435da90e3",
+  "slug": "pork-belly-banh-mi",
+  "name": "Pork belly bánh mì",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Crispy pork belly in a crusty baguette with pickled vegetables, fresh cilantro, jalapeño, and a swipe of mayo",
+  "origins": [
+    {
+      "country": "VN",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "sandwich",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Baguette",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Baguette",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Pork belly",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Pork belly",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Soy sauce",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Soy sauce",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Carrot",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Carrot",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Daikon",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Daikon",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Rice vinegar",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Rice vinegar",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cucumber",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cucumber",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cilantro",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cilantro",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Mayonnaise",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Mayonnaise",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Roast seasoned pork belly until tender",
+      "group": null
+    },
+    {
+      "text": "Quick-pickle carrot and daikon",
+      "group": null
+    },
+    {
+      "text": "Fill baguette with sliced pork, pickles and herbs",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://ottolenghi.co.uk/pages/recipes/pork-belly-banh-mi"
+  ],
+  "images": [
+    {
+      "asset_id": "pork-belly-banh-mi--img-76d0b2cf0a73532595d9452ec8351879e14ffd5128c2001af9160706672f16bc-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Pork belly bánh mì"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Brunch, sandwiches & dessert.pptx",
+    "slide": 43,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "pork belly\nbánh mì\nIngredients:\n2\nCrispy pork belly in a crusty baguette with pickled vegetables, fresh cilantro, jalapeño, and a swipe of mayo",
+    "sha256": "8e888443f1687d8cc362f8331e4485066dbe84035581d0c34ab9449056a5f33c",
+    "symbols": [
+      "img-c1c959749514a99eebcde74b007ccc2c006b1cb132767c800cec3fa2b57cc16f"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

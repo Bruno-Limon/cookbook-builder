@@ -1,0 +1,96 @@
+{
+  "id": "a95e8c9b-fe79-44cd-a075-2f1351da22af",
+  "slug": "pulque",
+  "name": "Pulque",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Fermented drink made from the sap of the maguey plant, can be flavored with fruits and other flavors",
+  "origins": [
+    {
+      "country": "MX",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "beverage",
+    "course": [],
+    "tags": [
+      "variations"
+    ]
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Fresh plain pulque",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Fresh plain pulque",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Ripe guava",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Ripe guava (optional)",
+      "preparation": null,
+      "group": null,
+      "optional": true
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Chill the pulque",
+      "group": null
+    },
+    {
+      "text": "For a guava curado, blend the fruit with a little pulque, strain and stir into the rest",
+      "group": null
+    },
+    {
+      "text": "Serve cold",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.inpi.gob.mx/investigacion/pulque-alimentos-bebidas-pueblos-indigenas.pdf",
+    "Slide difficulty: 0.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "pulque--img-5f2dd1d247e0b167b07a19c6b13e8a84d45255089510c9ed932f9ff5e1ebe92c-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Pulque"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Brunch, sandwiches & dessert.pptx",
+    "slide": 63,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "-\npULQUE\nIngredients:\n2\nFermented drink made from the sap of the maguey plant, can be flavored with fruits and other flavors",
+    "sha256": "8e888443f1687d8cc362f8331e4485066dbe84035581d0c34ab9449056a5f33c",
+    "symbols": [
+      "img-1a3cb4a71b2760fc671a173ef6cd7f34ba537628c9bd5ea8fff928b78d98eac6",
+      "img-92f834d51aa5f9df8717ee8718829e822ee737dde49e3286d74e6ff12d74b5eb"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

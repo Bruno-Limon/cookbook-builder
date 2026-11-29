@@ -1,0 +1,111 @@
+{
+  "id": "dd21933a-3a16-4af1-ae9f-6009a86564d2",
+  "slug": "tonnarelli-cacio-e-pepe",
+  "name": "Tonnarelli cacio E pepe",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": "Rome"
+    }
+  ],
+  "classification": {
+    "category": "first-course",
+    "course": [],
+    "tags": [
+      "vegetarian"
+    ]
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Tonnarelli",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tonnarelli",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Pecorino Romano",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Pecorino Romano",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Black pepper",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Black pepper",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Toast crushed pepper and add pasta water",
+      "group": null
+    },
+    {
+      "text": "Toss in almost-cooked pasta",
+      "group": null
+    },
+    {
+      "text": "Stir in pecorino paste off heat",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.dececco.com/it_it/ricette/tonnarelli-alluovo-cacio-e-pepe/"
+  ],
+  "images": [
+    {
+      "asset_id": "tonnarelli-cacio-e-pepe--img-fb1b7c213a98494226f046fb4175ceb49ff39c06888de1e4074e8d37b0484c86-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Tonnarelli cacio E pepe"
+    }
+  ],
+  "dietary": {
+    "labels": [
+      "vegetarian"
+    ],
+    "allergens": null,
+    "review_status": "unverified"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Primi.pptx",
+    "slide": 40,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "TONNARELLI\nCACIO E PEPE\nIngredients:\n2\nC",
+    "sha256": "8694d99ab916b0acfa55ce80a5bf3c4e05ed856fab79aedc92f6a36539c39a06",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1",
+      "img-8ef4b282c06be99fc3156fa329a1d607a51b08f2e500e2288501779fa61ad854",
+      "img-b6981ec9687142f46ba522bcb8677de91e11658a2c5f108f3aaca7237cabd994"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

@@ -1,0 +1,133 @@
+{
+  "id": "053d9736-cfe3-4972-a9c7-1b1f93956885",
+  "slug": "lobster-roll",
+  "name": "Lobster roll",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Buttery toasted bun filled with tender lobster meat lightly dressed in mayo or warm butter",
+  "origins": [
+    {
+      "country": "US",
+      "region": "NewEngland"
+    }
+  ],
+  "classification": {
+    "category": "sandwich",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Cooked lobster",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cooked lobster",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Mayonnaise",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Mayonnaise",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Lemon",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Lemon",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Celery",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Celery",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Split-top rolls",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Split-top rolls",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Butter",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Butter",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Toss lobster with mayo, lemon and celery",
+      "group": null
+    },
+    {
+      "text": "Butter and griddle rolls",
+      "group": null
+    },
+    {
+      "text": "Fill and serve",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.foodnetwork.com/recipes/lobster-roll-recipe1-1942252"
+  ],
+  "images": [
+    {
+      "asset_id": "lobster-roll--img-37b519b0a0fb593470e85687b82849e05c5d2d2e6bf145fd046a0e5a35c4734c-portrait-v1-left",
+      "role": "primary",
+      "alt_text": "Lobster roll"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Brunch, sandwiches & dessert.pptx",
+    "slide": 32,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "lobster\nroll\nIngredients:\n2\nButtery toasted bun filled with tender lobster meat lightly dressed in mayo or warm butter",
+    "sha256": "8e888443f1687d8cc362f8331e4485066dbe84035581d0c34ab9449056a5f33c",
+    "symbols": [
+      "img-bf4623fa5b70747d58d7dddf4196182c1a7eae9aead40edafca37aeac0d4f0be",
+      "img-a4b8ab0a70b07548210742b1e96da6a6fe71c7921771cad3c4a0c28302ef88d5"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

@@ -1,0 +1,141 @@
+{
+  "id": "c3febfcb-ee39-40e0-8978-fe65a16d1e41",
+  "slug": "coconut-fish-curry",
+  "name": "Coconut fish curry",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IN",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": [
+      "spicy"
+    ]
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Firm white fish",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Firm white fish",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Coconut milk",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Coconut milk",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Ginger",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Ginger",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Curry spices",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Curry spices",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Lime",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Lime",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Fry aromatics and spices",
+      "group": null
+    },
+    {
+      "text": "Simmer coconut milk until fragrant",
+      "group": null
+    },
+    {
+      "text": "Poach fish in sauce and finish with lime",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.bbcgoodfood.com/recipes/coconut-fish-curry-rice",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "coconut-fish-curry--img-ac6f8d34b66a3b670d9e63571494c61d5aa261b318d3fe7fc89758bf9c67e529-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Coconut fish curry"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Mains, sides & sauces.pptx",
+    "slide": 42,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Potato an\ncoconut fish\ncurry\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "d814fec40e0aa1b7296cf4045d646a64700f135e10216ee98be4de616c733db2",
+    "symbols": [
+      "img-c77ddb8c1b05ae09b16d00060fcd3636c2ef167f0e588067da736ef71b8df5cc",
+      "img-1516e15ed0dcd61b6dee1b2db39429dda043fe9f585eb3d5675e994760e96996"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

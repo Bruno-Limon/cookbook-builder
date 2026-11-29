@@ -1,0 +1,139 @@
+{
+  "id": "f2f56967-59a5-40cc-8bdc-745ac0d9a9f1",
+  "slug": "ravioli-ricotta-e-spinaci",
+  "name": "Ravioli ricotta e spinaci",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": "Emilia-Romagna"
+    }
+  ],
+  "classification": {
+    "category": "first-course",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Egg pasta sheets",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Egg pasta sheets",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Ricotta",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Ricotta",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Spinach",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Spinach",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Parmesan",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Parmesan",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Nutmeg",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Nutmeg",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Butter",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Butter",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Sage",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Sage",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Wilt spinach, squeeze dry and mix with ricotta and cheese",
+      "group": null
+    },
+    {
+      "text": "Fill pasta and boil",
+      "group": null
+    },
+    {
+      "text": "Dress with sage butter",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://globalcucina.com/it/ricette/ravioli-ricotta-e-spinaci",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "ravioli-ricotta-e-spinaci--img-0ba06bfa1a8f37407698324c672233f386f3422a6c8288de294492c540531f3f-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Ravioli ricotta e spinaci"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Primi.pptx",
+    "slide": 18,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "ravioli ricotta\ne spinaci\nIngredients:\n2\nS",
+    "sha256": "8694d99ab916b0acfa55ce80a5bf3c4e05ed856fab79aedc92f6a36539c39a06",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1",
+      "img-46233b7a21e601a80e365c8acc0e562c91243e4ea954ac47f9067bf1c3f0452a"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

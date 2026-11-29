@@ -1,0 +1,158 @@
+{
+  "id": "83e9bd04-8ff4-4b83-9927-86f63fd3653a",
+  "slug": "caldo-tlalpeno",
+  "name": "Caldo tlalpeño",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Chicken soup with vegetables, chickpeas, and chipotle chili, often garnished with avocado and cheese",
+  "origins": [
+    {
+      "country": "MX",
+      "region": "MexicoCity"
+    }
+  ],
+  "classification": {
+    "category": "soup",
+    "course": [],
+    "tags": [
+      "spicy"
+    ]
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Chicken",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Chicken",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Stock",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Stock",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Carrots",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Carrots",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Chickpeas",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Chickpeas",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tomato",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tomato",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Chipotle",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Chipotle",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Avocado",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Avocado",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Lime",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Lime",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Simmer chicken and carrots in stock",
+      "group": null
+    },
+    {
+      "text": "Add tomato, chipotle and chickpeas",
+      "group": null
+    },
+    {
+      "text": "Shred chicken back into broth",
+      "group": null
+    },
+    {
+      "text": "Finish with avocado and lime",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://bibliotecadelconsumidor.profeco.gob.mx/media/revistas/RC-433%20Marzo%202013.pdf"
+  ],
+  "images": [
+    {
+      "asset_id": "caldo-tlalpeno--img-7b8318cc8cd6e7686bc1e0fef69c29a818c0bb1545709a2dcc273c6cd8798aba-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Caldo tlalpeño"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Appetizers & soup.pptx",
+    "slide": 53,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "CALDO\nTLALPEÑO\nIngredients:\n2\nChicken soup with vegetables, chickpeas, and chipotle chili, often garnished with avocado and cheese",
+    "sha256": "5521132d05364809c329e8baaac187997ec3ff3eb6856412331f57d0de12ad7e",
+    "symbols": [
+      "img-1a3cb4a71b2760fc671a173ef6cd7f34ba537628c9bd5ea8fff928b78d98eac6",
+      "img-3dd38e26d8da36f55bf05a0cbcd978972a99efe66568ba4d5b6cd7bf7ff38de7",
+      "img-1516e15ed0dcd61b6dee1b2db39429dda043fe9f585eb3d5675e994760e96996"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

@@ -1,0 +1,139 @@
+{
+  "id": "226172d5-efec-40b9-aad8-fb6e196eacec",
+  "slug": "chivito-tapeado",
+  "name": "Chivito tapeado",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Goat meat with chiles, spices, and aromatic herbs, slow-cooked in a sealed clay pot",
+  "origins": [
+    {
+      "country": "MX",
+      "region": "Queretaro"
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Goat meat",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Goat meat",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Ancho and guajillo chiles",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Ancho and guajillo chiles",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Vinegar",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Vinegar",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cumin",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cumin",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Oregano",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Oregano",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Blend softened chiles with aromatics and vinegar",
+      "group": null
+    },
+    {
+      "text": "Coat goat meat",
+      "group": null
+    },
+    {
+      "text": "Seal in a covered pot and braise slowly",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://recetasmexas.com/it/ricetta/chivo-tapeado",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "chivito-tapeado--img-3a654f80dd63a7184b49d19e895229871632f1bb284579d0b0350e1e4c55bd00-portrait-v1-left",
+      "role": "primary",
+      "alt_text": "Chivito tapeado"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "menu meats.pptx",
+    "slide": 23,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "CHIVITO\nTAPEADO\nGoat meat with chiles, spices, and aromatic herbs, slow-cooked in a sealed clay pot\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "fbdea4b7322e9b79bb744e1bfcddf0f07eebddd46a774b75d532bd2adfc82097",
+    "symbols": [
+      "img-1a3cb4a71b2760fc671a173ef6cd7f34ba537628c9bd5ea8fff928b78d98eac6",
+      "img-6ca828b3b7645b5f80618a672a226f94fc2be2750a17f4360fc443668582e455"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

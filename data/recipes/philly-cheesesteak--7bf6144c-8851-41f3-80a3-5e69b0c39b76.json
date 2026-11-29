@@ -1,0 +1,115 @@
+{
+  "id": "7bf6144c-8851-41f3-80a3-5e69b0c39b76",
+  "slug": "philly-cheesesteak",
+  "name": "Philly cheesesteak",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Thinly sliced beef griddled with onions and peppers, then loaded into a hoagie roll, smothered in melted cheese",
+  "origins": [
+    {
+      "country": "US",
+      "region": "Pennsylvania"
+    }
+  ],
+  "classification": {
+    "category": "sandwich",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Hoagie rolls",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Hoagie rolls",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Thin ribeye",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Thin ribeye",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Provolone",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Provolone",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Brown sliced onion and thin steak on a griddle",
+      "group": null
+    },
+    {
+      "text": "Top with cheese until melted",
+      "group": null
+    },
+    {
+      "text": "Pile into rolls",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.youtube.com/watch?v=VtLzdBQh4WE"
+  ],
+  "images": [
+    {
+      "asset_id": "philly-cheesesteak--img-5e737c88e33a1847b53fce29c360d52c32500b15693883b0f28329a5c0ce6ca3-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Philly cheesesteak"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Brunch, sandwiches & dessert.pptx",
+    "slide": 29,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "PHILLY\nCHEESESTEAK\nIngredients:\n2\nThinly sliced beef griddled with onions and peppers, then loaded into a hoagie roll, smothered in melted cheese",
+    "sha256": "8e888443f1687d8cc362f8331e4485066dbe84035581d0c34ab9449056a5f33c",
+    "symbols": [
+      "img-bf4623fa5b70747d58d7dddf4196182c1a7eae9aead40edafca37aeac0d4f0be",
+      "img-cc46f81e5536212dcae0109f6a735818a14b1313b77006dbed70dbef897a0e54"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

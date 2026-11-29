@@ -1,0 +1,142 @@
+{
+  "id": "e97fa012-3822-41a3-a6e8-726906cf6888",
+  "slug": "ny-style-cheesecake",
+  "name": "Ny-style cheesecake",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "US",
+      "region": "NewYork"
+    }
+  ],
+  "classification": {
+    "category": "dessert",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Graham cracker crumbs",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Graham cracker crumbs",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Butter",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Butter",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cream cheese",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cream cheese",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Sugar",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Sugar",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Eggs",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Eggs",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Sour cream",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Sour cream",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Vanilla",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Vanilla",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Press and bake crumb crust",
+      "group": null
+    },
+    {
+      "text": "Mix filling gently and pour in",
+      "group": null
+    },
+    {
+      "text": "Bake until just set and chill overnight",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.kingarthurbaking.com/recipes/ny-cheesecake-recipe"
+  ],
+  "images": [
+    {
+      "asset_id": "ny-style-cheesecake--img-61928398c1629d38da350ce894ca36d250599ecd1f4371b75887ff562f1f2845-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Ny-style cheesecake"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Brunch, sandwiches & dessert.pptx",
+    "slide": 49,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "ny-style\ncheesecake\nIngredients:\n2\nG",
+    "sha256": "8e888443f1687d8cc362f8331e4485066dbe84035581d0c34ab9449056a5f33c",
+    "symbols": [
+      "img-bf4623fa5b70747d58d7dddf4196182c1a7eae9aead40edafca37aeac0d4f0be",
+      "img-7c47bcc2cc5cc1073094f0c473c559670731007b44dca04de7503d08588d07d9"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

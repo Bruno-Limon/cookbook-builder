@@ -1,0 +1,121 @@
+{
+  "id": "2e629e53-e47e-4146-ad05-f2e8662b4b12",
+  "slug": "tria-e-mugnuli",
+  "name": "Tria e mugnuli",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": "Apulia"
+    }
+  ],
+  "classification": {
+    "category": "first-course",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Fresh semolina tria",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Fresh semolina tria",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Mugnuli greens",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Mugnuli greens",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tomato",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tomato",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Olive oil",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Olive oil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Blanch mugnuli and save the water",
+      "group": null
+    },
+    {
+      "text": "Sauté onion and tomatoes, then add the greens",
+      "group": null
+    },
+    {
+      "text": "Boil tria in the saved water and toss",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.patpuglia.it/it/12/Tr%C3%ACa_cu_ll%C3%AC_m%C3%B9gnuli/3_384_N",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "tria-e-mugnuli--img-cccdb3494dd28109fba3160bb2922dac428855ea14ad8da4bac6e6e548a55c51-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Tria e mugnuli"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Primi.pptx",
+    "slide": 58,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "tria e\nmugnuli\nIngredients:\n2\nS",
+    "sha256": "8694d99ab916b0acfa55ce80a5bf3c4e05ed856fab79aedc92f6a36539c39a06",
+    "symbols": [
+      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1",
+      "img-23857f8b56bd25ad8a0dbb5a099a9c424b21aced20186ac48d28061de50ab87e"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

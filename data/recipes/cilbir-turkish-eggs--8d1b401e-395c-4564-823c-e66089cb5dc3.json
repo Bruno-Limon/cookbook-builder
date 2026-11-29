@@ -1,0 +1,134 @@
+{
+  "id": "8d1b401e-395c-4564-823c-e66089cb5dc3",
+  "slug": "cilbir-turkish-eggs",
+  "name": "Çilbir Turkish eggs",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Poached eggs served over garlicky yogurt, finished with melted butter infused with Aleppo pepper or paprika",
+  "origins": [
+    {
+      "country": "TR",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "brunch",
+    "course": [],
+    "tags": [
+      "vegetarian"
+    ]
+  },
+  "difficulty": 2,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Eggs",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Eggs",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Thick yogurt",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Thick yogurt",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Garlic",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Butter",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Butter",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Aleppo pepper",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Aleppo pepper",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Vinegar",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Vinegar",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Mix yogurt and garlic",
+      "group": null
+    },
+    {
+      "text": "Poach eggs in vinegared water",
+      "group": null
+    },
+    {
+      "text": "Serve over yogurt with pepper butter",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://eggs.ab.ca/cooking/recipe-categories/cilbir-turkish-eggs/",
+    "Slide difficulty: 1.5 of 3 markers filled."
+  ],
+  "images": [
+    {
+      "asset_id": "cilbir-turkish-eggs--img-1f84d92066de9936c0c88025674236db50d4548cd2504d3c14a62c7508f1a789-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Çilbir Turkish eggs"
+    }
+  ],
+  "dietary": {
+    "labels": [
+      "vegetarian"
+    ],
+    "allergens": null,
+    "review_status": "unverified"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Brunch, sandwiches & dessert.pptx",
+    "slide": 14,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "çilbir\nTurkish eggs\nIngredients:\n2\nPoached eggs served over garlicky yogurt, finished with melted butter infused with Aleppo pepper or paprika",
+    "sha256": "8e888443f1687d8cc362f8331e4485066dbe84035581d0c34ab9449056a5f33c",
+    "symbols": [
+      "img-8d620b0031a49cc57b1ef3515b3f11275f9d7bdd3173881b881a59d87bf34996",
+      "img-b6981ec9687142f46ba522bcb8677de91e11658a2c5f108f3aaca7237cabd994"
+    ]
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

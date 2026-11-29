@@ -1,0 +1,146 @@
+{
+  "id": "126ad749-abb8-4da4-8e6a-080b6665e6de",
+  "slug": "frijoles-charros",
+  "name": "Frijoles charros",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Hearty pinto beans stewed with bacon, chorizo, wieners, onions, tomatoes, and chili peppers",
+  "origins": [
+    {
+      "country": "MX",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "main",
+    "course": [],
+    "tags": [
+      "spicy",
+      "winter"
+    ]
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Pinto beans",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Pinto beans",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Bacon",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Bacon",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Chorizo",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Chorizo",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Tomato",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tomato",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Jalapeño",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Jalapeño",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cilantro",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cilantro",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Cook beans until tender",
+      "group": null
+    },
+    {
+      "text": "Brown bacon and chorizo with vegetables",
+      "group": null
+    },
+    {
+      "text": "Simmer with beans and finish with cilantro",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://nutricionenmexico.com/biblioteca/MANUAL/Manual%20para%20la%20Elaboracion%20del%20menu%20en%20los%20servicios%20de%20Alimentacion.pdf"
+  ],
+  "images": [
+    {
+      "asset_id": "frijoles-charros--img-c380398bd65a2fe93c3d009065c5312e5ff8adac6cb0e5bf5141afb75fb1ae71-portrait-v1-right",
+      "role": "primary",
+      "alt_text": "Frijoles charros"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "menu meats.pptx",
+    "slide": 16,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "fRIJOLES\nCHARROS\nHearty pinto beans stewed with bacon, chorizo, wieners, onions, tomatoes, and chili peppers\nMixed greens, or let\nSlice baguette and top with goat chees",
+    "sha256": "fbdea4b7322e9b79bb744e1bfcddf0f07eebddd46a774b75d532bd2adfc82097",
+    "symbols": [
+      "img-1a3cb4a71b2760fc671a173ef6cd7f34ba537628c9bd5ea8fff928b78d98eac6",
+      "img-1516e15ed0dcd61b6dee1b2db39429dda043fe9f585eb3d5675e994760e96996",
+      "img-e73076053fe7f9c9a131f5091721ac7f9c7579d0bb5f3a17b30133b2739f629b"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

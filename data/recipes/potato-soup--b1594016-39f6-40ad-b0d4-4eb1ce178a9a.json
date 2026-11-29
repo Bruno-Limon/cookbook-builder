@@ -1,0 +1,134 @@
+{
+  "id": "b1594016-39f6-40ad-b0d4-4eb1ce178a9a",
+  "slug": "potato-soup",
+  "name": "Potato soup",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Creamy soup made with potatoes and sautéed onions, finished with cream, crisp bacon and green onions",
+  "origins": [],
+  "classification": {
+    "category": "soup",
+    "course": [],
+    "tags": [
+      "winter",
+      "vegetarian"
+    ]
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Potatoes",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Potatoes",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Onion",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Onion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Butter",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Butter",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Stock",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Stock",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cream",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cream",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Chives",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Chives",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Sweat onion in butter",
+      "group": null
+    },
+    {
+      "text": "Simmer potatoes in stock",
+      "group": null
+    },
+    {
+      "text": "Blend with cream and finish with chives",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.bbcgoodfood.com/recipes/potato-soup"
+  ],
+  "images": [
+    {
+      "asset_id": "potato-soup--img-1fdc753c463e4e8cf566a6ed7b8c9998475afc92475276a7d31fbc0c4d69eaac-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Potato soup"
+    }
+  ],
+  "dietary": {
+    "labels": [
+      "vegetarian"
+    ],
+    "allergens": null,
+    "review_status": "unverified"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Appetizers & soup.pptx",
+    "slide": 86,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "Potato\nsoup\nIngredients:\n2\nCreamy soup made with potatoes and sautéed onions, finished with cream, crisp bacon and green onions",
+    "sha256": "5521132d05364809c329e8baaac187997ec3ff3eb6856412331f57d0de12ad7e",
+    "symbols": [
+      "img-1c805a98d143373c18459bedc066cb61132192cf6d4defd12a06b16d1edc3e5f",
+      "img-e73076053fe7f9c9a131f5091721ac7f9c7579d0bb5f3a17b30133b2739f629b",
+      "img-b6981ec9687142f46ba522bcb8677de91e11658a2c5f108f3aaca7237cabd994"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

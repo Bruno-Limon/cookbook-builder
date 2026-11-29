@@ -1,0 +1,118 @@
+{
+  "id": "410abc08-61bd-42ba-99c3-674fdb1b7035",
+  "slug": "egg-wrap",
+  "name": "Egg wrap",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [],
+  "classification": {
+    "category": "sandwich",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Tortilla",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Tortilla",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Eggs",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Eggs",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Cheese",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cheese",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Spinach",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Spinach",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Oil",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Oil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Cook beaten eggs thinly in a skillet",
+      "group": null
+    },
+    {
+      "text": "Press tortilla on top and flip",
+      "group": null
+    },
+    {
+      "text": "Add cheese and spinach, then roll",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/recipes/egg-wrap-vegetables.html"
+  ],
+  "images": [
+    {
+      "asset_id": "egg-wrap--img-f23d579f958701a76a8105ec82228cc550de5ec74cdd026b6cbddb8794ef62ef-portrait-v1-left",
+      "role": "primary",
+      "alt_text": "Egg wrap"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Brunch, sandwiches & dessert.pptx",
+    "slide": 44,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "egg\nwrap\nIngredients:\n2\nThi",
+    "sha256": "8e888443f1687d8cc362f8331e4485066dbe84035581d0c34ab9449056a5f33c",
+    "symbols": [
+      "img-1c805a98d143373c18459bedc066cb61132192cf6d4defd12a06b16d1edc3e5f"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}

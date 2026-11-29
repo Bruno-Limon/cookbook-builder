@@ -1,0 +1,138 @@
+{
+  "id": "5037023b-ac96-4518-a2b7-53e627ed7cb3",
+  "slug": "cuban-sandwich",
+  "name": "Cuban sandwich",
+  "alternative_names": [],
+  "language": "en",
+  "description": "Pressed sandwich with roast pork, ham, Swiss cheese, pickles, and mustard on crisp Cuban bread",
+  "origins": [
+    {
+      "country": "US",
+      "region": "Florida"
+    }
+  ],
+  "classification": {
+    "category": "sandwich",
+    "course": [],
+    "tags": []
+  },
+  "difficulty": 1,
+  "servings": null,
+  "times": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": null
+  },
+  "ingredients": [
+    {
+      "name": "Cuban bread",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Cuban bread",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Roast pork",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Roast pork",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Ham",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Ham",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Swiss cheese",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Swiss cheese",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Pickles",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Pickles",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Yellow mustard",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Yellow mustard",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Butter",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Butter",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Layer fillings and mustard",
+      "group": null
+    },
+    {
+      "text": "Butter bread and press on a hot griddle until crisp",
+      "group": null
+    }
+  ],
+  "notes": [
+    "Recipe text completed from an online reference: https://www.youtube.com/watch?v=zi5zmZn6y9Y"
+  ],
+  "images": [
+    {
+      "asset_id": "cuban-sandwich--img-f30e2117d80cc698c5e680b1d6e9f2c58d1b3b0463cb8116a8d6e4adcd5d5998-portrait-v1-center",
+      "role": "primary",
+      "alt_text": "Cuban sandwich"
+    }
+  ],
+  "dietary": {
+    "labels": null,
+    "allergens": null,
+    "review_status": "unknown"
+  },
+  "source": {
+    "type": "presentation",
+    "file": "Menu - Brunch, sandwiches & dessert.pptx",
+    "slide": 30,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": "cUBAN\nSANDWICH\nIngredients:\n2\nPressed sandwich with roast pork, ham, Swiss cheese, pickles, and mustard on crisp Cuban bread",
+    "sha256": "8e888443f1687d8cc362f8331e4485066dbe84035581d0c34ab9449056a5f33c",
+    "symbols": [
+      "img-bf4623fa5b70747d58d7dddf4196182c1a7eae9aead40edafca37aeac0d4f0be",
+      "img-d3877e1287919bc537cd5b8f358fb940612f28599425dddafd3dfa3ee30a4e2d"
+    ],
+    "original_difficulty": {
+      "filled": 1,
+      "total": 3
+    }
+  },
+  "status": "draft",
+  "created_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-11-29T21:31:37Z",
+  "yield": null
+}
