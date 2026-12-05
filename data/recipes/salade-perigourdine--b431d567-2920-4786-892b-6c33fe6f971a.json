@@ -5,9 +5,14 @@
   "alternative_names": [],
   "language": "en",
   "description": "Fresh greens topped with smoked duck breast, strawberries, potatoes, walnuts, and foie gras, with a walnut vinaigrette.",
-  "origins": [],
+  "origins": [
+    {
+      "country": "FR",
+      "region": "Occitania"
+    }
+  ],
   "classification": {
-    "category": null,
+    "category": "salad",
     "course": [],
     "tags": []
   },

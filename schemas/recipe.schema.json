@@ -314,16 +314,10 @@
       "additionalProperties": false,
       "properties": {
         "category": {
-          "anyOf": [
-            {
-              "type": "string",
-              "minLength": 1,
-              "pattern": "^[a-z0-9]+(?:[-_][a-z0-9]+)*$"
-            },
-            {
-              "type": "null"
-            }
-          ]
+          "description": "Use a lowercase category key such as 'salad', or null if unknown.",
+          "type": ["string", "null"],
+          "minLength": 1,
+          "pattern": "^[a-z0-9]+(?:[-_][a-z0-9]+)*$"
         },
         "course": {
           "type": "array",
