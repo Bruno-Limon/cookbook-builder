@@ -44,6 +44,8 @@ def test_legacy_and_renamed_files_lookup_and_duplicate_ids(contracts, workspace,
         repo.get(recipe.id)
     with pytest.raises(Conflict, match="multiple recipe files"):
         repo.list()
+    with pytest.raises(Conflict, match="multiple recipe files"):
+        repo.list_summaries()
 
 
 def test_failed_atomic_write_preserves_old_record(contracts, workspace, sample, monkeypatch):

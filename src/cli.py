@@ -45,7 +45,7 @@ def parser() -> argparse.ArgumentParser:
     book.add_argument("--copies", type=int, default=1, help="repeat the ordered selection")
     for name, help_text in (("card", "export one recipe card"), ("build", "export one cookbook")):
         export = commands.add_parser(name, help=help_text)
-        export.add_argument("id", help="recipe UUID" if name == "card" else "book UUID")
+        export.add_argument("id", help="recipe UUID" if name == "card" else "cookbook UUID or path to a .json file")
         export.add_argument("--out", type=Path, required=True, help="new .pdf file")
         export.add_argument("--browser-channel", choices=("chrome", "msedge", "chromium"))
     return cli
@@ -65,7 +65,10 @@ def run(args: argparse.Namespace) -> dict | list:
             portrait = Path(library.assets.resolve(asset_id, PORTRAIT).metadata.path)
             return {"asset_id": portrait.stem, "file": portrait.as_posix()}
         case "validate" | "create" | "update":
-            recipe = contracts.recipe(read_json(args.file))
+            try:
+                recipe = contracts.recipe(read_json(args.file))
+            except ValueError as exc:
+                raise CookbookError(f"{args.file.name}: {exc}") from exc
             if args.command == "validate":
                 issues = library.asset_issues(recipe)
                 if recipe.status in ("reviewed", "published") and issues:
@@ -79,8 +82,7 @@ def run(args: argparse.Namespace) -> dict | list:
                 return {"id": args.id, "file": str(args.out)}
             return document
         case "list":
-            return [{"id": str(r.id), "name": r.name, "status": r.status}
-                    for r in recipes.list(args.query, args.offset, args.limit)]
+            return [recipe.document() for recipe in recipes.list_summaries(args.query, args.offset, args.limit)]
         case "make-book":
             return builder.define(args.title, args.recipe, args.copies).document()
         case "card" | "build":
@@ -92,7 +94,9 @@ def run(args: argparse.Namespace) -> dict | list:
             if args.command == "card":
                 content = builder.build_card(args.id, renderer)
             else:
-                content = builder.build(books.get(args.id), renderer)
+                book_path = Path(args.id)
+                book = books.get_file(book_path) if book_path.suffix.lower() == ".json" else books.get(args.id)
+                content = builder.build(book, renderer)
             atomic_write(args.out, content, replace=False)
             return {"file": str(args.out.resolve())}
     raise CookbookError("unknown command")

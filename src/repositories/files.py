@@ -6,7 +6,7 @@ from pathlib import Path, PureWindowsPath
 from tempfile import NamedTemporaryFile
 from uuid import UUID
 
-from src.models.recipe import CookbookError
+from src.models.recipe import Conflict, CookbookError
 
 
 def digest(data: bytes) -> str:
@@ -60,6 +60,18 @@ def uuid_name(value: str | UUID) -> str:
         return str(UUID(str(value)))
     except ValueError as exc:
         raise CookbookError("expected a recipe or cookbook UUID") from exc
+
+
+def uuid_json_path(directory: Path, record_id: str | UUID, kind: str) -> Path:
+    key = uuid_name(record_id)
+    filename = key + ".json"
+    matches = [
+        path for path in directory.glob(f"*{filename}", case_sensitive=False)
+        if path.name.lower() == filename or path.name.lower().endswith("--" + filename)
+    ]
+    if len(matches) > 1:
+        raise Conflict(f"multiple {kind} files for {key}")
+    return within(directory, matches[0].name if matches else filename)
 
 
 def atomic_write(path: Path, data: bytes, *, replace: bool = True) -> None:

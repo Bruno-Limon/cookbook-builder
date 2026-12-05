@@ -1,6 +1,6 @@
 from uuid import uuid4
 
-from src.models.recipe import Book, CookbookError, Recipe
+from src.models.recipe import Book, CookbookError, PrintableRecipe
 from src.renderers.classic import ClassicRenderer, PrintCard
 from src.repositories.assets import PORTRAIT
 from src.repositories.books import BookRepository
@@ -17,24 +17,25 @@ class CookbookBuilder:
     def define(self, title: str, ids: list[str], copies: int) -> Book:
         if copies < 1 or not ids or len(ids) * copies > 300:
             raise CookbookError("select between 1 and 300 recipe placements")
-        entries = [str(self.library.recipes.get(recipe_id).id) for recipe_id in ids]
+        entries = [str(self.library.recipes.get_summary(recipe_id).id) for recipe_id in ids]
         book = self.contracts.book({"id": str(uuid4()), "title": title, "entries": entries * copies})
         self.books.create(book)
         return book
 
-    def _print_card(self, recipe: Recipe) -> PrintCard:
-        if not recipe.primary:
+    def _print_card(self, recipe: PrintableRecipe) -> PrintCard:
+        primary = recipe.primary
+        if primary is None:
             raise CookbookError(f"{recipe.name}: select and optimize a primary photo before printing")
-        return PrintCard(recipe, self.library.assets.resolve(recipe.primary.asset_id, PORTRAIT))
+        return PrintCard(recipe, self.library.assets.resolve(primary.asset_id, PORTRAIT), primary.alt_text)
 
     def build_card(self, recipe_id: str, renderer: ClassicRenderer) -> bytes:
-        recipe = self.library.recipes.get(recipe_id)
+        recipe = self.library.recipes.get_for_print(recipe_id)
         return renderer.render(recipe.name, [self._print_card(recipe)], single=True)
 
     def build(self, book: Book, renderer: ClassicRenderer) -> bytes:
         cards, ordered = {}, []
         for recipe_id in book.entries:
             if recipe_id not in cards:
-                cards[recipe_id] = self._print_card(self.library.recipes.get(recipe_id))
+                cards[recipe_id] = self._print_card(self.library.recipes.get_for_print(recipe_id))
             ordered.append(cards[recipe_id])
         return renderer.render(book.title, ordered)

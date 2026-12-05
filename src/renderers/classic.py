@@ -8,14 +8,15 @@ from playwright.sync_api import Error as BrowserError, sync_playwright
 from pypdf import PdfReader, PdfWriter
 from pypdf.generic import RectangleObject
 
-from src.models.recipe import CookbookError, Recipe
+from src.models.recipe import CookbookError, PrintableRecipe
 from src.repositories.assets import ResolvedImage
 
 
 @dataclass(frozen=True)
 class PrintCard:
-    recipe: Recipe
+    recipe: PrintableRecipe
     portrait: ResolvedImage
+    photo_alt: str | None
 
     def view(self) -> dict:
         def uri(image: ResolvedImage) -> str:
@@ -23,11 +24,11 @@ class PrintCard:
 
         first, _, rest = self.recipe.name.partition(" ")
         return {"id": str(self.recipe.id), "language": self.recipe.language, "first": first,
-                "rest": rest, "photo": uri(self.portrait), "alt": self.recipe.primary.alt_text or self.recipe.name,
+                "rest": rest, "photo": uri(self.portrait), "alt": self.photo_alt or self.recipe.name,
                 "difficulty": self.recipe.difficulty,
                 "origins": [", ".join(v for v in (o.region, o.country) if v) for o in self.recipe.origins],
                 "description": self.recipe.description, "ingredients": self.recipe.ingredients,
-                "instructions": self.recipe.instructions, "notes": self.recipe.notes}
+                "instructions": self.recipe.instructions}
 
 
 def checked_pdf(raw: bytes, title: str, expected_pages: int, height_mm: int) -> bytes:

@@ -16,7 +16,7 @@ async () => {
       copy.style.setProperty('--description', (12 - 0.5 * step) + 'pt');
       copy.style.setProperty('--body', (11 - 0.5 * step) + 'pt');
       failures = [];
-      for (const el of copy.querySelectorAll('.title,.metadata,.origin,.description,li,.notes')) {
+      for (const el of copy.querySelectorAll('.title,.metadata,.origin,.description,li')) {
         const rect = el.getBoundingClientRect();
         if (rect.right > frame.right + margins || rect.left < frame.left - margins ||
             rect.bottom > frame.bottom + margins || rect.top < frame.top - margins) {

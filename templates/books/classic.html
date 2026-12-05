@@ -33,7 +33,6 @@
           <li>{% if step.group and loop.changed(step.group) %}<span class="group">{{ step.group }} · </span>{% endif %}{{ step.text }}</li>{% endfor %}
         </ul>
       </div>
-      {% for note in card.notes %}<p class="notes">{{ note }}</p>{% endfor %}
     </div>
   </article>
   {% endfor %}

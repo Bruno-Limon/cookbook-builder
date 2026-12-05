@@ -50,5 +50,4 @@ body { color: var(--ink); font-family: CardText, sans-serif; -webkit-print-color
 .columns li { list-style: none; position: relative; padding-left: 9mm; overflow-wrap: anywhere; }
 .columns li::before { content: ""; position: absolute; left: 0; top: .49em; width: 1.55mm; height: 1.55mm; background: var(--orange); border-radius: 50%; }
 .group { font-weight: bold; }
-.notes { margin: 1mm 0 0; font-size: var(--body); line-height: 1.16; }
 .folio { position: absolute; bottom: .5mm; left: 48%; width: 4%; text-align: center; font: bold 8pt/1 CardText, sans-serif; }

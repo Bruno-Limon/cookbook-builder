@@ -1,7 +1,71 @@
 import json
+from uuid import uuid4
+
+from pypdf import PdfReader
 
 from src.cli import main
 from src.repositories.files import json_bytes, read_json
+
+
+def test_list_shows_recipe_summaries_even_with_an_invalid_category(workspace, sample, capsys):
+    recipes = workspace.recipes.directory
+    recipes.mkdir(parents=True)
+    other = {**sample, "id": str(uuid4()), "name": "Demo pancakes"}
+    sample.update(name="Garden salad", classification={**sample["classification"], "category": "Salad"})
+    salad_path = recipes / f'a-garden-salad--{sample["id"]}.json'
+    salad_path.write_bytes(json_bytes(sample))
+    (recipes / f'b-demo-pancakes--{other["id"]}.json').write_bytes(json_bytes(other))
+    prefix = ["--workspace", str(workspace.root)]
+
+    assert main([*prefix, "list", "--query", "GARDEN", "--limit", "1"]) == 0
+    assert json.loads(capsys.readouterr().out) == [{
+        "id": sample["id"], "name": "Garden salad", "status": "draft",
+    }]
+    assert main([*prefix, "list", "--offset", "1", "--limit", "1"]) == 0
+    assert json.loads(capsys.readouterr().out) == [{
+        "id": other["id"], "name": "Demo pancakes", "status": "draft",
+    }]
+
+    for args in (["validate", str(salad_path)], ["get", sample["id"]]):
+        assert main([*prefix, *args]) == 2
+        assert "$.classification.category" in capsys.readouterr().err
+
+
+def test_build_reads_an_edited_book_file_and_uses_print_fields(workspace, contracts, saved, capsys):
+    recipe = saved.document()
+    recipe["classification"]["category"] = "Salad"
+    recipe_file = workspace.recipes.path(saved.id)
+    original_recipe = json_bytes(recipe)
+    recipe_file.write_bytes(original_recipe)
+    second = workspace.recipes.create(contracts.recipe({
+        **saved.document(), "id": str(uuid4()), "name": "Second dish",
+    }))
+    prefix = ["--workspace", str(workspace.root)]
+    assert main([*prefix, "validate", str(recipe_file)]) == 2
+    error = json.loads(capsys.readouterr().err)["error"]
+    assert recipe_file.name in error and "lowercase category" in error
+
+    book = {"id": str(uuid4()), "title": "Kitchen favorites", "entries": [str(second.id), str(saved.id)]}
+    book_file = workspace.books.directory / f"Kitchen Favorites--{book['id']}.json"
+    book_file.parent.mkdir(parents=True)
+    book_file.write_bytes(json_bytes(book))
+    assert workspace.books.get(book["id"]).document() == book
+
+    out = workspace.root / "output" / "books" / "favorites.pdf"
+    assert main([*prefix, "build", str(book_file), "--out", str(out)]) == 0
+    capsys.readouterr()
+    pdf = PdfReader(out)
+    assert pdf.metadata.title == book["title"]
+    assert len(pdf.pages) == 1
+    text = pdf.pages[0].extract_text()
+    assert text.index("SECOND DISH") < text.index("DEMO CAFÉ")
+    assert recipe_file.read_bytes() == original_recipe
+
+    recipe_file.write_bytes(json_bytes({**recipe, "difficulty": 6}))
+    invalid_out = workspace.root / "invalid.pdf"
+    assert main([*prefix, "build", str(book_file), "--out", str(invalid_out)]) == 2
+    error = json.loads(capsys.readouterr().err)["error"]
+    assert recipe_file.name in error and "$.difficulty" in error and not invalid_out.exists()
 
 
 def test_first_run_via_cli_exports_only_requested_pdf(workspace, sample, photo, capsys):

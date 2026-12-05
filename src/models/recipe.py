@@ -88,6 +88,17 @@ class ImageRef(Record):
     alt_text: str | None = None
 
 
+def _primary_image(images: tuple[ImageRef, ...]) -> ImageRef | None:
+    return next((image for image in images if image.role == "primary"), None)
+
+
+def _check_language_and_images(language: str | None, images: tuple[ImageRef, ...]) -> None:
+    if language and not langcodes.tag_is_valid(language):
+        raise ValueError("unrecognized BCP 47 language tag")
+    if len({image.asset_id for image in images}) != len(images):
+        raise ValueError("duplicate recipe image ID")
+
+
 class SourceRating(Record):
     filled: int = Field(ge=1)
     total: Literal[3, 5]
@@ -122,6 +133,34 @@ class Source(Record):
         return self
 
 
+RecipeStatus = Literal["draft", "reviewed", "published", "archived"]
+
+
+class RecipeSummary(Record):
+    id: UUID
+    name: str
+    status: RecipeStatus
+
+
+class PrintableRecipe(RecipeSummary):
+    language: str | None
+    description: str | None
+    origins: tuple[Origin, ...]
+    difficulty: int | None = Field(ge=1, le=5)
+    ingredients: tuple[Ingredient, ...]
+    instructions: tuple[Instruction, ...]
+    images: tuple[ImageRef, ...]
+
+    @model_validator(mode="after")
+    def semantic_checks(self) -> Self:
+        _check_language_and_images(self.language, self.images)
+        return self
+
+    @property
+    def primary(self) -> ImageRef | None:
+        return _primary_image(self.images)
+
+
 class Recipe(Record):
     id: UUID
     slug: str | None
@@ -141,16 +180,13 @@ class Recipe(Record):
     images: tuple[ImageRef, ...]
     dietary: Dietary
     source: Source
-    status: Literal["draft", "reviewed", "published", "archived"]
+    status: RecipeStatus
     created_at: datetime | None
     updated_at: datetime | None
 
     @model_validator(mode="after")
     def semantic_checks(self) -> Self:
-        if self.language and not langcodes.tag_is_valid(self.language):
-            raise ValueError("unrecognized BCP 47 language tag")
-        if len({im.asset_id for im in self.images}) != len(self.images):
-            raise ValueError("duplicate recipe image ID")
+        _check_language_and_images(self.language, self.images)
         dates = (self.created_at, self.updated_at)
         if any(d is not None and d.utcoffset() != timedelta(0) for d in dates):
             raise ValueError("use UTC timestamps")
@@ -171,7 +207,7 @@ class Recipe(Record):
 
     @property
     def primary(self) -> ImageRef | None:
-        return next((im for im in self.images if im.role == "primary"), None)
+        return _primary_image(self.images)
 
 
 class Book(Record):

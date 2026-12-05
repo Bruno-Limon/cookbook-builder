@@ -17,7 +17,9 @@ def assert_trim(reader, w, h):
         assert float(page.mediabox.height) * 25.4 / 72 == pytest.approx(h, abs=.01)
 
 
-def test_prints_vector_text_five_circles_portraits_and_stable_pdf(workspace, saved):
+def test_prints_vector_text_five_circles_portraits_and_stable_pdf(workspace, contracts, saved):
+    notes = ["https://example.com/" + "a" * 140, "A short editorial note."]
+    workspace.recipes.update(contracts.recipe({**saved.document(), "notes": notes}))
     book = workspace.builder.define("Synthetic proof", [str(saved.id)], 4)
     # Only optimized files are available to the renderer.
     original_path = workspace.assets.resolve(saved.primary.asset_id).metadata.path
@@ -32,6 +34,11 @@ def test_prints_vector_text_five_circles_portraits_and_stable_pdf(workspace, sav
     assert_trim(single, 210, 99)
     assert_trim(full, 210, 297)
     assert "DEMO CAFÉ" in single.pages[0].extract_text()
+    for pdf in (single, full):
+        for page in pdf.pages:
+            text = page.extract_text()
+            assert "https://example.com/" not in text
+            assert "A short editorial note." not in text
     assert all(p.extract_text().count("Café leaves") == n for p, n in zip(full.pages, (3, 1)))
     with pdfplumber.open(BytesIO(output)) as pdf:
         for page, expected in zip(pdf.pages, (3, 1)):
