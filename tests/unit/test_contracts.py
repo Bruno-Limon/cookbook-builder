@@ -13,7 +13,9 @@ def test_difficulty_contract_and_model(contracts, sample, value):
 @pytest.mark.parametrize(("field", "value"), [
     ("difficulty", 0), ("difficulty", 6), ("difficulty", True), ("difficulty", "3"),
     ("id", "../../x"), ("unexpected", 1),
-    ("times", {"prep_minutes": -1, "cook_minutes": None, "rest_minutes": 0}),
+    ("times", {"prep_minutes": 5, "cook_minutes": 20, "rest_minutes": 0}),
+    ("time", -1), ("time", 1.5), ("time", "20"), ("time", True),
+    ("calories", -1), ("calories", "650"), ("calories", True),
     ("images", [{"asset_id": "a", "role": "primary"}, {"asset_id": "b", "role": "primary"}]),
     ("alternative_names", ["test", "test"]),
     ("created_at", "today"), ("tags", []),
@@ -57,3 +59,19 @@ def test_cookbook_validates_each_reference(contracts, sample):
     for bad in ([], ["slug"], [{"recipe_id": sample["id"]}], [sample["id"]] * 301):
         with pytest.raises(CookbookError):
             contracts.book({**book, "entries": bad})
+
+
+def test_time_and_calorie_fields(contracts, sample):
+    del sample["time"], sample["calories"]
+    assert contracts.recipe(sample).document() == sample
+    assert contracts.printable_recipe(sample).time is None
+
+    for time in (0, 20, None):
+        record = {**sample, "time": time, "calories": 650.5}
+        assert contracts.recipe(record).document() == record
+        printable = contracts.printable_recipe(record)
+        assert printable.time == time and printable.calories == 650.5
+
+    sample.update(time=20, times={"prep_minutes": 8, "cook_minutes": 25, "rest_minutes": 3})
+    with pytest.raises(CookbookError, match=r"\$\.times"):
+        contracts.printable_recipe(sample)

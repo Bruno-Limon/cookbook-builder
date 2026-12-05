@@ -9,7 +9,8 @@ from pypdf import PdfReader, PdfWriter
 from pypdf.generic import RectangleObject
 
 from src.models.recipe import CookbookError, PrintableRecipe
-from src.repositories.assets import ResolvedImage
+from src.repositories.assets import MAX_IMAGE_BYTES, LabeledImage, ResolvedImage
+from src.repositories.files import read_bytes
 
 
 @dataclass(frozen=True)
@@ -17,16 +18,22 @@ class PrintCard:
     recipe: PrintableRecipe
     portrait: ResolvedImage
     photo_alt: str | None
+    flags: tuple[LabeledImage, ...] = ()
+    icons: tuple[LabeledImage, ...] = ()
 
     def view(self) -> dict:
         def uri(image: ResolvedImage) -> str:
             return f"data:{image.metadata.media_type};base64," + b64encode(image.content).decode("ascii")
 
+        def labeled(artwork: LabeledImage) -> dict:
+            return {"label": artwork.label, "src": uri(artwork.image) if artwork.image else None}
+
         first, _, rest = self.recipe.name.partition(" ")
         return {"id": str(self.recipe.id), "language": self.recipe.language, "first": first,
                 "rest": rest, "photo": uri(self.portrait), "alt": self.photo_alt or self.recipe.name,
                 "difficulty": self.recipe.difficulty,
-                "origins": [", ".join(v for v in (o.region, o.country) if v) for o in self.recipe.origins],
+                "time": self.recipe.time, "calories": self.recipe.calories,
+                "flags": [labeled(flag) for flag in self.flags], "icons": [labeled(icon) for icon in self.icons],
                 "description": self.recipe.description, "ingredients": self.recipe.ingredients,
                 "instructions": self.recipe.instructions}
 
@@ -55,10 +62,15 @@ class ClassicRenderer:
                                undefined=StrictUndefined)
         self.template = self.env.get_template("books/classic.html")
         self.css = (templates / "cards/classic.css").read_text(encoding="utf-8")
-        tear = (templates.parent / "assets/img/effects/torn-paper.png").read_bytes()
-        self.tear_url = "data:image/png;base64," + b64encode(tear).decode("ascii")
         self.preflight = Path(__file__).with_name("preflight.js").read_text(encoding="utf-8")
         self.channel = channel
+        icons = templates.parent / "assets/img/optimized/icons"
+
+        def icon_uri(name: str) -> str:
+            return "data:image/png;base64," + b64encode(read_bytes(icons / name, MAX_IMAGE_BYTES)).decode("ascii")
+
+        self.clock_icon = icon_uri("clock.png")
+        self.difficulty_icons = tuple(icon_uri(f"difficulty-{score}.png") for score in range(6))
 
     def render(self, title: str, cards: list[PrintCard], *, single: bool = False) -> bytes:
         if not cards:
@@ -90,8 +102,8 @@ class ClassicRenderer:
                 page.route("**/*", lambda route: route.abort())
                 page.emulate_media(media="print")
                 page.set_content(self.template.render(title=title, language=cards[0].recipe.language or "und",
-                                                      css=self.css, tear_url=self.tear_url,
-                                                      single=single, sheets=sheets))
+                                                      css=self.css, single=single, sheets=sheets,
+                                                      clock_icon=self.clock_icon, difficulty_icons=self.difficulty_icons))
                 try:
                     page.evaluate(self.preflight)
                 except BrowserError as exc:

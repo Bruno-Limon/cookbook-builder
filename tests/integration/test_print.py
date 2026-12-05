@@ -17,9 +17,12 @@ def assert_trim(reader, w, h):
         assert float(page.mediabox.height) * 25.4 / 72 == pytest.approx(h, abs=.01)
 
 
-def test_prints_vector_text_five_circles_portraits_and_stable_pdf(workspace, contracts, saved):
+def test_prints_vector_text_markers_portraits_and_stable_pdf(workspace, contracts, saved):
     notes = ["https://example.com/" + "a" * 140, "A short editorial note."]
-    workspace.recipes.update(contracts.recipe({**saved.document(), "notes": notes}))
+    workspace.recipes.update(contracts.recipe({
+        **saved.document(), "notes": notes, "time": 20, "calories": 650,
+        "origins": [{"country": "FR", "region": "Occitania"}],
+    }))
     book = workspace.builder.define("Synthetic proof", [str(saved.id)], 4)
     # Only optimized files are available to the renderer.
     original_path = workspace.assets.resolve(saved.primary.asset_id).metadata.path
@@ -33,7 +36,7 @@ def test_prints_vector_text_five_circles_portraits_and_stable_pdf(workspace, con
     assert len(single.pages) == 1 and len(full.pages) == 2
     assert_trim(single, 210, 99)
     assert_trim(full, 210, 297)
-    assert "DEMO CAFÉ" in single.pages[0].extract_text()
+    assert "Demo café" in single.pages[0].extract_text()
     for pdf in (single, full):
         for page in pdf.pages:
             text = page.extract_text()
@@ -43,17 +46,28 @@ def test_prints_vector_text_five_circles_portraits_and_stable_pdf(workspace, con
     with pdfplumber.open(BytesIO(output)) as pdf:
         for page, expected in zip(pdf.pages, (3, 1)):
             # A masked photo can be reported twice at the same position in the PDF.
-            photos = {(i["x0"], i["top"]): i for i in page.images if i["srcsize"] == (120, 180)}
+            mm = 25.4 / 72
+            photos = {(i["x0"], i["top"]): i for i in page.images if i["height"] * mm > 90}
             assert len(photos) == expected
             for position, im in enumerate(sorted(photos.values(), key=lambda image: image["top"])):
-                mm = 25.4 / 72
-                assert im["width"] * mm == pytest.approx(66, abs=.35)
+                assert im["width"] * mm == pytest.approx(60, abs=.5)
                 assert im["height"] * mm == pytest.approx(99, abs=.35)
                 assert im["top"] * mm == pytest.approx(99 * position, abs=.35)
-                assert im["x0"] * mm == pytest.approx(144 if position == 1 else 0, abs=.35)
-            circles = [c for c in page.curves if 13 < c["height"] < 17 and abs(c["width"] - c["height"]) < 1]
-            assert sum(c["stroke"] for c in circles) == 5 * expected
-            assert sum(c["fill"] for c in circles) == expected
+                assert im["x0"] * mm == pytest.approx(150 if position == 1 else 0, abs=.35)
+            ratings = [image for image in page.images if image["srcsize"] == (450, 80)]
+            assert len(ratings) == expected
+            assert all(image["width"] / image["height"] == pytest.approx(450 / 80, abs=.01) for image in ratings)
+            clocks = [image for image in page.images if image["srcsize"] == (128, 128)]
+            assert len(clocks) == expected
+            assert all(image["width"] == pytest.approx(image["height"], abs=.01) for image in clocks)
+            assert sum(char["text"] == "•" for char in page.chars) == len(saved.ingredients) * expected
+            first_step = next(char for char in page.chars if char["text"] == "W")
+            step_number = next(char for char in page.chars
+                               if char["text"] == "1" and 0 < first_step["x0"] - char["x0"] < 20)
+            assert step_number["matrix"][5] == pytest.approx(first_step["matrix"][5], abs=.01)
+            separators = [r for r in page.rects if 0 < r["width"] < 2 and 3 < r["height"] < 15]
+            assert len(separators) == 3 * expected
+            assert all(r["height"] == pytest.approx(separators[0]["height"], abs=.05) for r in separators)
 
 
 def test_missing_derivative(workspace, saved):
@@ -94,12 +108,10 @@ def test_mixed_book_order_escaped_text_and_unknown_four_five_ratings(workspace, 
         ids.append(str(workspace.library.save(another).id))
     book = workspace.builder.define("Proof", ids, 1)
     output = workspace.builder.build(book, ClassicRenderer(PROJECT / "templates"))
-    text = PdfReader(BytesIO(output)).pages[0].extract_text()
-    assert "<script>test</script> & crème" in text and "Unrated" in text
-    assert text.index("DEMO CAFÉ") < text.index("LEVEL 4") < text.index("LEVEL 5")
-    with pdfplumber.open(BytesIO(output)) as pdf:
-        page = pdf.pages[0]
-        circles = [c for c in page.curves if 13 < c["height"] < 17 and abs(c["width"] - c["height"]) < 1]
-        rows = [[c for c in circles if int(c["top"] * 3 / page.height) == i] for i in range(3)]
-        assert [sum(c["stroke"] for c in row) for row in rows] == [5, 5, 5]
-        assert [sum(c["fill"] for c in row) for row in rows] == [0, 4, 5]
+    page = PdfReader(BytesIO(output)).pages[0]
+    text = page.extract_text()
+    assert "<script>test</script> & crème" in text
+    assert text.index("Demo café") < text.index("Level 4") < text.index("Level 5")
+    ratings = [image.image.convert("RGBA") for image in page.images if image.image.size == (450, 80)]
+    assert sorted(sum(image.getpixel((41 + 92 * n, 40))[3] > 127 for n in range(5))
+                  for image in ratings) == [0, 4, 5]

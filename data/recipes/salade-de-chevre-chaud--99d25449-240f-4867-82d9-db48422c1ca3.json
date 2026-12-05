@@ -1,7 +1,7 @@
 {
   "id": "99d25449-240f-4867-82d9-db48422c1ca3",
   "slug": "salade-de-chevre-chaud",
-  "name": "Salade de chèvre chaud",
+  "name": "Salade de Chèvre Chaud",
   "alternative_names": [],
   "language": "en",
   "description": "Warm goat cheese on toasted baguette slices, served over fresh greens. Finished with a tangy vinaigrette, walnuts, and honey.",
@@ -20,11 +20,8 @@
   },
   "difficulty": 1,
   "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "time": 15,
+  "calories": 450,
   "ingredients": [
     {
       "name": "Mixed greens, or lettuce",

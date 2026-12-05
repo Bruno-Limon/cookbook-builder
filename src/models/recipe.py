@@ -70,12 +70,6 @@ class Classification(Record):
     tags: tuple[str, ...]
 
 
-class Times(Record):
-    prep_minutes: int | None
-    cook_minutes: int | None
-    rest_minutes: int | None
-
-
 class Dietary(Record):
     labels: tuple[str, ...] | None
     allergens: tuple[str, ...] | None
@@ -110,7 +104,11 @@ class SourceRating(Record):
         return self
 
 
-class Source(Record):
+class SourceSymbols(Record):
+    symbols: tuple[str, ...] = ()
+
+
+class Source(SourceSymbols):
     type: Literal["presentation", "manual", "website", "book", "file", "other"]
     file: str | None
     slide: int | None
@@ -122,7 +120,6 @@ class Source(Record):
     card: int | None = None
     sha256: str | None = None
     original_difficulty: SourceRating | None = None
-    symbols: tuple[str, ...] = ()
 
     @model_validator(mode="after")
     def valid_locator(self) -> Self:
@@ -147,9 +144,12 @@ class PrintableRecipe(RecipeSummary):
     description: str | None
     origins: tuple[Origin, ...]
     difficulty: int | None = Field(ge=1, le=5)
+    time: int | None = Field(default=None, ge=0)
+    calories: int | float | None = Field(default=None, ge=0)
     ingredients: tuple[Ingredient, ...]
     instructions: tuple[Instruction, ...]
     images: tuple[ImageRef, ...]
+    source: SourceSymbols = Field(default_factory=SourceSymbols)
 
     @model_validator(mode="after")
     def semantic_checks(self) -> Self:
@@ -173,7 +173,8 @@ class Recipe(Record):
     difficulty: int | None = Field(ge=1, le=5)
     servings: int | float | None
     yield_text: str | None = Field(alias="yield")
-    times: Times
+    time: int | None = Field(default=None, ge=0)
+    calories: int | float | None = Field(default=None, ge=0)
     ingredients: tuple[Ingredient, ...]
     instructions: tuple[Instruction, ...]
     notes: tuple[str, ...]

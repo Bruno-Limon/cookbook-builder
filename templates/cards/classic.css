@@ -1,53 +1,89 @@
-@font-face {
-  font-family: CardDisplay;
-  src: local("Bebas Neue"), local("Bahnschrift"), local("Impact"), local("Liberation Sans Narrow Bold"),
-       local("DejaVu Sans Condensed Bold"), local("Liberation Sans Bold"), local("Arial Bold");
-  font-weight: 100 900;
+* { box-sizing: border-box }
+:root {
+  --paper: #f9f2e7;
+  --ink: #322923;
+  --charcoal: #434343;
+  --accent: #740e16;
+  --keyline: #aa9d8e;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: "Segoe UI", Arial, sans-serif;
 }
-@font-face {
-  font-family: CardText;
-  src: local("Didact Gothic"), local("Century Gothic"), local("Segoe UI Semilight"),
-       local("Liberation Sans"), local("DejaVu Sans"), local("Arial");
+html, body { margin: 0; padding: 0 }
+body { color: var(--ink); font-family: var(--sans); print-color-adjust: exact }
+.sheet { position: relative; width: 210mm; height: 297mm; background: var(--paper); break-after: page }
+.sheet:last-child { break-after: auto }
+.single .sheet { height: 99mm }
+.card {
+  position: relative;
+  display: grid;
+  grid-template: minmax(0, 1fr) / 60mm minmax(0, 1fr);
+  column-gap: 6.5mm;
+  width: 210mm;
+  height: 99mm;
+  padding: 5mm 6mm 5mm 0;
+  break-inside: avoid;
 }
-* { box-sizing: border-box; }
-:root { --paper: #f4f2ef; --ink: #434343; --orange: #ff9900; }
-html, body { margin: 0; padding: 0; }
-body { color: var(--ink); font-family: CardText, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-.sheet { position: relative; width: 210mm; height: 297mm; background: var(--paper); break-after: page; }
-.sheet:last-child { break-after: auto; }
-.single .sheet { height: 99mm; }
-.card { position: relative; width: 210mm; height: 99mm; break-inside: avoid; }
-.photo {
-  position: absolute; inset: 0 auto auto 0; width: 66mm; height: 99mm; margin: 0;
-  mask: var(--photo-mask) 0 0 / 100% 100% no-repeat;
+.card.image-right { grid-template-columns: minmax(0, 1fr) 60mm; padding-right: 0; padding-left: 6mm }
+.card + .card::after {
+  content: ""; position: absolute; z-index: 1; inset: 0 0 auto;
+  border-top: .22mm solid var(--keyline);
 }
-.photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.image-right .photo { left: auto; right: 0; }
-.image-right .photo, .image-right .photo img { transform: scaleX(-1); }
+.photo { height: 99mm; margin: -5mm 0; min-width: 0 }
+.photo img {
+  display: block; width: 100%; height: 100%; object-fit: cover; object-position: center;
+  mask-image: linear-gradient(to left, transparent 0 .75mm, black 5.5mm);
+}
+.image-right .photo { grid-column: 2; grid-row: 1 }
+.image-right .photo img { mask-image: linear-gradient(to right, transparent 0 .75mm, black 5.5mm) }
+.image-right .copy { grid-column: 1; grid-row: 1 }
 .copy {
-  --display: 44pt; --description: 12pt; --body: 11pt;
-  position: absolute; top: 3.9mm; bottom: 2.3mm; left: 72.7mm; right: 3.8mm;
+  --display: 27pt; --description: 10pt; --body: 10pt;
+  display: flex; flex-direction: column; justify-content: safe center;
+  min-width: 0; min-height: 0; padding-block: .2mm;
+  font: var(--body)/1.17 var(--sans);
 }
-.image-right .copy { left: 3.5mm; right: 72mm; }
-.card.with-folio .copy { bottom: 4.4mm; }
+.copy > * { flex: none }
 .title {
-  font: 700 var(--display)/1.05 CardDisplay, sans-serif; margin: 0 0 2.5mm;
-  font-variation-settings: "wght" 700, "wdth" 88;
-  width: max-content; transform: scaleX(.76); transform-origin: left center;
-  letter-spacing: -.012em; text-transform: uppercase; white-space: nowrap;
+  font: 400 var(--display)/.98 var(--serif);
+  letter-spacing: -.048em;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+  margin: 0;
 }
-.accent { color: var(--orange); }
-.metadata { display: flex; align-items: center; gap: 2.5mm; min-height: 6.4mm; margin: 0 0 2.7mm; }
-.rating { display: inline-flex; gap: 1.25mm; align-items: center; }
-.circle { width: 5.5mm; height: 5.5mm; border: .32mm solid var(--orange); border-radius: 50%; }
-.circle.filled { background: var(--orange); }
-.unknown, .origin { font-size: 9pt; }
-.description { font-size: var(--description); line-height: 1.22; margin: 0 0 3.3mm; }
-.columns { display: grid; grid-template-columns: 45% 55%; font-size: var(--body); line-height: 1.15; }
-.columns ul { min-width: 0; margin: 0; }
-.ingredients { padding: 0 3.3mm 0 4mm; }
-.steps { padding: 0 0 0 4.9mm; border-left: .38mm dotted #87817a; }
-.columns li { list-style: none; position: relative; padding-left: 9mm; overflow-wrap: anywhere; }
-.columns li::before { content: ""; position: absolute; left: 0; top: .49em; width: 1.55mm; height: 1.55mm; background: var(--orange); border-radius: 50%; }
-.group { font-weight: bold; }
-.folio { position: absolute; bottom: .5mm; left: 48%; width: 4%; text-align: center; font: bold 8pt/1 CardText, sans-serif; }
+.title em { color: var(--accent) }
+.metadata {
+  display: flex; flex-wrap: wrap; align-items: center;
+  column-gap: 2.4mm; row-gap: 1mm; margin-top: 1.8mm;
+  font: 650 8pt/1.13 var(--sans);
+  color: var(--charcoal);
+}
+.metadata > span { display: inline-flex; align-items: center; gap: 1.4mm; min-width: 0 }
+.metadata > span + span { position: relative; padding-left: 2.4mm }
+.metadata > span + span::before {
+  content: ""; position: absolute; top: 50%; left: 0;
+  width: .2mm; height: 2.6mm; transform: translateY(-50%);
+  background: var(--keyline);
+}
+.metadata img { display: block; object-fit: contain }
+.origins img { width: 5.25mm; height: 3.5mm }
+.origins { flex-wrap: wrap }
+.origin { overflow-wrap: anywhere }
+.symbols { flex-wrap: wrap }
+.symbols img { width: 4.1mm; height: 4.1mm }
+.rating img { flex: none; width: 45px; height: 8px }
+.metadata .cooking-time { gap: .9mm; white-space: nowrap }
+.calories { white-space: nowrap }
+.clock { flex: none; width: 11px; height: 11px }
+.description { font: italic var(--description)/1.2 var(--serif); margin: 2mm 0 0 }
+.columns {
+  display: grid; grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+  margin-top: 2.5mm; border-top: .22mm solid var(--keyline); padding-top: 2mm;
+}
+.columns :is(ul, ol) { margin: 0; min-width: 0 }
+.ingredients { padding: 0 3mm 0 2.65mm }
+.steps { padding: 0 0 0 7.5mm; border-left: .2mm solid var(--keyline) }
+.columns li { overflow-wrap: anywhere }
+.columns li + li { margin-top: .19mm }
+.columns li::marker { color: var(--accent) }
+.ingredients li::marker { content: "\2022\2002" }
+.steps li::marker { content: counter(list-item) "\2002"; font-weight: 700 }

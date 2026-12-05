@@ -5,38 +5,54 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src 'self'">
   <title>{{ title }}</title>
   <style>@page { size: 210mm {{ 99 if single else 297 }}mm; margin: 0; }
-    :root { --photo-mask: url("{{ tear_url }}"); }
 {{ css | safe }}</style>
 </head>
 <body class="{{ 'single' if single else 'book' }}">
 {% for sheet in sheets %}
 <main class="sheet" aria-label="Page {{ loop.index }}">
   {% for card in sheet %}
-  <article class="card {{ 'image-right' if loop.index == 2 }} {{ 'with-folio' if loop.index == 3 and not single }}"
+  <article class="card{{ ' image-right' if loop.index == 2 }}"
            data-recipe="{{ card.id }}" lang="{{ card.language or 'und' }}">
     <figure class="photo"><img src="{{ card.photo }}" alt="{{ card.alt }}"></figure>
     <div class="copy">
-      <h1 class="title">{{ card.first }}{% if card.rest %} <span class="accent">{{ card.rest }}</span>{% endif %}</h1>
-      <div class="metadata">
-        <span class="rating" role="img" aria-label="{{ 'Difficulty unknown' if card.difficulty is none else 'Difficulty %d of 5' | format(card.difficulty) }}">
-          {% for n in range(1, 6) %}<i class="circle{{ ' filled' if card.difficulty is not none and n <= card.difficulty }}"></i>{% endfor %}
-        </span>
-        {% if card.difficulty is none %}<span class="unknown">Unrated</span>{% endif %}
-        {% for origin in card.origins %}<span class="origin">{{ origin }}</span>{% endfor %}
-      </div>
-      {% if card.description %}<p class="description">{{ card.description }}</p>{% endif %}
+      <header class="card-header">
+        <h1 class="title">{{ card.first }}{% if card.rest %} <em>{{ card.rest }}</em>{% endif %}</h1>
+        <div class="metadata">
+          {% if card.flags %}
+          <span class="origins" aria-label="Country and region">
+            {% for flag in card.flags %}{% if flag.src %}
+              <img src="{{ flag.src }}" alt="{{ flag.label }}">
+            {% else %}
+              <span class="origin">{{ flag.label }}</span>
+            {% endif %}{% endfor %}
+          </span>
+          {% endif %}
+          {% if card.time is not none %}
+          <span class="cooking-time" aria-label="Cooking time {{ card.time }} minutes"><img class="clock" src="{{ clock_icon }}" alt="">{{ card.time }} min</span>
+          {% endif %}
+          {% if card.calories is not none %}<span class="calories">{{ card.calories }} kcal</span>{% endif %}
+          <span class="rating">
+            <img src="{{ difficulty_icons[card.difficulty or 0] }}" alt="{{ 'Difficulty unknown' if card.difficulty is none else 'Difficulty %d of 5' | format(card.difficulty) }}">
+          </span>
+          {% if card.icons %}
+          <span class="symbols" aria-label="Recipe symbols">
+            {% for icon in card.icons %}<img src="{{ icon.src }}" alt="{{ icon.label }}">{% endfor %}
+          </span>
+          {% endif %}
+        </div>
+        {% if card.description %}<p class="description">{{ card.description }}</p>{% endif %}
+      </header>
       <div class="columns">
         <ul class="ingredients" aria-label="Ingredients">{% for item in card.ingredients %}
-          <li>{% if item.group and loop.changed(item.group) %}<span class="group">{{ item.group }} · </span>{% endif %}{{ item.original_text }}</li>{% endfor %}
+          <li>{% if loop.changed(item.group) and item.group %}<strong class="group">{{ item.group }} — </strong>{% endif %}{{ item.original_text }}</li>{% endfor %}
         </ul>
-        <ul class="steps" aria-label="Instructions">{% for step in card.instructions %}
-          <li>{% if step.group and loop.changed(step.group) %}<span class="group">{{ step.group }} · </span>{% endif %}{{ step.text }}</li>{% endfor %}
-        </ul>
+        <ol class="steps" aria-label="Instructions">{% for step in card.instructions %}
+          <li>{% if loop.changed(step.group) and step.group %}<strong class="group">{{ step.group }} — </strong>{% endif %}{{ step.text }}</li>{% endfor %}
+        </ol>
       </div>
     </div>
   </article>
   {% endfor %}
-  {% if not single %}<footer class="folio">{{ loop.index }}</footer>{% endif %}
 </main>
 {% endfor %}
 </body>

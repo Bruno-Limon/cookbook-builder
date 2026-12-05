@@ -1,7 +1,5 @@
 async () => {
-  await Promise.all([document.fonts.load('16px CardDisplay'), document.fonts.load('16px CardText')]);
   await document.fonts.ready;
-  if (![...document.fonts].every(face => face.status === 'loaded')) throw Error('Print font unavailable');
   await Promise.all([...document.images].map(image => image.decode()));
   for (const image of document.querySelectorAll('.photo img')) {
     if (image.naturalWidth * 3 !== image.naturalHeight * 2) throw Error('Expected a 2:3 optimized portrait');
@@ -12,19 +10,19 @@ async () => {
     const margins = 0.6;
     let failures;
     for (let step = 0; step <= 4; step++) {
-      copy.style.setProperty('--display', (44 - 2 * step) + 'pt');
-      copy.style.setProperty('--description', (12 - 0.5 * step) + 'pt');
-      copy.style.setProperty('--body', (11 - 0.5 * step) + 'pt');
+      copy.style.setProperty('--display', (27 - step) + 'pt');
+      copy.style.setProperty('--description', (10 - .25 * step) + 'pt');
+      copy.style.setProperty('--body', (10 - .25 * step) + 'pt');
       failures = [];
-      for (const el of copy.querySelectorAll('.title,.metadata,.origin,.description,li')) {
+      for (const el of copy.querySelectorAll('.title,.metadata,.metadata span,.description,li')) {
         const rect = el.getBoundingClientRect();
         if (rect.right > frame.right + margins || rect.left < frame.left - margins ||
             rect.bottom > frame.bottom + margins || rect.top < frame.top - margins) {
-          failures.push(el.closest('ul')?.className || el.className);
+          failures.push(el.closest('ul, ol')?.className || el.className);
         }
       }
       if (!failures.length) break;
     }
-    if (failures.length) throw Error('Print overflow for ' + card.dataset.recipe + ' in ' + [...new Set(failures)].join(', ') + ' at the 9 pt minimum');
+    if (failures.length) throw Error('Print overflow for ' + card.dataset.recipe + ' in ' + [...new Set(failures)] + ' at the 9 pt minimum');
   }
 }

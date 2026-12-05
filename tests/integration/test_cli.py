@@ -34,6 +34,7 @@ def test_list_shows_recipe_summaries_even_with_an_invalid_category(workspace, sa
 def test_build_reads_an_edited_book_file_and_uses_print_fields(workspace, contracts, saved, capsys):
     recipe = saved.document()
     recipe["classification"]["category"] = "Salad"
+    recipe.update(time=20, calories=650)
     recipe_file = workspace.recipes.path(saved.id)
     original_recipe = json_bytes(recipe)
     recipe_file.write_bytes(original_recipe)
@@ -58,7 +59,8 @@ def test_build_reads_an_edited_book_file_and_uses_print_fields(workspace, contra
     assert pdf.metadata.title == book["title"]
     assert len(pdf.pages) == 1
     text = pdf.pages[0].extract_text()
-    assert text.index("SECOND DISH") < text.index("DEMO CAFÉ")
+    assert text.index("Second dish") < text.index("Demo café")
+    assert "20 min" in text and "650 kcal" in text
     assert recipe_file.read_bytes() == original_recipe
 
     recipe_file.write_bytes(json_bytes({**recipe, "difficulty": 6}))

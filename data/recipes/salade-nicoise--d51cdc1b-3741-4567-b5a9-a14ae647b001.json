@@ -18,11 +18,8 @@
   },
   "difficulty": 1,
   "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "time": 10,
+  "calories": 400,
   "ingredients": [
     {
       "name": "Ripe tomatoes",

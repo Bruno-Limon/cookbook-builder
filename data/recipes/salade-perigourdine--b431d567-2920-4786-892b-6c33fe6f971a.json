@@ -1,7 +1,7 @@
 {
   "id": "b431d567-2920-4786-892b-6c33fe6f971a",
   "slug": "salade-perigourdine",
-  "name": "Salade périgourdine",
+  "name": "Salade Périgourdine",
   "alternative_names": [],
   "language": "en",
   "description": "Fresh greens topped with smoked duck breast, strawberries, potatoes, walnuts, and foie gras, with a walnut vinaigrette.",
@@ -16,14 +16,11 @@
     "course": [],
     "tags": []
   },
-  "difficulty": 1,
-  "servings": null,
+  "difficulty": 2,
+  "servings": 1,
   "yield": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "time": 20,
+  "calories": 650,
   "ingredients": [
     {
       "name": "Mixed greens",
@@ -159,10 +156,7 @@
     "vegetarian": false,
     "vegan": false,
     "gluten_free": false,
-    "dairy_free": false,
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "dairy_free": false
   },
   "source": {
     "type": "file",

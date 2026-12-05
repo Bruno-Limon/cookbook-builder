@@ -18,11 +18,8 @@
   "difficulty": 1,
   "servings": 2,
   "yield": null,
-  "times": {
-    "prep_minutes": 5,
-    "cook_minutes": 10,
-    "rest_minutes": null
-  },
+  "time": 10,
+  "calories": null,
   "ingredients": [
     {
       "name": "Flour",

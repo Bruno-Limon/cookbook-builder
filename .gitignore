@@ -21,6 +21,10 @@ test-results/
 !/assets/img/original/.gitkeep
 /assets/img/optimized/*
 !/assets/img/optimized/.gitkeep
+!/assets/img/optimized/icons/
+/assets/img/optimized/icons/*
+!/assets/img/optimized/icons/clock.png
+!/assets/img/optimized/icons/difficulty-[0-5].png
 /assets/img/thumbnails/*
 !/assets/img/thumbnails/.gitkeep
 # Local manifest can contain private paths/provenance; commit a reviewed example instead

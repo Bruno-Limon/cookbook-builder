@@ -18,11 +18,16 @@ class Contracts:
             ("recipe summary", RecipeSummary, {}),
             ("print recipe", PrintableRecipe, {"allOf": recipe.schema["allOf"]}),
         ):
+            properties = {field: recipe.schema["properties"][field] for field in model.model_fields}
+            if "source" in properties:
+                properties["source"] = {
+                    "type": "object", "properties": {"symbols": {"$ref": "#/$defs/source_symbols"}},
+                }
             self.validators[key] = recipe.evolve(schema={
                 "type": "object",
                 "$defs": recipe.schema["$defs"],
-                "properties": {field: recipe.schema["properties"][field] for field in model.model_fields},
-                "required": list(model.model_fields),
+                "properties": properties,
+                "required": [name for name, field in model.model_fields.items() if field.is_required()],
                 **content_rules,
             })
 
@@ -39,12 +44,17 @@ class Contracts:
 
     def _recipe_view[T: RecipeSummary](self, key: str, model: type[T], data: dict) -> T:
         self.check(key, data)
-        return model.model_validate({field: data[field] for field in model.model_fields})
+        projected = {field: data[field] for field in model.model_fields if field in data}
+        if "source" in projected:
+            projected["source"] = {key: value for key, value in data["source"].items() if key == "symbols"}
+        return model.model_validate(projected)
 
     def recipe_summary(self, data: dict) -> RecipeSummary:
         return self._recipe_view("recipe summary", RecipeSummary, data)
 
     def printable_recipe(self, data: dict) -> PrintableRecipe:
+        if "times" in data:
+            raise CookbookError("print recipe $.times: replace times with time in minutes")
         return self._recipe_view("print recipe", PrintableRecipe, data)
 
     def book(self, data: dict) -> Book:

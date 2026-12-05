@@ -150,7 +150,8 @@ Open `examples/recipe.example.json` in Notepad or another plain-text editor. Pas
 | `ingredients` | One entry per ingredient in the order you want it printed. `original_text` is the line shown on the card. |
 | `instructions` | One `text` entry for each cooking step, in order. |
 | `classification.category` | A lowercase category such as `salad`, or `null` if unknown. |
-| `difficulty`, `servings`, `times` | Fill in what you know. Use a whole number from 1 to 5 for difficulty, or use `null` for unrated. |
+| `difficulty`, `servings` | Fill in what you know. Use a whole number from 1 to 5 for difficulty, or use `null` for unrated. |
+| `time`, `calories` | Optional. Enter `time` in whole minutes and `calories` in kcal. The card displays each value as written. |
 | `notes` and other sample details | Notes are for your recipe file. Use `null` where a field allows an unknown value and `[]` for an empty list. Keep `"status": "draft"` as you work. |
 
 Keep the field names from the example. JSON uses double quotes around text and commas *between* items. The recipe validator points to fields that need attention. [Example recipe](examples/recipe.example.json) · [Recipe format](schemas/recipe.schema.json)

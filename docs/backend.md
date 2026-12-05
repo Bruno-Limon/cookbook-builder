@@ -26,6 +26,8 @@ The CLI list validates the three fields it displays and checks that each file ha
 
 Start with the [example recipe](../examples/recipe.example.json) and assign a new UUID. Enter the ingredients and instructions in order. Use `source.type: "manual"` for an original recipe and preserve known provenance when transcribing from a source. Keep unknown quantities or times as `null` and preserve ingredient wording in `original_text`. Run `validate` to check the file and `create` to save it.
 
+Use the optional `time` and `calories` fields for metadata shown on the card. For example, `"time": 20` renders as `20 min` and `"calories": 650` renders as `650 kcal`. Calories are printed directly from the recipe and are independent of serving count. Zero is valid for both fields. Omit a field or use `null` when the value is unknown. To use an older record with `card` or `build`, replace its `times` object with `time`. Copy the existing cooking duration when known.
+
 To edit a saved recipe, export it with `get UUID --out NEW_FILE`, edit the copy, then run `update FILE`.
 
 ## Records, storage and recovery
@@ -46,7 +48,7 @@ Edit a cookbook file directly to change the title or the order of its `entries`.
 
 ## Images and print
 
-The visible photo in the top reference card measures approximately 184.5 × 277 PDF points. The template uses that 2:3 portrait proportion throughout. Its frame is 66 × 99 mm. The first and third slots place it against the left edge and the middle slot places it against the right edge.
+The approved card layout uses a 60 × 99 mm frame with a centered crop of the optimized 2:3 portrait. The first and third slots place it against the left edge and the middle slot places it against the right edge. Each portrait fades into the ivory background along its inside edge.
 
 The optimizer applies EXIF orientation, crops with a declared left, center or right focus, resamples with Lanczos and strips source metadata. The portrait limit is 800 × 1200 px, about 308 ppi at trim size. Small originals produce a smaller exact 2:3 pixel grid. If a JPEG re-encode grows the file at full color resolution, the optimizer tries chroma subsampling and lower quality. The renderer verifies the optimized file's checksum and dimensions before reading it. Restore a missing portrait by rerunning `optimize` with the same original and focus.
 
@@ -54,13 +56,13 @@ The JPEG filename uses `<photo-name>--img-<SHA-256>-portrait-v1-<focus>.jpg`. Us
 
 For the existing deck photos, the crop comes from the matching PowerPoint picture's saved crop percentages. Include any clipping at the slide boundary and round to source pixels within the original photo. This preserves the deck's framing in the rectangular print image.
 
-The primary recipe image is the only artwork on a new card. Text and difficulty come from the structured recipe fields. Notes, including source links recorded there, stay in the recipe JSON. Existing `source.symbols` values are accepted as historical metadata. The original artwork can be stored with other originals in `assets/img/original/` using its normal manifest entry.
+The metadata row starts with country and region flags from `origins`, then shows cooking time with a charcoal clock, calories, five dark red difficulty circles and recipe symbols. Uniform vertical dividers separate these groups. The renderer uses the bundled `clock.png` and `difficulty-0.png` through `difficulty-5.png` under `assets/img/optimized/icons/`. Each difficulty image keeps all five circles in one row. Flags resolve from the manifest entries under `assets/img/optimized/flags/`. An origin with no available flag appears as text. IDs in `source.symbols` that resolve under `assets/img/optimized/icons/` appear in source order. Notes and other source information stay in the JSON.
 
-The [sheet template](../templates/books/classic.html) and [card styles](../templates/cards/classic.css) define the layout. The reusable [torn-paper PNG](../assets/img/effects/torn-paper.png) masks the photo at print time and mirrors on the right-hand slot. JPEGs stay rectangular for reuse. User text is escaped. Headless Chromium runs offline, waits for the images and fonts and measures each card. The body starts at 11 pt and can step down to 9 pt. Persistent overflow reports the recipe and offending region and stops the build before publishing any files.
+The [sheet template](../templates/books/classic.html) and [card styles](../templates/cards/classic.css) define the layout. The opacity mask mirrors on the right-hand slot. JPEGs stay rectangular for reuse. User text is escaped. Headless Chromium runs offline, waits for the images and fonts and measures each card. The body starts at 10 pt and can step down to 9 pt. Persistent overflow reports the recipe and offending region and stops the build before publishing any files.
 
-The font stack tries the reference faces, Bebas Neue and Didact Gothic, if installed. It then tries suitable local faces. PDF text includes Unicode mappings.
+Titles use Georgia and body text uses Segoe UI when available. Both have local fallbacks. PDF text includes Unicode mappings.
 
-Three 99 mm bands exactly fill a 297 mm A4 sheet. The proof uses edge-to-edge trim, with page numbers on book sheets. Home printer margins can affect the result. For the physical acceptance test, print at 100% on borderless A4 or on larger stock and trim. Measure a card and check the smallest type and the inner photo edge.
+Three 99 mm bands exactly fill a 297 mm A4 sheet. Horizontal rules mark the two cuts. Home printer margins can affect the result. For the physical acceptance test, print at 100% on borderless A4 or on larger stock and trim. Measure a card and check the smallest type and the inner photo edge.
 
 ## Verification and scope
 

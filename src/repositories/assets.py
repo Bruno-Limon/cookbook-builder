@@ -9,7 +9,7 @@ from filelock import FileLock
 from PIL import Image, ImageOps
 from pydantic import Field
 
-from src.models.recipe import Conflict, CookbookError, NotFound, Record
+from src.models.recipe import Conflict, CookbookError, NotFound, Origin, Record
 from src.repositories.files import atomic_write, digest, json_bytes, read_bytes, read_json, within
 
 MAX_IMAGE_BYTES = 32 * 1024 * 1024
@@ -42,6 +42,16 @@ class Manifest(Record):
 class ResolvedImage:
     metadata: ImageFile
     content: bytes
+
+
+@dataclass(frozen=True)
+class LabeledImage:
+    label: str
+    image: ResolvedImage | None
+
+
+def _flag_key(value: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", normalize("NFKD", value).casefold())
 
 
 def inspect_image(data: bytes, path: str) -> ImageFile:
@@ -149,8 +159,42 @@ class AssetStore:
                 "schema_version": 1, "assets": [inventory[k].document() for k in sorted(inventory)]}))
         return asset_id
 
-    def resolve(self, asset_id: str, profile: str | None = None) -> ResolvedImage:
-        inventory = self.inventory()
+    def card_symbols(self, origins: tuple[Origin, ...], symbol_ids: tuple[str, ...],
+                     *, inventory: dict[str, Asset]) -> tuple[tuple[LabeledImage, ...], tuple[LabeledImage, ...]]:
+        flag_ids = {_flag_key(Path(a.path).stem): a.id for a in inventory.values()
+                    if Path(a.path).parent.as_posix() == "img/optimized/flags"}
+
+        def find(asset_id: str | None) -> ResolvedImage | None:
+            if asset_id is None:
+                return None
+            try:
+                return self.resolve(asset_id, inventory=inventory)
+            except NotFound:
+                return None
+
+        flags = []
+        for origin in origins:
+            if origin.country:
+                country = origin.country
+                flags.append(LabeledImage(country, find(flag_ids.get(_flag_key(country)))))
+            if origin.region:
+                key = _flag_key(f"{origin.country}_{origin.region}") if origin.country else None
+                flags.append(LabeledImage(origin.region, find(flag_ids.get(key) if key else None)))
+
+        icons = []
+        for asset_id in symbol_ids:
+            asset = inventory.get(asset_id)
+            if asset is not None and Path(asset.path).parent.as_posix() == "img/optimized/icons":
+                image = find(asset_id)
+                if image is not None:
+                    name = re.sub(r"[-_]+", " ", Path(asset.path).stem)
+                    icons.append(LabeledImage(name.capitalize(), image))
+        return tuple(flags), tuple(icons)
+
+    def resolve(self, asset_id: str, profile: str | None = None,
+                *, inventory: dict[str, Asset] | None = None) -> ResolvedImage:
+        if inventory is None:
+            inventory = self.inventory()
         asset = inventory.get(asset_id)
         if asset is None:
             for candidate in inventory.values():

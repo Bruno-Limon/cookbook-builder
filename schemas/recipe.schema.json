@@ -216,11 +216,7 @@
             "total": { "enum": [3, 5] }
           }
         },
-        "symbols": {
-          "description": "Historical asset IDs for uninterpreted source symbols. The classic renderer uses the primary recipe image.",
-          "type": "array", "uniqueItems": true,
-          "items": { "type": "string", "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]*$" }
-        },
+        "symbols": { "$ref": "#/$defs/source_symbols" },
         "type": {
           "enum": [
             "presentation",
@@ -344,49 +340,11 @@
         "tags"
       ]
     },
-    "times": {
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "prep_minutes": {
-          "anyOf": [
-            {
-              "type": "integer",
-              "minimum": 0
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "cook_minutes": {
-          "anyOf": [
-            {
-              "type": "integer",
-              "minimum": 0
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "rest_minutes": {
-          "anyOf": [
-            {
-              "type": "integer",
-              "minimum": 0
-            },
-            {
-              "type": "null"
-            }
-          ]
-        }
-      },
-      "required": [
-        "prep_minutes",
-        "cook_minutes",
-        "rest_minutes"
-      ]
+    "source_symbols": {
+      "description": "Source symbol asset IDs in source order. Registered print icons can be displayed on cards.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]*$" }
     },
     "dietary": {
       "type": "object",
@@ -537,8 +495,15 @@
         }
       ]
     },
-    "times": {
-      "$ref": "#/$defs/times"
+    "time": {
+      "description": "Cooking time in minutes. Null means unknown.",
+      "type": ["integer", "null"],
+      "minimum": 0
+    },
+    "calories": {
+      "description": "Recipe author's calorie value in kcal. Null means unknown.",
+      "type": ["number", "null"],
+      "minimum": 0
     },
     "ingredients": {
       "type": "array",
@@ -646,7 +611,6 @@
     "difficulty",
     "servings",
     "yield",
-    "times",
     "ingredients",
     "instructions",
     "notes",
