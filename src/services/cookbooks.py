@@ -28,7 +28,8 @@ class CookbookBuilder:
             raise CookbookError(f"{recipe.name}: select and optimize a primary photo before printing")
         assets = self.library.assets
         portrait = assets.resolve(primary.asset_id, PORTRAIT, inventory=inventory)
-        flags, icons = assets.card_symbols(recipe.origins, recipe.source.symbols, inventory=inventory)
+        flags, icons = assets.card_symbols(recipe.origins, recipe.source.symbols, inventory=inventory,
+                                           vegetarian=recipe.dietary.vegetarian)
         return PrintCard(recipe, portrait, primary.alt_text, flags, icons)
 
     def build_card(self, recipe_id: str, renderer: ClassicRenderer) -> bytes:

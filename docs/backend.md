@@ -15,7 +15,7 @@ Run `python -m src.cli --help` from the checkout. Put the optional `--workspace 
 | `get UUID [--out NEW_FILE]` | Read the current record or export it to a new UTF-8 interchange file. |
 | `update FILE` | Replace the saved recipe with the edited JSON after validation. Preserves the UUID and creation time. |
 | `make-book --title TITLE --recipe UUID [--recipe UUID ...] [--copies N]` | Generate a cookbook JSON file from existing recipe IDs for scripts and demos. `--copies` repeats the entire sequence. |
-| `card RECIPE_UUID --out NEW_FILE.pdf [--browser-channel chrome]` | Export one 210 × 99 mm card PDF. |
+| `card RECIPE_UUID --out NEW_FILE.pdf [--browser-channel chrome]` | Export one 210 × 99 mm card, or a 210 × 198 mm double card if needed. |
 | `build BOOK_FILE_OR_UUID --out NEW_FILE.pdf [--browser-channel chrome]` | Export one paginated A4 cookbook PDF from a saved JSON file or a cookbook UUID. |
 
 Commands return JSON. Each PDF command returns the output path and accepts an installed Chrome, Edge or Playwright Chromium. Expected validation, input and rendering failures write an error to stderr and return exit code 2. Application code can delete a recipe by UUID through the repository.
@@ -24,9 +24,11 @@ The CLI list validates the three fields it displays and checks that each file ha
 
 ## Authoring and editing recipes
 
-Start with the [example recipe](../examples/recipe.example.json) and assign a new UUID. Enter the ingredients and instructions in order. Use `source.type: "manual"` for an original recipe and preserve known provenance when transcribing from a source. Keep unknown quantities or times as `null` and preserve ingredient wording in `original_text`. Run `validate` to check the file and `create` to save it.
+Start with the [example recipe](../examples/recipe.example.json) and assign a new UUID. Enter the ingredients and instructions in order. Use `source.type: "manual"` for an original recipe and preserve known provenance when transcribing from a source. Normalize ingredient quantities to one serving in grams or milliliters. Keep the scaled household measure in `original_text`, which the card displays. Leave unknown quantities as `null`. Run `validate` to check the file and `create` to save it.
 
-Use the optional `time` and `calories` fields for metadata shown on the card. For example, `"time": 20` renders as `20 min` and `"calories": 650` renders as `650 kcal`. Calories are printed directly from the recipe and are independent of serving count. Zero is valid for both fields. Omit a field or use `null` when the value is unknown. To use an older record with `card` or `build`, replace its `times` object with `time`. Copy the existing cooking duration when known.
+Enter the source's total time in whole minutes in `time` and include `calories` in kcal for the serving. Use `null` when a value is unknown. For example, `"time": 20` renders as `20 min` and `"calories": 650` renders as `650 kcal`. Older records can omit these fields. Replace a legacy `times` object with the source's total duration in `time` before printing.
+
+The recipe and print contracts require `vegetarian`, `vegan`, `gluten_free` and `dairy_free` under `dietary`. Use `true` or `false` when supported and `null` when unknown. To migrate a recipe with `labels`, `allergens` and `review_status`, replace its `dietary` object with the four flags directly in the saved JSON file, then run `validate` on that file.
 
 To edit a saved recipe, export it with `get UUID --out NEW_FILE`, edit the copy, then run `update FILE`.
 
@@ -48,7 +50,7 @@ Edit a cookbook file directly to change the title or the order of its `entries`.
 
 ## Images and print
 
-The approved card layout uses a 60 × 99 mm frame with a centered crop of the optimized 2:3 portrait. The first and third slots place it against the left edge and the middle slot places it against the right edge. Each portrait fades into the ivory background along its inside edge.
+The regular card layout uses a 60 × 99 mm frame with a centered crop of the optimized 2:3 portrait. The first and third cards on a page place it against the left edge and the second card places it against the right edge. Each portrait fades into the ivory background along its inside edge. A double card uses a shorter photo beside the title and metadata, with ingredients and steps across the full width below. Step numbers continue across recipe groups.
 
 The optimizer applies EXIF orientation, crops with a declared left, center or right focus, resamples with Lanczos and strips source metadata. The portrait limit is 800 × 1200 px, about 308 ppi at trim size. Small originals produce a smaller exact 2:3 pixel grid. If a JPEG re-encode grows the file at full color resolution, the optimizer tries chroma subsampling and lower quality. The renderer verifies the optimized file's checksum and dimensions before reading it. Restore a missing portrait by rerunning `optimize` with the same original and focus.
 
@@ -56,13 +58,13 @@ The JPEG filename uses `<photo-name>--img-<SHA-256>-portrait-v1-<focus>.jpg`. Us
 
 For the existing deck photos, the crop comes from the matching PowerPoint picture's saved crop percentages. Include any clipping at the slide boundary and round to source pixels within the original photo. This preserves the deck's framing in the rectangular print image.
 
-The metadata row starts with country and region flags from `origins`, then shows cooking time with a charcoal clock, calories, five dark red difficulty circles and recipe symbols. Uniform vertical dividers separate these groups. The renderer uses the bundled `clock.png` and `difficulty-0.png` through `difficulty-5.png` under `assets/img/optimized/icons/`. Each difficulty image keeps all five circles in one row. Flags resolve from the manifest entries under `assets/img/optimized/flags/`. An origin with no available flag appears as text. IDs in `source.symbols` that resolve under `assets/img/optimized/icons/` appear in source order. Notes and other source information stay in the JSON.
+The metadata row starts with country and region flags from `origins`, then shows total time with a charcoal clock, calories, five dark red difficulty circles and recipe symbols. Uniform vertical dividers separate these groups. The renderer uses the bundled `clock.png` and `difficulty-0.png` through `difficulty-5.png` under `assets/img/optimized/icons/`. Each difficulty image keeps all five circles in one row. Flags resolve from the manifest entries under `assets/img/optimized/flags/`. An origin with no available flag appears as text. IDs in `source.symbols` that resolve under `assets/img/optimized/icons/` appear in source order. Cards with `dietary.vegetarian: true` include the registered `vegetarian.png` once. Notes and other source information stay in the JSON.
 
-The [sheet template](../templates/books/classic.html) and [card styles](../templates/cards/classic.css) define the layout. The opacity mask mirrors on the right-hand slot. JPEGs stay rectangular for reuse. User text is escaped. Headless Chromium runs offline, waits for the images and fonts and measures each card. The body starts at 10 pt and can step down to 9 pt. Persistent overflow reports the recipe and offending region and stops the build before publishing any files.
+The [sheet template](../templates/books/classic.html), [double-card template](../templates/cards/double.html) and [card styles](../templates/cards/classic.css) define the layout. The opacity mask mirrors on the right-hand side. JPEGs stay rectangular for reuse. User text is escaped. Headless Chromium runs offline, waits for the images and fonts and measures each card. The regular body starts at 10 pt and shrinks to 9 pt if needed. If the recipe still overflows, it moves to a double card, which starts at 10.5 pt and can also shrink to 9 pt. A recipe that overflows the double card stops the build and reports the affected sections.
 
 Titles use Georgia and body text uses Segoe UI when available. Both have local fallbacks. PDF text includes Unicode mappings.
 
-Three 99 mm bands exactly fill a 297 mm A4 sheet. Horizontal rules mark the two cuts. Home printer margins can affect the result. For the physical acceptance test, print at 100% on borderless A4 or on larger stock and trim. Measure a card and check the smallest type and the inner photo edge.
+Three 99 mm slots fill a 297 mm A4 sheet. A double card uses two consecutive slots. When the next double card cannot fit on the current sheet, it starts the next sheet to preserve recipe order. Horizontal rules mark cuts between cards. Home printer margins can affect the result. For the physical acceptance test, print at 100% on borderless A4 or on larger stock and trim. Measure a card and check the smallest type and the inner photo edge.
 
 ## Verification and scope
 

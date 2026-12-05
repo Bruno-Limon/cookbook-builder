@@ -4,14 +4,16 @@
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src 'self'">
   <title>{{ title }}</title>
-  <style>@page { size: 210mm {{ 99 if single else 297 }}mm; margin: 0; }
+  <style>@page { size: 210mm {{ height_mm }}mm; margin: 0; }
+:root { --sheet-height: {{ height_mm }}mm; --double-photo-mask: url("{{ double_photo_mask }}"); }
 {{ css | safe }}</style>
 </head>
-<body class="{{ 'single' if single else 'book' }}">
+<body>
 {% for sheet in sheets %}
 <main class="sheet" aria-label="Page {{ loop.index }}">
   {% for card in sheet %}
-  <article class="card{{ ' image-right' if loop.index == 2 }}"
+  {% set double = card.id in double_cards %}
+  <article class="card{{ ' double' if double }}{{ ' image-right' if loop.index == 2 }}"
            data-recipe="{{ card.id }}" lang="{{ card.language or 'und' }}">
     <figure class="photo"><img src="{{ card.photo }}" alt="{{ card.alt }}"></figure>
     <div class="copy">
@@ -28,7 +30,7 @@
           </span>
           {% endif %}
           {% if card.time is not none %}
-          <span class="cooking-time" aria-label="Cooking time {{ card.time }} minutes"><img class="clock" src="{{ clock_icon }}" alt="">{{ card.time }} min</span>
+          <span class="cooking-time" aria-label="Total time {{ card.time }} minutes"><img class="clock" src="{{ clock_icon }}" alt="">{{ card.time }} min</span>
           {% endif %}
           {% if card.calories is not none %}<span class="calories">{{ card.calories }} kcal</span>{% endif %}
           <span class="rating">
@@ -42,6 +44,7 @@
         </div>
         {% if card.description %}<p class="description">{{ card.description }}</p>{% endif %}
       </header>
+      {% if not double %}
       <div class="columns">
         <ul class="ingredients" aria-label="Ingredients">{% for item in card.ingredients %}
           <li>{% if loop.changed(item.group) and item.group %}<strong class="group">{{ item.group }} — </strong>{% endif %}{{ item.original_text }}</li>{% endfor %}
@@ -50,7 +53,9 @@
           <li>{% if loop.changed(step.group) and step.group %}<strong class="group">{{ step.group }} — </strong>{% endif %}{{ step.text }}</li>{% endfor %}
         </ol>
       </div>
+      {% endif %}
     </div>
+    {% if double %}{% include 'cards/double.html' %}{% endif %}
   </article>
   {% endfor %}
 </main>

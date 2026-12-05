@@ -15,6 +15,7 @@ from src.repositories.files import atomic_write, digest, json_bytes, read_bytes,
 MAX_IMAGE_BYTES = 32 * 1024 * 1024
 MAX_PIXELS = 24_000_000
 PORTRAIT = "portrait-v1"
+VEGETARIAN_ICON = "img/optimized/icons/vegetarian.png"
 
 
 class ImageFile(Record):
@@ -160,7 +161,8 @@ class AssetStore:
         return asset_id
 
     def card_symbols(self, origins: tuple[Origin, ...], symbol_ids: tuple[str, ...],
-                     *, inventory: dict[str, Asset]) -> tuple[tuple[LabeledImage, ...], tuple[LabeledImage, ...]]:
+                     *, inventory: dict[str, Asset], vegetarian: bool | None = None
+                     ) -> tuple[tuple[LabeledImage, ...], tuple[LabeledImage, ...]]:
         flag_ids = {_flag_key(Path(a.path).stem): a.id for a in inventory.values()
                     if Path(a.path).parent.as_posix() == "img/optimized/flags"}
 
@@ -180,6 +182,13 @@ class AssetStore:
             if origin.region:
                 key = _flag_key(f"{origin.country}_{origin.region}") if origin.country else None
                 flags.append(LabeledImage(origin.region, find(flag_ids.get(key) if key else None)))
+
+        if vegetarian is not None:
+            leaf_id = next((asset.id for asset in inventory.values() if asset.path == VEGETARIAN_ICON), None)
+            if vegetarian and leaf_id and leaf_id not in symbol_ids:
+                symbol_ids = (*symbol_ids, leaf_id)
+            elif vegetarian is False:
+                symbol_ids = tuple(asset_id for asset_id in symbol_ids if asset_id != leaf_id)
 
         icons = []
         for asset_id in symbol_ids:

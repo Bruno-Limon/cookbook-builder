@@ -4,25 +4,28 @@ async () => {
   for (const image of document.querySelectorAll('.photo img')) {
     if (image.naturalWidth * 3 !== image.naturalHeight * 2) throw Error('Expected a 2:3 optimized portrait');
   }
+  const overflows = [];
   for (const card of document.querySelectorAll('.card')) {
     const copy = card.querySelector('.copy');
-    const frame = copy.getBoundingClientRect();
-    const margins = 0.6;
-    let failures;
+    const copyFrame = copy.getBoundingClientRect();
+    const columnsFrame = card.querySelector('.columns').getBoundingClientRect();
+    const items = card.querySelectorAll('.title,.metadata,.metadata span,.description,.group-title,li');
+    const tolerance = 0.6;
+    const failures = new Set();
     for (let step = 0; step <= 4; step++) {
-      copy.style.setProperty('--display', (27 - step) + 'pt');
-      copy.style.setProperty('--description', (10 - .25 * step) + 'pt');
-      copy.style.setProperty('--body', (10 - .25 * step) + 'pt');
-      failures = [];
-      for (const el of copy.querySelectorAll('.title,.metadata,.metadata span,.description,li')) {
+      card.style.setProperty('--fit-step', String(step));
+      failures.clear();
+      for (const el of items) {
+        const frame = copy.contains(el) ? copyFrame : columnsFrame;
         const rect = el.getBoundingClientRect();
-        if (rect.right > frame.right + margins || rect.left < frame.left - margins ||
-            rect.bottom > frame.bottom + margins || rect.top < frame.top - margins) {
-          failures.push(el.closest('ul, ol')?.className || el.className);
+        if (rect.right > frame.right + tolerance || rect.left < frame.left - tolerance ||
+            rect.bottom > frame.bottom + tolerance || rect.top < frame.top - tolerance) {
+          failures.add(el.closest('ul, ol')?.className || el.className);
         }
       }
-      if (!failures.length) break;
+      if (!failures.size) break;
     }
-    if (failures.length) throw Error('Print overflow for ' + card.dataset.recipe + ' in ' + [...new Set(failures)] + ' at the 9 pt minimum');
+    if (failures.size) overflows.push({id: card.dataset.recipe, areas: [...failures]});
   }
+  return overflows;
 }

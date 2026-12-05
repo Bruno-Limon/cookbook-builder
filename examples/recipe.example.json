@@ -16,34 +16,34 @@
     ]
   },
   "difficulty": 1,
-  "servings": 2,
+  "servings": 1,
   "yield": null,
   "time": 10,
   "calories": null,
   "ingredients": [
     {
       "name": "Flour",
-      "quantity": 100,
+      "quantity": 50,
       "unit": "g",
-      "original_text": "100 g flour",
+      "original_text": "50 g flour",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Milk",
-      "quantity": 150,
+      "quantity": 75,
       "unit": "ml",
-      "original_text": "150 ml milk",
+      "original_text": "75 ml milk",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Egg",
-      "quantity": 1,
-      "unit": "piece",
-      "original_text": "1 egg",
+      "quantity": 25,
+      "unit": "g",
+      "original_text": "1/2 large egg",
       "preparation": null,
       "group": null,
       "optional": null
@@ -73,9 +73,10 @@
   ],
   "images": [],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": true,
+    "vegan": false,
+    "gluten_free": null,
+    "dairy_free": false
   },
   "source": {
     "type": "manual",

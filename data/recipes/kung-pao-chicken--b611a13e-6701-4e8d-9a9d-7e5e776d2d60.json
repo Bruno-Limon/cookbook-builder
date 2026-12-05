@@ -17,102 +17,204 @@
     "tags": []
   },
   "difficulty": 1,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 2,
   "ingredients": [
     {
-      "name": "Chicken",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Chicken",
+      "name": "Boneless, skinless chicken breast or thigh",
+      "quantity": 454,
+      "unit": "g",
+      "original_text": "1 pound boneless, skinless chicken breast or thigh",
+      "preparation": "Cut into 1.3–1.9 cm cubes",
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Peanut or vegetable oil",
+      "quantity": 15,
+      "unit": "ml",
+      "original_text": "1 tablespoon peanut or vegetable oil",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
-      "name": "Peanuts",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Peanuts",
+      "name": "Chinese dried red chiles",
+      "quantity": 4,
+      "unit": "g",
+      "original_text": "8 Chinese dried red chiles, split and seeded",
+      "preparation": "Split lengthwise and remove seeds",
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Sichuan peppercorns",
+      "quantity": 2,
+      "unit": "g",
+      "original_text": "1 teaspoon Sichuan peppercorns",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
-      "name": "Dried chiles",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Dried chiles",
-      "preparation": null,
+      "name": "Garlic",
+      "quantity": 12,
+      "unit": "g",
+      "original_text": "4 garlic cloves, minced",
+      "preparation": "Minced",
       "group": null,
       "optional": null
     },
     {
-      "name": "Sichuan pepper",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Sichuan pepper",
-      "preparation": null,
+      "name": "Fresh ginger",
+      "quantity": 6,
+      "unit": "g",
+      "original_text": "1 tablespoon minced fresh ginger",
+      "preparation": "Minced",
       "group": null,
       "optional": null
     },
     {
       "name": "Scallions",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Scallions",
+      "quantity": 45,
+      "unit": "g",
+      "original_text": "3 scallions, whites sliced, greens in 1-inch strips",
+      "preparation": "Thinly slice whites and cut greens into 2.5 cm strips",
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Unsalted dry-roasted peanuts",
+      "quantity": 48,
+      "unit": "g",
+      "original_text": "⅓ cup unsalted dry-roasted peanuts",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Soy sauce",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Soy sauce",
+      "quantity": 10,
+      "unit": "ml",
+      "original_text": "2 teaspoons soy sauce",
       "preparation": null,
-      "group": null,
+      "group": "Marinade",
       "optional": null
     },
     {
-      "name": "Black vinegar",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Black vinegar",
+      "name": "Chinese rice wine",
+      "quantity": 10,
+      "unit": "ml",
+      "original_text": "2 teaspoons Chinese rice wine",
       "preparation": null,
-      "group": null,
+      "group": "Marinade",
       "optional": null
     },
     {
       "name": "Cornstarch",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Cornstarch",
+      "quantity": 4.7,
+      "unit": "g",
+      "original_text": "2 teaspoons cornstarch",
       "preparation": null,
-      "group": null,
+      "group": "Marinade",
+      "optional": null
+    },
+    {
+      "name": "Sichuan peppercorns",
+      "quantity": 2,
+      "unit": "g",
+      "original_text": "1 teaspoon Sichuan peppercorns",
+      "preparation": null,
+      "group": "Marinade",
+      "optional": null
+    },
+    {
+      "name": "Chinese black vinegar",
+      "quantity": 15,
+      "unit": "ml",
+      "original_text": "1 tablespoon Chinese black vinegar",
+      "preparation": null,
+      "group": "Sauce",
+      "optional": null
+    },
+    {
+      "name": "Chicken stock or broth",
+      "quantity": 15,
+      "unit": "ml",
+      "original_text": "1 tablespoon chicken stock or broth",
+      "preparation": null,
+      "group": "Sauce",
+      "optional": null
+    },
+    {
+      "name": "Sugar",
+      "quantity": 12.5,
+      "unit": "g",
+      "original_text": "3 teaspoons sugar",
+      "preparation": null,
+      "group": "Sauce",
+      "optional": null
+    },
+    {
+      "name": "Soy sauce",
+      "quantity": 15,
+      "unit": "ml",
+      "original_text": "3 teaspoons soy sauce",
+      "preparation": null,
+      "group": "Sauce",
+      "optional": null
+    },
+    {
+      "name": "Cornstarch",
+      "quantity": 4.7,
+      "unit": "g",
+      "original_text": "2 teaspoons cornstarch",
+      "preparation": null,
+      "group": "Sauce",
+      "optional": null
+    },
+    {
+      "name": "Sesame oil",
+      "quantity": 2.5,
+      "unit": "ml",
+      "original_text": "½ teaspoon sesame oil",
+      "preparation": null,
+      "group": "Sauce",
       "optional": null
     }
   ],
   "instructions": [
     {
-      "text": "Stir-fry chiles, pepper and diced chicken",
-      "group": null
+      "group": "Marinade",
+      "text": "Whisk until the starch dissolves. Dice chicken to 1.3–1.9 cm, rub with marinade for 30 seconds and chill for at least 20 minutes."
     },
     {
-      "text": "Add soy-vinegar sauce thickened with starch",
-      "group": null
+      "group": "Sauce",
+      "text": "Adjust sugar or soy to taste and whisk until the starch dissolves."
     },
     {
-      "text": "Toss with peanuts and scallions",
-      "group": null
+      "group": "Stir-fry",
+      "text": "Heat oil in a wok on high. When it starts to smoke, turn off the heat and stir the chiles and peppercorns for 1 minute without scorching."
+    },
+    {
+      "group": "Stir-fry",
+      "text": "Add chicken and return to medium-high heat. Once opaque outside, add ginger, garlic and scallion whites. Cook 2 minutes, stirring occasionally."
+    },
+    {
+      "group": "Stir-fry",
+      "text": "Add sauce 1 tablespoon at a time, letting each addition coat the chicken before adding more."
+    },
+    {
+      "group": "Stir-fry",
+      "text": "When chicken reaches 74°C, add scallion greens and peanuts. Stir-fry 1–2 minutes and serve immediately."
     }
   ],
   "notes": [
-    "Recipe text completed from an online reference: https://www.pbs.org/food/recipes/kung-pao-chicken"
+    "Recipe adapted from Alice Currah, PBS Food: https://www.pbs.org/food/recipes/kung-pao-chicken",
+    "PBS lists 15 minutes prep and 25 minutes total. Cook time is estimated at 10 minutes from the difference. The method separately specifies at least 20 minutes to marinate.",
+    "Serves 2 as a main or 3–4 as a side. Difficulty is retained from the cookbook. PBS gives no rating.",
+    "Sauce adjustments: reduce sugar by 1–2 teaspoons (about 4–8 g), or vary soy sauce by up to 2 teaspoons (10 ml) in either direction, depending on the saltiness of the stock and soy.",
+    "PBS lists sliced scallion whites without specifying when to add them. This version adds them with the ginger and garlic.",
+    "Metric amounts are estimates. Liquids use 5 ml per teaspoon and 15 ml per tablespoon. Weights of produce and whole spices vary with size and packing."
   ],
   "images": [
     {
@@ -122,9 +224,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": false,
+    "vegan": false,
+    "gluten_free": null,
+    "dairy_free": true
   },
   "source": {
     "type": "presentation",
@@ -145,6 +248,7 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-05T22:24:15Z",
+  "yield": null,
+  "time": 10
 }

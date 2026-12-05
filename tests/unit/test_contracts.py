@@ -1,13 +1,35 @@
 import pytest
 from pydantic import ValidationError
 
-from src.models.recipe import CookbookError
+from src.models.recipe import CookbookError, Dietary
 
 
 @pytest.mark.parametrize("value", [None, 1, 2, 3, 4, 5])
 def test_difficulty_contract_and_model(contracts, sample, value):
     sample["difficulty"] = value
     assert contracts.recipe(sample).document() == sample
+
+
+def test_dietary_contract_and_model(contracts, sample):
+    flags = sample["dietary"]
+    assert contracts.recipe(sample).dietary.document() == flags
+    assert contracts.printable_recipe(sample).dietary.document() == flags
+
+    legacy = {"labels": None, "allergens": None, "review_status": "unknown"}
+    for dietary in (
+        legacy,
+        {**flags, **legacy},
+        {"vegetarian": True, "vegan": False, "gluten_free": None},
+        {**flags, "vegetarian": "true"},
+        {**flags, "vegan": 0},
+    ):
+        record = {**sample, "dietary": dietary}
+        with pytest.raises(CookbookError, match=r"\$\.dietary"):
+            contracts.recipe(record)
+        with pytest.raises(CookbookError, match=r"\$\.dietary"):
+            contracts.printable_recipe(record)
+        with pytest.raises(ValidationError):
+            Dietary.model_validate(dietary)
 
 
 @pytest.mark.parametrize(("field", "value"), [

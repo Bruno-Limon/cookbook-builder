@@ -24,6 +24,12 @@ Read `docs/ARCHITECTURE.md`, `docs/ROADMAP.md`, and `schemas/recipe.schema.json`
 5. Run relevant tests and validation; report actual results, commands, limitations and any skipped checks. Do not claim a test passed unless executed. Update docs for changed behavior.
 6. Do not push, publish, deploy, delete originals, or perform destructive migrations unless the user specifically asks. No external service calls without a clear need and appropriate permission.
 
+## Recipe authoring
+
+- Write new and revised recipes for one serving. Set `servings` to 1 and scale every ingredient accordingly. Use grams or milliliters for quantitative fields and keep the scaled household measures in `original_text` for print.
+- Use the source's total time in minutes. Include `calories` in kcal for the single serving, using null when the value is unknown.
+- Include `vegetarian`, `vegan`, `gluten_free` and `dairy_free` under `dietary`. Use null where the ingredients or source leave a value uncertain. Cards marked vegetarian use the registered leaf icon after the origin flags.
+
 ## Testing expectations
 
 - Schema tests: valid examples, invalid difficulty, negative times, malformed UUIDs, unknown fields and missing required keys. Service tests cover range order, duplicate IDs, reference existence and publication checks.

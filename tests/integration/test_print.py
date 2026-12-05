@@ -1,4 +1,5 @@
 from io import BytesIO
+import re
 from uuid import uuid4
 
 import pdfplumber
@@ -15,6 +16,24 @@ def assert_trim(reader, w, h):
     for page in reader.pages:
         assert float(page.mediabox.width) * 25.4 / 72 == pytest.approx(w, abs=.01)
         assert float(page.mediabox.height) * 25.4 / 72 == pytest.approx(h, abs=.01)
+
+
+@pytest.fixture
+def long_recipe(workspace, contracts, saved):
+    record = saved.document()
+    record.update(
+        id=str(uuid4()), name="Long recipe",
+        ingredients=[
+            {**record["ingredients"][0], "original_text": f"Ingredient {n}",
+             "group": "Sauce" if n <= 12 else "Marinade"}
+            for n in range(1, 26)
+        ],
+        instructions=[
+            {"group": "Mixing", "text": "Combine the ingredients."},
+            {"group": "Serving", "text": "Finish the sauce."},
+        ],
+    )
+    return workspace.library.save(contracts.recipe(record))
 
 
 def test_prints_vector_text_markers_portraits_and_stable_pdf(workspace, contracts, saved):
@@ -86,15 +105,44 @@ def test_saved_book_uses_current_recipe(workspace, contracts, saved):
     assert "Updated cookbook text." in PdfReader(BytesIO(output)).pages[0].extract_text()
 
 
+def test_overflow_uses_a_double_card_with_ordered_groups(workspace, long_recipe):
+    output = workspace.builder.build_card(str(long_recipe.id), ClassicRenderer(PROJECT / "templates"))
+    pdf = PdfReader(BytesIO(output))
+    assert len(pdf.pages) == 1
+    assert_trim(pdf, 210, 198)
+    text = pdf.pages[0].extract_text()
+    assert text.index("Sauce") < text.index("Ingredient 12") < text.index("Marinade") < text.index("Ingredient 25")
+    assert text.count("Ingredient ") == 25
+    assert re.search(r"\b1\s*Combine the ingredients\.", text)
+    assert re.search(r"\b2\s*Finish the sauce\.", text)
+
+
+def test_mixed_sizes_keep_book_order_and_cut_lines(workspace, saved, long_recipe):
+    short, long = str(saved.id), str(long_recipe.id)
+    book = workspace.builder.define("Mixed sizes", [short, short, long, short, short, long, long], 1)
+    output = workspace.builder.build(book, ClassicRenderer(PROJECT / "templates"))
+    pdf = PdfReader(BytesIO(output))
+    assert_trim(pdf, 210, 297)
+    assert [re.findall(r"Demo café|Long recipe", page.extract_text()) for page in pdf.pages] == [
+        ["Demo café", "Demo café"], ["Long recipe", "Demo café"], ["Demo café", "Long recipe"], ["Long recipe"],
+    ]
+    with pdfplumber.open(BytesIO(output)) as proof:
+        mm = 25.4 / 72
+        for page, expected in zip(proof.pages, ([99], [198], [99], []), strict=True):
+            cuts = [rect["top"] * mm for rect in page.rects if rect["width"] * mm > 205 and rect["height"] * mm < 1]
+            assert cuts == pytest.approx(expected, abs=.4)
+
+
 @pytest.mark.parametrize("field", ["name", "instructions"])
 def test_unprintable_content_has_no_partial_pdf(workspace, contracts, saved, field, capsys):
     record = saved.document()
-    record[field] = "Long dish " * 200 if field == "name" else [{"text": "Stir gently. " * 140, "group": None}]
+    record[field] = "Long dish " * 200 if field == "name" else [{"text": "Stir gently. " * 1000, "group": None}]
     workspace.recipes.update(contracts.recipe(record))
     book = workspace.builder.define("Long content", [str(saved.id)], 3)
     out = workspace.root / "proof.pdf"
     assert main(["--workspace", str(workspace.root), "build", str(book.id), "--out", str(out)]) == 2
-    assert "Print overflow" in capsys.readouterr().err and not out.exists()
+    error = capsys.readouterr().err
+    assert "Print overflow" in error and "double card" in error and not out.exists()
 
 
 def test_mixed_book_order_escaped_text_and_unknown_four_five_ratings(workspace, contracts, saved):

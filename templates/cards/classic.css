@@ -10,10 +10,13 @@
 }
 html, body { margin: 0; padding: 0 }
 body { color: var(--ink); font-family: var(--sans); print-color-adjust: exact }
-.sheet { position: relative; width: 210mm; height: 297mm; background: var(--paper); break-after: page }
+.sheet { position: relative; width: 210mm; height: var(--sheet-height); background: var(--paper); break-after: page }
 .sheet:last-child { break-after: auto }
-.single .sheet { height: 99mm }
 .card {
+  --fit-step: 0;
+  --display: calc(27pt - 1pt * var(--fit-step));
+  --description: calc(10pt - .25pt * var(--fit-step));
+  --body: calc(10pt - .25pt * var(--fit-step));
   position: relative;
   display: grid;
   grid-template: minmax(0, 1fr) / 60mm minmax(0, 1fr);
@@ -37,7 +40,6 @@ body { color: var(--ink); font-family: var(--sans); print-color-adjust: exact }
 .image-right .photo img { mask-image: linear-gradient(to right, transparent 0 .75mm, black 5.5mm) }
 .image-right .copy { grid-column: 1; grid-row: 1 }
 .copy {
-  --display: 27pt; --description: 10pt; --body: 10pt;
   display: flex; flex-direction: column; justify-content: safe center;
   min-width: 0; min-height: 0; padding-block: .2mm;
   font: var(--body)/1.17 var(--sans);
@@ -87,3 +89,47 @@ body { color: var(--ink); font-family: var(--sans); print-color-adjust: exact }
 .columns li::marker { color: var(--accent) }
 .ingredients li::marker { content: "\2022\2002" }
 .steps li::marker { content: counter(list-item) "\2002"; font-weight: 700 }
+
+.card.double {
+  --display: calc(30pt - 1pt * var(--fit-step));
+  --description: calc(11pt - .5pt * var(--fit-step));
+  --body: calc(10.5pt - .375pt * var(--fit-step));
+  height: 198mm;
+  grid-template-rows: 67mm minmax(0, 1fr);
+  row-gap: 3mm;
+}
+.double .photo {
+  height: 72mm;
+  margin-bottom: 0;
+  mask: var(--double-photo-mask) center / 100% 100% no-repeat;
+}
+.double .photo img {
+  mask: none;
+  /* Match the paper beneath the mask's transparent inner and bottom edges. */
+  padding: 0 .75mm .75mm 0;
+  background: var(--paper);
+}
+.double.image-right .photo,
+.double.image-right .photo img { transform: scaleX(-1) }
+.double.image-right .photo img { padding-right: 0; padding-left: .75mm }
+.double .columns {
+  grid-area: 2 / 1 / 3 / -1;
+  grid-template-columns: minmax(0, 40fr) minmax(0, 60fr);
+  margin: 0 0 0 6mm;
+  padding-top: 3.6mm;
+  font: var(--body)/1.22 var(--sans);
+}
+.double.image-right .columns { margin: 0 6mm 0 0 }
+.double section { min-width: 0 }
+.double .ingredient-column { padding-right: 5mm }
+.double .ingredients { padding-right: 0 }
+.double .method-column { padding-left: 5mm; border-left: .2mm solid var(--keyline) }
+.double .steps { padding-left: 4.5mm; border: 0 }
+.double .steps li + li { margin-top: 2mm }
+.double .group-title {
+  font: 700 var(--body)/1.12 var(--sans);
+  color: var(--accent);
+  margin: 3.7mm 0 1.15mm;
+  overflow-wrap: anywhere;
+}
+.double .group-title:first-child { margin-top: 0 }

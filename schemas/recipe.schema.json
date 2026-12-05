@@ -347,54 +347,16 @@
       "items": { "type": "string", "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]*$" }
     },
     "dietary": {
+      "description": "Dietary status for the recipe as written. Null means unknown.",
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "labels": {
-          "anyOf": [
-            {
-              "type": "array",
-              "items": {
-                "type": "string",
-                "minLength": 1,
-                "pattern": "^[a-z0-9]+(?:[-_][a-z0-9]+)*$"
-              },
-              "uniqueItems": true
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "allergens": {
-          "anyOf": [
-            {
-              "type": "array",
-              "items": {
-                "type": "string",
-                "minLength": 1,
-                "pattern": "^[a-z0-9]+(?:[-_][a-z0-9]+)*$"
-              },
-              "uniqueItems": true
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "review_status": {
-          "enum": [
-            "unknown",
-            "unverified",
-            "verified"
-          ]
-        }
+        "vegetarian": { "type": ["boolean", "null"] },
+        "vegan": { "type": ["boolean", "null"] },
+        "gluten_free": { "type": ["boolean", "null"] },
+        "dairy_free": { "type": ["boolean", "null"] }
       },
-      "required": [
-        "labels",
-        "allergens",
-        "review_status"
-      ]
+      "required": ["vegetarian", "vegan", "gluten_free", "dairy_free"]
     }
   },
   "type": "object",
@@ -496,12 +458,12 @@
       ]
     },
     "time": {
-      "description": "Cooking time in minutes. Null means unknown.",
+      "description": "Total recipe time in minutes. Null means unknown.",
       "type": ["integer", "null"],
       "minimum": 0
     },
     "calories": {
-      "description": "Recipe author's calorie value in kcal. Null means unknown.",
+      "description": "Calories in kcal. Use a per-serving value for a one-serving recipe. Null means unknown.",
       "type": ["number", "null"],
       "minimum": 0
     },

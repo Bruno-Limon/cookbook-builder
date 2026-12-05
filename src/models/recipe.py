@@ -5,7 +5,7 @@ from uuid import UUID
 
 import langcodes
 import pycountry
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, model_validator
 
 
 class CookbookError(ValueError):
@@ -71,9 +71,10 @@ class Classification(Record):
 
 
 class Dietary(Record):
-    labels: tuple[str, ...] | None
-    allergens: tuple[str, ...] | None
-    review_status: Literal["unknown", "unverified", "verified"]
+    vegetarian: StrictBool | None
+    vegan: StrictBool | None
+    gluten_free: StrictBool | None
+    dairy_free: StrictBool | None
 
 
 class ImageRef(Record):
@@ -150,6 +151,7 @@ class PrintableRecipe(RecipeSummary):
     instructions: tuple[Instruction, ...]
     images: tuple[ImageRef, ...]
     source: SourceSymbols = Field(default_factory=SourceSymbols)
+    dietary: Dietary
 
     @model_validator(mode="after")
     def semantic_checks(self) -> Self:

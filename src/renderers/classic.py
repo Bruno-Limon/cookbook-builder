@@ -1,6 +1,7 @@
 from base64 import b64encode
 from dataclasses import dataclass
 from io import BytesIO
+from itertools import groupby
 from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
@@ -8,9 +9,36 @@ from playwright.sync_api import Error as BrowserError, sync_playwright
 from pypdf import PdfReader, PdfWriter
 from pypdf.generic import RectangleObject
 
-from src.models.recipe import CookbookError, PrintableRecipe
+from src.models.recipe import CookbookError, Ingredient, Instruction, PrintableRecipe
 from src.repositories.assets import MAX_IMAGE_BYTES, LabeledImage, ResolvedImage
 from src.repositories.files import read_bytes
+
+
+CARD_HEIGHT_MM = 99
+SLOTS_PER_SHEET = 3
+
+
+def _groups[T: (Ingredient, Instruction)](items: tuple[T, ...]) -> list[tuple[str | None, int, list[T]]]:
+    groups = []
+    start = 1
+    for label, run in groupby(items, key=lambda item: item.group):
+        members = list(run)
+        groups.append((label, start, members))
+        start += len(members)
+    return groups
+
+
+def _paginate(cards: list[dict], double_cards: set[str]) -> list[list[dict]]:
+    sheets = []
+    remaining = 0
+    for card in cards:
+        slots = 2 if card["id"] in double_cards else 1
+        if slots > remaining:
+            sheets.append([])
+            remaining = SLOTS_PER_SHEET
+        sheets[-1].append(card)
+        remaining -= slots
+    return sheets
 
 
 @dataclass(frozen=True)
@@ -35,7 +63,8 @@ class PrintCard:
                 "time": self.recipe.time, "calories": self.recipe.calories,
                 "flags": [labeled(flag) for flag in self.flags], "icons": [labeled(icon) for icon in self.icons],
                 "description": self.recipe.description, "ingredients": self.recipe.ingredients,
-                "instructions": self.recipe.instructions}
+                "instructions": self.recipe.instructions,
+                "ingredient_groups": _groups(self.recipe.ingredients), "step_groups": _groups(self.recipe.instructions)}
 
 
 def checked_pdf(raw: bytes, title: str, expected_pages: int, height_mm: int) -> bytes:
@@ -64,13 +93,15 @@ class ClassicRenderer:
         self.css = (templates / "cards/classic.css").read_text(encoding="utf-8")
         self.preflight = Path(__file__).with_name("preflight.js").read_text(encoding="utf-8")
         self.channel = channel
-        icons = templates.parent / "assets/img/optimized/icons"
+        images = templates.parent / "assets/img"
 
-        def icon_uri(name: str) -> str:
-            return "data:image/png;base64," + b64encode(read_bytes(icons / name, MAX_IMAGE_BYTES)).decode("ascii")
+        def png_uri(path: Path) -> str:
+            return "data:image/png;base64," + b64encode(read_bytes(path, MAX_IMAGE_BYTES)).decode("ascii")
 
-        self.clock_icon = icon_uri("clock.png")
-        self.difficulty_icons = tuple(icon_uri(f"difficulty-{score}.png") for score in range(6))
+        icons = images / "optimized/icons"
+        self.clock_icon = png_uri(icons / "clock.png")
+        self.difficulty_icons = tuple(png_uri(icons / f"difficulty-{score}.png") for score in range(6))
+        self.double_photo_mask = png_uri(images / "effects/double-card-mask.png")
 
     def render(self, title: str, cards: list[PrintCard], *, single: bool = False) -> bytes:
         if not cards:
@@ -82,7 +113,6 @@ class ClassicRenderer:
             if card.recipe.id not in views:
                 views[card.recipe.id] = card.view()
         ordered = [views[card.recipe.id] for card in cards]
-        sheets = [ordered[i:i + 3] for i in range(0, len(ordered), 3)]
         with sync_playwright() as playwright:
             browser = None
             last_error = None
@@ -101,14 +131,33 @@ class ClassicRenderer:
                 page = context.new_page()
                 page.route("**/*", lambda route: route.abort())
                 page.emulate_media(media="print")
-                page.set_content(self.template.render(title=title, language=cards[0].recipe.language or "und",
-                                                      css=self.css, single=single, sheets=sheets,
-                                                      clock_icon=self.clock_icon, difficulty_icons=self.difficulty_icons))
-                try:
-                    page.evaluate(self.preflight)
-                except BrowserError as exc:
-                    raise CookbookError(f"print preflight failed: {exc}") from exc
+                double_cards: set[str] = set()
+                while True:
+                    sheets = _paginate(ordered, double_cards)
+                    page_slots = SLOTS_PER_SHEET
+                    if single:
+                        page_slots = 2 if double_cards else 1
+                    height_mm = CARD_HEIGHT_MM * page_slots
+                    page.set_content(self.template.render(
+                        title=title, language=cards[0].recipe.language or "und", css=self.css,
+                        height_mm=height_mm, sheets=sheets, double_cards=double_cards,
+                        clock_icon=self.clock_icon, difficulty_icons=self.difficulty_icons,
+                        double_photo_mask=self.double_photo_mask,
+                    ))
+                    try:
+                        overflows = page.evaluate(self.preflight)
+                    except BrowserError as exc:
+                        raise CookbookError(f"print preflight failed: {exc}") from exc
+                    if not overflows:
+                        break
+                    for overflow in overflows:
+                        if overflow["id"] in double_cards:
+                            areas = ", ".join(overflow["areas"])
+                            raise CookbookError(
+                                f"Print overflow for {overflow['id']} in {areas} on the double card at the 9 pt minimum"
+                            )
+                    double_cards.update(overflow["id"] for overflow in overflows)
                 raw = page.pdf(prefer_css_page_size=True, print_background=True, display_header_footer=False)
-                return checked_pdf(raw, title, len(sheets), 99 if single else 297)
+                return checked_pdf(raw, title, len(sheets), height_mm)
             finally:
                 browser.close()

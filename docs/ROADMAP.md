@@ -28,7 +28,7 @@ Implement local web API and React/TypeScript UI for browsing, filtering, creatin
 
 ## Phase 5 — Cookbook builder (in progress)
 
-The book contract stores an ordered list of recipe UUIDs and uses the current recipe for each entry when building. It supports repeated placements and paginates three cards per A4 sheet in one PDF. Chapters, covers and contents remain planned.
+The book contract stores an ordered list of recipe UUIDs and uses the current recipe for each entry when building. It supports repeated placements and paginates single- and double-height cards across A4 sheets in one PDF. Chapters, covers and contents remain planned.
 
 Define cookbook schema and repository, ordered chapters, cover, contents, themes, recipe selection and page composition. Acceptance criteria include reusing recipes across books by UUID, preserving chapter and recipe order, verifying layout and contents, and producing repeatable exports from the same inputs.
 

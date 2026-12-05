@@ -19,8 +19,8 @@ Cookbook runs on your computer. You write recipes in plain-text **JSON** files, 
 
 | Make | What you get |
 | --- | --- |
-| **One recipe card** | One 210 × 99 mm PDF with a portrait photo and a five-circle difficulty scale. |
-| **An A4 cookbook** | One PDF with up to three cards per portrait page. Choose the order, reuse a recipe, or repeat an entire selection. |
+| **One recipe card** | One 210 × 99 mm PDF with a portrait photo and a five-circle difficulty scale. Long recipes automatically use a 210 × 198 mm card. |
+| **An A4 cookbook** | One PDF with three 99 mm slots per portrait page. A double card uses two consecutive slots. Choose the order, reuse a recipe, or repeat an entire selection. |
 
 ## Get started
 
@@ -150,8 +150,9 @@ Open `examples/recipe.example.json` in Notepad or another plain-text editor. Pas
 | `ingredients` | One entry per ingredient in the order you want it printed. `original_text` is the line shown on the card. |
 | `instructions` | One `text` entry for each cooking step, in order. |
 | `classification.category` | A lowercase category such as `salad`, or `null` if unknown. |
-| `difficulty`, `servings` | Fill in what you know. Use a whole number from 1 to 5 for difficulty, or use `null` for unrated. |
-| `time`, `calories` | Optional. Enter `time` in whole minutes and `calories` in kcal. The card displays each value as written. |
+| `difficulty`, `servings` | Use a whole number from 1 to 5 for difficulty or `null` for unrated. Scale ingredient quantities and display text to `servings: 1`. |
+| `time`, `calories` | Enter the source's total time in minutes and the calories in kcal for one serving. Use `null` for unknown values. |
+| `dietary` | Include `vegetarian`, `vegan`, `gluten_free` and `dairy_free` as `true`, `false` or `null`. The registered leaf appears when `vegetarian` is `true`. |
 | `notes` and other sample details | Notes are for your recipe file. Use `null` where a field allows an unknown value and `[]` for an empty list. Keep `"status": "draft"` as you work. |
 
 Keep the field names from the example. JSON uses double quotes around text and commas *between* items. The recipe validator points to fields that need attention. [Example recipe](examples/recipe.example.json) · [Recipe format](schemas/recipe.schema.json)
@@ -220,7 +221,7 @@ Save the JSON and run this one command from the project folder. Replace the path
 
 `build` uses the latest saved version of every recipe. Keep the exported PDF when you want to reprint that exact version.
 
-In your PDF viewer's print dialog, choose **Actual size** or **100%**. For a cookbook on A4 paper, choose **A4** and **Portrait**. Each card should measure **210 × 99 mm**. The layout reaches the edges of the sheet, so use borderless A4 or print at 100% on larger paper and trim if your printer has margins.
+In your PDF viewer's print dialog, choose **Actual size** or **100%**. For a cookbook on A4 paper, choose **A4** and **Portrait**. A regular card measures **210 × 99 mm** and a double card measures **210 × 198 mm**. The layout reaches the edges of the sheet, so use borderless A4 or print at 100% on larger paper and trim if your printer has margins.
 
 ## Edit a saved recipe
 
@@ -243,7 +244,7 @@ $recipeFile = Read-Host 'Enter the recipe file path'
 | `validate` flags `classification.category` | Use a lowercase key such as `"salad"`, or `null` if unknown. The category is library metadata. You can export the card or cookbook while fixing the category separately. |
 | A primary photo is missing | Check for a single `primary` entry in `images` and copy the exact ID returned by `optimize`. If the optimized image is missing, rerun `optimize` with the same original and crop settings. |
 | `choose a new PDF file` | Give `--out` a new name ending in `.pdf`, such as `output/card-v2.pdf`. |
-| `Print overflow` | The error names the recipe and section that exceeded the card's space. Review the content for that layout or choose a shorter recipe to print. |
+| `Print overflow` | The recipe exceeded the double card at 9 pt. The error names the recipe and the sections to review. |
 | A Windows file error shows a very long path | Try putting the project in a shallower folder. For tests, use the short scratch folder in [Project checks](#project-checks). |
 
 ## Where Cookbook keeps your files
