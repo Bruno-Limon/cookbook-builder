@@ -15,7 +15,7 @@
 
 <p align="center"><em>The bundled demo recipe exported as a Classic card</em></p>
 
-Cookbook runs on your computer. You write recipes in plain-text **JSON** files, choose a photo, and run a command to make a PDF. After setup, you can work offline.
+Cookbook runs on your computer. You write recipes in **JSON** files, choose a photo, and run a command to make a PDF. After setup, you can work offline.
 
 | Make | What you get |
 | --- | --- |
@@ -24,19 +24,13 @@ Cookbook runs on your computer. You write recipes in plain-text **JSON** files, 
 
 ## Get started
 
-This walkthrough uses **Windows PowerShell** and **Python 3.12**. Run the commands in the same PowerShell window, from the folder that contains `README.md`. [macOS and Linux setup](#macos-and-linux)
+This walkthrough uses **Windows PowerShell** and **Python 3.12**. Run the commands in the same PowerShell window, from the folder that contains `README.md`
 
 ### 1. Open the project folder in PowerShell
 
 1. If you need a copy of the project, choose **Code → Download ZIP** on GitHub, then right-click the ZIP in File Explorer and choose **Extract All**. [GitHub download instructions](https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives)
 2. In File Explorer, open the extracted folder that directly contains `README.md`, `docs`, and `src`.
 3. Click the File Explorer address bar, type `powershell`, and press **Enter**. This opens a command window in that folder.
-
-Paste each command into that window and press **Enter**. Wait for the prompt to return before continuing.
-
-~~~powershell
-Get-Location
-~~~
 
 ### 2. Set up Python
 
@@ -82,53 +76,7 @@ Cookbook uses a browser in the background to turn the card layout into a PDF. Th
 .\.venv\Scripts\python.exe -m src.cli validate examples/recipe.example.json
 ~~~
 
-## Print the demo
-
-Use the bundled pancakes recipe and photo to make two PDFs. You can paste the commands as written. Run the blocks in order and keep the same PowerShell window open so names such as `$demo` and `$saved` stay available.
-
-### 1. Prepare the sample
-
-`$demo` holds the name of a new, dated folder inside `output`. `New-Item` creates the photo folder, and `Out-Null` hides the directory listing. `Copy-Item` copies the bundled photo there.
-
-~~~powershell
-$demo = "output/demo-$(Get-Date -Format 'yyyyMMdd-HHmmss')"
-New-Item -ItemType Directory -Path "$demo/assets/img/original" -ErrorAction Stop | Out-Null
-Copy-Item examples/demo-pancakes.jpg "$demo/assets/img/original/demo-pancakes.jpg"
-~~~
-
-The next four lines prepare a printable recipe. On the Cookbook commands in this demo, `--workspace $demo` keeps the photo and recipes in the demo folder's own library.
-
-1. `optimize` registers the photo and makes a print-ready copy. `ConvertFrom-Json` lets PowerShell read the returned photo ID through `$photo.asset_id`.
-2. `Get-Content` loads a copy of the example recipe into `$recipe`.
-3. The `$recipe.images` line sets the optimized photo as the main image.
-4. `ConvertTo-Json` and `Set-Content` write the prepared recipe to `recipe.json` in the demo folder.
-
-~~~powershell
-$photo = .\.venv\Scripts\python.exe -m src.cli --workspace $demo optimize img/original/demo-pancakes.jpg | ConvertFrom-Json
-$recipe = Get-Content examples/recipe.example.json -Raw -Encoding UTF8 | ConvertFrom-Json
-$recipe.images = @(@{ asset_id = $photo.asset_id; role = 'primary' })
-$recipe | ConvertTo-Json -Depth 10 | Set-Content -Encoding UTF8 "$demo/recipe.json"
-~~~
-
-### 2. Save the recipe and export both PDFs
-
-`validate` checks the prepared file. When `asset_issues` is empty, `create` saves the recipe so Cookbook can look it up by its ID.
-
-~~~powershell
-.\.venv\Scripts\python.exe -m src.cli --workspace $demo validate "$demo/recipe.json"
-$saved = .\.venv\Scripts\python.exe -m src.cli --workspace $demo create "$demo/recipe.json" | ConvertFrom-Json
-~~~
-
-`card` exports one card. For this automated demo, `make-book` saves a book in the demo folder, and `--copies 3` places the demo recipe three times. `build` turns that saved book into one A4 PDF. On both export commands, `--out` gives the PDF its filename.
-
-~~~powershell
-.\.venv\Scripts\python.exe -m src.cli --workspace $demo card $saved.id --out "$demo/card.pdf"
-$demoBook = .\.venv\Scripts\python.exe -m src.cli --workspace $demo make-book --title 'Demo pancakes' --recipe $saved.id --copies 3 | ConvertFrom-Json
-.\.venv\Scripts\python.exe -m src.cli --workspace $demo build $demoBook.id --out "$demo/sheet.pdf"
-~~~
-
-
-## Add your own recipe
+## Add recipes
 
 These commands use your regular recipe library in `data/recipes/`. The demo used its own library through `--workspace`.
 
@@ -138,11 +86,11 @@ Run these commands in PowerShell. The first generates a **UUID**, the unique ID 
 
 ~~~powershell
 $recipeId = [guid]::NewGuid().ToString()
-$recipeFile = "data/recipes/lemon-pasta--$recipeId.json"
+$recipeFile = "data/recipes/<RECIPE-NAME>--$recipeId.json"
 $recipeFile
 ~~~
 
-Open `examples/recipe.example.json` in Notepad or another plain-text editor. Paste the printed ID between the quotes after `"id":` and use **File → Save As** to save your new recipe at the printed path inside the project folder. In Notepad, choose **All files** and **UTF-8**. You can replace `lemon-pasta` with your own short label in the second command before saving. Keep the same UUID in the filename and inside the recipe.
+Open `examples/recipe.example.json` in Notepad or another plain-text editor. Paste the printed ID between the quotes after `"id":` and use **File → Save As** to save your new recipe at the printed path inside the project folder. In Notepad, choose **All files** and **UTF-8**. Replace `<RECIPE-NAME>` with your own short label in the second command before saving. Keep the same UUID in the filename and inside the recipe.
 
 | In the recipe file | What to enter |
 | --- | --- |
@@ -159,7 +107,7 @@ Keep the field names from the example. JSON uses double quotes around text and c
 
 ### 2. Attach a photo
 
-Copy a JPEG into `assets/img/original/` and name the copy `my-photo.jpg`. `optimize` looks inside `assets/`, so the path in the command starts with `img/`. The `--focus` option tells Cookbook which part to keep in a tall crop. It accepts `left`, `center`, or `right`.
+Copy a JPEG into `assets/img/original/` and name the copy `my-photo.jpg`. `optimize` looks inside `assets/`, so the path in the command starts with `img/original`. The `--focus` option tells Cookbook which part to keep in a tall crop. It accepts `left`, `center`, or `right`.
 
 ~~~powershell
 .\.venv\Scripts\python.exe -m src.cli optimize img/original/<PHOTO.jpg> --focus center
@@ -182,7 +130,7 @@ Run `validate` first and look for `"asset_issues": []`. Cookbook reads your save
 
 ~~~powershell
 .\.venv\Scripts\python.exe -m src.cli validate $recipeFile
-.\.venv\Scripts\python.exe -m src.cli card $recipeId --out output/cards/<CARD>.pdf
+.\.venv\Scripts\python.exe -m src.cli card <RECIPE-ID> --out output/cards/<CARD>.pdf
 ~~~
 
 ## Assemble and print a cookbook

@@ -18,14 +18,8 @@ CARD_HEIGHT_MM = 99
 SLOTS_PER_SHEET = 3
 
 
-def _groups[T: (Ingredient, Instruction)](items: tuple[T, ...]) -> list[tuple[str | None, int, list[T]]]:
-    groups = []
-    start = 1
-    for label, run in groupby(items, key=lambda item: item.group):
-        members = list(run)
-        groups.append((label, start, members))
-        start += len(members)
-    return groups
+def _groups[T: (Ingredient, Instruction)](items: tuple[T, ...]) -> list[tuple[str | None, list[T]]]:
+    return [(label, list(run)) for label, run in groupby(items, key=lambda item: item.group)]
 
 
 def _paginate(cards: list[dict], double_cards: set[str]) -> list[list[dict]]:
@@ -93,15 +87,13 @@ class ClassicRenderer:
         self.css = (templates / "cards/classic.css").read_text(encoding="utf-8")
         self.preflight = Path(__file__).with_name("preflight.js").read_text(encoding="utf-8")
         self.channel = channel
-        images = templates.parent / "assets/img"
 
         def png_uri(path: Path) -> str:
             return "data:image/png;base64," + b64encode(read_bytes(path, MAX_IMAGE_BYTES)).decode("ascii")
 
-        icons = images / "optimized/icons"
+        icons = templates.parent / "assets/img/optimized/icons"
         self.clock_icon = png_uri(icons / "clock.png")
         self.difficulty_icons = tuple(png_uri(icons / f"difficulty-{score}.png") for score in range(6))
-        self.double_photo_mask = png_uri(images / "effects/double-card-mask.png")
 
     def render(self, title: str, cards: list[PrintCard], *, single: bool = False) -> bytes:
         if not cards:
@@ -142,7 +134,6 @@ class ClassicRenderer:
                         title=title, language=cards[0].recipe.language or "und", css=self.css,
                         height_mm=height_mm, sheets=sheets, double_cards=double_cards,
                         clock_icon=self.clock_icon, difficulty_icons=self.difficulty_icons,
-                        double_photo_mask=self.double_photo_mask,
                     ))
                     try:
                         overflows = page.evaluate(self.preflight)

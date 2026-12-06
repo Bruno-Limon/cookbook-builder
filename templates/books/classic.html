@@ -5,7 +5,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src 'self'">
   <title>{{ title }}</title>
   <style>@page { size: 210mm {{ height_mm }}mm; margin: 0; }
-:root { --sheet-height: {{ height_mm }}mm; --double-photo-mask: url("{{ double_photo_mask }}"); }
+:root { --sheet-height: {{ height_mm }}mm; }
 {{ css | safe }}</style>
 </head>
 <body>
@@ -49,9 +49,11 @@
         <ul class="ingredients" aria-label="Ingredients">{% for item in card.ingredients %}
           <li>{% if loop.changed(item.group) and item.group %}<strong class="group">{{ item.group }} — </strong>{% endif %}{{ item.original_text }}</li>{% endfor %}
         </ul>
-        <ol class="steps" aria-label="Instructions">{% for step in card.instructions %}
-          <li>{% if loop.changed(step.group) and step.group %}<strong class="group">{{ step.group }} — </strong>{% endif %}{{ step.text }}</li>{% endfor %}
-        </ol>
+        <section class="method-column" aria-label="Instructions">
+          <ul class="steps">{% for step in card.instructions %}
+            <li>{% if loop.changed(step.group) and step.group %}<strong class="group">{{ step.group }} — </strong>{% endif %}{{ step.text }}</li>{% endfor %}
+          </ul>
+        </section>
       </div>
       {% endif %}
     </div>

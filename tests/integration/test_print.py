@@ -30,6 +30,7 @@ def long_recipe(workspace, contracts, saved):
         ],
         instructions=[
             {"group": "Mixing", "text": "Combine the ingredients."},
+            {"group": "Mixing", "text": "Mix until smooth."},
             {"group": "Serving", "text": "Finish the sauce."},
         ],
     )
@@ -79,11 +80,11 @@ def test_prints_vector_text_markers_portraits_and_stable_pdf(workspace, contract
             clocks = [image for image in page.images if image["srcsize"] == (128, 128)]
             assert len(clocks) == expected
             assert all(image["width"] == pytest.approx(image["height"], abs=.01) for image in clocks)
-            assert sum(char["text"] == "•" for char in page.chars) == len(saved.ingredients) * expected
+            bullets = [char for char in page.chars if char["text"] == "•"]
+            assert len(bullets) == (len(saved.ingredients) + len(saved.instructions)) * expected
             first_step = next(char for char in page.chars if char["text"] == "W")
-            step_number = next(char for char in page.chars
-                               if char["text"] == "1" and 0 < first_step["x0"] - char["x0"] < 20)
-            assert step_number["matrix"][5] == pytest.approx(first_step["matrix"][5], abs=.01)
+            step_bullet = next(bullet for bullet in bullets if 0 < first_step["x0"] - bullet["x0"] < 20)
+            assert step_bullet["matrix"][5] == pytest.approx(first_step["matrix"][5], abs=.01)
             separators = [r for r in page.rects if 0 < r["width"] < 2 and 3 < r["height"] < 15]
             assert len(separators) == 3 * expected
             assert all(r["height"] == pytest.approx(separators[0]["height"], abs=.05) for r in separators)
@@ -113,8 +114,16 @@ def test_overflow_uses_a_double_card_with_ordered_groups(workspace, long_recipe)
     text = pdf.pages[0].extract_text()
     assert text.index("Sauce") < text.index("Ingredient 12") < text.index("Marinade") < text.index("Ingredient 25")
     assert text.count("Ingredient ") == 25
-    assert re.search(r"\b1\s*Combine the ingredients\.", text)
-    assert re.search(r"\b2\s*Finish the sauce\.", text)
+    assert text.index("Mixing") < text.index("Combine the ingredients.") < text.index("Mix until smooth.")
+    assert text.index("Mix until smooth.") < text.index("Serving") < text.index("Finish the sauce.")
+    with pdfplumber.open(BytesIO(output)) as printed:
+        bullets = [char for char in printed.pages[0].chars if char["text"] == "•"]
+    left, right = sorted({bullet["x0"] for bullet in bullets})
+    ingredient_rows = sorted(bullet["top"] for bullet in bullets if bullet["x0"] == left)
+    method_rows = sorted(bullet["top"] for bullet in bullets if bullet["x0"] == right)
+    assert len(ingredient_rows) == len(long_recipe.ingredients)
+    assert len(method_rows) == len(long_recipe.instructions)
+    assert method_rows[1] - method_rows[0] == pytest.approx(ingredient_rows[1] - ingredient_rows[0], abs=.3)
 
 
 def test_mixed_sizes_keep_book_order_and_cut_lines(workspace, saved, long_recipe):
@@ -131,6 +140,21 @@ def test_mixed_sizes_keep_book_order_and_cut_lines(workspace, saved, long_recipe
         for page, expected in zip(proof.pages, ([99], [198], [99], []), strict=True):
             cuts = [rect["top"] * mm for rect in page.rects if rect["width"] * mm > 205 and rect["height"] * mm < 1]
             assert cuts == pytest.approx(expected, abs=.4)
+
+        # Check the crop, fade and flush divider with the photo on either side.
+        for page, edge, top, inward in ((proof.pages[1], 0, 0, 1), (proof.pages[2], 210, 99, -1)):
+            dividers = [rect["top"] * mm for rect in page.rects
+                        if 190 < rect["width"] * mm < 205 and rect["height"] * mm < 1]
+            assert dividers == pytest.approx([top + 60], abs=.4)
+            image = page.to_image(resolution=127).original  # 5 pixels per mm
+            x = (edge + inward * 30) * 5
+            y = (top + 30) * 5
+            center = image.getpixel((x, y))
+            faded = image.getpixel(((edge + inward * 58) * 5, y))
+            paper = image.getpixel(((edge + inward * 63) * 5, y))
+            assert center[1] < faded[1] < paper[1]
+            assert image.getpixel((x, (top + 59) * 5)) == center
+            assert image.getpixel((x, (top + 61) * 5)) == paper
 
 
 @pytest.mark.parametrize("field", ["name", "instructions"])

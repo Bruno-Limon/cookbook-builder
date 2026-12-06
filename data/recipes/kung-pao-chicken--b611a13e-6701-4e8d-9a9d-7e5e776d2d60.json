@@ -17,166 +17,166 @@
     "tags": []
   },
   "difficulty": 1,
-  "servings": 2,
+  "servings": 1,
   "ingredients": [
     {
       "name": "Boneless, skinless chicken breast or thigh",
-      "quantity": 454,
+      "quantity": 227,
       "unit": "g",
-      "original_text": "1 pound boneless, skinless chicken breast or thigh",
-      "preparation": "Cut into 1.3–1.9 cm cubes",
+      "original_text": "1/2 pound boneless, skinless chicken breast or thigh",
+      "preparation": "Cut into small cubes",
       "group": null,
       "optional": null
     },
     {
       "name": "Peanut or vegetable oil",
-      "quantity": 15,
+      "quantity": 7.5,
       "unit": "ml",
-      "original_text": "1 tablespoon peanut or vegetable oil",
+      "original_text": "1/2 tablespoon peanut or vegetable oil",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Chinese dried red chiles",
-      "quantity": 4,
+      "quantity": 2,
       "unit": "g",
-      "original_text": "8 Chinese dried red chiles, split and seeded",
+      "original_text": "4 Chinese dried red chiles, split and seeded",
       "preparation": "Split lengthwise and remove seeds",
       "group": null,
       "optional": null
     },
     {
       "name": "Sichuan peppercorns",
-      "quantity": 2,
+      "quantity": 1,
       "unit": "g",
-      "original_text": "1 teaspoon Sichuan peppercorns",
+      "original_text": "1/2 teaspoon Sichuan peppercorns",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Garlic",
-      "quantity": 12,
+      "quantity": 6,
       "unit": "g",
-      "original_text": "4 garlic cloves, minced",
+      "original_text": "2 garlic cloves, minced",
       "preparation": "Minced",
       "group": null,
       "optional": null
     },
     {
       "name": "Fresh ginger",
-      "quantity": 6,
+      "quantity": 3,
       "unit": "g",
-      "original_text": "1 tablespoon minced fresh ginger",
+      "original_text": "1/2 tablespoon minced fresh ginger",
       "preparation": "Minced",
       "group": null,
       "optional": null
     },
     {
       "name": "Scallions",
-      "quantity": 45,
+      "quantity": 22.5,
       "unit": "g",
-      "original_text": "3 scallions, whites sliced, greens in 1-inch strips",
+      "original_text": "1 1/2 scallions, whites sliced, greens in 1-inch strips",
       "preparation": "Thinly slice whites and cut greens into 2.5 cm strips",
       "group": null,
       "optional": null
     },
     {
       "name": "Unsalted dry-roasted peanuts",
-      "quantity": 48,
+      "quantity": 24,
       "unit": "g",
-      "original_text": "⅓ cup unsalted dry-roasted peanuts",
+      "original_text": "1/6 cup unsalted dry-roasted peanuts",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Soy sauce",
-      "quantity": 10,
+      "quantity": 5,
       "unit": "ml",
-      "original_text": "2 teaspoons soy sauce",
+      "original_text": "1 teaspoon soy sauce",
       "preparation": null,
       "group": "Marinade",
       "optional": null
     },
     {
       "name": "Chinese rice wine",
-      "quantity": 10,
+      "quantity": 5,
       "unit": "ml",
-      "original_text": "2 teaspoons Chinese rice wine",
+      "original_text": "1 teaspoon Chinese rice wine",
       "preparation": null,
       "group": "Marinade",
       "optional": null
     },
     {
       "name": "Cornstarch",
-      "quantity": 4.7,
+      "quantity": 2.35,
       "unit": "g",
-      "original_text": "2 teaspoons cornstarch",
+      "original_text": "1 teaspoon cornstarch",
       "preparation": null,
       "group": "Marinade",
       "optional": null
     },
     {
       "name": "Sichuan peppercorns",
-      "quantity": 2,
+      "quantity": 1,
       "unit": "g",
-      "original_text": "1 teaspoon Sichuan peppercorns",
+      "original_text": "1/2 teaspoon Sichuan peppercorns",
       "preparation": null,
       "group": "Marinade",
       "optional": null
     },
     {
       "name": "Chinese black vinegar",
-      "quantity": 15,
+      "quantity": 7.5,
       "unit": "ml",
-      "original_text": "1 tablespoon Chinese black vinegar",
+      "original_text": "1/2 tablespoon Chinese black vinegar",
       "preparation": null,
       "group": "Sauce",
       "optional": null
     },
     {
       "name": "Chicken stock or broth",
-      "quantity": 15,
+      "quantity": 7.5,
       "unit": "ml",
-      "original_text": "1 tablespoon chicken stock or broth",
+      "original_text": "1/2 tablespoon chicken stock or broth",
       "preparation": null,
       "group": "Sauce",
       "optional": null
     },
     {
       "name": "Sugar",
-      "quantity": 12.5,
+      "quantity": 6.25,
       "unit": "g",
-      "original_text": "3 teaspoons sugar",
+      "original_text": "1 1/2 teaspoons sugar",
       "preparation": null,
       "group": "Sauce",
       "optional": null
     },
     {
       "name": "Soy sauce",
-      "quantity": 15,
+      "quantity": 7.5,
       "unit": "ml",
-      "original_text": "3 teaspoons soy sauce",
+      "original_text": "1 1/2 teaspoons soy sauce",
       "preparation": null,
       "group": "Sauce",
       "optional": null
     },
     {
       "name": "Cornstarch",
-      "quantity": 4.7,
+      "quantity": 2.35,
       "unit": "g",
-      "original_text": "2 teaspoons cornstarch",
+      "original_text": "1 teaspoon cornstarch",
       "preparation": null,
       "group": "Sauce",
       "optional": null
     },
     {
       "name": "Sesame oil",
-      "quantity": 2.5,
+      "quantity": 1.25,
       "unit": "ml",
-      "original_text": "½ teaspoon sesame oil",
+      "original_text": "1/4 teaspoon sesame oil",
       "preparation": null,
       "group": "Sauce",
       "optional": null
@@ -201,7 +201,7 @@
     },
     {
       "group": "Stir-fry",
-      "text": "Add sauce 1 tablespoon at a time, letting each addition coat the chicken before adding more."
+      "text": "Add sauce 1/2 tablespoon at a time, letting each addition coat the chicken before adding more."
     },
     {
       "group": "Stir-fry",
@@ -210,9 +210,9 @@
   ],
   "notes": [
     "Recipe adapted from Alice Currah, PBS Food: https://www.pbs.org/food/recipes/kung-pao-chicken",
-    "PBS lists 15 minutes prep and 25 minutes total. Cook time is estimated at 10 minutes from the difference. The method separately specifies at least 20 minutes to marinate.",
-    "Serves 2 as a main or 3–4 as a side. Difficulty is retained from the cookbook. PBS gives no rating.",
-    "Sauce adjustments: reduce sugar by 1–2 teaspoons (about 4–8 g), or vary soy sauce by up to 2 teaspoons (10 ml) in either direction, depending on the saltiness of the stock and soy.",
+    "PBS lists 15 minutes prep and 25 minutes total. The method separately specifies at least 20 minutes to marinate.",
+    "Scaled to one main-course serving. The source batch serves 2 as a main or 3–4 as a side. Difficulty is retained from the cookbook. PBS gives no rating.",
+    "For the sauce, reduce sugar by 1/2 to 1 teaspoon (about 2–4 g), or vary soy sauce by up to 1 teaspoon (5 ml) in either direction, depending on the saltiness of the stock and soy.",
     "PBS lists sliced scallion whites without specifying when to add them. This version adds them with the ginger and garlic.",
     "Metric amounts are estimates. Liquids use 5 ml per teaspoon and 15 ml per tablespoon. Weights of produce and whole spices vary with size and packing."
   ],
@@ -239,7 +239,8 @@
     "raw_text": "KUNG PAO\nchicken\nStir-fried chicken with peanuts or cashews, dried chili peppers, and a savory & sweet soy-based sauce\nMixed greens, or let\nSlice baguette and top with goat chees",
     "sha256": "fbdea4b7322e9b79bb744e1bfcddf0f07eebddd46a774b75d532bd2adfc82097",
     "symbols": [
-      "img-7951c789982fc5baaf96017d1ecd538161a79b4bacc520bd4c73865edd7a39a0"
+      "img-7951c789982fc5baaf96017d1ecd538161a79b4bacc520bd4c73865edd7a39a0",
+      "img-1516e15ed0dcd61b6dee1b2db39429dda043fe9f585eb3d5675e994760e96996"
     ],
     "original_difficulty": {
       "filled": 1,
@@ -250,5 +251,6 @@
   "created_at": "2026-11-29T21:31:37Z",
   "updated_at": "2026-12-05T22:24:15Z",
   "yield": null,
-  "time": 10
+  "time": 25,
+  "calories": null
 }

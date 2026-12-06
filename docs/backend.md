@@ -50,7 +50,7 @@ Edit a cookbook file directly to change the title or the order of its `entries`.
 
 ## Images and print
 
-The regular card layout uses a 60 × 99 mm frame with a centered crop of the optimized 2:3 portrait. The first and third cards on a page place it against the left edge and the second card places it against the right edge. Each portrait fades into the ivory background along its inside edge. A double card uses a shorter photo beside the title and metadata, with ingredients and steps across the full width below. Step numbers continue across recipe groups.
+The regular card layout uses a 60 × 99 mm frame with a centered crop of the optimized 2:3 portrait. The first and third cards on a page place it against the left edge and the second card places it against the right edge. A double card crops the same portrait to a 60 × 60 mm square beside the title and metadata. The dividing line meets the bottom edge of the photo, with ingredients and steps across the full width below. Photos fade into the ivory background along the side facing the text. Both layouts use the same bullet style and spacing for ingredients and method steps.
 
 The optimizer applies EXIF orientation, crops with a declared left, center or right focus, resamples with Lanczos and strips source metadata. The portrait limit is 800 × 1200 px, about 308 ppi at trim size. Small originals produce a smaller exact 2:3 pixel grid. If a JPEG re-encode grows the file at full color resolution, the optimizer tries chroma subsampling and lower quality. The renderer verifies the optimized file's checksum and dimensions before reading it. Restore a missing portrait by rerunning `optimize` with the same original and focus.
 
