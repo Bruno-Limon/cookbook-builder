@@ -4,7 +4,7 @@
   "name": "Shepherd’s pie",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Ground lamb and vegetables baked under a golden layer of buttery mashed potatoes.",
   "origins": [
     {
       "country": "GB",
@@ -17,12 +17,7 @@
     "tags": []
   },
   "difficulty": 2,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Ground lamb",
@@ -113,7 +108,8 @@
   ],
   "notes": [
     "Recipe text completed from an online reference: https://www.tefal.com/medias/TEFAL-Livre-recettes-ingenio-tarte.pdf?context=bWFzdGVyfHJvb3R8MzIxODE0fGFwcGxpY2F0aW9uL3BkZnxoOTYvaGVjLzk4MjYxNzk1NDcxNjYucGRmfGE3MGMxNDJiYzIzNTQwMDExYjgzYmZmYjM2Y2IxN2ZhYWVhODk4NTZiNmRmNGEzMTk0OWQ1OTI0OTA4OGUyNjY",
-    "Slide difficulty: 1.5 of 3 markers filled."
+    "Slide difficulty: 1.5 of 3 markers filled.",
+    "One-serving ingredient amounts are pending a compatible source with a stated yield."
   ],
   "images": [
     {
@@ -123,9 +119,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": false,
+    "vegan": false,
+    "gluten_free": null,
+    "dairy_free": false
   },
   "source": {
     "type": "presentation",
@@ -142,6 +139,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:53:15Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

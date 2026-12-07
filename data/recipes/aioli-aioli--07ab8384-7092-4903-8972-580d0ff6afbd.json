@@ -4,7 +4,7 @@
   "name": "Aioli aioli",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "A thick garlic and olive oil emulsion brightened with lemon.",
   "origins": [
     {
       "country": "ES",
@@ -19,12 +19,7 @@
     ]
   },
   "difficulty": 1,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Garlic",
@@ -79,7 +74,8 @@
   ],
   "notes": [
     "Recipe text completed from an online reference: https://www.ebraden.com/recipe/481",
-    "Slide difficulty: 0.5 of 3 markers filled."
+    "Slide difficulty: 0.5 of 3 markers filled.",
+    "One-serving ingredient amounts are pending a compatible source with a stated yield."
   ],
   "images": [
     {
@@ -89,11 +85,10 @@
     }
   ],
   "dietary": {
-    "labels": [
-      "vegetarian"
-    ],
-    "allergens": null,
-    "review_status": "unverified"
+    "vegetarian": true,
+    "vegan": null,
+    "gluten_free": null,
+    "dairy_free": null
   },
   "source": {
     "type": "presentation",
@@ -112,6 +107,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:53:15Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

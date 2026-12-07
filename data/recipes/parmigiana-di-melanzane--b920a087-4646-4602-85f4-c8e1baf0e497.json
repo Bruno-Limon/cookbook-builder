@@ -4,7 +4,7 @@
   "name": "Parmigiana di melanzane",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Baked layers of eggplant, tomato sauce, basil, mozzarella and Parmesan.",
   "origins": [
     {
       "country": "IT",
@@ -20,18 +20,13 @@
     ]
   },
   "difficulty": 1,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Eggplant",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Eggplant",
+      "quantity": 200.0,
+      "unit": "g",
+      "original_text": "200 g eggplant",
       "preparation": null,
       "group": null,
       "optional": null
@@ -47,18 +42,18 @@
     },
     {
       "name": "Mozzarella",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Mozzarella",
+      "quantity": 62.5,
+      "unit": "g",
+      "original_text": "62.5 g mozzarella",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Parmesan",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Parmesan",
+      "quantity": 12.5,
+      "unit": "g",
+      "original_text": "12.5 g parmesan",
       "preparation": null,
       "group": null,
       "optional": null
@@ -76,7 +71,7 @@
       "name": "Olive oil",
       "quantity": null,
       "unit": null,
-      "original_text": "Olive oil",
+      "original_text": "Olive oil, as needed",
       "preparation": null,
       "group": null,
       "optional": null
@@ -97,7 +92,9 @@
     }
   ],
   "notes": [
-    "Recipe text completed from an online reference: https://www.lacucinaitaliana.it/ricetta/antipasti/parmigiana-di-melanzane-la-versione-moderna/"
+    "Recipe text completed from an online reference: https://www.lacucinaitaliana.it/ricetta/antipasti/parmigiana-di-melanzane-la-versione-moderna/",
+    "Measured ingredients adapted to one serving from the 4-portion recipe at https://www.gustour.it/ricette/parmigiana-di-melanzane-scelteperte",
+    "Ingredient amounts still open for Tomato sauce, Basil."
   ],
   "images": [
     {
@@ -107,11 +104,10 @@
     }
   ],
   "dietary": {
-    "labels": [
-      "vegetarian"
-    ],
-    "allergens": null,
-    "review_status": "unverified"
+    "vegetarian": true,
+    "vegan": false,
+    "gluten_free": null,
+    "dairy_free": false
   },
   "source": {
     "type": "presentation",
@@ -134,6 +130,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:53:15Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

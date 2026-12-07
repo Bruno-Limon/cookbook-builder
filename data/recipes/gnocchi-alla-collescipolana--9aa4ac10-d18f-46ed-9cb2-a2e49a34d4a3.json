@@ -4,7 +4,7 @@
   "name": "Gnocchi alla collescipolana",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Breadcrumb gnocchi tossed with sausage and beans in tomato sauce.",
   "origins": [
     {
       "country": "IT",
@@ -17,27 +17,22 @@
     "tags": []
   },
   "difficulty": 1,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Flour",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Flour",
+      "quantity": 175.0,
+      "unit": "g",
+      "original_text": "175 g flour",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Breadcrumbs",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Breadcrumbs",
+      "quantity": 87.5,
+      "unit": "g",
+      "original_text": "87.5 g breadcrumbs",
       "preparation": null,
       "group": null,
       "optional": null
@@ -53,9 +48,9 @@
     },
     {
       "name": "Beans",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Beans",
+      "quantity": 75.0,
+      "unit": "g",
+      "original_text": "75 g beans",
       "preparation": null,
       "group": null,
       "optional": null
@@ -71,9 +66,9 @@
     },
     {
       "name": "Tomatoes",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Tomatoes",
+      "quantity": 123.0,
+      "unit": "g",
+      "original_text": "1 tomato",
       "preparation": null,
       "group": null,
       "optional": null
@@ -103,7 +98,10 @@
     }
   ],
   "notes": [
-    "Recipe text completed from an online reference: https://diazilla.com/doc/833615/ricette-d-italia-tra-gusto-e-salute---siti"
+    "Recipe text completed from an online reference: https://diazilla.com/doc/833615/ricette-d-italia-tra-gusto-e-salute---siti",
+    "Measured ingredients adapted to one serving from the 4-portion recipe at https://www.pg.camcom.gov.it/uploaded/Premio%20Raccontami%20Umbria%202011/articoli/15stampa_roscia.pdf#page=19",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for Water, Sausage, Onion."
   ],
   "images": [
     {
@@ -113,9 +111,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": false,
+    "vegan": false,
+    "gluten_free": false,
+    "dairy_free": null
   },
   "source": {
     "type": "presentation",
@@ -137,6 +136,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:57:30Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

@@ -4,7 +4,7 @@
   "name": "Magret de canard à l’orange",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Seared duck breast with crisp skin and a sweet-sour orange pan sauce.",
   "origins": [
     {
       "country": "FR",
@@ -17,12 +17,7 @@
     "tags": []
   },
   "difficulty": 2,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Duck breasts",
@@ -86,7 +81,8 @@
   ],
   "notes": [
     "Recipe text completed from an online reference: https://www.academiedugout.fr/recettes/magret-de-canard-a-lorange_14417_2",
-    "Slide difficulty: 1.5 of 3 markers filled."
+    "Slide difficulty: 1.5 of 3 markers filled.",
+    "One-serving ingredient amounts are pending a compatible source with a stated yield."
   ],
   "images": [
     {
@@ -96,9 +92,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": false,
+    "vegan": false,
+    "gluten_free": null,
+    "dairy_free": null
   },
   "source": {
     "type": "presentation",
@@ -115,6 +112,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:53:15Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

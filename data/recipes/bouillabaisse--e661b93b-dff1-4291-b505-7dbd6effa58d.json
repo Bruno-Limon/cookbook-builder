@@ -4,7 +4,7 @@
   "name": "Bouillabaisse",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Mixed fish poached in a saffron tomato broth, served with toast and rouille.",
   "origins": [
     {
       "country": "FR",
@@ -17,36 +17,31 @@
     "tags": []
   },
   "difficulty": 1,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Mixed firm fish",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Mixed firm fish",
+      "quantity": 56.7,
+      "unit": "g",
+      "original_text": "1/8 pound mixed firm fish",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Fish stock",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Fish stock",
+      "quantity": 240.0,
+      "unit": "ml",
+      "original_text": "1 cup fish stock",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Tomato",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Tomato",
+      "quantity": 41.0,
+      "unit": "g",
+      "original_text": "41 g tomato",
       "preparation": null,
       "group": null,
       "optional": null
@@ -71,9 +66,9 @@
     },
     {
       "name": "Garlic",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Garlic",
+      "quantity": 2.0,
+      "unit": "g",
+      "original_text": "2/3 clove garlic",
       "preparation": null,
       "group": null,
       "optional": null
@@ -112,7 +107,10 @@
     }
   ],
   "notes": [
-    "Recipe text completed from an online reference: https://www.lns.cornell.edu/~leclair/RecipesKey.pdf"
+    "Recipe text completed from an online reference: https://www.lns.cornell.edu/~leclair/RecipesKey.pdf",
+    "Measured ingredients adapted to one serving from the 6-portion recipe at https://www.foodnetwork.com/recipes/bouillabaisse-recipe0-1938542",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for Fennel, Leek, Saffron, Rouille."
   ],
   "images": [
     {
@@ -122,9 +120,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": false,
+    "vegan": false,
+    "gluten_free": null,
+    "dairy_free": null
   },
   "source": {
     "type": "presentation",
@@ -145,6 +144,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:53:15Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

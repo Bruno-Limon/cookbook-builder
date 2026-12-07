@@ -4,7 +4,7 @@
   "name": "Honey glazed ham",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Baked ham coated with a caramelized honey, brown sugar and Dijon glaze.",
   "origins": [
     {
       "country": "US",
@@ -17,12 +17,7 @@
     "tags": []
   },
   "difficulty": 1,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Cooked ham",
@@ -35,9 +30,9 @@
     },
     {
       "name": "Honey",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Honey",
+      "quantity": 84.0,
+      "unit": "g",
+      "original_text": "1/4 cup honey",
       "preparation": null,
       "group": null,
       "optional": null
@@ -53,18 +48,18 @@
     },
     {
       "name": "Dijon mustard",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Dijon mustard",
+      "quantity": 15.0,
+      "unit": "ml",
+      "original_text": "1/16 cup dijon mustard",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Cloves",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Cloves",
+      "quantity": 7.5,
+      "unit": "ml",
+      "original_text": "1/2 tablespoon cloves",
       "preparation": null,
       "group": null,
       "optional": null
@@ -85,7 +80,10 @@
     }
   ],
   "notes": [
-    "Recipe text completed from an online reference: https://www.hormelfoods.com/recipe/honey-glazed-ham/"
+    "Recipe text completed from an online reference: https://www.hormelfoods.com/recipe/honey-glazed-ham/",
+    "Measured ingredients adapted to one serving from the 4-portion recipe at https://www.foodnetwork.com/recipes/ree-drummond/honey-glazed-ham-3075404",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for Cooked ham, Brown sugar."
   ],
   "images": [
     {
@@ -95,9 +93,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": false,
+    "vegan": false,
+    "gluten_free": null,
+    "dairy_free": null
   },
   "source": {
     "type": "presentation",
@@ -118,6 +117,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:53:15Z",
+  "yield": null,
+  "time": 115,
+  "calories": null
 }

@@ -4,7 +4,7 @@
   "name": "Lasagne ai funghi",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Lasagne layered with garlicky browned mushrooms, béchamel and Parmesan.",
   "origins": [
     {
       "country": "IT",
@@ -17,12 +17,7 @@
     "tags": []
   },
   "difficulty": 2,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Lasagne sheets",
@@ -35,9 +30,9 @@
     },
     {
       "name": "Mushrooms",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Mushrooms",
+      "quantity": 50.0,
+      "unit": "g",
+      "original_text": "50 g mushrooms",
       "preparation": null,
       "group": null,
       "optional": null
@@ -62,9 +57,9 @@
     },
     {
       "name": "Parmesan",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Parmesan",
+      "quantity": 7.5,
+      "unit": "g",
+      "original_text": "7.5 g parmesan",
       "preparation": null,
       "group": null,
       "optional": null
@@ -86,7 +81,9 @@
   ],
   "notes": [
     "Recipe text completed from an online reference: https://blog.giallozafferano.it/ricettepanedolci/lasagne-ai-funghi/",
-    "Slide difficulty: 1.5 of 3 markers filled."
+    "Slide difficulty: 1.5 of 3 markers filled.",
+    "Measured ingredients adapted to one serving from the 8-portion recipe at https://www.prodottitipicitoscani.it/ricette-con-pasta/ricetta-lasagne/lasagne-ai-funghi",
+    "Ingredient amounts still open for Lasagne sheets, Garlic, Béchamel."
   ],
   "images": [
     {
@@ -96,9 +93,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": null,
+    "vegan": false,
+    "gluten_free": false,
+    "dairy_free": false
   },
   "source": {
     "type": "presentation",
@@ -115,6 +113,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:57:30Z",
+  "yield": null,
+  "time": 75,
+  "calories": null
 }

@@ -4,7 +4,7 @@
   "name": "Ragù di merluzzo",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Pasta with diced cod simmered in a tomato, caper and white wine ragù.",
   "origins": [
     {
       "country": "IT",
@@ -17,27 +17,22 @@
     "tags": []
   },
   "difficulty": 2,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Pasta",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Pasta",
+      "quantity": 80.0,
+      "unit": "g",
+      "original_text": "80 g pasta",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Cod",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Cod",
+      "quantity": 75.0,
+      "unit": "g",
+      "original_text": "75 g cod",
       "preparation": null,
       "group": null,
       "optional": null
@@ -73,7 +68,7 @@
       "name": "White wine",
       "quantity": null,
       "unit": null,
-      "original_text": "White wine",
+      "original_text": "White wine, to taste",
       "preparation": null,
       "group": null,
       "optional": null
@@ -82,7 +77,7 @@
       "name": "Parsley",
       "quantity": null,
       "unit": null,
-      "original_text": "Parsley",
+      "original_text": "Parsley, to taste",
       "preparation": null,
       "group": null,
       "optional": null
@@ -104,7 +99,9 @@
   ],
   "notes": [
     "Recipe text completed from an online reference: https://blog.giallozafferano.it/melacannellaefantasia/pasta-al-ragu-di-merluzzo/",
-    "Slide difficulty: 1.5 of 3 markers filled."
+    "Slide difficulty: 1.5 of 3 markers filled.",
+    "Measured ingredients adapted to one serving from the 4-portion recipe at https://blog.giallozafferano.it/melacannellaefantasia/pasta-al-ragu-di-merluzzo/",
+    "Ingredient amounts still open for Tomatoes, Onion, Capers."
   ],
   "images": [
     {
@@ -114,9 +111,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": false,
+    "vegan": false,
+    "gluten_free": false,
+    "dairy_free": null
   },
   "source": {
     "type": "presentation",
@@ -133,6 +131,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:57:30Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

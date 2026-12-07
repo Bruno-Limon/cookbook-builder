@@ -4,7 +4,7 @@
   "name": "Spaghetti alla puttanesca",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Spaghetti in a punchy tomato sauce with anchovies, olives, capers and chile.",
   "origins": [
     {
       "country": "IT",
@@ -17,63 +17,58 @@
     "tags": []
   },
   "difficulty": 2,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Spaghetti",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Spaghetti",
+      "quantity": 75.6,
+      "unit": "g",
+      "original_text": "2 2/3 ounces spaghetti",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Tomatoes",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Tomatoes",
+      "quantity": 132.3,
+      "unit": "g",
+      "original_text": "4 2/3 ounces tomatoes",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Anchovies",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Anchovies",
+      "quantity": 9.45,
+      "unit": "g",
+      "original_text": "1/3 ounce anchovies",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Olives",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Olives",
+      "quantity": 40.0,
+      "unit": "ml",
+      "original_text": "1/6 cup olives",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Capers",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Capers",
+      "quantity": 13.33,
+      "unit": "ml",
+      "original_text": "1/18 cup capers",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Garlic",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Garlic",
+      "quantity": 10.0,
+      "unit": "ml",
+      "original_text": "1/24 cup garlic",
       "preparation": null,
       "group": null,
       "optional": null
@@ -104,7 +99,10 @@
   ],
   "notes": [
     "Recipe text completed from an online reference: https://www.ant.it/wp-content/uploads/2015/06/Alimentazione_e_salute_ANT.pdf",
-    "Slide difficulty: 1.5 of 3 markers filled."
+    "Slide difficulty: 1.5 of 3 markers filled.",
+    "Measured ingredients adapted to one serving from the 6-portion recipe at https://www.heb.com/recipe/recipe-detail/spaghetti-alla-puttanesca",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for Chile."
   ],
   "images": [
     {
@@ -114,9 +112,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": false,
+    "vegan": false,
+    "gluten_free": false,
+    "dairy_free": null
   },
   "source": {
     "type": "presentation",
@@ -134,6 +133,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:53:15Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

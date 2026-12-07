@@ -4,7 +4,7 @@
   "name": "Matelote",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Freshwater fish poached in red wine with mushrooms and pearl onions, finished with a butter-thickened sauce.",
   "origins": [
     {
       "country": "FR",
@@ -17,36 +17,31 @@
     "tags": []
   },
   "difficulty": 1,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Freshwater fish",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Freshwater fish",
+      "quantity": 250.0,
+      "unit": "g",
+      "original_text": "250 g freshwater fish",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Red wine",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Red wine",
+      "quantity": 187.5,
+      "unit": "ml",
+      "original_text": "187.5 ml red wine",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Mushrooms",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Mushrooms",
+      "quantity": 50.0,
+      "unit": "g",
+      "original_text": "50 g mushrooms",
       "preparation": null,
       "group": null,
       "optional": null
@@ -62,18 +57,18 @@
     },
     {
       "name": "Butter",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Butter",
+      "quantity": 7.5,
+      "unit": "g",
+      "original_text": "7.5 g butter",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Flour",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Flour",
+      "quantity": 1.88,
+      "unit": "g",
+      "original_text": "1/4 tablespoon flour",
       "preparation": null,
       "group": null,
       "optional": null
@@ -98,7 +93,10 @@
     }
   ],
   "notes": [
-    "Recipe text completed from an online reference: https://www.editions-larousse.fr/recette/matelote-de-poisson/"
+    "Recipe text completed from an online reference: https://www.editions-larousse.fr/recette/matelote-de-poisson/",
+    "Measured ingredients adapted to one serving from the 4-portion recipe at https://ecomely.io/it/recettes/matelote",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for Pearl onions."
   ],
   "images": [
     {
@@ -108,9 +106,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": false,
+    "vegan": false,
+    "gluten_free": null,
+    "dairy_free": false
   },
   "source": {
     "type": "presentation",
@@ -131,6 +130,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:53:15Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

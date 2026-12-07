@@ -4,7 +4,7 @@
   "name": "Ravioli castagne e salsa al vino rosso",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Chestnut and ricotta ravioli with a red wine and shallot butter sauce.",
   "origins": [
     {
       "country": "IT",
@@ -17,12 +17,7 @@
     "tags": []
   },
   "difficulty": 2,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Egg pasta sheets",
@@ -104,13 +99,15 @@
   ],
   "notes": [
     "Recipe text completed from an online reference: https://www.ricetteintv.com/e-sempre-mezzogiorno-ravioli-alle-castagne-con-salsa-alle-pere-di-gian-piero-fava/",
-    "Slide difficulty: 1.5 of 3 markers filled."
+    "Slide difficulty: 1.5 of 3 markers filled.",
+    "One-serving ingredient amounts are pending a compatible source with a stated yield."
   ],
   "images": [],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": null,
+    "vegan": false,
+    "gluten_free": false,
+    "dairy_free": false
   },
   "source": {
     "type": "presentation",
@@ -127,6 +124,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:53:15Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

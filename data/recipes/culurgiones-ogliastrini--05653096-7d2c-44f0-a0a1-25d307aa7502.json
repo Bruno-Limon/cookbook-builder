@@ -4,7 +4,7 @@
   "name": "Culurgiones ogliastrini",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Braided semolina dumplings filled with potatoes, pecorino and mint, served with tomato sauce.",
   "origins": [
     {
       "country": "IT",
@@ -17,45 +17,40 @@
     "tags": []
   },
   "difficulty": 2,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Semolina",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Semolina",
+      "quantity": 10.0,
+      "unit": "g",
+      "original_text": "10 g semolina",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Water",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Water",
+      "quantity": 10.0,
+      "unit": "ml",
+      "original_text": "10 ml water",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Potatoes",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Potatoes",
+      "quantity": 125.0,
+      "unit": "g",
+      "original_text": "125 g potatoes",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Pecorino",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Pecorino",
+      "quantity": 12.5,
+      "unit": "g",
+      "original_text": "12.5 g pecorino",
       "preparation": null,
       "group": null,
       "optional": null
@@ -71,9 +66,9 @@
     },
     {
       "name": "Garlic",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Garlic",
+      "quantity": 0.38,
+      "unit": "g",
+      "original_text": "1/8 clove garlic",
       "preparation": null,
       "group": null,
       "optional": null
@@ -108,7 +103,10 @@
   ],
   "notes": [
     "Recipe text completed from an online reference: https://www.dissapore.com/ricette/culurgiones-ogliastrini/",
-    "Slide difficulty: 1.5 of 3 markers filled."
+    "Slide difficulty: 1.5 of 3 markers filled.",
+    "Measured ingredients adapted to one serving from the 8-portion recipe at https://www.dissapore.com/ricette/culurgiones-ogliastrini/",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for Mint, Tomato sauce."
   ],
   "images": [
     {
@@ -118,9 +116,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": null,
+    "vegan": false,
+    "gluten_free": false,
+    "dairy_free": false
   },
   "source": {
     "type": "presentation",
@@ -138,6 +137,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:53:15Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

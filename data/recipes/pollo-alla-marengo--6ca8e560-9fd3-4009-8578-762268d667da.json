@@ -4,7 +4,7 @@
   "name": "Pollo alla marengo",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Browned chicken braised with mushrooms, tomato and white wine and finished with parsley.",
   "origins": [
     {
       "country": "IT",
@@ -17,12 +17,7 @@
     "tags": []
   },
   "difficulty": 2,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Chicken",
@@ -35,18 +30,18 @@
     },
     {
       "name": "Tomatoes",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Tomatoes",
+      "quantity": 83.33,
+      "unit": "g",
+      "original_text": "83.33 g tomatoes",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Mushrooms",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Mushrooms",
+      "quantity": 25.0,
+      "unit": "g",
+      "original_text": "25 g mushrooms",
       "preparation": null,
       "group": null,
       "optional": null
@@ -108,7 +103,9 @@
   ],
   "notes": [
     "Recipe text completed from an online reference: https://www.salepepe.it/ricette/secondi/di-carne/animali-da-cortile-volatili/pollo/pollo-alla-marengo/",
-    "Slide difficulty: 1.5 of 3 markers filled."
+    "Slide difficulty: 1.5 of 3 markers filled.",
+    "Measured ingredients adapted to one serving from the 6-portion recipe at https://www.lacucinaitaliana.it/ricetta/secondi/pollo-alla-marengo-la-ricetta-tradizionale/",
+    "Ingredient amounts still open for Chicken, Garlic, White wine, Stock, Parsley."
   ],
   "images": [
     {
@@ -118,9 +115,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": false,
+    "vegan": false,
+    "gluten_free": null,
+    "dairy_free": null
   },
   "source": {
     "type": "presentation",
@@ -138,6 +136,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:53:15Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

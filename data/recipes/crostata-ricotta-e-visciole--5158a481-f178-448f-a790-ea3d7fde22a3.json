@@ -4,7 +4,7 @@
   "name": "Crostata ricotta E visciole",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "A golden pastry tart layered with sour cherry preserves and sweet ricotta.",
   "origins": [
     {
       "country": "IT",
@@ -17,12 +17,7 @@
     "tags": []
   },
   "difficulty": 1,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Shortcrust pastry",
@@ -35,9 +30,9 @@
     },
     {
       "name": "Ricotta",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Ricotta",
+      "quantity": 66.67,
+      "unit": "g",
+      "original_text": "66.67 g ricotta",
       "preparation": null,
       "group": null,
       "optional": null
@@ -53,9 +48,9 @@
     },
     {
       "name": "Egg",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Egg",
+      "quantity": 4.17,
+      "unit": "g",
+      "original_text": "1/12 egg",
       "preparation": null,
       "group": null,
       "optional": null
@@ -85,7 +80,10 @@
     }
   ],
   "notes": [
-    "Recipe text completed from an online reference: https://www.lacucinadiginetta.it/crostata-ricotta-e-visciole/"
+    "Recipe text completed from an online reference: https://www.lacucinadiginetta.it/crostata-ricotta-e-visciole/",
+    "Measured ingredients adapted to one serving from the 12-portion recipe at https://cookidoo.it/recipes/recipe/it-it/r222115",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for Shortcrust pastry, Sugar, Sour cherry preserves."
   ],
   "images": [
     {
@@ -95,9 +93,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": null,
+    "vegan": false,
+    "gluten_free": false,
+    "dairy_free": false
   },
   "source": {
     "type": "presentation",
@@ -119,6 +118,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:53:15Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

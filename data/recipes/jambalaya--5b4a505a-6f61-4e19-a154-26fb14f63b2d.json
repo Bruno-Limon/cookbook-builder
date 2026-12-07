@@ -17,165 +17,184 @@
     "tags": []
   },
   "difficulty": 1,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Long-grain rice",
-      "quantity": 1.5,
-      "unit": null,
-      "original_text": "1½ Long-grain rice",
+      "quantity": 60,
+      "unit": "ml",
+      "original_text": "1/4 cup long-grain rice",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "chicken thighs",
-      "quantity": 1,
-      "unit": "lb",
-      "original_text": "1 lb chicken thighs",
+      "quantity": 113.4,
+      "unit": "g",
+      "original_text": "1/4 pound boneless chicken thighs",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Andouille",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Andouille",
+      "quantity": 56.7,
+      "unit": "g",
+      "original_text": "2 ounces andouille sausage",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Shrimp",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Shrimp (optional)",
+      "quantity": 56.7,
+      "unit": "g",
+      "original_text": "2 ounces shrimp, optional",
       "preparation": null,
       "group": null,
       "optional": true
     },
     {
       "name": "green bell pepper",
-      "quantity": 1,
+      "quantity": null,
       "unit": null,
-      "original_text": "1 green bell pepper",
+      "original_text": "1/4 small green bell pepper",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "celery stalks",
-      "quantity": 2,
-      "unit": null,
-      "original_text": "2 celery stalks, diced",
+      "quantity": 20,
+      "unit": "g",
+      "original_text": "1/2 stalk celery, diced",
       "preparation": "diced",
       "group": null,
       "optional": null
     },
     {
       "name": "onion",
-      "quantity": 1,
-      "unit": null,
-      "original_text": "1 onion, diced",
+      "quantity": 27.5,
+      "unit": "g",
+      "original_text": "1/4 medium onion",
       "preparation": "diced",
       "group": null,
       "optional": null
     },
     {
       "name": "garlic",
-      "quantity": {
-        "min": 3,
-        "max": 4
-      },
-      "unit": "clove",
-      "original_text": "3–4 cloves garlic",
+      "quantity": 2.25,
+      "unit": "g",
+      "original_text": "3/4 clove garlic",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "can diced tomatoes",
-      "quantity": 1,
-      "unit": null,
-      "original_text": "1 can diced tomatoes",
+      "quantity": 120,
+      "unit": "ml",
+      "original_text": "1/2 cup canned diced tomatoes",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "chicken stock",
-      "quantity": {
-        "min": 3,
-        "max": 4
-      },
-      "unit": "cup",
-      "original_text": "3–4 cup chicken stock",
+      "quantity": 75,
+      "unit": "ml",
+      "original_text": "5/16 cup chicken stock",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "paprika",
-      "quantity": {
-        "min": 1,
-        "max": 2
-      },
-      "unit": "tsp",
-      "original_text": "1–2 tsp paprika",
+      "quantity": 2.5,
+      "unit": "ml",
+      "original_text": "1/2 teaspoon paprika",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "cayenne pepper",
-      "quantity": 1,
-      "unit": "tsp",
-      "original_text": "1 tsp cayenne pepper",
+      "quantity": 0.625,
+      "unit": "ml",
+      "original_text": "1/8 teaspoon cayenne pepper",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "dried thyme",
-      "quantity": 1,
-      "unit": "tsp",
-      "original_text": "1 tsp dried thyme",
+      "quantity": 1.25,
+      "unit": "ml",
+      "original_text": "1/4 teaspoon dried thyme",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "dried oregano",
-      "quantity": 1,
-      "unit": "tsp",
-      "original_text": "1 tsp dried oregano",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Dried oregano, to taste",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "bay leaves",
-      "quantity": 2,
+      "quantity": null,
       "unit": null,
-      "original_text": "2 bay leaves",
+      "original_text": "1/4 dried bay leaf",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "spring onions",
-      "quantity": {
-        "min": 2,
-        "max": 3
-      },
+      "quantity": 7.5,
+      "unit": "g",
+      "original_text": "1/2 scallion",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Olive oil",
+      "quantity": 7.5,
+      "unit": "ml",
+      "original_text": "1/2 tablespoon olive oil",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Chopped parsley",
+      "quantity": 7.5,
+      "unit": "ml",
+      "original_text": "1/2 tablespoon chopped parsley",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Salt",
+      "quantity": null,
       "unit": null,
-      "original_text": "2–3 spring onions",
+      "original_text": "Salt, to taste",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Ground black pepper",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Ground black pepper, to taste",
       "preparation": null,
       "group": null,
       "optional": null
@@ -207,7 +226,14 @@
       "group": null
     }
   ],
-  "notes": [],
+  "notes": [
+    "Original slide or draft batch amounts with unconfirmed yield. 1½ Long-grain rice · 1 lb chicken thighs · 1 green bell pepper · 2 celery stalks, diced · 1 onion, diced · 3–4 cloves garlic · 1 can diced tomatoes · 3–4 cup chicken stock · 1–2 tsp paprika · 1 tsp cayenne pepper · 1 tsp dried thyme · 1 tsp dried oregano · 2 bay leaves · 2–3 spring onions",
+    "Measured ingredients adapted to one serving from the 4-portion recipe at https://www.foodnetwork.com/recipes/food-network-kitchen/chicken-andouille-and-shrimp-jambalaya-17939930",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "One-serving amounts adapted from the published 4-portion recipe at https://www.foodnetwork.com/recipes/food-network-kitchen/chicken-andouille-and-shrimp-jambalaya-17939930",
+    "The recipe keeps diced tomatoes, optional shrimp and oregano from the cookbook’s version. Produce weights are estimates.",
+    "Ingredient amounts still open for green bell pepper, bay leaves."
+  ],
   "images": [
     {
       "asset_id": "jambalaya--img-fd9f47d84a80d7cc21a4f3cb6579f20de11cc4b96189e929d5011cca2c88bb96-portrait-v1-center",
@@ -216,9 +242,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": false,
+    "vegan": false,
+    "gluten_free": null,
+    "dairy_free": null
   },
   "source": {
     "type": "presentation",
@@ -240,6 +267,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:57:30Z",
+  "yield": null,
+  "time": 65,
+  "calories": null
 }

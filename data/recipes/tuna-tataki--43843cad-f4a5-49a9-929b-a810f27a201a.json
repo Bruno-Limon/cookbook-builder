@@ -17,27 +17,22 @@
     "tags": []
   },
   "difficulty": 1,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Tuna suitable for raw service",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Tuna suitable for raw service",
+      "quantity": 120.0,
+      "unit": "g",
+      "original_text": "120 g tuna suitable for raw service",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Soy sauce",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Soy sauce",
+      "quantity": 15.0,
+      "unit": "ml",
+      "original_text": "1 tablespoon soy sauce",
       "preparation": null,
       "group": null,
       "optional": null
@@ -53,9 +48,9 @@
     },
     {
       "name": "Ginger",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Ginger",
+      "quantity": 10.0,
+      "unit": "g",
+      "original_text": "10 g ginger",
       "preparation": null,
       "group": null,
       "optional": null
@@ -81,7 +76,10 @@
     }
   ],
   "notes": [
-    "Recipe text completed from an online reference: https://www.justonecookbook.com/tuna-tataki/"
+    "Recipe text completed from an online reference: https://www.justonecookbook.com/tuna-tataki/",
+    "Measured ingredients adapted to one serving from the 2-portion recipe at https://www.waitrose.com/ecom/recipe/tuna-tataki",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for Ponzu, Scallions."
   ],
   "images": [
     {
@@ -91,9 +89,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": false,
+    "vegan": false,
+    "gluten_free": null,
+    "dairy_free": null
   },
   "source": {
     "type": "presentation",
@@ -114,6 +113,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:42:48Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

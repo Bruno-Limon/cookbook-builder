@@ -4,7 +4,7 @@
   "name": "Cannelloni ricotta e spinaci",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Pasta tubes stuffed with ricotta and spinach, baked under tomato sauce, béchamel and Parmesan.",
   "origins": [
     {
       "country": "IT",
@@ -17,12 +17,7 @@
     "tags": []
   },
   "difficulty": 2,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Cannelloni",
@@ -35,18 +30,18 @@
     },
     {
       "name": "Ricotta",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Ricotta",
+      "quantity": 150.0,
+      "unit": "g",
+      "original_text": "150 g ricotta",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Spinach",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Spinach",
+      "quantity": 125.0,
+      "unit": "g",
+      "original_text": "125 g spinach",
       "preparation": null,
       "group": null,
       "optional": null
@@ -95,7 +90,9 @@
   ],
   "notes": [
     "Recipe text completed from an online reference: https://www.ilcavallino.it/it/ricette/primi-piatti/cannelloni-ricotta-e-spinaci/",
-    "Slide difficulty: 1.5 of 3 markers filled."
+    "Slide difficulty: 1.5 of 3 markers filled.",
+    "Measured ingredients adapted to one serving from the 4-portion recipe at https://www.prodottitipicitoscani.it/tutte-le-ricette/cannelloni-ricotta-spinaci-ricetta",
+    "Ingredient amounts still open for Cannelloni, Parmesan, Béchamel, Tomato sauce."
   ],
   "images": [
     {
@@ -105,9 +102,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": null,
+    "vegan": false,
+    "gluten_free": null,
+    "dairy_free": false
   },
   "source": {
     "type": "presentation",
@@ -124,6 +122,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:57:30Z",
+  "yield": null,
+  "time": 75,
+  "calories": null
 }

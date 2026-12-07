@@ -19,45 +19,40 @@
     ]
   },
   "difficulty": 2,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Eggs",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Eggs",
+      "quantity": 200.0,
+      "unit": "g",
+      "original_text": "4 eggs",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Thick yogurt",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Thick yogurt",
+      "quantity": 240.0,
+      "unit": "ml",
+      "original_text": "1 cup thick yogurt",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Garlic",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Garlic",
+      "quantity": 6.0,
+      "unit": "g",
+      "original_text": "2 cloves garlic",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Butter",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Butter",
+      "quantity": 42.56,
+      "unit": "g",
+      "original_text": "3 tablespoons butter",
       "preparation": null,
       "group": null,
       "optional": null
@@ -73,9 +68,9 @@
     },
     {
       "name": "Vinegar",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Vinegar",
+      "quantity": 15.0,
+      "unit": "ml",
+      "original_text": "1 tablespoon vinegar",
       "preparation": null,
       "group": null,
       "optional": null
@@ -97,7 +92,10 @@
   ],
   "notes": [
     "Recipe text completed from an online reference: https://eggs.ab.ca/cooking/recipe-categories/cilbir-turkish-eggs/",
-    "Slide difficulty: 1.5 of 3 markers filled."
+    "Slide difficulty: 1.5 of 3 markers filled.",
+    "Measured ingredients adapted to one serving from the 1-portion recipe at https://eggs.ab.ca/cooking/recipe-categories/cilbir-turkish-eggs/",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for Aleppo pepper."
   ],
   "images": [
     {
@@ -107,11 +105,10 @@
     }
   ],
   "dietary": {
-    "labels": [
-      "vegetarian"
-    ],
-    "allergens": null,
-    "review_status": "unverified"
+    "vegetarian": true,
+    "vegan": false,
+    "gluten_free": null,
+    "dairy_free": false
   },
   "source": {
     "type": "presentation",
@@ -129,6 +126,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:42:48Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

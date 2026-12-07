@@ -4,7 +4,7 @@
   "name": "Sarde a beccafico",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Baked sardine rolls filled with toasted crumbs, raisins, pine nuts and parsley.",
   "origins": [
     {
       "country": "IT",
@@ -17,12 +17,7 @@
     "tags": []
   },
   "difficulty": 2,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Sardines",
@@ -35,36 +30,36 @@
     },
     {
       "name": "Breadcrumbs",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Breadcrumbs",
+      "quantity": 30.0,
+      "unit": "g",
+      "original_text": "30 g breadcrumbs",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Raisins",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Raisins",
+      "quantity": 10.0,
+      "unit": "g",
+      "original_text": "10 g raisins",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Pine nuts",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Pine nuts",
+      "quantity": 10.0,
+      "unit": "g",
+      "original_text": "10 g pine nuts",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Parsley",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Parsley",
+      "quantity": 10.0,
+      "unit": "g",
+      "original_text": "10 g parsley",
       "preparation": null,
       "group": null,
       "optional": null
@@ -104,7 +99,9 @@
   ],
   "notes": [
     "Recipe text completed from an online reference: https://masterchef.sky.it/ricette/2017/sarde-a-beccafico",
-    "Slide difficulty: 1.5 of 3 markers filled."
+    "Slide difficulty: 1.5 of 3 markers filled.",
+    "Measured ingredients adapted to one serving from the 1-portion recipe at https://masterchef.sky.it/ricette/2017/sarde-a-beccafico",
+    "Ingredient amounts still open for Sardines, Lemon, Bay leaves."
   ],
   "images": [
     {
@@ -114,9 +111,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": false,
+    "vegan": false,
+    "gluten_free": false,
+    "dairy_free": null
   },
   "source": {
     "type": "presentation",
@@ -134,6 +132,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:53:15Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

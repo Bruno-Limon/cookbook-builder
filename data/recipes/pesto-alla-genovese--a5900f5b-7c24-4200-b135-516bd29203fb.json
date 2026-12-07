@@ -4,7 +4,7 @@
   "name": "Pesto alla genovese",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Basil, pine nuts and garlic pounded with Parmesan, pecorino and olive oil.",
   "origins": [
     {
       "country": "IT",
@@ -19,45 +19,40 @@
     ]
   },
   "difficulty": 1,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Basil",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Basil",
+      "quantity": 25.0,
+      "unit": "g",
+      "original_text": "25 g basil",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Pine nuts",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Pine nuts",
+      "quantity": 8.0,
+      "unit": "g",
+      "original_text": "8 g pine nuts",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Garlic",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Garlic",
+      "quantity": 3.0,
+      "unit": "g",
+      "original_text": "3 g garlic",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Parmesan",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Parmesan",
+      "quantity": 18.0,
+      "unit": "g",
+      "original_text": "18 g parmesan",
       "preparation": null,
       "group": null,
       "optional": null
@@ -73,9 +68,9 @@
     },
     {
       "name": "Olive oil",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Olive oil",
+      "quantity": 11.0,
+      "unit": "g",
+      "original_text": "11 g olive oil",
       "preparation": null,
       "group": null,
       "optional": null
@@ -97,7 +92,9 @@
   ],
   "notes": [
     "Recipe text completed from an online reference: https://www.report.rai.it/dl/portali/site/articolo/ContentItem-f074807b-e873-4e37-a973-21450171f489.html",
-    "Slide difficulty: 0.5 of 3 markers filled."
+    "Slide difficulty: 0.5 of 3 markers filled.",
+    "Measured ingredients adapted to one serving from the 4-portion recipe at https://www.alimentinutrizione.it/tabelle-nutrizionali/PC0008",
+    "Ingredient amounts still open for Pecorino."
   ],
   "images": [
     {
@@ -107,11 +104,10 @@
     }
   ],
   "dietary": {
-    "labels": [
-      "vegetarian"
-    ],
-    "allergens": null,
-    "review_status": "unverified"
+    "vegetarian": true,
+    "vegan": false,
+    "gluten_free": null,
+    "dairy_free": false
   },
   "source": {
     "type": "presentation",
@@ -130,6 +126,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:53:15Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

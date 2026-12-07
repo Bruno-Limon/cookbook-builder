@@ -4,7 +4,7 @@
   "name": "Cacio pepe E ricci",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Spaghetti in a creamy Pecorino and black pepper sauce with sea urchin roe folded in.",
   "origins": [
     {
       "country": "IT",
@@ -17,12 +17,7 @@
     "tags": []
   },
   "difficulty": 2,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Spaghetti",
@@ -77,7 +72,8 @@
   ],
   "notes": [
     "Recipe text completed from an online reference: https://cacciani.it/wp-content/uploads/2025/04/ricette-cacciani.pdf",
-    "Slide difficulty: 1.5 of 3 markers filled."
+    "Slide difficulty: 1.5 of 3 markers filled.",
+    "One-serving ingredient amounts are pending a compatible source with a stated yield."
   ],
   "images": [
     {
@@ -87,9 +83,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": false,
+    "vegan": false,
+    "gluten_free": false,
+    "dairy_free": false
   },
   "source": {
     "type": "presentation",
@@ -106,6 +103,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:53:15Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

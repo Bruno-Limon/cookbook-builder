@@ -4,7 +4,7 @@
   "name": "Pasta alla monzese",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Short pasta with browned luganega sausage in a saffron cream sauce.",
   "origins": [
     {
       "country": "IT",
@@ -19,12 +19,7 @@
     ]
   },
   "difficulty": 2,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Short pasta",
@@ -37,9 +32,9 @@
     },
     {
       "name": "Luganega sausage",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Luganega sausage",
+      "quantity": 50.0,
+      "unit": "g",
+      "original_text": "50 g luganega sausage",
       "preparation": null,
       "group": null,
       "optional": null
@@ -55,9 +50,9 @@
     },
     {
       "name": "Onion",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Onion",
+      "quantity": 27.5,
+      "unit": "g",
+      "original_text": "1/4 onion",
       "preparation": null,
       "group": null,
       "optional": null
@@ -73,9 +68,9 @@
     },
     {
       "name": "Cream",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Cream",
+      "quantity": 50.0,
+      "unit": "ml",
+      "original_text": "50 ml cream",
       "preparation": null,
       "group": null,
       "optional": null
@@ -106,7 +101,10 @@
   ],
   "notes": [
     "Recipe text completed from an online reference: https://blog.giallozafferano.it/allacciateilgrembiule/pasta-alla-monzese/",
-    "Slide difficulty: 1.5 of 3 markers filled."
+    "Slide difficulty: 1.5 of 3 markers filled.",
+    "Measured ingredients adapted to one serving from the 4-portion recipe at https://www.madeinbrianza.it/curiosita/ricetta-brianzola-pasta-alla-monzese/",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for Short pasta, Saffron, White wine, Parmesan."
   ],
   "images": [
     {
@@ -116,11 +114,10 @@
     }
   ],
   "dietary": {
-    "labels": [
-      "vegetarian"
-    ],
-    "allergens": null,
-    "review_status": "unverified"
+    "vegetarian": false,
+    "vegan": false,
+    "gluten_free": false,
+    "dairy_free": false
   },
   "source": {
     "type": "presentation",
@@ -139,6 +136,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:53:15Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

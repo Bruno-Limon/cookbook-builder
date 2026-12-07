@@ -4,7 +4,7 @@
   "name": "Gumbo",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Chicken and andouille stew built on a dark roux with onion, celery and bell pepper, served over rice.",
   "origins": [
     {
       "country": "US",
@@ -17,36 +17,31 @@
     "tags": []
   },
   "difficulty": 1,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Chicken",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Chicken",
+      "quantity": 85.05,
+      "unit": "g",
+      "original_text": "3/16 pound chicken",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Andouille",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Andouille",
+      "quantity": 28.35,
+      "unit": "g",
+      "original_text": "1 ounce andouille",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Flour",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Flour",
+      "quantity": 7.5,
+      "unit": "g",
+      "original_text": "1/16 cup flour",
       "preparation": null,
       "group": null,
       "optional": null
@@ -62,36 +57,36 @@
     },
     {
       "name": "Onion",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Onion",
+      "quantity": 18.75,
+      "unit": "g",
+      "original_text": "1/8 onion",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Celery",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Celery",
+      "quantity": 10.0,
+      "unit": "g",
+      "original_text": "1/4 celery",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Bell pepper",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Bell pepper",
+      "quantity": 15.0,
+      "unit": "g",
+      "original_text": "1/8 bell pepper",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Stock",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Stock",
+      "quantity": 120.0,
+      "unit": "ml",
+      "original_text": "1/2 cup stock",
       "preparation": null,
       "group": null,
       "optional": null
@@ -125,7 +120,10 @@
     }
   ],
   "notes": [
-    "Recipe text completed from an online reference: https://www.youtube.com/watch?v=cK-bNjDESHs"
+    "Recipe text completed from an online reference: https://www.youtube.com/watch?v=cK-bNjDESHs",
+    "Measured ingredients adapted to one serving from the 8-portion recipe at https://www.foodnetwork.com/recipes/food-network-kitchen/gumbo-2043069",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for Oil, Rice."
   ],
   "images": [
     {
@@ -135,9 +133,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": false,
+    "vegan": false,
+    "gluten_free": null,
+    "dairy_free": null
   },
   "source": {
     "type": "presentation",
@@ -159,6 +158,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:57:30Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

@@ -4,7 +4,7 @@
   "name": "Tartiflette",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Sliced potatoes baked with white wine onions, lardons and melted Reblochon.",
   "origins": [
     {
       "country": "FR",
@@ -17,18 +17,13 @@
     "tags": []
   },
   "difficulty": 1,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Potatoes",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Potatoes",
+      "quantity": 125.0,
+      "unit": "g",
+      "original_text": "125 g potatoes",
       "preparation": null,
       "group": null,
       "optional": null
@@ -44,27 +39,27 @@
     },
     {
       "name": "Lardons",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Lardons",
+      "quantity": 25.0,
+      "unit": "g",
+      "original_text": "25 g lardons",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Onion",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Onion",
+      "quantity": 18.33,
+      "unit": "g",
+      "original_text": "1/6 onion",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "White wine",
-      "quantity": null,
-      "unit": null,
-      "original_text": "White wine",
+      "quantity": 25.0,
+      "unit": "ml",
+      "original_text": "25 ml white wine",
       "preparation": null,
       "group": null,
       "optional": null
@@ -85,7 +80,10 @@
     }
   ],
   "notes": [
-    "Recipe text completed from an online reference: https://www.tesco.com/recipes/en-GB/recipe/tartiflette"
+    "Recipe text completed from an online reference: https://www.tesco.com/recipes/en-GB/recipe/tartiflette",
+    "Measured ingredients adapted to one serving from the 6-portion recipe at https://www.tesco.com/recipes/en-GB/recipe/tartiflette",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for Reblochon."
   ],
   "images": [
     {
@@ -95,9 +93,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": false,
+    "vegan": false,
+    "gluten_free": null,
+    "dairy_free": false
   },
   "source": {
     "type": "presentation",
@@ -119,6 +118,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:53:15Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

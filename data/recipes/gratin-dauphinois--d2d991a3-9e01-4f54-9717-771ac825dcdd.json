@@ -4,7 +4,7 @@
   "name": "Gratin dauphinois",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Thinly sliced potatoes baked until tender in garlic-scented cream with nutmeg.",
   "origins": [
     {
       "country": "FR",
@@ -19,63 +19,58 @@
     ]
   },
   "difficulty": 1,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Potatoes",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Potatoes",
+      "quantity": 170.1,
+      "unit": "g",
+      "original_text": "3/8 pound potatoes",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Cream",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Cream",
+      "quantity": 60.0,
+      "unit": "ml",
+      "original_text": "1/4 cup cream",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Milk",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Milk",
+      "quantity": 30.0,
+      "unit": "ml",
+      "original_text": "1/8 cup milk",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Garlic",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Garlic",
+      "quantity": 0.75,
+      "unit": "g",
+      "original_text": "1/4 clove garlic",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Butter",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Butter",
+      "quantity": 1.77,
+      "unit": "g",
+      "original_text": "1/8 tablespoon butter",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Nutmeg",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Nutmeg",
+      "quantity": 0.08,
+      "unit": "ml",
+      "original_text": "0.02 teaspoon nutmeg",
       "preparation": null,
       "group": null,
       "optional": null
@@ -96,7 +91,9 @@
     }
   ],
   "notes": [
-    "Recipe text completed from an online reference: https://static1.squarespace.com/static/6109e64cfe878a0cad199515/t/6201d62f25b30e6220504629/1644287536508/Gratin%2BDauphinois.pdf"
+    "Recipe text completed from an online reference: https://static1.squarespace.com/static/6109e64cfe878a0cad199515/t/6201d62f25b30e6220504629/1644287536508/Gratin%2BDauphinois.pdf",
+    "Measured ingredients adapted to one serving from the 8-portion recipe at https://steakandseafood.com/gratin-dauphinois.htm",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size."
   ],
   "images": [
     {
@@ -106,11 +103,10 @@
     }
   ],
   "dietary": {
-    "labels": [
-      "vegetarian"
-    ],
-    "allergens": null,
-    "review_status": "unverified"
+    "vegetarian": true,
+    "vegan": false,
+    "gluten_free": true,
+    "dairy_free": false
   },
   "source": {
     "type": "presentation",
@@ -133,6 +129,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:53:15Z",
+  "yield": null,
+  "time": 95,
+  "calories": null
 }

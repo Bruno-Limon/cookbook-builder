@@ -17,27 +17,22 @@
     "tags": []
   },
   "difficulty": 1,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Firm white fish",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Firm white fish",
+      "quantity": 250.0,
+      "unit": "g",
+      "original_text": "250 g firm white fish",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Garlic",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Garlic",
+      "quantity": 1.5,
+      "unit": "g",
+      "original_text": "1/2 clove garlic",
       "preparation": null,
       "group": null,
       "optional": null
@@ -103,7 +98,10 @@
     }
   ],
   "notes": [
-    "Recipe text completed from an online reference: https://www.tvazteca.com/aztecauno/cocineros-mexicanos/recetas/notas/receta-carnitas-de-pescado?_amp=true"
+    "Recipe text completed from an online reference: https://www.tvazteca.com/aztecauno/cocineros-mexicanos/recetas/notas/receta-carnitas-de-pescado?_amp=true",
+    "Measured ingredients adapted to one serving from the 4-portion recipe at https://www.directoalpaladar.com.mx/pescados-y-mariscos/como-hacer-carnitas-pescado-1-kilo-filete-delicia-que-puedes-saborear-tacos",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for Lime, Cumin, Frying oil, Tortillas, Salsa."
   ],
   "images": [
     {
@@ -113,9 +111,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": false,
+    "vegan": false,
+    "gluten_free": null,
+    "dairy_free": null
   },
   "source": {
     "type": "presentation",
@@ -136,6 +135,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:57:30Z",
+  "yield": null,
+  "time": 40,
+  "calories": null
 }

@@ -4,7 +4,7 @@
   "name": "Escalivada",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Soft roasted eggplant, red peppers and onions dressed with olive oil and salt.",
   "origins": [
     {
       "country": "ES",
@@ -19,12 +19,7 @@
     ]
   },
   "difficulty": 1,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Eggplant",
@@ -55,18 +50,18 @@
     },
     {
       "name": "Olive oil",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Olive oil",
+      "quantity": 13.33,
+      "unit": "ml",
+      "original_text": "1/18 cup olive oil",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Salt",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Salt",
+      "quantity": 0.83,
+      "unit": "ml",
+      "original_text": "1/6 teaspoon salt",
       "preparation": null,
       "group": null,
       "optional": null
@@ -88,7 +83,10 @@
   ],
   "notes": [
     "Recipe text completed from an online reference: https://www.foodnetwork.com/recipes/escalivada-recipe-1970313",
-    "Slide difficulty: 0.5 of 3 markers filled."
+    "Slide difficulty: 0.5 of 3 markers filled.",
+    "Measured ingredients adapted to one serving from the 6-portion recipe at https://www.foodnetwork.com/recipes/escalivada-recipe-1970313",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for Eggplant, Red peppers, Onions."
   ],
   "images": [
     {
@@ -98,11 +96,10 @@
     }
   ],
   "dietary": {
-    "labels": [
-      "vegetarian"
-    ],
-    "allergens": null,
-    "review_status": "unverified"
+    "vegetarian": true,
+    "vegan": null,
+    "gluten_free": null,
+    "dairy_free": null
   },
   "source": {
     "type": "presentation",
@@ -121,6 +118,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:57:30Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

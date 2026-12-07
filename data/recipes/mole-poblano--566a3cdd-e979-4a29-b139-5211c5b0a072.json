@@ -4,7 +4,7 @@
   "name": "Mole poblano",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "A simmered chile sauce thickened with toasted nuts, seeds and tortilla and finished with Mexican chocolate.",
   "origins": [
     {
       "country": "MX",
@@ -20,12 +20,7 @@
     ]
   },
   "difficulty": 1,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Ancho, mulato and pasilla chiles",
@@ -38,9 +33,9 @@
     },
     {
       "name": "Tomato",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Tomato",
+      "quantity": 56.7,
+      "unit": "g",
+      "original_text": "1/8 pound tomato",
       "preparation": null,
       "group": null,
       "optional": null
@@ -65,18 +60,18 @@
     },
     {
       "name": "Almonds",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Almonds",
+      "quantity": 56.7,
+      "unit": "g",
+      "original_text": "1/8 pound almonds",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Raisins",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Raisins",
+      "quantity": 226.8,
+      "unit": "g",
+      "original_text": "1/2 pound raisins",
       "preparation": null,
       "group": null,
       "optional": null
@@ -92,9 +87,9 @@
     },
     {
       "name": "Mexican chocolate",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Mexican chocolate",
+      "quantity": 14.17,
+      "unit": "g",
+      "original_text": "1/2 ounce mexican chocolate",
       "preparation": null,
       "group": null,
       "optional": null
@@ -115,7 +110,9 @@
     }
   ],
   "notes": [
-    "Recipe text completed from an online reference: https://www.youtube.com/watch?v=K_D54YtCSrw"
+    "Recipe text completed from an online reference: https://www.youtube.com/watch?v=K_D54YtCSrw",
+    "Measured ingredients adapted to one serving from the 2-portion recipe at https://www.foodnetwork.com/recipes/mole-poblano-recipe-1939188",
+    "Ingredient amounts still open for Ancho, mulato and pasilla chiles, Tortilla, Sesame, Stock."
   ],
   "images": [
     {
@@ -125,11 +122,10 @@
     }
   ],
   "dietary": {
-    "labels": [
-      "vegetarian"
-    ],
-    "allergens": null,
-    "review_status": "unverified"
+    "vegetarian": null,
+    "vegan": null,
+    "gluten_free": null,
+    "dairy_free": null
   },
   "source": {
     "type": "presentation",
@@ -152,6 +148,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:53:15Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

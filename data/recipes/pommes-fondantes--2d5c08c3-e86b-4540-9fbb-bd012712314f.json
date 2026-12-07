@@ -4,7 +4,7 @@
   "name": "Pommes fondantes",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Thick potatoes browned in butter and roasted in thyme and garlic stock until glazed.",
   "origins": [
     {
       "country": "FR",
@@ -19,18 +19,13 @@
     ]
   },
   "difficulty": 1,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Potatoes",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Potatoes",
+      "quantity": 166.67,
+      "unit": "g",
+      "original_text": "166.67 g potatoes",
       "preparation": null,
       "group": null,
       "optional": null
@@ -46,9 +41,9 @@
     },
     {
       "name": "Stock",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Stock",
+      "quantity": 50.0,
+      "unit": "ml",
+      "original_text": "50 ml stock",
       "preparation": null,
       "group": null,
       "optional": null
@@ -87,7 +82,9 @@
     }
   ],
   "notes": [
-    "Recipe text completed from an online reference: https://tasteoffrancemag.com/recipes/pommes-fondantes/"
+    "Recipe text completed from an online reference: https://tasteoffrancemag.com/recipes/pommes-fondantes/",
+    "Measured ingredients adapted to one serving from the 6-portion recipe at https://www.moulinex.fr/recette/detail/PRO/pommes-de-terre-fondantes/232229",
+    "Ingredient amounts still open for Butter, Thyme, Garlic."
   ],
   "images": [
     {
@@ -97,11 +94,10 @@
     }
   ],
   "dietary": {
-    "labels": [
-      "vegetarian"
-    ],
-    "allergens": null,
-    "review_status": "unverified"
+    "vegetarian": null,
+    "vegan": false,
+    "gluten_free": null,
+    "dairy_free": false
   },
   "source": {
     "type": "presentation",
@@ -123,6 +119,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:53:15Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

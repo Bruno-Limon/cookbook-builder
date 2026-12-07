@@ -20,120 +20,130 @@
     ]
   },
   "difficulty": 1,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "olive oil",
-      "quantity": 2,
-      "unit": "tbsp",
-      "original_text": "2 tbs olive oil",
+      "quantity": {
+        "min": 5.0,
+        "max": 7.5
+      },
+      "unit": "ml",
+      "original_text": "1/3–1/2 tablespoon olive oil",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "large onion",
-      "quantity": 1,
+      "quantity": null,
       "unit": null,
-      "original_text": "1 large onion",
+      "original_text": "Large onion",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "red bell pepper",
-      "quantity": 1,
+      "quantity": null,
       "unit": null,
-      "original_text": "1 red bell pepper",
+      "original_text": "Red bell pepper",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "garlic",
-      "quantity": 3,
-      "unit": "clove",
-      "original_text": "3 cloves garlic",
+      "quantity": {
+        "min": 1.5,
+        "max": 2.25
+      },
+      "unit": "g",
+      "original_text": "1/2–3/4 clove garlic",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "fresh chilies",
-      "quantity": {
-        "min": 1,
-        "max": 2
-      },
+      "quantity": null,
       "unit": null,
-      "original_text": "1-2 fresh chilies",
+      "original_text": "Fresh chilies",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "ground cumin",
-      "quantity": 1,
-      "unit": "tsp",
-      "original_text": "1 tsp ground cumin",
+      "quantity": {
+        "min": 0.83,
+        "max": 1.25
+      },
+      "unit": "ml",
+      "original_text": "1/6–1/4 teaspoon ground cumin",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "ground pepper",
-      "quantity": 1,
-      "unit": "tsp",
-      "original_text": "1 tsp ground pepper",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Ground pepper",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "smoked paprika",
-      "quantity": 1,
-      "unit": "tsp",
-      "original_text": "1 tsp smoked paprika",
+      "quantity": {
+        "min": 0.62,
+        "max": 0.94
+      },
+      "unit": "ml",
+      "original_text": "1/8–3/16 teaspoon smoked paprika",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "coriander seeds",
-      "quantity": 1,
-      "unit": "tsp",
-      "original_text": "1 tsp coriander seeds",
+      "quantity": {
+        "min": 0.83,
+        "max": 1.25
+      },
+      "unit": "ml",
+      "original_text": "1/6–1/4 teaspoon coriander seeds",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "chili powder",
-      "quantity": 0.5,
-      "unit": "tsp",
-      "original_text": "1/2 tsp chili powder",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Chili powder",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "large tomatoes",
-      "quantity": 4,
+      "quantity": null,
       "unit": null,
-      "original_text": "4 large tomatoes",
+      "original_text": "Large tomatoes",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "sugar",
-      "quantity": 0.5,
-      "unit": "tsp",
-      "original_text": "1/2 tsp sugar (optional)",
+      "quantity": {
+        "min": 0.69,
+        "max": 1.03
+      },
+      "unit": "g",
+      "original_text": "1/6–1/4 teaspoon sugar",
       "preparation": null,
       "group": null,
       "optional": true
@@ -141,11 +151,11 @@
     {
       "name": "large eggs",
       "quantity": {
-        "min": 4,
-        "max": 6
+        "min": 50.0,
+        "max": 75.0
       },
-      "unit": null,
-      "original_text": "4-6 large eggs",
+      "unit": "g",
+      "original_text": "1–1 1/2 eggs",
       "preparation": null,
       "group": null,
       "optional": null
@@ -190,7 +200,12 @@
       "group": null
     }
   ],
-  "notes": [],
+  "notes": [
+    "Original slide or draft batch amounts with unconfirmed yield. 2 tbs olive oil · 1 large onion · 1 red bell pepper · 3 cloves garlic · 1-2 fresh chilies · 1 tsp ground cumin · 1 tsp ground pepper · 1 tsp smoked paprika · 1 tsp coriander seeds · 1/2 tsp chili powder · 4 large tomatoes · 1/2 tsp sugar (optional) · 4-6 large eggs",
+    "Measured ingredients adapted to one serving from the 4–6-portion recipe at https://www.onceuponachef.com/recipes/shakshuka.html",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for large onion, red bell pepper, fresh chilies, ground pepper, chili powder, large tomatoes, Fresh parsley or cilantro."
+  ],
   "images": [
     {
       "asset_id": "eggs-shakshuka--img-f2cd906a48c8a95ae3bd264e56022f1b7e0739e48eaf66737330809a39d35877-portrait-v1-center",
@@ -199,11 +214,10 @@
     }
   ],
   "dietary": {
-    "labels": [
-      "vegetarian"
-    ],
-    "allergens": null,
-    "review_status": "unverified"
+    "vegetarian": true,
+    "vegan": false,
+    "gluten_free": null,
+    "dairy_free": null
   },
   "source": {
     "type": "presentation",
@@ -226,6 +240,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:57:30Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

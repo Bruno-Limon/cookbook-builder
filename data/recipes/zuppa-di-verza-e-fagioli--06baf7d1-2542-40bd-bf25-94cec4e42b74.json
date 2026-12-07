@@ -4,7 +4,7 @@
   "name": "Zuppa di verza e fagioli",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Savoy cabbage and beans simmered with soffritto, with some of the beans mashed for a thicker broth.",
   "origins": [
     {
       "country": "IT",
@@ -17,12 +17,7 @@
     "tags": []
   },
   "difficulty": 1,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Savoy cabbage",
@@ -35,27 +30,27 @@
     },
     {
       "name": "Beans",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Beans",
+      "quantity": 50.0,
+      "unit": "g",
+      "original_text": "50 g beans",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Onion",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Onion",
+      "quantity": 27.5,
+      "unit": "g",
+      "original_text": "1/4 onion",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Carrot",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Carrot",
+      "quantity": 15.25,
+      "unit": "g",
+      "original_text": "1/4 carrot",
       "preparation": null,
       "group": null,
       "optional": null
@@ -80,9 +75,9 @@
     },
     {
       "name": "Olive oil",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Olive oil",
+      "quantity": 7.5,
+      "unit": "ml",
+      "original_text": "1/2 tablespoon olive oil",
       "preparation": null,
       "group": null,
       "optional": null
@@ -103,7 +98,10 @@
     }
   ],
   "notes": [
-    "Recipe text completed from an online reference: https://www.zymerex.it/wp-content/uploads/2022/03/Zymerex-gonfiore-fluid-ebook.pdf"
+    "Recipe text completed from an online reference: https://www.zymerex.it/wp-content/uploads/2022/03/Zymerex-gonfiore-fluid-ebook.pdf",
+    "Measured ingredients adapted to one serving from the 4-portion recipe at https://www.zymerex.it/wp-content/uploads/2022/03/Zymerex-gonfiore-fluid-ebook.pdf#page=32",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for Savoy cabbage, Celery, Stock."
   ],
   "images": [
     {
@@ -113,9 +111,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": null,
+    "vegan": null,
+    "gluten_free": null,
+    "dairy_free": null
   },
   "source": {
     "type": "presentation",
@@ -136,6 +135,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:53:15Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

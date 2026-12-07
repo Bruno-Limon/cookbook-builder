@@ -4,7 +4,7 @@
   "name": "Almond crusted salmon",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Baked salmon coated with Dijon and a golden almond and breadcrumb crust.",
   "origins": [],
   "classification": {
     "category": "main",
@@ -12,36 +12,31 @@
     "tags": []
   },
   "difficulty": 1,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Salmon",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Salmon",
+      "quantity": 68.04,
+      "unit": "g",
+      "original_text": "3/20 pound salmon",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Almonds",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Almonds",
+      "quantity": 24.0,
+      "unit": "ml",
+      "original_text": "1/10 cup almonds",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Breadcrumbs",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Breadcrumbs",
+      "quantity": 6.0,
+      "unit": "ml",
+      "original_text": "0.03 cup breadcrumbs",
       "preparation": null,
       "group": null,
       "optional": null
@@ -80,7 +75,10 @@
     }
   ],
   "notes": [
-    "Recipe text completed from an online reference: https://ma.kitchen/recipes/almond-crusted-salmon"
+    "Recipe text completed from an online reference: https://ma.kitchen/recipes/almond-crusted-salmon",
+    "Measured ingredients adapted to one serving from the 10-portion recipe at https://www.kentuckyliving.com/recipes/almond-crusted-salmon",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for Dijon mustard, Lemon."
   ],
   "images": [
     {
@@ -90,9 +88,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": false,
+    "vegan": false,
+    "gluten_free": false,
+    "dairy_free": null
   },
   "source": {
     "type": "presentation",
@@ -113,6 +112,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:53:15Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

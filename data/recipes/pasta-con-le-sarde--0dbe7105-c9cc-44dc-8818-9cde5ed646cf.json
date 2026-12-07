@@ -4,7 +4,7 @@
   "name": "Pasta con le sarde",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Bucatini with sardines and wild fennel, scented with saffron and dotted with raisins and pine nuts.",
   "origins": [
     {
       "country": "IT",
@@ -19,18 +19,13 @@
     ]
   },
   "difficulty": 1,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Bucatini",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Bucatini",
+      "quantity": 75.6,
+      "unit": "g",
+      "original_text": "1/6 pound bucatini",
       "preparation": null,
       "group": null,
       "optional": null
@@ -64,27 +59,27 @@
     },
     {
       "name": "Raisins",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Raisins",
+      "quantity": 30.0,
+      "unit": "ml",
+      "original_text": "1/8 cup raisins",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Pine nuts",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Pine nuts",
+      "quantity": 13.33,
+      "unit": "ml",
+      "original_text": "1/18 cup pine nuts",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Saffron",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Saffron",
+      "quantity": 0.42,
+      "unit": "ml",
+      "original_text": "1/12 teaspoon saffron",
       "preparation": null,
       "group": null,
       "optional": null
@@ -105,7 +100,10 @@
     }
   ],
   "notes": [
-    "Recipe text completed from an online reference: https://ambabuja.esteri.it/wp-content/uploads/2025/11/RICETTARIO_ITA_lowres.pdf"
+    "Recipe text completed from an online reference: https://ambabuja.esteri.it/wp-content/uploads/2025/11/RICETTARIO_ITA_lowres.pdf",
+    "Measured ingredients adapted to one serving from the 6-portion recipe at https://www.foodnetwork.com/recipes/food-network-kitchen/pasta-con-le-sarde-pasta-with-sardines-22695588",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for Sardines, Wild fennel, Anchovies."
   ],
   "images": [
     {
@@ -115,11 +113,10 @@
     }
   ],
   "dietary": {
-    "labels": [
-      "vegetarian"
-    ],
-    "allergens": null,
-    "review_status": "unverified"
+    "vegetarian": false,
+    "vegan": false,
+    "gluten_free": false,
+    "dairy_free": null
   },
   "source": {
     "type": "presentation",
@@ -142,6 +139,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:53:15Z",
+  "yield": null,
+  "time": 40,
+  "calories": null
 }

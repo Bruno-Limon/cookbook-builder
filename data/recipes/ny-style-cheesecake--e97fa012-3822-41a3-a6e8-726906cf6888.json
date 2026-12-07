@@ -4,7 +4,7 @@
   "name": "Ny-style cheesecake",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Rich baked vanilla cheesecake with sour cream and a graham cracker crust.",
   "origins": [
     {
       "country": "US",
@@ -17,12 +17,7 @@
     "tags": []
   },
   "difficulty": 1,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Graham cracker crumbs",
@@ -35,9 +30,9 @@
     },
     {
       "name": "Butter",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Butter",
+      "quantity": 7.08,
+      "unit": "g",
+      "original_text": "7.08 g butter",
       "preparation": null,
       "group": null,
       "optional": null
@@ -62,9 +57,9 @@
     },
     {
       "name": "Eggs",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Eggs",
+      "quantity": 12.5,
+      "unit": "g",
+      "original_text": "1/4 egg",
       "preparation": null,
       "group": null,
       "optional": null
@@ -80,9 +75,9 @@
     },
     {
       "name": "Vanilla",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Vanilla",
+      "quantity": 0.62,
+      "unit": "ml",
+      "original_text": "1/8 teaspoon vanilla",
       "preparation": null,
       "group": null,
       "optional": null
@@ -103,7 +98,10 @@
     }
   ],
   "notes": [
-    "Recipe text completed from an online reference: https://www.kingarthurbaking.com/recipes/ny-cheesecake-recipe"
+    "Recipe text completed from an online reference: https://www.kingarthurbaking.com/recipes/ny-cheesecake-recipe",
+    "Measured ingredients adapted to one serving from the 12-portion recipe at https://www.bbcgoodfood.com/recipes/new-york-cheesecake",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for Graham cracker crumbs, Cream cheese, Sugar, Sour cream."
   ],
   "images": [
     {
@@ -113,9 +111,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": null,
+    "vegan": false,
+    "gluten_free": null,
+    "dairy_free": false
   },
   "source": {
     "type": "presentation",
@@ -137,6 +136,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:57:30Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

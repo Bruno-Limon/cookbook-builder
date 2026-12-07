@@ -4,7 +4,7 @@
   "name": "Caponata",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Fried eggplant folded into a sweet-sour tomato stew with celery, olives and capers.",
   "origins": [
     {
       "country": "IT",
@@ -19,18 +19,13 @@
     ]
   },
   "difficulty": 2,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Eggplant",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Eggplant",
+      "quantity": 112.5,
+      "unit": "g",
+      "original_text": "1/4 eggplant",
       "preparation": null,
       "group": null,
       "optional": null
@@ -46,18 +41,18 @@
     },
     {
       "name": "Onion",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Onion",
+      "quantity": 13.75,
+      "unit": "g",
+      "original_text": "1/8 onion",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Tomato",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Tomato",
+      "quantity": 30.75,
+      "unit": "g",
+      "original_text": "1/4 tomato",
       "preparation": null,
       "group": null,
       "optional": null
@@ -73,27 +68,27 @@
     },
     {
       "name": "Capers",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Capers",
+      "quantity": 3.75,
+      "unit": "ml",
+      "original_text": "1/4 tablespoon capers",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Vinegar",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Vinegar",
+      "quantity": 25.0,
+      "unit": "ml",
+      "original_text": "25 ml vinegar",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Sugar",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Sugar",
+      "quantity": 3.09,
+      "unit": "g",
+      "original_text": "1/4 tablespoon sugar",
       "preparation": null,
       "group": null,
       "optional": null
@@ -115,7 +110,10 @@
   ],
   "notes": [
     "Recipe text completed from an online reference: https://www.visitsicily.info/en/ricetta/caponata/",
-    "Slide difficulty: 1.5 of 3 markers filled."
+    "Slide difficulty: 1.5 of 3 markers filled.",
+    "Measured ingredients adapted to one serving from the 4-portion recipe at https://www.eataly.it/ricette/caponata-ricetta-originale.html",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for Celery, Olives."
   ],
   "images": [
     {
@@ -125,11 +123,10 @@
     }
   ],
   "dietary": {
-    "labels": [
-      "vegetarian"
-    ],
-    "allergens": null,
-    "review_status": "unverified"
+    "vegetarian": true,
+    "vegan": null,
+    "gluten_free": null,
+    "dairy_free": null
   },
   "source": {
     "type": "presentation",
@@ -148,6 +145,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:53:15Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

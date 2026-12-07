@@ -14,12 +14,7 @@
     ]
   },
   "difficulty": 2,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Pie pastry",
@@ -32,18 +27,18 @@
     },
     {
       "name": "Blueberries",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Blueberries",
+      "quantity": 180.0,
+      "unit": "ml",
+      "original_text": "3/4 cup blueberries",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Sugar",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Sugar",
+      "quantity": 18.56,
+      "unit": "g",
+      "original_text": "3/32 cup sugar",
       "preparation": null,
       "group": null,
       "optional": null
@@ -83,7 +78,10 @@
   ],
   "notes": [
     "Recipe text completed from an online reference: https://www.kingarthurbaking.com/recipes/fresh-blueberry-pie-recipe",
-    "Slide difficulty: 1.5 of 3 markers filled."
+    "Slide difficulty: 1.5 of 3 markers filled.",
+    "Measured ingredients adapted to one serving from the 8-portion recipe at https://www.bettycrocker.com/recipes/classic-blueberry-pie/78e913d6-7e53-4ee3-bec5-ca38083b70b0",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for Pie pastry, Cornstarch, Lemon."
   ],
   "images": [
     {
@@ -93,9 +91,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": null,
+    "vegan": null,
+    "gluten_free": false,
+    "dairy_free": null
   },
   "source": {
     "type": "presentation",
@@ -113,6 +112,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:57:30Z",
+  "yield": null,
+  "time": 120,
+  "calories": null
 }

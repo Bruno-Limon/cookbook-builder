@@ -4,7 +4,7 @@
   "name": "Pansoti in salsa alle noci",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Pasta parcels filled with mixed greens and ricotta, dressed in a creamy walnut sauce.",
   "origins": [
     {
       "country": "IT",
@@ -17,12 +17,7 @@
     "tags": []
   },
   "difficulty": 2,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Pansoti or pasta sheets",
@@ -44,54 +39,54 @@
     },
     {
       "name": "Ricotta",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Ricotta",
+      "quantity": 20.83,
+      "unit": "g",
+      "original_text": "20.83 g ricotta",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Walnuts",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Walnuts",
+      "quantity": 8.33,
+      "unit": "g",
+      "original_text": "8.33 g walnuts",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Bread",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Bread",
+      "quantity": 4.17,
+      "unit": "g",
+      "original_text": "4.17 g bread",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Milk",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Milk",
+      "quantity": 8.33,
+      "unit": "g",
+      "original_text": "8.33 g milk",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Garlic",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Garlic",
+      "quantity": 0.25,
+      "unit": "g",
+      "original_text": "1/12 clove garlic",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Parmesan",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Parmesan",
+      "quantity": 11.67,
+      "unit": "g",
+      "original_text": "11.67 g parmesan",
       "preparation": null,
       "group": null,
       "optional": null
@@ -113,7 +108,10 @@
   ],
   "notes": [
     "Recipe text completed from an online reference: https://cookidoo.it/recipes/recipe/it-IT/r383434",
-    "Slide difficulty: 1.5 of 3 markers filled."
+    "Slide difficulty: 1.5 of 3 markers filled.",
+    "Measured ingredients adapted to one serving from the 12-portion recipe at https://cookidoo.it/recipes/recipe/it-IT/r383434",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for Pansoti or pasta sheets, Mixed greens."
   ],
   "images": [
     {
@@ -123,9 +121,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": null,
+    "vegan": false,
+    "gluten_free": false,
+    "dairy_free": false
   },
   "source": {
     "type": "presentation",
@@ -143,6 +142,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:57:30Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

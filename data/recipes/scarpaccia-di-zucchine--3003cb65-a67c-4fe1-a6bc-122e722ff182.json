@@ -20,36 +20,40 @@
     ]
   },
   "difficulty": 1,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Zucchini",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Zucchini",
+      "quantity": {
+        "min": 83.33,
+        "max": 125.0
+      },
+      "unit": "g",
+      "original_text": "83.33–125 g zucchini",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Onion",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Onion",
+      "quantity": {
+        "min": 18.33,
+        "max": 27.5
+      },
+      "unit": "g",
+      "original_text": "1/6–1/4 onion",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Flour",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Flour",
+      "quantity": {
+        "min": 14.17,
+        "max": 21.25
+      },
+      "unit": "g",
+      "original_text": "14.17–21.25 g flour",
       "preparation": null,
       "group": null,
       "optional": null
@@ -97,7 +101,10 @@
     }
   ],
   "notes": [
-    "Recipe text completed from an online reference: https://www.viaggiaeassaggia.com/ricette/scarpaccia-di-zucchine/"
+    "Recipe text completed from an online reference: https://www.viaggiaeassaggia.com/ricette/scarpaccia-di-zucchine/",
+    "Measured ingredients adapted to one serving from the 4–6-portion recipe at https://blog.giallozafferano.it/ricettandocondany/ricetta-scarpaccia-di-zucchine/",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for Water, Olive oil, Salt."
   ],
   "images": [
     {
@@ -107,11 +114,10 @@
     }
   ],
   "dietary": {
-    "labels": [
-      "vegetarian"
-    ],
-    "allergens": null,
-    "review_status": "unverified"
+    "vegetarian": true,
+    "vegan": null,
+    "gluten_free": null,
+    "dairy_free": null
   },
   "source": {
     "type": "presentation",
@@ -135,6 +141,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:53:15Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

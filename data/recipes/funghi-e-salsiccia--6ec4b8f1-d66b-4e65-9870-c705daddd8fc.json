@@ -4,7 +4,7 @@
   "name": "Funghi e salsiccia",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Pasta tossed with browned mushrooms and sausage, finished with white wine and parsley.",
   "origins": [
     {
       "country": "IT",
@@ -17,45 +17,40 @@
     "tags": []
   },
   "difficulty": 2,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Pasta",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Pasta",
+      "quantity": 80.0,
+      "unit": "g",
+      "original_text": "80 g pasta",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Mushrooms",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Mushrooms",
+      "quantity": 50.0,
+      "unit": "g",
+      "original_text": "50 g mushrooms",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Italian sausage",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Italian sausage",
+      "quantity": 50.0,
+      "unit": "g",
+      "original_text": "50 g italian sausage",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Garlic",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Garlic",
+      "quantity": 0.75,
+      "unit": "g",
+      "original_text": "1/4 clove garlic",
       "preparation": null,
       "group": null,
       "optional": null
@@ -73,7 +68,7 @@
       "name": "Parsley",
       "quantity": null,
       "unit": null,
-      "original_text": "Parsley",
+      "original_text": "Parsley, to taste",
       "preparation": null,
       "group": null,
       "optional": null
@@ -95,7 +90,10 @@
   ],
   "notes": [
     "Recipe text completed from an online reference: https://www.barilla.com/it-it/ricette/tutte/classica-penne-funghi-salsiccia",
-    "Slide difficulty: 1.5 of 3 markers filled."
+    "Slide difficulty: 1.5 of 3 markers filled.",
+    "Measured ingredients adapted to one serving from the 4-portion recipe at https://www.barilla.com/it-it/ricette/tutte/classica-penne-funghi-salsiccia",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for White wine."
   ],
   "images": [
     {
@@ -105,9 +103,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": false,
+    "vegan": false,
+    "gluten_free": false,
+    "dairy_free": null
   },
   "source": {
     "type": "presentation",
@@ -124,6 +123,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:53:15Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

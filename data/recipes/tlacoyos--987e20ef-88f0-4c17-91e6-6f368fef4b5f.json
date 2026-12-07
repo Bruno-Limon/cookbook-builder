@@ -19,63 +19,49 @@
     ]
   },
   "difficulty": 2,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "masa harina (white or blue)",
-      "quantity": {
-        "min": 2,
-        "max": 2.5
-      },
-      "unit": "cup",
-      "original_text": "2–2½ cups masa harina (white or blue)",
+      "quantity": 125.0,
+      "unit": "g",
+      "original_text": "125 g masa harina (white or blue)",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "warm water",
-      "quantity": {
-        "min": 1.5,
-        "max": 2
-      },
-      "unit": "cup",
-      "original_text": "1½–2 cups warm water",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Warm water",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "refried black or fava beans",
-      "quantity": {
-        "min": 1,
-        "max": 1.5
-      },
-      "unit": "cup",
-      "original_text": "1–1½ cups refried black or fava beans",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Refried black or fava beans",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Steamed nopales",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Steamed nopales",
+      "quantity": 100.0,
+      "unit": "g",
+      "original_text": "100 g steamed nopales",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Crumbled queso fresco",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Crumbled queso fresco",
+      "quantity": 37.5,
+      "unit": "g",
+      "original_text": "37.5 g crumbled queso fresco",
       "preparation": null,
       "group": null,
       "optional": null
@@ -149,7 +135,10 @@
     }
   ],
   "notes": [
-    "Slide difficulty: 1.5 of 3 markers filled."
+    "Slide difficulty: 1.5 of 3 markers filled.",
+    "Original slide or draft batch amounts with unconfirmed yield. 2–2½ cups masa harina (white or blue) · 1½–2 cups warm water · 1–1½ cups refried black or fava beans",
+    "Measured ingredients adapted to one serving from the 4-portion recipe at https://comerconsentidocomun.com/recetas/tlacoyos-de-frijol",
+    "Ingredient amounts still open for warm water, refried black or fava beans, Mexican crema, White onion, Green or red salsa, Fresh cilantro."
   ],
   "images": [
     {
@@ -159,11 +148,10 @@
     }
   ],
   "dietary": {
-    "labels": [
-      "vegetarian"
-    ],
-    "allergens": null,
-    "review_status": "unverified"
+    "vegetarian": true,
+    "vegan": false,
+    "gluten_free": null,
+    "dairy_free": false
   },
   "source": {
     "type": "presentation",
@@ -182,6 +170,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:42:48Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

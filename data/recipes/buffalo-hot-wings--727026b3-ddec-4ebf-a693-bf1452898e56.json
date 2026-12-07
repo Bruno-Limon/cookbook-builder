@@ -4,7 +4,7 @@
   "name": "Buffalo hot wings",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Crisp chicken wings tossed in a buttery cayenne hot sauce.",
   "origins": [
     {
       "country": "US",
@@ -19,12 +19,7 @@
     ]
   },
   "difficulty": 2,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Chicken wings",
@@ -88,7 +83,8 @@
   ],
   "notes": [
     "Recipe text completed from an online reference: https://bloximages.chicago2.vip.townnews.com/dailygazette.com/content/tncms/assets/v3/editorial/1/1f/11fd1438-e608-53fd-aeb0-47c77d8ff7cc/653958154b1af.file.pdf",
-    "Slide difficulty: 1.5 of 3 markers filled."
+    "Slide difficulty: 1.5 of 3 markers filled.",
+    "One-serving ingredient amounts are pending a compatible source with a stated yield."
   ],
   "images": [
     {
@@ -98,9 +94,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": false,
+    "vegan": false,
+    "gluten_free": null,
+    "dairy_free": false
   },
   "source": {
     "type": "presentation",
@@ -119,6 +116,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:53:15Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

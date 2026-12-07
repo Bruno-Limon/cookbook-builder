@@ -4,7 +4,7 @@
   "name": "Pisto manchego",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Tomatoes, zucchini, peppers and onions simmered slowly in olive oil.",
   "origins": [
     {
       "country": "ES",
@@ -17,12 +17,7 @@
     "tags": []
   },
   "difficulty": 1,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Tomatoes",
@@ -35,9 +30,9 @@
     },
     {
       "name": "Zucchini",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Zucchini",
+      "quantity": 97.5,
+      "unit": "g",
+      "original_text": "1/2 zucchini",
       "preparation": null,
       "group": null,
       "optional": null
@@ -53,27 +48,27 @@
     },
     {
       "name": "Onion",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Onion",
+      "quantity": 37.5,
+      "unit": "g",
+      "original_text": "1/4 onion",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Garlic",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Garlic",
+      "quantity": 3.0,
+      "unit": "g",
+      "original_text": "1 clove garlic",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Olive oil",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Olive oil",
+      "quantity": 15.0,
+      "unit": "ml",
+      "original_text": "15 ml olive oil",
       "preparation": null,
       "group": null,
       "optional": null
@@ -94,7 +89,10 @@
     }
   ],
   "notes": [
-    "Recipe text completed from an online reference: https://www.pasteleria-mallorca.com/ka/apps/mallorca/assets/allergens/20251012_071056_f.t.-pisto-manchego-ed-01-251009.pdf"
+    "Recipe text completed from an online reference: https://www.pasteleria-mallorca.com/ka/apps/mallorca/assets/allergens/20251012_071056_f.t.-pisto-manchego-ed-01-251009.pdf",
+    "Measured ingredients adapted to one serving from the 4-portion recipe at https://textualchef.com/es/recipes/pisto-manchego/",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for Tomatoes, Peppers."
   ],
   "images": [
     {
@@ -104,9 +102,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": null,
+    "vegan": null,
+    "gluten_free": null,
+    "dairy_free": null
   },
   "source": {
     "type": "presentation",
@@ -128,6 +127,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:53:15Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

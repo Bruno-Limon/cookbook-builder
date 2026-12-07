@@ -17,12 +17,7 @@
     "tags": []
   },
   "difficulty": 1,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Chicken",
@@ -44,9 +39,9 @@
     },
     {
       "name": "Bell pepper",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Bell pepper",
+      "quantity": 15.0,
+      "unit": "ml",
+      "original_text": "1/16 cup bell pepper",
       "preparation": null,
       "group": null,
       "optional": null
@@ -62,9 +57,9 @@
     },
     {
       "name": "Ketchup",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Ketchup",
+      "quantity": 3.75,
+      "unit": "ml",
+      "original_text": "1/4 tablespoon ketchup",
       "preparation": null,
       "group": null,
       "optional": null
@@ -80,9 +75,9 @@
     },
     {
       "name": "Sugar",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Sugar",
+      "quantity": 6.19,
+      "unit": "g",
+      "original_text": "1/2 tablespoon sugar",
       "preparation": null,
       "group": null,
       "optional": null
@@ -103,7 +98,10 @@
     }
   ],
   "notes": [
-    "Recipe text completed from an online reference: https://foodhero.org/sites/foodhero-prod/files/media-center5/FoodHero_RecipeCards_English_FINAL.pdf"
+    "Recipe text completed from an online reference: https://foodhero.org/sites/foodhero-prod/files/media-center5/FoodHero_RecipeCards_English_FINAL.pdf",
+    "Measured ingredients adapted to one serving from the 4-portion recipe at https://thewoksoflife.com/sweet-and-sour-chicken/",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for Chicken, Cornstarch, Pineapple, Vinegar."
   ],
   "images": [
     {
@@ -113,9 +111,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": false,
+    "vegan": false,
+    "gluten_free": null,
+    "dairy_free": null
   },
   "source": {
     "type": "presentation",
@@ -136,6 +135,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:42:48Z",
+  "yield": null,
+  "time": 45,
+  "calories": null
 }

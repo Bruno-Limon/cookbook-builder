@@ -4,7 +4,7 @@
   "name": "Speck E zucchine",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Pasta with crisp speck, sautéed zucchini and shallots, finished with Parmesan.",
   "origins": [
     {
       "country": "IT",
@@ -19,18 +19,13 @@
     ]
   },
   "difficulty": 2,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Pasta",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Pasta",
+      "quantity": 80.0,
+      "unit": "g",
+      "original_text": "80 g pasta",
       "preparation": null,
       "group": null,
       "optional": null
@@ -46,9 +41,9 @@
     },
     {
       "name": "Zucchini",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Zucchini",
+      "quantity": 97.5,
+      "unit": "g",
+      "original_text": "1/2 zucchini",
       "preparation": null,
       "group": null,
       "optional": null
@@ -88,7 +83,10 @@
   ],
   "notes": [
     "Recipe text completed from an online reference: https://blog.giallozafferano.it/lecosinedellacuoca/ricetta-pasta-speck-e-zucchine/",
-    "Slide difficulty: 1.5 of 3 markers filled."
+    "Slide difficulty: 1.5 of 3 markers filled.",
+    "Measured ingredients adapted to one serving from the 2-portion recipe at https://www.moulinex.it/ricette/detail/PRO/pasta-speck-e-zucchine/1641038",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for Speck, Shallot, Parmesan."
   ],
   "images": [
     {
@@ -98,9 +96,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": null,
+    "vegan": false,
+    "gluten_free": false,
+    "dairy_free": false
   },
   "source": {
     "type": "presentation",
@@ -118,6 +117,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:57:30Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

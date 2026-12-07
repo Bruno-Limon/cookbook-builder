@@ -4,7 +4,7 @@
   "name": "Poisson à la bordelaise",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "White fish baked under a crust of white wine shallots, breadcrumbs and parsley.",
   "origins": [
     {
       "country": "FR",
@@ -17,12 +17,7 @@
     "tags": []
   },
   "difficulty": 1,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "White fish fillets",
@@ -44,18 +39,18 @@
     },
     {
       "name": "White wine",
-      "quantity": null,
-      "unit": null,
-      "original_text": "White wine",
+      "quantity": 25.0,
+      "unit": "ml",
+      "original_text": "25 ml white wine",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Breadcrumbs",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Breadcrumbs",
+      "quantity": 25.0,
+      "unit": "g",
+      "original_text": "25 g breadcrumbs",
       "preparation": null,
       "group": null,
       "optional": null
@@ -71,9 +66,9 @@
     },
     {
       "name": "Butter",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Butter",
+      "quantity": 7.5,
+      "unit": "g",
+      "original_text": "7.5 g butter",
       "preparation": null,
       "group": null,
       "optional": null
@@ -94,7 +89,9 @@
     }
   ],
   "notes": [
-    "Recipe text completed from an online reference: https://www.mangerbouger.fr/manger-mieux/la-fabrique-a-menus/recettes/1223-poisson-a-la-bordelaise"
+    "Recipe text completed from an online reference: https://www.mangerbouger.fr/manger-mieux/la-fabrique-a-menus/recettes/1223-poisson-a-la-bordelaise",
+    "Measured ingredients adapted to one serving from the 4-portion recipe at https://cuisine.journaldesfemmes.fr/recette/3137154-poisson-a-la-bordelaise",
+    "Ingredient amounts still open for White fish fillets, Shallot, Parsley."
   ],
   "images": [
     {
@@ -104,9 +101,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": false,
+    "vegan": false,
+    "gluten_free": false,
+    "dairy_free": false
   },
   "source": {
     "type": "presentation",
@@ -128,6 +126,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:53:15Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

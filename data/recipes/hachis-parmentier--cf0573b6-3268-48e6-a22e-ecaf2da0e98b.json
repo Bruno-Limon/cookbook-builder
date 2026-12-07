@@ -4,7 +4,7 @@
   "name": "Hachis parmentier",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Seasoned beef and vegetables baked under a golden layer of mashed potatoes.",
   "origins": [
     {
       "country": "FR",
@@ -17,12 +17,7 @@
     "tags": []
   },
   "difficulty": 2,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Cooked beef",
@@ -35,9 +30,12 @@
     },
     {
       "name": "Onion",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Onion",
+      "quantity": {
+        "min": 4.38,
+        "max": 5.83
+      },
+      "unit": "g",
+      "original_text": "1/16–1/12 onion",
       "preparation": null,
       "group": null,
       "optional": null
@@ -62,18 +60,18 @@
     },
     {
       "name": "Potatoes",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Potatoes",
+      "quantity": 226.8,
+      "unit": "g",
+      "original_text": "1/2 pound potatoes",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Milk",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Milk",
+      "quantity": 20.0,
+      "unit": "ml",
+      "original_text": "1/12 cup milk",
       "preparation": null,
       "group": null,
       "optional": null
@@ -104,7 +102,10 @@
   ],
   "notes": [
     "Recipe text completed from an online reference: https://www.lns.cornell.edu/~leclair/RecipesKey.pdf",
-    "Slide difficulty: 1.5 of 3 markers filled."
+    "Slide difficulty: 1.5 of 3 markers filled.",
+    "Measured ingredients adapted to one serving from the 6-portion recipe at https://www.foodnetwork.com/recipes/geoffrey-zakarian/hachis-parmentier-18022573",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for Cooked beef, Carrot, Stock, Butter."
   ],
   "images": [
     {
@@ -114,9 +115,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": false,
+    "vegan": false,
+    "gluten_free": null,
+    "dairy_free": false
   },
   "source": {
     "type": "presentation",
@@ -133,6 +135,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:53:15Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

@@ -4,7 +4,7 @@
   "name": "Tarta de queso",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "A creamy cheesecake baked hot for a deeply browned top and soft center.",
   "origins": [
     {
       "country": "ES",
@@ -17,36 +17,31 @@
     "tags": []
   },
   "difficulty": 1,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Cream cheese",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Cream cheese",
+      "quantity": 95.0,
+      "unit": "g",
+      "original_text": "95 g cream cheese",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Eggs",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Eggs",
+      "quantity": 33.33,
+      "unit": "g",
+      "original_text": "2/3 egg",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Sugar",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Sugar",
+      "quantity": 38.33,
+      "unit": "g",
+      "original_text": "38.33 g sugar",
       "preparation": null,
       "group": null,
       "optional": null
@@ -89,7 +84,10 @@
     }
   ],
   "notes": [
-    "Recipe text completed from an online reference: https://canalsalut.gencat.cat/web/.content/_Vida_saludable/Alimentacio/receptes-saludables/enllacos/receptari-comunitari-intercultural.pdf"
+    "Recipe text completed from an online reference: https://canalsalut.gencat.cat/web/.content/_Vida_saludable/Alimentacio/receptes-saludables/enllacos/receptari-comunitari-intercultural.pdf",
+    "Measured ingredients adapted to one serving from the 6-portion recipe at https://www.contextoganadero.com/blog/tarta-de-queso",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for Cream, Flour."
   ],
   "images": [
     {
@@ -99,9 +97,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": null,
+    "vegan": false,
+    "gluten_free": null,
+    "dairy_free": false
   },
   "source": {
     "type": "presentation",
@@ -122,6 +121,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:53:15Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

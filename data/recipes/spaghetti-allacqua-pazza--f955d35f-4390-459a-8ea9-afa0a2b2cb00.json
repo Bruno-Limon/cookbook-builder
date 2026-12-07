@@ -4,7 +4,7 @@
   "name": "Spaghetti all’acqua pazza",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Spaghetti finished in a white wine and cherry tomato broth with flakes of poached fish.",
   "origins": [
     {
       "country": "IT",
@@ -17,12 +17,7 @@
     "tags": []
   },
   "difficulty": 2,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Spaghetti",
@@ -46,16 +41,16 @@
       "name": "Cherry tomatoes",
       "quantity": null,
       "unit": null,
-      "original_text": "Cherry tomatoes",
+      "original_text": "Cherry tomatoes, to taste",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Garlic",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Garlic",
+      "quantity": 4.5,
+      "unit": "g",
+      "original_text": "1 1/2 cloves garlic",
       "preparation": null,
       "group": null,
       "optional": null
@@ -73,7 +68,7 @@
       "name": "Parsley",
       "quantity": null,
       "unit": null,
-      "original_text": "Parsley",
+      "original_text": "Parsley, to taste",
       "preparation": null,
       "group": null,
       "optional": null
@@ -95,7 +90,10 @@
   ],
   "notes": [
     "Recipe text completed from an online reference: https://www.sedanoallegro.it/ricetta/spaghetti-e-acqua-pazza-914",
-    "Slide difficulty: 1.5 of 3 markers filled."
+    "Slide difficulty: 1.5 of 3 markers filled.",
+    "Measured ingredients adapted to one serving from the 2-portion recipe at https://www.sedanoallegro.it/ricetta/spaghetti-e-acqua-pazza-914",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for Spaghetti, White fish, White wine."
   ],
   "images": [
     {
@@ -105,9 +103,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": false,
+    "vegan": false,
+    "gluten_free": false,
+    "dairy_free": null
   },
   "source": {
     "type": "presentation",
@@ -124,6 +123,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:57:30Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

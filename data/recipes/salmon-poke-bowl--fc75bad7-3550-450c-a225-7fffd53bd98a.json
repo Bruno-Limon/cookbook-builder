@@ -19,90 +19,85 @@
     ]
   },
   "difficulty": 1,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Sushi rice",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Sushi rice",
+      "quantity": 62.5,
+      "unit": "g",
+      "original_text": "62.5 g dry sushi rice",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Salmon",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Salmon",
+      "quantity": 100,
+      "unit": "g",
+      "original_text": "100 g salmon suitable for raw service",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Avocado",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Avocado",
+      "quantity": 75,
+      "unit": "g",
+      "original_text": "1/2 avocado",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Cucumber",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Cucumber",
+      "quantity": 25,
+      "unit": "g",
+      "original_text": "1/8 cucumber",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Edamame",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Edamame",
+      "quantity": 37.5,
+      "unit": "g",
+      "original_text": "37.5 g shelled edamame",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Shredded carrots",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Shredded carrots",
+      "quantity": 60,
+      "unit": "ml",
+      "original_text": "1/4 cup shredded carrot",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Mango",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Mango",
+      "quantity": 50,
+      "unit": "g",
+      "original_text": "1/4 mango",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Spring onions",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Spring onions",
+      "quantity": 15,
+      "unit": "g",
+      "original_text": "1 spring onion",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Sesame seeds",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Sesame seeds",
+      "quantity": 2.5,
+      "unit": "ml",
+      "original_text": "1/2 teaspoon sesame seeds",
       "preparation": null,
       "group": null,
       "optional": null
@@ -111,52 +106,52 @@
       "name": "Nori sheets",
       "quantity": null,
       "unit": null,
-      "original_text": "Nori sheets",
+      "original_text": "Nori, for garnish",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "soy sauce",
-      "quantity": 3,
-      "unit": "tbsp",
-      "original_text": "3 tbsp soy sauce",
+      "quantity": 15,
+      "unit": "ml",
+      "original_text": "1 tablespoon soy sauce",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "sesame oil",
-      "quantity": 1,
-      "unit": "tbsp",
-      "original_text": "1 tbsp sesame oil",
+      "quantity": 3.75,
+      "unit": "ml",
+      "original_text": "3/4 teaspoon sesame oil",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "rice vinegar",
-      "quantity": 1,
-      "unit": "tbsp",
-      "original_text": "1 tbsp rice vinegar",
+      "quantity": 7.5,
+      "unit": "ml",
+      "original_text": "1/2 tablespoon rice vinegar",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "honey or sugar",
-      "quantity": 1,
-      "unit": "tsp",
-      "original_text": "1 tsp honey or sugar",
+      "quantity": 1.25,
+      "unit": "ml",
+      "original_text": "1/4 teaspoon honey or sugar",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "fresh ginger",
-      "quantity": 1,
-      "unit": "tsp",
-      "original_text": "1 tsp fresh ginger",
+      "quantity": 2.5,
+      "unit": "ml",
+      "original_text": "1/2 teaspoon grated fresh ginger",
       "preparation": null,
       "group": null,
       "optional": null
@@ -188,7 +183,13 @@
       "group": null
     }
   ],
-  "notes": [],
+  "notes": [
+    "Original slide or draft batch amounts with unconfirmed yield. 3 tbsp soy sauce · 1 tbsp sesame oil · 1 tbsp rice vinegar · 1 tsp honey or sugar · 1 tsp fresh ginger",
+    "Measured ingredients adapted to one serving from the 2-portion recipe at https://steakandseafood.com/salmon-poke.htm",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "One-serving amounts adapted from the published 4-portion recipe at https://ecomely.io/en/recettes/poke-bowl-saumon",
+    "The 40-minute total uses the version cooked from dry sushi rice. Produce weights are estimates. Carrot, spring onion, sesame seeds and ginger portions also use https://steakandseafood.com/salmon-poke.htm"
+  ],
   "images": [
     {
       "asset_id": "salmon-poke-bowl--img-516f4b9d4cc204ff5cb7d19815adae682a17fce9931ab9570fd0fa6f2ba76e98-portrait-v1-center",
@@ -197,9 +198,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": false,
+    "vegan": false,
+    "gluten_free": null,
+    "dairy_free": null
   },
   "source": {
     "type": "presentation",
@@ -221,6 +223,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-07T00:00:06Z",
+  "yield": null,
+  "time": 40,
+  "calories": null
 }

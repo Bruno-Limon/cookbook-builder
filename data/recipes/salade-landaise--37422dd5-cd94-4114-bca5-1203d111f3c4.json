@@ -17,132 +17,163 @@
     "tags": []
   },
   "difficulty": 1,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Mixed greens",
       "quantity": null,
       "unit": null,
-      "original_text": "Mixed greens",
+      "original_text": "1/4 head frisée or crisp mixed greens",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Smoked duck breast",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Smoked duck breast",
+      "quantity": 25,
+      "unit": "g",
+      "original_text": "25 g smoked duck breast",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Foie gras",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Foie gras (optional)",
+      "quantity": 31.25,
+      "unit": "g",
+      "original_text": "31.25 g foie gras, optional",
       "preparation": null,
       "group": null,
       "optional": true
     },
     {
       "name": "Cherry tomatoes",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Cherry tomatoes (optional)",
+      "quantity": 50,
+      "unit": "g",
+      "original_text": "50 g cherry tomatoes, optional",
       "preparation": null,
       "group": null,
       "optional": true
     },
     {
       "name": "Croutons",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Croutons",
+      "quantity": 30,
+      "unit": "g",
+      "original_text": "Croutons from 1 slice country bread",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Pine nuts or walnuts",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Pine nuts or walnuts",
+      "quantity": 15,
+      "unit": "g",
+      "original_text": "15 g walnuts, or pine nuts to taste",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Green beans or asparagus",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Green beans or asparagus (optional)",
+      "quantity": 50,
+      "unit": "g",
+      "original_text": "3 asparagus spears or green beans, optional",
       "preparation": null,
       "group": null,
       "optional": true
     },
     {
       "name": "walnut oil",
-      "quantity": 3,
-      "unit": "tbsp",
-      "original_text": "3 tbsp walnut oil",
+      "quantity": 15,
+      "unit": "ml",
+      "original_text": "1 tablespoon walnut oil",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "sherry or red wine vinegar",
-      "quantity": 1,
-      "unit": "tbsp",
-      "original_text": "1 tbsp sherry or red wine vinegar",
+      "quantity": 7.5,
+      "unit": "ml",
+      "original_text": "1/2 tablespoon sherry or red wine vinegar",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Dijon mustard",
-      "quantity": 1,
-      "unit": "tsp",
-      "original_text": "1 tsp Dijon mustard",
+      "quantity": 1.25,
+      "unit": "ml",
+      "original_text": "1/4 teaspoon Dijon mustard",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "small shallot",
-      "quantity": 1,
+      "quantity": null,
       "unit": null,
-      "original_text": "1 small shallot, finely minced (optional)",
+      "original_text": "Minced shallot, optional",
       "preparation": "finely minced",
       "group": null,
       "optional": true
+    },
+    {
+      "name": "Confit duck gizzards",
+      "quantity": 50,
+      "unit": "g",
+      "original_text": "50 g confit duck gizzards",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Salt",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Salt, to taste",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Ground black pepper",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Ground black pepper, to taste",
+      "preparation": null,
+      "group": null,
+      "optional": null
     }
   ],
   "instructions": [
     {
-      "text": "Prepare vegetables",
+      "text": "Wash and dry the greens. If using asparagus or green beans, cook until tender-crisp and drain.",
       "group": null
     },
     {
-      "text": "Whisk oil, vinegar, mustard, salt, and pepper into a vinaigrette",
+      "text": "Warm the confit gizzards in a skillet and slice. Toast the nuts and croutons.",
       "group": null
     },
     {
-      "text": "Toss greens with vinaigrette and arrange tomatoes and duck breast on top",
+      "text": "Whisk walnut oil, vinegar, Dijon, salt and black pepper. Add a little minced shallot if using.",
       "group": null
     },
     {
-      "text": "Add croutons, toasted nuts, duck breast  and optional foie gras; serve immediately",
+      "text": "Toss the greens with the vinaigrette. Arrange the vegetables, smoked duck and warm gizzards over them.",
+      "group": null
+    },
+    {
+      "text": "Add the croutons, nuts and optional foie gras. Serve while the gizzards are warm.",
       "group": null
     }
   ],
-  "notes": [],
+  "notes": [
+    "Original slide or draft batch amounts with unconfirmed yield. 3 tbsp walnut oil · 1 tbsp sherry or red wine vinegar · 1 tsp Dijon mustard · 1 small shallot, finely minced (optional)",
+    "One-serving amounts adapted from the published 4-portion recipe at https://popotecusine.fr/recettes/salade-landaise",
+    "The optional foie gras and asparagus portions come from the four-person version at https://recetteslandes.com/recettes-faciles/salade-landaise-2/",
+    "Ingredient amounts still open for Mixed greens."
+  ],
   "images": [
     {
       "asset_id": "salade-landaise--img-0059957228898b14d15ef533ecccdcd227d8b63136c3fe8c93af3de892f78bcd-portrait-v1-left",
@@ -151,9 +182,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": false,
+    "vegan": false,
+    "gluten_free": false,
+    "dairy_free": null
   },
   "source": {
     "type": "presentation",
@@ -175,6 +207,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-07T00:00:06Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

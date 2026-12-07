@@ -15,12 +15,7 @@
     ]
   },
   "difficulty": 1,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Hummus",
@@ -33,18 +28,18 @@
     },
     {
       "name": "Chickpeas",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Chickpeas",
+      "quantity": 120.0,
+      "unit": "ml",
+      "original_text": "1/2 cup chickpeas",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Cucumber",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Cucumber",
+      "quantity": 60.0,
+      "unit": "ml",
+      "original_text": "1/4 cup cucumber",
       "preparation": null,
       "group": null,
       "optional": null
@@ -60,18 +55,18 @@
     },
     {
       "name": "Olives",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Olives",
+      "quantity": 60.0,
+      "unit": "ml",
+      "original_text": "1/4 cup olives",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Tahini",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Tahini",
+      "quantity": 30.0,
+      "unit": "ml",
+      "original_text": "1/8 cup tahini",
       "preparation": null,
       "group": null,
       "optional": null
@@ -101,7 +96,10 @@
     }
   ],
   "notes": [
-    "Recipe text completed from an online reference: https://www.bbcgoodfood.com/recipes/quick-chicken-hummus-bowl"
+    "Recipe text completed from an online reference: https://www.bbcgoodfood.com/recipes/quick-chicken-hummus-bowl",
+    "Measured ingredients adapted to one serving from the 2-portion recipe at https://pekinthechef.com/barrelbushel/hummus-bowl",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for Hummus, Tomato, Pita."
   ],
   "images": [
     {
@@ -111,11 +109,10 @@
     }
   ],
   "dietary": {
-    "labels": [
-      "vegetarian"
-    ],
-    "allergens": null,
-    "review_status": "unverified"
+    "vegetarian": true,
+    "vegan": null,
+    "gluten_free": null,
+    "dairy_free": null
   },
   "source": {
     "type": "presentation",
@@ -138,6 +135,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:42:48Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

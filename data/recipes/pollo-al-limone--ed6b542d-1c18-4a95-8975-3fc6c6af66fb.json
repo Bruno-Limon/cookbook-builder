@@ -4,7 +4,7 @@
   "name": "Pollo al limone",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Lightly floured chicken cutlets with a tangy lemon and stock pan sauce.",
   "origins": [
     {
       "country": "IT",
@@ -17,12 +17,7 @@
     "tags": []
   },
   "difficulty": 2,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Chicken cutlets",
@@ -35,9 +30,9 @@
     },
     {
       "name": "Flour",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Flour",
+      "quantity": 7.5,
+      "unit": "g",
+      "original_text": "1 tablespoon flour",
       "preparation": null,
       "group": null,
       "optional": null
@@ -53,9 +48,9 @@
     },
     {
       "name": "Lemon",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Lemon",
+      "quantity": 29.0,
+      "unit": "g",
+      "original_text": "1/2 lemon",
       "preparation": null,
       "group": null,
       "optional": null
@@ -86,7 +81,10 @@
   ],
   "notes": [
     "Recipe text completed from an online reference: https://www.soniaperonaci.it/pollo-al-limone/",
-    "Slide difficulty: 1.5 of 3 markers filled."
+    "Slide difficulty: 1.5 of 3 markers filled.",
+    "Measured ingredients adapted to one serving from the 4-portion recipe at https://www.melarossa.it/ricette/per-categoria/pollo-al-limone/",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for Chicken cutlets, Butter, Stock."
   ],
   "images": [
     {
@@ -96,9 +94,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": false,
+    "vegan": false,
+    "gluten_free": null,
+    "dairy_free": false
   },
   "source": {
     "type": "presentation",
@@ -115,6 +114,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:53:15Z",
+  "yield": null,
+  "time": 30,
+  "calories": null
 }

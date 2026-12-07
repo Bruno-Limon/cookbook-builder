@@ -4,7 +4,7 @@
   "name": "Ravioli pere e gorgonzola",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Pear and Gorgonzola ravioli with butter and toasted walnuts.",
   "origins": [
     {
       "country": "IT",
@@ -17,12 +17,7 @@
     "tags": []
   },
   "difficulty": 2,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Egg pasta sheets",
@@ -35,18 +30,18 @@
     },
     {
       "name": "Pears",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Pears",
+      "quantity": 100.0,
+      "unit": "g",
+      "original_text": "100 g pears",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Gorgonzola",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Gorgonzola",
+      "quantity": 75.0,
+      "unit": "g",
+      "original_text": "75 g gorgonzola",
       "preparation": null,
       "group": null,
       "optional": null
@@ -62,9 +57,9 @@
     },
     {
       "name": "Butter",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Butter",
+      "quantity": 10.0,
+      "unit": "g",
+      "original_text": "10 g butter",
       "preparation": null,
       "group": null,
       "optional": null
@@ -95,13 +90,16 @@
   ],
   "notes": [
     "Recipe text completed from an online reference: https://www.cookaround.com/ricetta/Ravioli-gorgonzola-e-pere.html",
-    "Slide difficulty: 1.5 of 3 markers filled."
+    "Slide difficulty: 1.5 of 3 markers filled.",
+    "Measured ingredients adapted to one serving from the 2-portion recipe at https://blog.giallozafferano.it/delizieinpentola/ricetta-ravioli-con-gorgonzola-e-pere/",
+    "Ingredient amounts still open for Egg pasta sheets, Ricotta, Walnuts."
   ],
   "images": [],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": null,
+    "vegan": false,
+    "gluten_free": false,
+    "dairy_free": false
   },
   "source": {
     "type": "presentation",
@@ -118,6 +116,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:57:30Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

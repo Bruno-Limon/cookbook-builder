@@ -4,7 +4,7 @@
   "name": "Gnocchi alla valdostana",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Potato gnocchi coated in a creamy Fontina sauce and gratinated with Parmesan.",
   "origins": [
     {
       "country": "IT",
@@ -17,27 +17,22 @@
     "tags": []
   },
   "difficulty": 2,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Potato gnocchi",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Potato gnocchi",
+      "quantity": 200.0,
+      "unit": "g",
+      "original_text": "200 g potato gnocchi",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Fontina",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Fontina",
+      "quantity": 50.0,
+      "unit": "g",
+      "original_text": "50 g fontina",
       "preparation": null,
       "group": null,
       "optional": null
@@ -53,18 +48,18 @@
     },
     {
       "name": "Butter",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Butter",
+      "quantity": 7.5,
+      "unit": "g",
+      "original_text": "7.5 g butter",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Parmesan",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Parmesan",
+      "quantity": 7.5,
+      "unit": "g",
+      "original_text": "7.5 g parmesan",
       "preparation": null,
       "group": null,
       "optional": null
@@ -86,7 +81,9 @@
   ],
   "notes": [
     "Recipe text completed from an online reference: https://www.gustourconad.it/ricette/gnocchi-alla-valdostana",
-    "Slide difficulty: 1.5 of 3 markers filled."
+    "Slide difficulty: 1.5 of 3 markers filled.",
+    "Measured ingredients adapted to one serving from the 4-portion recipe at https://www.gustourconad.it/ricette/gnocchi-alla-valdostana",
+    "Ingredient amounts still open for Milk."
   ],
   "images": [
     {
@@ -96,9 +93,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": null,
+    "vegan": false,
+    "gluten_free": null,
+    "dairy_free": false
   },
   "source": {
     "type": "presentation",
@@ -116,6 +114,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:53:15Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

@@ -17,54 +17,49 @@
     "tags": []
   },
   "difficulty": 3,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Mussels",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Mussels",
+      "quantity": 166.67,
+      "unit": "g",
+      "original_text": "166.67 g mussels",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Onion",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Onion",
+      "quantity": 13.33,
+      "unit": "g",
+      "original_text": "13.33 g onion",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Butter",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Butter",
+      "quantity": 5.0,
+      "unit": "g",
+      "original_text": "5 g butter",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Flour",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Flour",
+      "quantity": 8.33,
+      "unit": "g",
+      "original_text": "8.33 g flour",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Milk",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Milk",
+      "quantity": 50.0,
+      "unit": "ml",
+      "original_text": "50 ml milk",
       "preparation": null,
       "group": null,
       "optional": null
@@ -80,9 +75,9 @@
     },
     {
       "name": "Breadcrumbs",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Breadcrumbs",
+      "quantity": 13.33,
+      "unit": "g",
+      "original_text": "13.33 g breadcrumbs",
       "preparation": null,
       "group": null,
       "optional": null
@@ -103,7 +98,9 @@
     }
   ],
   "notes": [
-    "Recipe text completed from an online reference: https://www.rtve.es/television/20190424/receta-mejillones-tigre-dani-garcia/1927480.shtml"
+    "Recipe text completed from an online reference: https://www.rtve.es/television/20190424/receta-mejillones-tigre-dani-garcia/1927480.shtml",
+    "Measured ingredients adapted to one serving from the 6-portion recipe at https://mifrigo.es/recetas/mejillones-tigre/",
+    "Ingredient amounts still open for Eggs."
   ],
   "images": [
     {
@@ -113,9 +110,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": false,
+    "vegan": false,
+    "gluten_free": false,
+    "dairy_free": false
   },
   "source": {
     "type": "presentation",
@@ -137,6 +135,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:42:48Z",
+  "yield": null,
+  "time": 60,
+  "calories": null
 }

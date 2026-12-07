@@ -17,12 +17,7 @@
     "tags": []
   },
   "difficulty": 1,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Rolls",
@@ -53,18 +48,18 @@
     },
     {
       "name": "Mozzarella",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Mozzarella",
+      "quantity": 20.0,
+      "unit": "g",
+      "original_text": "20 g mozzarella",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Eggs",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Eggs",
+      "quantity": 50.0,
+      "unit": "g",
+      "original_text": "1 egg",
       "preparation": null,
       "group": null,
       "optional": null
@@ -80,9 +75,9 @@
     },
     {
       "name": "Tomato",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Tomato",
+      "quantity": 61.5,
+      "unit": "g",
+      "original_text": "1/2 tomato",
       "preparation": null,
       "group": null,
       "optional": null
@@ -112,7 +107,10 @@
     }
   ],
   "notes": [
-    "Recipe text completed from an online reference: https://groceree.app/it/recipes/chivito/"
+    "Recipe text completed from an online reference: https://groceree.app/it/recipes/chivito/",
+    "Measured ingredients adapted to one serving from the 4-portion recipe at https://quealmuerzo.cl/receta/chivito/",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for Rolls, Thin steak, Ham, Lettuce, Mayonnaise."
   ],
   "images": [
     {
@@ -122,9 +120,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": false,
+    "vegan": false,
+    "gluten_free": null,
+    "dairy_free": false
   },
   "source": {
     "type": "presentation",
@@ -145,6 +144,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:57:30Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

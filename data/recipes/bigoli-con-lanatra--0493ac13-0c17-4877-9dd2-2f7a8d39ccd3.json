@@ -4,7 +4,7 @@
   "name": "Bigoli con l’anatra",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Thick bigoli tossed with a slow-simmered duck ragù.",
   "origins": [
     {
       "country": "IT",
@@ -19,12 +19,7 @@
     ]
   },
   "difficulty": 2,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Bigoli",
@@ -115,7 +110,8 @@
   ],
   "notes": [
     "Recipe text completed from an online reference: https://www.acquaesapone.it/wp-content/uploads/2021/11/17-Bigoli-con-lanatra.pdf",
-    "Slide difficulty: 1.5 of 3 markers filled."
+    "Slide difficulty: 1.5 of 3 markers filled.",
+    "One-serving ingredient amounts are pending a compatible source with a stated yield."
   ],
   "images": [
     {
@@ -125,9 +121,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": false,
+    "vegan": false,
+    "gluten_free": null,
+    "dairy_free": null
   },
   "source": {
     "type": "presentation",
@@ -146,6 +143,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:53:15Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

@@ -4,7 +4,7 @@
   "name": "Eggs benedict",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Toasted English muffins with Canadian bacon, poached eggs and lemon hollandaise.",
   "origins": [
     {
       "country": "US",
@@ -17,12 +17,7 @@
     "tags": []
   },
   "difficulty": 1,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "English muffins",
@@ -44,18 +39,18 @@
     },
     {
       "name": "Eggs",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Eggs",
+      "quantity": 100.0,
+      "unit": "g",
+      "original_text": "2 eggs",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Egg yolks",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Egg yolks",
+      "quantity": 13.5,
+      "unit": "g",
+      "original_text": "3/4 egg yolks",
       "preparation": null,
       "group": null,
       "optional": null
@@ -94,7 +89,10 @@
     }
   ],
   "notes": [
-    "Recipe text completed from an online reference: https://s.afl.com.au/staticfile/AFL%20Tenant/GeelongCats/Images/GC_2015_Cookbook_WEB.pdf"
+    "Recipe text completed from an online reference: https://s.afl.com.au/staticfile/AFL%20Tenant/GeelongCats/Images/GC_2015_Cookbook_WEB.pdf",
+    "Measured ingredients adapted to one serving from the 4-portion recipe at https://www.onceuponachef.com/recipes/eggs-benedict.html",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for English muffins, Canadian bacon, Butter, Lemon."
   ],
   "images": [
     {
@@ -104,9 +102,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": false,
+    "vegan": false,
+    "gluten_free": null,
+    "dairy_free": false
   },
   "source": {
     "type": "presentation",
@@ -128,6 +127,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:53:15Z",
+  "yield": null,
+  "time": 60,
+  "calories": null
 }

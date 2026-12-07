@@ -26,16 +26,16 @@
       "name": "Mixed greens",
       "quantity": null,
       "unit": null,
-      "original_text": "Mixed greens",
+      "original_text": "1/2 large handful mixed young greens",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Smoked duck breast",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Smoked duck breast",
+      "quantity": 70,
+      "unit": "g",
+      "original_text": "70 g smoked duck breast",
       "preparation": null,
       "group": null,
       "optional": null
@@ -44,79 +44,97 @@
       "name": "Foie gras",
       "quantity": null,
       "unit": null,
-      "original_text": "Foie gras",
+      "original_text": "1/4 small block semi-cooked duck foie gras",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "New potatoes",
-      "quantity": null,
-      "unit": null,
-      "original_text": "New potatoes",
+      "quantity": 150,
+      "unit": "g",
+      "original_text": "5 small new potatoes",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Strawberries",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Strawberries",
+      "quantity": 25,
+      "unit": "g",
+      "original_text": "25 g strawberries",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Croutons",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Croutons",
+      "quantity": 30,
+      "unit": "g",
+      "original_text": "Croutons from 1 slice country bread",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Walnuts",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Walnuts",
+      "quantity": 18.75,
+      "unit": "g",
+      "original_text": "18.75 g walnuts",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "walnut oil",
-      "quantity": 3,
-      "unit": "tbsp",
-      "original_text": "3 tbsp walnut oil",
+      "quantity": 45.0,
+      "unit": "ml",
+      "original_text": "3 tablespoons walnut oil",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "sherry",
-      "quantity": 1,
-      "unit": "tbsp",
-      "original_text": "1 tbsp sherry",
+      "quantity": 15.0,
+      "unit": "ml",
+      "original_text": "1 tablespoon sherry",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "honey",
-      "quantity": 1,
-      "unit": "tsp",
-      "original_text": "1 tsp honey",
+      "quantity": 7.0,
+      "unit": "g",
+      "original_text": "1 teaspoon honey",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Dijon mustard",
-      "quantity": 1,
-      "unit": "tsp",
-      "original_text": "1 tsp Dijon mustard",
+      "quantity": 5.0,
+      "unit": "ml",
+      "original_text": "1 teaspoon dijon mustard",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Salt",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Salt, to taste",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Ground black pepper",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Ground black pepper, to taste",
       "preparation": null,
       "group": null,
       "optional": null
@@ -144,7 +162,12 @@
       "group": null
     }
   ],
-  "notes": [],
+  "notes": [
+    "One-serving amounts adapted from the published 4-portion recipe at https://perigordattitude.com/salade-perigourdine/",
+    "The reference covers the matching salad toppings. Small potatoes are estimated at 30 g each and a slice of country bread at 30 g. The cookbook uses its existing one-serving vinaigrette.",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for Mixed greens, Foie gras."
+  ],
   "images": [
     {
       "asset_id": "img-bd230993c8f1b8cc208dba9f2aee69d801d42a29e265d2c410a60a763bfad4d6",
@@ -156,7 +179,7 @@
     "vegetarian": false,
     "vegan": false,
     "gluten_free": false,
-    "dairy_free": false
+    "dairy_free": null
   },
   "source": {
     "type": "file",
@@ -180,5 +203,5 @@
   },
   "status": "draft",
   "created_at": "2026-11-28T23:14:11.827904Z",
-  "updated_at": "2026-11-28T23:14:11.827904Z"
+  "updated_at": "2026-12-06T23:42:48Z"
 }

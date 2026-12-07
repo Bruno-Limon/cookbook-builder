@@ -4,7 +4,7 @@
   "name": "Aglio olio e peperoncino",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Spaghetti tossed with garlic and chile oil and finished with parsley.",
   "origins": [
     {
       "country": "IT",
@@ -17,27 +17,22 @@
     "tags": []
   },
   "difficulty": 2,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Spaghetti",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Spaghetti",
+      "quantity": 80,
+      "unit": "g",
+      "original_text": "80 g spaghetti",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Garlic",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Garlic",
+      "quantity": 3,
+      "unit": "g",
+      "original_text": "1 clove garlic",
       "preparation": null,
       "group": null,
       "optional": null
@@ -46,16 +41,16 @@
       "name": "Dried chile",
       "quantity": null,
       "unit": null,
-      "original_text": "Dried chile",
+      "original_text": "Dried chile, to taste",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Olive oil",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Olive oil",
+      "quantity": 45,
+      "unit": "ml",
+      "original_text": "3 tablespoons olive oil",
       "preparation": null,
       "group": null,
       "optional": null
@@ -64,7 +59,16 @@
       "name": "Parsley",
       "quantity": null,
       "unit": null,
-      "original_text": "Parsley",
+      "original_text": "Parsley, to taste",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Salt",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Salt, to taste",
       "preparation": null,
       "group": null,
       "optional": null
@@ -72,21 +76,27 @@
   ],
   "instructions": [
     {
-      "text": "Gently sizzle garlic and chile in oil",
+      "text": "Cook the spaghetti in salted water until al dente. Reserve a little of the cooking water.",
       "group": null
     },
     {
-      "text": "Toss spaghetti with oil and pasta water",
+      "text": "Gently sizzle the garlic and dried chile in olive oil until fragrant.",
       "group": null
     },
     {
-      "text": "Finish with parsley",
+      "text": "Toss the spaghetti in the skillet with a splash of the reserved pasta water.",
+      "group": null
+    },
+    {
+      "text": "Finish with chopped parsley and serve.",
       "group": null
     }
   ],
   "notes": [
     "Recipe text completed from an online reference: https://www.lacucinaitaliana.it/ricetta/primi/spaghetti-triplo-aglio-olio-e-peperoncino/",
-    "Slide difficulty: 1.5 of 3 markers filled."
+    "Slide difficulty: 1.5 of 3 markers filled.",
+    "One-serving amounts adapted from the published 4-portion recipe at https://blog.giallozafferano.it/cucinaconalexdr/spaghetti-aglio-olio-e-peperoncino/",
+    "The reference gives the oil per person and leaves the chile and parsley to taste. Use about 3 g for one medium garlic clove."
   ],
   "images": [
     {
@@ -96,9 +106,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": true,
+    "vegan": true,
+    "gluten_free": false,
+    "dairy_free": true
   },
   "source": {
     "type": "presentation",
@@ -115,6 +126,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:42:48Z",
+  "yield": null,
+  "time": 20,
+  "calories": null
 }

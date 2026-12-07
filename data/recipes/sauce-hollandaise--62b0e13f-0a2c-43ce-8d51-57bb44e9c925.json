@@ -4,7 +4,7 @@
   "name": "Sauce hollandaise",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "A warm, velvety emulsion of egg yolks, clarified butter and lemon juice.",
   "origins": [
     {
       "country": "FR",
@@ -17,12 +17,7 @@
     "tags": []
   },
   "difficulty": 1,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Egg yolks",
@@ -44,9 +39,9 @@
     },
     {
       "name": "Clarified butter",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Clarified butter",
+      "quantity": 62.5,
+      "unit": "g",
+      "original_text": "62.5 g clarified butter",
       "preparation": null,
       "group": null,
       "optional": null
@@ -76,7 +71,9 @@
     }
   ],
   "notes": [
-    "Recipe text completed from an online reference: https://www.cordonbleu.edu/news/technique-video-hollandaise-sauce/en"
+    "Recipe text completed from an online reference: https://www.cordonbleu.edu/news/technique-video-hollandaise-sauce/en",
+    "Measured ingredients adapted to one serving from the 4-portion recipe at https://www.cordonbleu.edu/news/technique-video-hollandaise-sauce/en",
+    "Ingredient amounts still open for Egg yolks, Lemon juice, Salt."
   ],
   "images": [
     {
@@ -86,9 +83,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": null,
+    "vegan": false,
+    "gluten_free": null,
+    "dairy_free": false
   },
   "source": {
     "type": "presentation",
@@ -109,6 +107,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:57:30Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

@@ -4,7 +4,7 @@
   "name": "Agnolotti del plin",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Hand-pinched egg pasta filled with roast meat and greens, dressed with butter and sage.",
   "origins": [
     {
       "country": "IT",
@@ -17,12 +17,7 @@
     "tags": []
   },
   "difficulty": 2,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Egg pasta sheets",
@@ -53,27 +48,27 @@
     },
     {
       "name": "Parmesan",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Parmesan",
+      "quantity": 7.5,
+      "unit": "g",
+      "original_text": "7.5 g parmesan",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Egg",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Egg",
+      "quantity": 12.5,
+      "unit": "g",
+      "original_text": "1/4 egg",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Butter",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Butter",
+      "quantity": 15.0,
+      "unit": "g",
+      "original_text": "15 g butter",
       "preparation": null,
       "group": null,
       "optional": null
@@ -104,7 +99,10 @@
   ],
   "notes": [
     "Recipe text completed from an online reference: https://www.agnolotti.it/Articoli/news-ricetta-agnolotti-plin",
-    "Slide difficulty: 1.5 of 3 markers filled."
+    "Slide difficulty: 1.5 of 3 markers filled.",
+    "Measured ingredients adapted to one serving from the 4-portion recipe at https://migusto.migros.ch/it/ricette/agnolotti-del-plin",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for Egg pasta sheets, Roast beef and pork, Greens, Sage."
   ],
   "images": [
     {
@@ -114,9 +112,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": false,
+    "vegan": false,
+    "gluten_free": false,
+    "dairy_free": false
   },
   "source": {
     "type": "presentation",
@@ -134,6 +133,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:57:30Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

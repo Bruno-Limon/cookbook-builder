@@ -17,12 +17,7 @@
     "tags": []
   },
   "difficulty": 1,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Cuban bread",
@@ -35,9 +30,9 @@
     },
     {
       "name": "Roast pork",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Roast pork",
+      "quantity": 113.4,
+      "unit": "g",
+      "original_text": "1/4 pound roast pork",
       "preparation": null,
       "group": null,
       "optional": null
@@ -71,9 +66,9 @@
     },
     {
       "name": "Yellow mustard",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Yellow mustard",
+      "quantity": 11.25,
+      "unit": "ml",
+      "original_text": "3/4 tablespoon yellow mustard",
       "preparation": null,
       "group": null,
       "optional": null
@@ -99,7 +94,10 @@
     }
   ],
   "notes": [
-    "Recipe text completed from an online reference: https://www.youtube.com/watch?v=zi5zmZn6y9Y"
+    "Recipe text completed from an online reference: https://www.youtube.com/watch?v=zi5zmZn6y9Y",
+    "Measured ingredients adapted to one serving from the 4-portion recipe at https://www.foodnetwork.com/recipes/tyler-florence/the-ultimate-cuban-sandwich-recipe-1945003",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for Cuban bread, Ham, Swiss cheese, Pickles, Butter."
   ],
   "images": [
     {
@@ -109,9 +107,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": false,
+    "vegan": false,
+    "gluten_free": false,
+    "dairy_free": false
   },
   "source": {
     "type": "presentation",
@@ -133,6 +132,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:42:48Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

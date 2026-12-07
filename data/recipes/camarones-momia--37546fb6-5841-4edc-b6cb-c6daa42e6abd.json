@@ -17,27 +17,22 @@
     "tags": []
   },
   "difficulty": 1,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Large shrimp",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Large shrimp",
+      "quantity": 166.67,
+      "unit": "g",
+      "original_text": "166.67 g large shrimp",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Melting cheese",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Melting cheese",
+      "quantity": 41.67,
+      "unit": "g",
+      "original_text": "41.67 g melting cheese",
       "preparation": null,
       "group": null,
       "optional": null
@@ -76,7 +71,9 @@
     }
   ],
   "notes": [
-    "Recipe text completed from an online reference: https://www.recetasnestle.com.mx/recetas/camarones-momia"
+    "Recipe text completed from an online reference: https://www.recetasnestle.com.mx/recetas/camarones-momia",
+    "Measured ingredients adapted to one serving from the 6-portion recipe at https://peopleenespanol.com/recetas/3577-camarones-momia/",
+    "Ingredient amounts still open for Bacon, Oil."
   ],
   "images": [
     {
@@ -86,9 +83,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": false,
+    "vegan": false,
+    "gluten_free": null,
+    "dairy_free": false
   },
   "source": {
     "type": "presentation",
@@ -109,6 +107,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:42:48Z",
+  "yield": null,
+  "time": 40,
+  "calories": null
 }

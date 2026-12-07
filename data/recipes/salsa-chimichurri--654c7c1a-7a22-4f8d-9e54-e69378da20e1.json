@@ -4,7 +4,7 @@
   "name": "Salsa chimichurri",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "A fresh parsley and garlic sauce with oregano, chile flakes and red wine vinegar.",
   "origins": [
     {
       "country": "AR",
@@ -19,12 +19,7 @@
     ]
   },
   "difficulty": 1,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Parsley",
@@ -37,18 +32,18 @@
     },
     {
       "name": "Garlic",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Garlic",
+      "quantity": 1.88,
+      "unit": "g",
+      "original_text": "5/8 clove garlic",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Oregano",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Oregano",
+      "quantity": 0.25,
+      "unit": "g",
+      "original_text": "0.25 g oregano",
       "preparation": null,
       "group": null,
       "optional": null
@@ -64,18 +59,18 @@
     },
     {
       "name": "Red wine vinegar",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Red wine vinegar",
+      "quantity": 12.5,
+      "unit": "ml",
+      "original_text": "12.5 ml red wine vinegar",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Olive oil",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Olive oil",
+      "quantity": 25.0,
+      "unit": "ml",
+      "original_text": "25 ml olive oil",
       "preparation": null,
       "group": null,
       "optional": null
@@ -97,7 +92,10 @@
   ],
   "notes": [
     "Recipe text completed from an online reference: https://migusto.migros.ch/it/ricette/salsa-chimichurri",
-    "Slide difficulty: 0.5 of 3 markers filled."
+    "Slide difficulty: 0.5 of 3 markers filled.",
+    "Measured ingredients adapted to one serving from the 8-portion recipe at https://www.infobae.com/espana/2026/01/18/receta-de-chimichurri-la-salsa-argentina-para-multiplicar-el-sabor-de-cualquier-pieza-de-carne/?outputType=amp-type",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for Parsley, Chile flakes."
   ],
   "images": [
     {
@@ -107,11 +105,10 @@
     }
   ],
   "dietary": {
-    "labels": [
-      "vegetarian"
-    ],
-    "allergens": null,
-    "review_status": "unverified"
+    "vegetarian": true,
+    "vegan": null,
+    "gluten_free": null,
+    "dairy_free": null
   },
   "source": {
     "type": "presentation",
@@ -129,6 +126,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:53:15Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

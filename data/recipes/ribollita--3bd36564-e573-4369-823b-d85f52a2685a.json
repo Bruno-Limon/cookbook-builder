@@ -4,7 +4,7 @@
   "name": "Ribollita",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Cannellini beans, Tuscan kale and cabbage simmered together and reheated with stale bread.",
   "origins": [
     {
       "country": "IT",
@@ -17,12 +17,7 @@
     "tags": []
   },
   "difficulty": 1,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Cannellini beans",
@@ -35,9 +30,9 @@
     },
     {
       "name": "Tuscan kale",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Tuscan kale",
+      "quantity": 42.5,
+      "unit": "g",
+      "original_text": "42.5 g tuscan kale",
       "preparation": null,
       "group": null,
       "optional": null
@@ -53,18 +48,18 @@
     },
     {
       "name": "Carrot",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Carrot",
+      "quantity": 61.0,
+      "unit": "g",
+      "original_text": "1 carrot",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Celery",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Celery",
+      "quantity": 40.0,
+      "unit": "g",
+      "original_text": "1 celery",
       "preparation": null,
       "group": null,
       "optional": null
@@ -80,18 +75,18 @@
     },
     {
       "name": "Stale bread",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Stale bread",
+      "quantity": 27.5,
+      "unit": "g",
+      "original_text": "27.5 g stale bread",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Olive oil",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Olive oil",
+      "quantity": 5.0,
+      "unit": "ml",
+      "original_text": "1 teaspoon olive oil",
       "preparation": null,
       "group": null,
       "optional": null
@@ -112,7 +107,10 @@
     }
   ],
   "notes": [
-    "Recipe text completed from an online reference: https://www.worcestershire.gov.uk/lets-waste-less/foodsavvy/recipes/ribollita"
+    "Recipe text completed from an online reference: https://www.worcestershire.gov.uk/lets-waste-less/foodsavvy/recipes/ribollita",
+    "Measured ingredients adapted to one serving from the 2-portion recipe at https://www.bhf.org.uk/informationsupport/support/healthy-living/healthy-eating/recipe-finder/ribollita",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for Cannellini beans, Cabbage, Onion."
   ],
   "images": [
     {
@@ -122,9 +120,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": null,
+    "vegan": null,
+    "gluten_free": false,
+    "dairy_free": null
   },
   "source": {
     "type": "presentation",
@@ -146,6 +145,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:53:15Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

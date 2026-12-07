@@ -4,7 +4,7 @@
   "name": "Pasta E patate",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Pasta and diced potatoes simmered in one pot with soffritto and finished with smoked provola.",
   "origins": [
     {
       "country": "IT",
@@ -17,27 +17,22 @@
     "tags": []
   },
   "difficulty": 2,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Mixed short pasta",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Mixed short pasta",
+      "quantity": 100.0,
+      "unit": "g",
+      "original_text": "100 g mixed short pasta",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Potatoes",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Potatoes",
+      "quantity": 100.0,
+      "unit": "g",
+      "original_text": "100 g potatoes",
       "preparation": null,
       "group": null,
       "optional": null
@@ -99,7 +94,9 @@
   ],
   "notes": [
     "Recipe text completed from an online reference: https://www.lacucinaitaliana.it/tutorial/i-consigli/come-fare-pasta-patate-e-provola-ricetta/",
-    "Slide difficulty: 1.5 of 3 markers filled."
+    "Slide difficulty: 1.5 of 3 markers filled.",
+    "Measured ingredients adapted to one serving from the 4-portion recipe at https://www.lacucinaitaliana.it/tutorial/i-consigli/come-fare-pasta-patate-e-provola-ricetta/",
+    "Ingredient amounts still open for Soffritto, Tomato, Stock, Smoked provola."
   ],
   "images": [
     {
@@ -109,9 +106,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": null,
+    "vegan": null,
+    "gluten_free": false,
+    "dairy_free": null
   },
   "source": {
     "type": "presentation",
@@ -129,6 +127,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:57:30Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

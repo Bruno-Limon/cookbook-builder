@@ -4,7 +4,7 @@
   "name": "Steak au poivre",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Peppercorn-crusted steak with a Cognac, shallot and cream pan sauce.",
   "origins": [
     {
       "country": "FR",
@@ -17,12 +17,7 @@
     "tags": []
   },
   "difficulty": 2,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Steaks",
@@ -53,9 +48,9 @@
     },
     {
       "name": "Shallot",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Shallot",
+      "quantity": 15.0,
+      "unit": "ml",
+      "original_text": "1 tablespoon shallot",
       "preparation": null,
       "group": null,
       "optional": null
@@ -71,9 +66,9 @@
     },
     {
       "name": "Cream",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Cream",
+      "quantity": 56.7,
+      "unit": "g",
+      "original_text": "2 ounces cream",
       "preparation": null,
       "group": null,
       "optional": null
@@ -95,7 +90,10 @@
   ],
   "notes": [
     "Recipe text completed from an online reference: https://www.foodnetwork.com/recipes/steak-au-poivre-recipe2-1948278",
-    "Slide difficulty: 1.5 of 3 markers filled."
+    "Slide difficulty: 1.5 of 3 markers filled.",
+    "Measured ingredients adapted to one serving from the 1-portion recipe at https://www.foodnetwork.com/recipes/steak-au-poivre-recipe2-1948278",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for Steaks, Cracked peppercorns, Butter, Cognac."
   ],
   "images": [
     {
@@ -105,9 +103,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": null,
+    "vegan": false,
+    "gluten_free": null,
+    "dairy_free": false
   },
   "source": {
     "type": "presentation",
@@ -124,6 +123,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:57:30Z",
+  "yield": null,
+  "time": 18,
+  "calories": null
 }

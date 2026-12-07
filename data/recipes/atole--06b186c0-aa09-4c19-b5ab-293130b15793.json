@@ -19,36 +19,31 @@
     ]
   },
   "difficulty": 1,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Masa harina",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Masa harina",
+      "quantity": 9.42,
+      "unit": "g",
+      "original_text": "1/12 cup masa harina",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Milk or water",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Milk or water",
+      "quantity": 80.0,
+      "unit": "ml",
+      "original_text": "1/3 cup milk or water",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Piloncillo",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Piloncillo",
+      "quantity": 80.0,
+      "unit": "ml",
+      "original_text": "1/3 cup piloncillo",
       "preparation": null,
       "group": null,
       "optional": null
@@ -79,7 +74,10 @@
   ],
   "notes": [
     "Recipe text completed from an online reference: https://www.rickbayless.com/recipe/atole/",
-    "Slide difficulty: 0.5 of 3 markers filled."
+    "Slide difficulty: 0.5 of 3 markers filled.",
+    "Measured ingredients adapted to one serving from the 3-portion recipe at https://www.foodnetwork.com/recipes/food-network-kitchen/atole-14202215",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for Cinnamon."
   ],
   "images": [
     {
@@ -89,9 +87,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": null,
+    "vegan": null,
+    "gluten_free": null,
+    "dairy_free": null
   },
   "source": {
     "type": "presentation",
@@ -109,6 +108,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:42:48Z",
+  "yield": null,
+  "time": 55,
+  "calories": null
 }

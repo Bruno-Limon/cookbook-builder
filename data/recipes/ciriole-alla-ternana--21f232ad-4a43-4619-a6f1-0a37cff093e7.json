@@ -4,7 +4,7 @@
   "name": "Ciriole alla ternana",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Thick semolina noodles tossed in a garlicky tomato and chile sauce.",
   "origins": [
     {
       "country": "IT",
@@ -19,12 +19,7 @@
     ]
   },
   "difficulty": 1,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Semolina",
@@ -37,9 +32,9 @@
     },
     {
       "name": "Water",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Water",
+      "quantity": 50.0,
+      "unit": "ml",
+      "original_text": "50 ml water",
       "preparation": null,
       "group": null,
       "optional": null
@@ -55,9 +50,9 @@
     },
     {
       "name": "Garlic",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Garlic",
+      "quantity": 1.5,
+      "unit": "g",
+      "original_text": "1/2 clove garlic",
       "preparation": null,
       "group": null,
       "optional": null
@@ -82,9 +77,9 @@
     },
     {
       "name": "Olive oil",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Olive oil",
+      "quantity": 18.75,
+      "unit": "ml",
+      "original_text": "1 1/4 tablespoons olive oil",
       "preparation": null,
       "group": null,
       "optional": null
@@ -105,7 +100,10 @@
     }
   ],
   "notes": [
-    "Recipe text completed from an online reference: https://www.umbriaesapori.it/ricette/ciriole-alla-ternana/"
+    "Recipe text completed from an online reference: https://www.umbriaesapori.it/ricette/ciriole-alla-ternana/",
+    "Measured ingredients adapted to one serving from the 4-portion recipe at https://www.umbriaesapori.it/ricette/ciriole-alla-ternana/",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for Semolina, Tomatoes, Chile, Parsley."
   ],
   "images": [
     {
@@ -115,11 +113,10 @@
     }
   ],
   "dietary": {
-    "labels": [
-      "vegetarian"
-    ],
-    "allergens": null,
-    "review_status": "unverified"
+    "vegetarian": true,
+    "vegan": null,
+    "gluten_free": false,
+    "dairy_free": null
   },
   "source": {
     "type": "presentation",
@@ -142,6 +139,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:57:30Z",
+  "yield": null,
+  "time": 70,
+  "calories": null
 }

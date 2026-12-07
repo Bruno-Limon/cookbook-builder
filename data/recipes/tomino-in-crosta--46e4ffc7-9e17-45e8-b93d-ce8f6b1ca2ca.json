@@ -17,45 +17,40 @@
     "tags": []
   },
   "difficulty": 2,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "small tomini cheeses",
-      "quantity": 4,
-      "unit": null,
-      "original_text": "4 small tomini cheeses",
+      "quantity": 90,
+      "unit": "g",
+      "original_text": "1 small tomino cheese",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "sheet puff pastry",
-      "quantity": 1,
+      "quantity": null,
       "unit": null,
-      "original_text": "1 sheet puff pastry",
+      "original_text": "1/4 sheet puff pastry",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "egg (for brushing)",
-      "quantity": 1,
-      "unit": null,
-      "original_text": "1 egg (for brushing)",
+      "quantity": 12.5,
+      "unit": "g",
+      "original_text": "1/4 egg, beaten for brushing",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "prosciutto",
-      "quantity": 8,
-      "unit": "slice",
-      "original_text": "8 slices prosciutto",
+      "quantity": null,
+      "unit": null,
+      "original_text": "2 slices prosciutto",
       "preparation": null,
       "group": null,
       "optional": null
@@ -64,7 +59,7 @@
       "name": "Fresh rosemary or thyme",
       "quantity": null,
       "unit": null,
-      "original_text": "Fresh rosemary or thyme",
+      "original_text": "Fresh rosemary or thyme, to taste",
       "preparation": null,
       "group": null,
       "optional": null
@@ -73,7 +68,7 @@
       "name": "Honey",
       "quantity": null,
       "unit": null,
-      "original_text": "Honey (optional)",
+      "original_text": "Honey, optional",
       "preparation": null,
       "group": null,
       "optional": true
@@ -82,40 +77,54 @@
       "name": "Walnuts",
       "quantity": null,
       "unit": null,
-      "original_text": "Walnuts (optional)",
+      "original_text": "Walnuts, optional",
       "preparation": null,
       "group": null,
       "optional": true
+    },
+    {
+      "name": "Ground black pepper",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Ground black pepper, to taste",
+      "preparation": null,
+      "group": null,
+      "optional": null
     }
   ],
   "instructions": [
     {
-      "text": "Wrap each tomino with prosciutto and puff pastry",
+      "text": "Wrap the tomino in prosciutto, then wrap it in the puff pastry.",
       "group": null
     },
     {
-      "text": "Seal edges and brush with beaten egg",
+      "text": "Seal the edges and brush the pastry with beaten egg.",
       "group": null
     },
     {
-      "text": "Add herbs and black pepper",
+      "text": "Add rosemary or thyme and black pepper.",
       "group": null
     },
     {
-      "text": "Bake until pastry is golden and crisp",
+      "text": "Bake at 200°C for about 20 minutes, until the pastry is golden and crisp.",
       "group": null
     },
     {
-      "text": "Rest briefly before serving",
+      "text": "Let the pastry rest briefly before serving.",
       "group": null
     },
     {
-      "text": "Drizzle with honey or add nuts if desired",
+      "text": "Drizzle with honey or add walnuts if desired.",
       "group": null
     }
   ],
   "notes": [
-    "Slide difficulty: 1.5 of 3 markers filled."
+    "Slide difficulty: 1.5 of 3 markers filled.",
+    "Original slide or draft batch amounts with unconfirmed yield. 4 small tomini cheeses · 1 sheet puff pastry · 1 egg (for brushing) · 8 slices prosciutto",
+    "One-serving amounts adapted from the published 4-portion recipe at https://blog.giallozafferano.it/delizieinpentola/ricetta-tomino-in-crosta/",
+    "The source makes four parcels from four tomini, one pastry sheet and one egg. The two slices of prosciutto come from scaling the cookbook’s eight slices for four parcels.",
+    "One tomino is estimated at 90 g using the Caseificio Longo portion weight listed at https://www.valsana.it/pub/media/catalog/product/pdf/7436_31059_2.pdf#page=1",
+    "Ingredient amounts still open for sheet puff pastry, prosciutto."
   ],
   "images": [
     {
@@ -125,9 +134,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": false,
+    "vegan": false,
+    "gluten_free": false,
+    "dairy_free": false
   },
   "source": {
     "type": "presentation",
@@ -144,6 +154,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:53:15Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

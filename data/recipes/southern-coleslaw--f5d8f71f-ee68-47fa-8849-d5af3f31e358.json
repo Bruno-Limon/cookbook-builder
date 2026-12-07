@@ -4,7 +4,7 @@
   "name": "Southern coleslaw",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Shredded cabbage and carrot chilled in a creamy cider vinegar and celery seed dressing.",
   "origins": [
     {
       "country": "US",
@@ -19,12 +19,7 @@
     ]
   },
   "difficulty": 1,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Cabbage",
@@ -46,9 +41,9 @@
     },
     {
       "name": "Mayonnaise",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Mayonnaise",
+      "quantity": 15.0,
+      "unit": "ml",
+      "original_text": "1/16 cup mayonnaise",
       "preparation": null,
       "group": null,
       "optional": null
@@ -64,18 +59,18 @@
     },
     {
       "name": "Sugar",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Sugar",
+      "quantity": 1.03,
+      "unit": "g",
+      "original_text": "1/4 teaspoon sugar",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Celery seed",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Celery seed",
+      "quantity": 0.16,
+      "unit": "ml",
+      "original_text": "1/32 teaspoon celery seed",
       "preparation": null,
       "group": null,
       "optional": null
@@ -96,7 +91,10 @@
     }
   ],
   "notes": [
-    "Recipe text completed from an online reference: https://certifiedsc.com/recipe/southern-coleslaw/"
+    "Recipe text completed from an online reference: https://certifiedsc.com/recipe/southern-coleslaw/",
+    "Measured ingredients adapted to one serving from the 8-portion recipe at https://www.pauladeen.com/recipe/down-home-southern-coleslaw-recipe/",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for Cabbage, Carrot, Cider vinegar."
   ],
   "images": [
     {
@@ -106,11 +104,10 @@
     }
   ],
   "dietary": {
-    "labels": [
-      "vegetarian"
-    ],
-    "allergens": null,
-    "review_status": "unverified"
+    "vegetarian": true,
+    "vegan": null,
+    "gluten_free": null,
+    "dairy_free": null
   },
   "source": {
     "type": "presentation",
@@ -132,6 +129,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:53:15Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

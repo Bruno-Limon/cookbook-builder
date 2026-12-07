@@ -4,7 +4,7 @@
   "name": "Spaghetti alla carbonara",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Spaghetti coated in silky egg yolks and Pecorino Romano with crisp guanciale and black pepper.",
   "origins": [
     {
       "country": "IT",
@@ -17,45 +17,40 @@
     "tags": []
   },
   "difficulty": 1,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Spaghetti",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Spaghetti",
+      "quantity": 100,
+      "unit": "g",
+      "original_text": "100 g spaghetti",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Guanciale",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Guanciale",
+      "quantity": 62.5,
+      "unit": "g",
+      "original_text": "62.5 g guanciale",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Egg yolks",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Egg yolks",
+      "quantity": 36,
+      "unit": "g",
+      "original_text": "2 egg yolks",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Pecorino Romano",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Pecorino Romano",
+      "quantity": 37.5,
+      "unit": "g",
+      "original_text": "37.5 g Pecorino Romano",
       "preparation": null,
       "group": null,
       "optional": null
@@ -64,7 +59,16 @@
       "name": "Black pepper",
       "quantity": null,
       "unit": null,
-      "original_text": "Black pepper",
+      "original_text": "Black pepper, to taste",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Salt",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Salt, for the pasta water",
       "preparation": null,
       "group": null,
       "optional": null
@@ -72,20 +76,27 @@
   ],
   "instructions": [
     {
-      "text": "Render guanciale",
+      "text": "Boil the spaghetti in salted water. Reserve a little pasta water before draining.",
       "group": null
     },
     {
-      "text": "Whisk yolks with pecorino and pepper",
+      "text": "Render the guanciale until crisp.",
       "group": null
     },
     {
-      "text": "Toss hot pasta off heat with both and loosen with pasta water",
+      "text": "Whisk the yolks with the Pecorino Romano and black pepper.",
+      "group": null
+    },
+    {
+      "text": "Take the pan off the heat. Toss the hot spaghetti with the guanciale and yolk mixture, loosening with a little pasta water.",
       "group": null
     }
   ],
   "notes": [
-    "Recipe text completed from an online reference: https://blog.giallozafferano.it/makyincucina/spaghetti-alla-carbonara/"
+    "Recipe text completed from an online reference: https://blog.giallozafferano.it/makyincucina/spaghetti-alla-carbonara/",
+    "One-serving amounts adapted from the published 2-portion recipe at https://blog.giallozafferano.it/makyincucina/spaghetti-alla-carbonara/",
+    "Egg yolks are estimated at about 18 g each.",
+    "Ingredient amounts still open for Salt."
   ],
   "images": [
     {
@@ -95,9 +106,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": false,
+    "vegan": false,
+    "gluten_free": false,
+    "dairy_free": false
   },
   "source": {
     "type": "presentation",
@@ -119,6 +131,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:42:48Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

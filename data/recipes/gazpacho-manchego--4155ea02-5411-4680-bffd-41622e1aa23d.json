@@ -4,7 +4,7 @@
   "name": "Gazpacho manchego",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "A savory meat stew with tomatoes and peppers, thickened with torn torta cenceña flatbread.",
   "origins": [
     {
       "country": "ES",
@@ -17,18 +17,13 @@
     "tags": []
   },
   "difficulty": 1,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Game or chicken",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Game or chicken",
+      "quantity": 83.33,
+      "unit": "g",
+      "original_text": "83.33 g game or chicken",
       "preparation": null,
       "group": null,
       "optional": null
@@ -44,9 +39,9 @@
     },
     {
       "name": "Tomatoes",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Tomatoes",
+      "quantity": 61.5,
+      "unit": "g",
+      "original_text": "1/2 tomato",
       "preparation": null,
       "group": null,
       "optional": null
@@ -71,9 +66,9 @@
     },
     {
       "name": "Garlic",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Garlic",
+      "quantity": 2.0,
+      "unit": "g",
+      "original_text": "2/3 clove garlic",
       "preparation": null,
       "group": null,
       "optional": null
@@ -103,7 +98,10 @@
     }
   ],
   "notes": [
-    "Recipe text completed from an online reference: https://almansa.es/wp-content/uploads/2024/03/Receta-gazpacho-manchego.pdf"
+    "Recipe text completed from an online reference: https://almansa.es/wp-content/uploads/2024/03/Receta-gazpacho-manchego.pdf",
+    "Measured ingredients adapted to one serving from the 6-portion recipe at https://www.turecetatradicional.com/recetas/gazpachos-manchegos/",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for Flat torta cenceña, Peppers, Onion, Stock."
   ],
   "images": [
     {
@@ -113,9 +111,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": null,
+    "vegan": null,
+    "gluten_free": null,
+    "dairy_free": null
   },
   "source": {
     "type": "presentation",
@@ -137,6 +136,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:57:30Z",
+  "yield": null,
+  "time": 135,
+  "calories": null
 }

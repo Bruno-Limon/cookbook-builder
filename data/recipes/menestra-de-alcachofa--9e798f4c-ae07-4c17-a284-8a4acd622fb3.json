@@ -4,7 +4,7 @@
   "name": "Menestra de alcachofa",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Artichokes, peas, carrots and asparagus in a light onion and garlic sauce.",
   "origins": [
     {
       "country": "ES",
@@ -17,12 +17,7 @@
     "tags": []
   },
   "difficulty": 1,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Artichokes",
@@ -112,7 +107,8 @@
     }
   ],
   "notes": [
-    "Recipe text completed from an online reference: https://www.museosdeandalucia.es/documents/1791636/1814711/La%2Bcocina%2Bdel%2Balcaucil/01a1cc3c-89e6-46c6-a123-1872a2382198"
+    "Recipe text completed from an online reference: https://www.museosdeandalucia.es/documents/1791636/1814711/La%2Bcocina%2Bdel%2Balcaucil/01a1cc3c-89e6-46c6-a123-1872a2382198",
+    "One-serving ingredient amounts are pending a compatible source with a stated yield."
   ],
   "images": [
     {
@@ -122,9 +118,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": null,
+    "vegan": null,
+    "gluten_free": null,
+    "dairy_free": null
   },
   "source": {
     "type": "presentation",
@@ -146,6 +143,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:53:15Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

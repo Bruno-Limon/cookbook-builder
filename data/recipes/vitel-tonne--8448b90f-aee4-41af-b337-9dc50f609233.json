@@ -17,72 +17,58 @@
     "tags": []
   },
   "difficulty": 2,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "veal eye round or top round",
-      "quantity": {
-        "min": 2,
-        "max": 3
-      },
-      "unit": "lb",
-      "original_text": "2–3 lb veal eye round or top round",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Veal eye round or top round",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "carrots",
-      "quantity": {
-        "min": 1,
-        "max": 2
-      },
+      "quantity": null,
       "unit": null,
-      "original_text": "1–2 carrots",
+      "original_text": "Carrots",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "celery stalk",
-      "quantity": 1,
+      "quantity": null,
       "unit": null,
-      "original_text": "1 celery stalk",
+      "original_text": "Celery stalk",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "onion, quartered",
-      "quantity": 1,
+      "quantity": null,
       "unit": null,
-      "original_text": "1 onion, quartered",
+      "original_text": "Onion, quartered",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "bay leaves",
-      "quantity": {
-        "min": 2,
-        "max": 3
-      },
+      "quantity": null,
       "unit": null,
-      "original_text": "2–3 bay leaves",
+      "original_text": "Bay leaves",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "dry white wine",
-      "quantity": 1,
-      "unit": "cup",
-      "original_text": "1 cup dry white wine",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Dry white wine",
       "preparation": null,
       "group": null,
       "optional": null
@@ -107,57 +93,45 @@
     },
     {
       "name": "cans tuna",
-      "quantity": {
-        "min": 1,
-        "max": 2
-      },
+      "quantity": null,
       "unit": null,
-      "original_text": "1–2 cans tuna",
+      "original_text": "Cans tuna",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "anchovy fillets",
-      "quantity": {
-        "min": 2,
-        "max": 3
-      },
+      "quantity": null,
       "unit": null,
-      "original_text": "2–3 anchovy fillets",
+      "original_text": "Anchovy fillets",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "capers",
-      "quantity": {
-        "min": 2,
-        "max": 3
-      },
-      "unit": "tbsp",
-      "original_text": "2–3 tbsp capers",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Capers",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "egg yolks",
-      "quantity": 2,
+      "quantity": null,
       "unit": null,
-      "original_text": "2 egg yolks",
+      "original_text": "Egg yolks",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "extra virgin olive oil",
-      "quantity": {
-        "min": 0.5,
-        "max": 1
-      },
-      "unit": "cup",
-      "original_text": "½–1 cup extra virgin olive oil",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Extra virgin olive oil",
       "preparation": null,
       "group": null,
       "optional": null
@@ -199,7 +173,9 @@
     }
   ],
   "notes": [
-    "Slide difficulty: 1.5 of 3 markers filled."
+    "Slide difficulty: 1.5 of 3 markers filled.",
+    "Original slide or draft batch amounts with unconfirmed yield. 2–3 lb veal eye round or top round · 1–2 carrots · 1 celery stalk · 1 onion, quartered · 2–3 bay leaves · 1 cup dry white wine · 1–2 cans tuna · 2–3 anchovy fillets · 2–3 tbsp capers · 2 egg yolks · ½–1 cup extra virgin olive oil",
+    "One-serving ingredient amounts are pending a compatible source with a stated yield."
   ],
   "images": [
     {
@@ -209,9 +185,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": false,
+    "vegan": false,
+    "gluten_free": null,
+    "dairy_free": null
   },
   "source": {
     "type": "presentation",
@@ -229,6 +206,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:42:48Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

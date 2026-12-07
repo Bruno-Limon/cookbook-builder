@@ -14,45 +14,40 @@
     ]
   },
   "difficulty": 1,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Brussels sprouts",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Brussels sprouts",
+      "quantity": 113.4,
+      "unit": "g",
+      "original_text": "1/4 pound brussels sprouts",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Olive oil",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Olive oil",
+      "quantity": 7.5,
+      "unit": "ml",
+      "original_text": "1/2 tablespoon olive oil",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Salt",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Salt",
+      "quantity": 0.62,
+      "unit": "ml",
+      "original_text": "1/8 teaspoon salt",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Black pepper",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Black pepper",
+      "quantity": 0.31,
+      "unit": "ml",
+      "original_text": "1/16 teaspoon black pepper",
       "preparation": null,
       "group": null,
       "optional": null
@@ -82,7 +77,10 @@
     }
   ],
   "notes": [
-    "Recipe text completed from an online reference: https://www.nutrition.gov/recipes/roasted-brussels-sprouts"
+    "Recipe text completed from an online reference: https://www.nutrition.gov/recipes/roasted-brussels-sprouts",
+    "Measured ingredients adapted to one serving from the 4-portion recipe at https://www.wholefoodsmarket.com/recipes/oven-roasted-brussels-sprouts",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for Lemon."
   ],
   "images": [
     {
@@ -92,11 +90,10 @@
     }
   ],
   "dietary": {
-    "labels": [
-      "vegetarian"
-    ],
-    "allergens": null,
-    "review_status": "unverified"
+    "vegetarian": true,
+    "vegan": null,
+    "gluten_free": null,
+    "dairy_free": null
   },
   "source": {
     "type": "presentation",
@@ -118,6 +115,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:57:30Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

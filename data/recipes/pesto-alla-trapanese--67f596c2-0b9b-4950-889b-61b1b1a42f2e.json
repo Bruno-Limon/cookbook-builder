@@ -4,7 +4,7 @@
   "name": "Pesto alla trapanese",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "A fresh tomato and almond pesto with basil, garlic, pecorino and olive oil.",
   "origins": [
     {
       "country": "IT",
@@ -19,54 +19,49 @@
     ]
   },
   "difficulty": 1,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Tomatoes",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Tomatoes",
+      "quantity": 125.0,
+      "unit": "g",
+      "original_text": "125 g tomatoes",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Almonds",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Almonds",
+      "quantity": 20.0,
+      "unit": "g",
+      "original_text": "20 g almonds",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Basil",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Basil",
+      "quantity": 20.0,
+      "unit": "g",
+      "original_text": "20 g basil",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Garlic",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Garlic",
+      "quantity": 0.75,
+      "unit": "g",
+      "original_text": "1/4 clove garlic",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Pecorino",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Pecorino",
+      "quantity": 10.0,
+      "unit": "g",
+      "original_text": "10 g pecorino",
       "preparation": null,
       "group": null,
       "optional": null
@@ -97,7 +92,10 @@
   ],
   "notes": [
     "Recipe text completed from an online reference: https://www.sezane.com/it-it/recipe-pesto-alla-trapanese",
-    "Slide difficulty: 0.5 of 3 markers filled."
+    "Slide difficulty: 0.5 of 3 markers filled.",
+    "Measured ingredients adapted to one serving from the 2-portion recipe at https://www.lacucinaimperfetta.com/pesto-alla-trapanese/",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for Olive oil."
   ],
   "images": [
     {
@@ -107,11 +105,10 @@
     }
   ],
   "dietary": {
-    "labels": [
-      "vegetarian"
-    ],
-    "allergens": null,
-    "review_status": "unverified"
+    "vegetarian": true,
+    "vegan": false,
+    "gluten_free": null,
+    "dairy_free": false
   },
   "source": {
     "type": "presentation",
@@ -130,6 +127,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:53:15Z",
+  "yield": null,
+  "time": 25,
+  "calories": null
 }

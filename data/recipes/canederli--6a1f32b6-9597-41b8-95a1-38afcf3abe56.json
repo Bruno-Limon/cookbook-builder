@@ -4,7 +4,7 @@
   "name": "Canederli",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Bread and speck dumplings with parsley, simmered in broth.",
   "origins": [
     {
       "country": "IT",
@@ -17,18 +17,13 @@
     "tags": []
   },
   "difficulty": 2,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Stale bread",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Stale bread",
+      "quantity": 50.0,
+      "unit": "g",
+      "original_text": "50 g stale bread",
       "preparation": null,
       "group": null,
       "optional": null
@@ -53,18 +48,18 @@
     },
     {
       "name": "Eggs",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Eggs",
+      "quantity": 37.5,
+      "unit": "g",
+      "original_text": "3/4 egg",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Onion",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Onion",
+      "quantity": 12.5,
+      "unit": "g",
+      "original_text": "12.5 g onion",
       "preparation": null,
       "group": null,
       "optional": null
@@ -80,9 +75,9 @@
     },
     {
       "name": "Broth",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Broth",
+      "quantity": 150.0,
+      "unit": "ml",
+      "original_text": "150 ml broth",
       "preparation": null,
       "group": null,
       "optional": null
@@ -104,7 +99,10 @@
   ],
   "notes": [
     "Recipe text completed from an online reference: https://www.viaggiaeassaggia.com/ricette/canederli-3/",
-    "Slide difficulty: 1.5 of 3 markers filled."
+    "Slide difficulty: 1.5 of 3 markers filled.",
+    "Measured ingredients adapted to one serving from the 4-portion recipe at https://www.italia.it/it/alto-adige/cosa-fare/videoricetta-viaggio-italiano-alto-adige",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for Milk, Speck, Parsley."
   ],
   "images": [
     {
@@ -114,9 +112,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": null,
+    "vegan": false,
+    "gluten_free": false,
+    "dairy_free": false
   },
   "source": {
     "type": "presentation",
@@ -134,6 +133,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:53:15Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

@@ -4,7 +4,7 @@
   "name": "Caponata di pesce spada",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Seared swordfish and fried eggplant in a sweet-sour sauce with tomatoes, olives and capers.",
   "origins": [
     {
       "country": "IT",
@@ -17,12 +17,7 @@
     "tags": []
   },
   "difficulty": 2,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Swordfish",
@@ -35,18 +30,18 @@
     },
     {
       "name": "Eggplant",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Eggplant",
+      "quantity": 450.0,
+      "unit": "g",
+      "original_text": "1 eggplant",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Celery",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Celery",
+      "quantity": 10.0,
+      "unit": "g",
+      "original_text": "1/4 celery",
       "preparation": null,
       "group": null,
       "optional": null
@@ -62,18 +57,18 @@
     },
     {
       "name": "Olives",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Olives",
+      "quantity": 75.0,
+      "unit": "g",
+      "original_text": "75 g olives",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Capers",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Capers",
+      "quantity": 11.25,
+      "unit": "ml",
+      "original_text": "3/4 tablespoon capers",
       "preparation": null,
       "group": null,
       "optional": null
@@ -89,9 +84,9 @@
     },
     {
       "name": "Sugar",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Sugar",
+      "quantity": 3.09,
+      "unit": "g",
+      "original_text": "1/4 tablespoon sugar",
       "preparation": null,
       "group": null,
       "optional": null
@@ -113,7 +108,10 @@
   ],
   "notes": [
     "Recipe text completed from an online reference: https://www.siciliafan.it/wp-json/stampa-articoli/v1/pdf/93838",
-    "Slide difficulty: 1.5 of 3 markers filled."
+    "Slide difficulty: 1.5 of 3 markers filled.",
+    "Measured ingredients adapted to one serving from the 4-portion recipe at https://www.siciliafan.it/wp-json/stampa-articoli/v1/pdf/93838#page=2",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for Swordfish, Tomato, Vinegar."
   ],
   "images": [
     {
@@ -123,9 +121,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": null,
+    "vegan": null,
+    "gluten_free": null,
+    "dairy_free": null
   },
   "source": {
     "type": "presentation",
@@ -143,6 +142,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:53:15Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

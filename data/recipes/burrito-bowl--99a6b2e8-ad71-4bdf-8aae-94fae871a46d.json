@@ -17,45 +17,40 @@
     "tags": []
   },
   "difficulty": 1,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Rice",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Rice",
+      "quantity": 62.5,
+      "unit": "g",
+      "original_text": "62.5 g rice",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Black beans",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Black beans",
+      "quantity": 60.0,
+      "unit": "g",
+      "original_text": "60 g black beans",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Grilled chicken",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Grilled chicken",
+      "quantity": 150.0,
+      "unit": "g",
+      "original_text": "150 g grilled chicken",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Corn",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Corn",
+      "quantity": 37.5,
+      "unit": "g",
+      "original_text": "37.5 g corn",
       "preparation": null,
       "group": null,
       "optional": null
@@ -71,18 +66,18 @@
     },
     {
       "name": "Avocado",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Avocado",
+      "quantity": 37.5,
+      "unit": "g",
+      "original_text": "1/4 avocado",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Lime",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Lime",
+      "quantity": 16.25,
+      "unit": "g",
+      "original_text": "1/4 lime",
       "preparation": null,
       "group": null,
       "optional": null
@@ -103,7 +98,10 @@
     }
   ],
   "notes": [
-    "Recipe text completed from an online reference: https://www.ucd.ie/healthyucd/t4media/UCD%20starter%20kit%20HEAL%20week.pdf"
+    "Recipe text completed from an online reference: https://www.ucd.ie/healthyucd/t4media/UCD%20starter%20kit%20HEAL%20week.pdf",
+    "Measured ingredients adapted to one serving from the 4-portion recipe at https://svenskochbuch.de/en/rezepte/burrito-bowl-364/",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for Salsa."
   ],
   "images": [
     {
@@ -113,9 +111,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": false,
+    "vegan": false,
+    "gluten_free": null,
+    "dairy_free": null
   },
   "source": {
     "type": "presentation",
@@ -136,6 +135,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:53:15Z",
+  "yield": null,
+  "time": 35,
+  "calories": null
 }

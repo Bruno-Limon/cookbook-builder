@@ -4,7 +4,7 @@
   "name": "Atascaburras",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Pounded salt cod and potatoes with garlic and olive oil, topped with eggs and walnuts.",
   "origins": [
     {
       "country": "ES",
@@ -17,27 +17,22 @@
     "tags": []
   },
   "difficulty": 1,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Salt cod",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Salt cod",
+      "quantity": 100.0,
+      "unit": "g",
+      "original_text": "100 g salt cod",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Potatoes",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Potatoes",
+      "quantity": 250.0,
+      "unit": "g",
+      "original_text": "250 g potatoes",
       "preparation": null,
       "group": null,
       "optional": null
@@ -62,9 +57,9 @@
     },
     {
       "name": "Hard-boiled eggs",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Hard-boiled eggs",
+      "quantity": 25.0,
+      "unit": "g",
+      "original_text": "1/2 egg",
       "preparation": null,
       "group": null,
       "optional": null
@@ -94,7 +89,10 @@
     }
   ],
   "notes": [
-    "Recipe text completed from an online reference: https://www.spain.info/it/ricetta/atascaburras/"
+    "Recipe text completed from an online reference: https://www.spain.info/it/ricetta/atascaburras/",
+    "Measured ingredients adapted to one serving from the 4-portion recipe at https://www.hogarmania.com/cocina/recetas/ensaladas-verduras/atascaburras-31471.html",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for Garlic, Olive oil, Walnuts."
   ],
   "images": [
     {
@@ -104,9 +102,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": false,
+    "vegan": false,
+    "gluten_free": null,
+    "dairy_free": null
   },
   "source": {
     "type": "presentation",
@@ -128,6 +127,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:53:15Z",
+  "yield": null,
+  "time": 40,
+  "calories": null
 }

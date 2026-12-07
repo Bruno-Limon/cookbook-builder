@@ -4,7 +4,7 @@
   "name": "Raspberry scones",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Buttery cream scones studded with raspberries and baked until golden.",
   "origins": [
     {
       "country": "GB",
@@ -19,18 +19,13 @@
     ]
   },
   "difficulty": 2,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Flour",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Flour",
+      "quantity": 33.75,
+      "unit": "g",
+      "original_text": "9/32 cup flour",
       "preparation": null,
       "group": null,
       "optional": null
@@ -55,18 +50,18 @@
     },
     {
       "name": "Sugar",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Sugar",
+      "quantity": 6.19,
+      "unit": "g",
+      "original_text": "1/32 cup sugar",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Cream",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Cream",
+      "quantity": 20.0,
+      "unit": "ml",
+      "original_text": "1/12 cup cream",
       "preparation": null,
       "group": null,
       "optional": null
@@ -97,7 +92,10 @@
   ],
   "notes": [
     "Recipe text completed from an online reference: https://www.pantryrecipefinder.com/recipes/raspberry-scones",
-    "Slide difficulty: 1.5 of 3 markers filled."
+    "Slide difficulty: 1.5 of 3 markers filled.",
+    "Measured ingredients adapted to one serving from the 8-portion recipe at https://www.pantryrecipefinder.com/recipes/raspberry-scones",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for Baking powder, Cold butter, Raspberries."
   ],
   "images": [
     {
@@ -107,9 +105,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": null,
+    "vegan": false,
+    "gluten_free": null,
+    "dairy_free": false
   },
   "source": {
     "type": "presentation",
@@ -127,6 +126,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:53:15Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

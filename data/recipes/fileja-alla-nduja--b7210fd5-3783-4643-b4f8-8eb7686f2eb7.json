@@ -4,7 +4,7 @@
   "name": "Fileja alla ‘nduja",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Twisted fileja in a spicy ’nduja and tomato sauce finished with pecorino.",
   "origins": [
     {
       "country": "IT",
@@ -17,12 +17,7 @@
     "tags": []
   },
   "difficulty": 2,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Fileja",
@@ -35,9 +30,9 @@
     },
     {
       "name": "’Nduja",
-      "quantity": null,
-      "unit": null,
-      "original_text": "’Nduja",
+      "quantity": 25.0,
+      "unit": "g",
+      "original_text": "25 g ’nduja",
       "preparation": null,
       "group": null,
       "optional": null
@@ -62,9 +57,9 @@
     },
     {
       "name": "Pecorino",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Pecorino",
+      "quantity": 12.5,
+      "unit": "g",
+      "original_text": "12.5 g pecorino",
       "preparation": null,
       "group": null,
       "optional": null
@@ -86,7 +81,9 @@
   ],
   "notes": [
     "Recipe text completed from an online reference: https://www.ndujasandonato.it/ricette-nduja-calabria/7-ricette/75-fileja-alla-nduja",
-    "Slide difficulty: 1.5 of 3 markers filled."
+    "Slide difficulty: 1.5 of 3 markers filled.",
+    "Measured ingredients adapted to one serving from the 4-portion recipe at https://wizechef.com/ricetta/fileja-alla-nduja",
+    "Ingredient amounts still open for Fileja, Tomatoes, Red onion."
   ],
   "images": [
     {
@@ -96,9 +93,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": null,
+    "vegan": false,
+    "gluten_free": null,
+    "dairy_free": false
   },
   "source": {
     "type": "presentation",
@@ -116,6 +114,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:57:30Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

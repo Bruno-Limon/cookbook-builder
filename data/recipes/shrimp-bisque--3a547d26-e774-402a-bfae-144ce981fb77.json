@@ -4,7 +4,7 @@
   "name": "Shrimp bisque",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "A creamy shrimp soup built on a strained shell broth with tomato and brandy.",
   "origins": [
     {
       "country": "FR",
@@ -17,54 +17,49 @@
     "tags": []
   },
   "difficulty": 1,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Shell-on shrimp",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Shell-on shrimp",
+      "quantity": 75.6,
+      "unit": "g",
+      "original_text": "1/6 pound shell-on shrimp",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Onion",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Onion",
+      "quantity": 11.67,
+      "unit": "g",
+      "original_text": "1/6 onion",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Carrot",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Carrot",
+      "quantity": 10.17,
+      "unit": "g",
+      "original_text": "1/6 carrot",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Tomato paste",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Tomato paste",
+      "quantity": 5.0,
+      "unit": "ml",
+      "original_text": "1/3 tablespoon tomato paste",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Brandy",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Brandy",
+      "quantity": 10.0,
+      "unit": "ml",
+      "original_text": "1/24 cup brandy",
       "preparation": null,
       "group": null,
       "optional": null
@@ -80,9 +75,9 @@
     },
     {
       "name": "Cream",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Cream",
+      "quantity": 40.0,
+      "unit": "ml",
+      "original_text": "1/6 cup cream",
       "preparation": null,
       "group": null,
       "optional": null
@@ -103,7 +98,10 @@
     }
   ],
   "notes": [
-    "Recipe text completed from an online reference: https://www.jamesbeard.org/recipes/shrimp-bisque"
+    "Recipe text completed from an online reference: https://www.jamesbeard.org/recipes/shrimp-bisque",
+    "Measured ingredients adapted to one serving from the 6-portion recipe at https://www.epicurious.com/recipes/food/views/shrimp-bisque-990",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for Stock."
   ],
   "images": [
     {
@@ -113,9 +111,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": false,
+    "vegan": false,
+    "gluten_free": null,
+    "dairy_free": false
   },
   "source": {
     "type": "presentation",
@@ -136,6 +135,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:53:15Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

@@ -4,7 +4,7 @@
   "name": "Chanfaina extremeña",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Lamb offal braised with onion, garlic, paprika and wine.",
   "origins": [
     {
       "country": "ES",
@@ -17,27 +17,22 @@
     "tags": []
   },
   "difficulty": 1,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Lamb offal",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Lamb offal",
+      "quantity": 100.0,
+      "unit": "g",
+      "original_text": "100 g lamb offal",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Onion",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Onion",
+      "quantity": 27.5,
+      "unit": "g",
+      "original_text": "1/4 onion",
       "preparation": null,
       "group": null,
       "optional": null
@@ -53,9 +48,9 @@
     },
     {
       "name": "Paprika",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Paprika",
+      "quantity": 1.25,
+      "unit": "ml",
+      "original_text": "1/4 teaspoon paprika",
       "preparation": null,
       "group": null,
       "optional": null
@@ -94,7 +89,10 @@
     }
   ],
   "notes": [
-    "Recipe text completed from an online reference: https://torreorgaz.net/extremadura/recetario/chanfaina-extremena/"
+    "Recipe text completed from an online reference: https://torreorgaz.net/extremadura/recetario/chanfaina-extremena/",
+    "Measured ingredients adapted to one serving from the 4-portion recipe at https://bonviveur.com/es/recetas/chanfaina-extremena",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for Garlic, Wine, Bay leaf."
   ],
   "images": [
     {
@@ -104,9 +102,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": false,
+    "vegan": false,
+    "gluten_free": null,
+    "dairy_free": null
   },
   "source": {
     "type": "presentation",
@@ -128,6 +127,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:53:15Z",
+  "yield": null,
+  "time": 20,
+  "calories": null
 }

@@ -4,7 +4,7 @@
   "name": "Tajarin al tartufo",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Fine Piedmontese egg noodles tossed in butter and finished with shaved white truffle.",
   "origins": [
     {
       "country": "IT",
@@ -19,12 +19,7 @@
     ]
   },
   "difficulty": 2,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Fresh tajarin",
@@ -37,9 +32,9 @@
     },
     {
       "name": "Butter",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Butter",
+      "quantity": 22.5,
+      "unit": "g",
+      "original_text": "22.5 g butter",
       "preparation": null,
       "group": null,
       "optional": null
@@ -55,9 +50,9 @@
     },
     {
       "name": "Salt",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Salt",
+      "quantity": 1.0,
+      "unit": "g",
+      "original_text": "1 g salt",
       "preparation": null,
       "group": null,
       "optional": null
@@ -79,7 +74,9 @@
   ],
   "notes": [
     "Recipe text completed from an online reference: https://cookidoo.it/recipes/recipe/it-it/r818751",
-    "Slide difficulty: 1.5 of 3 markers filled."
+    "Slide difficulty: 1.5 of 3 markers filled.",
+    "Measured ingredients adapted to one serving from the 4-portion recipe at https://www.agrofood.it/it/ricette/tajarin-al-tartufo",
+    "Ingredient amounts still open for Fresh tajarin, White truffle."
   ],
   "images": [
     {
@@ -89,11 +86,10 @@
     }
   ],
   "dietary": {
-    "labels": [
-      "vegetarian"
-    ],
-    "allergens": null,
-    "review_status": "unverified"
+    "vegetarian": true,
+    "vegan": false,
+    "gluten_free": null,
+    "dairy_free": false
   },
   "source": {
     "type": "presentation",
@@ -112,6 +108,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:57:30Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

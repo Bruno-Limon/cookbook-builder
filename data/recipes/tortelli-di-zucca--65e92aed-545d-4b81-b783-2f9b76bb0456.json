@@ -4,7 +4,7 @@
   "name": "Tortelli di zucca",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Pumpkin pasta parcels sweetened with amaretti and mostarda and tossed in sage butter.",
   "origins": [
     {
       "country": "IT",
@@ -21,12 +21,7 @@
     ]
   },
   "difficulty": 2,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Egg pasta sheets",
@@ -39,18 +34,18 @@
     },
     {
       "name": "Roasted pumpkin",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Roasted pumpkin",
+      "quantity": 166.67,
+      "unit": "g",
+      "original_text": "166.67 g roasted pumpkin",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Amaretti",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Amaretti",
+      "quantity": 16.67,
+      "unit": "g",
+      "original_text": "16.67 g amaretti",
       "preparation": null,
       "group": null,
       "optional": null
@@ -66,18 +61,18 @@
     },
     {
       "name": "Parmesan",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Parmesan",
+      "quantity": 16.67,
+      "unit": "g",
+      "original_text": "16.67 g parmesan",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Butter",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Butter",
+      "quantity": 16.67,
+      "unit": "g",
+      "original_text": "16.67 g butter",
       "preparation": null,
       "group": null,
       "optional": null
@@ -108,7 +103,9 @@
   ],
   "notes": [
     "Recipe text completed from an online reference: https://archivio.comune.mantova.it/area-documentale/turismo-allegati/3210-mantovagustosa-2025/file",
-    "Slide difficulty: 1.5 of 3 markers filled."
+    "Slide difficulty: 1.5 of 3 markers filled.",
+    "Measured ingredients adapted to one serving from the 6-portion recipe at https://www.salepepe.it/ricette/primi/pasta-ripiena/tortellini-tortelloni-tortelli/tortelli-zucca/",
+    "Ingredient amounts still open for Egg pasta sheets, Mostarda, Sage."
   ],
   "images": [
     {
@@ -118,11 +115,10 @@
     }
   ],
   "dietary": {
-    "labels": [
-      "vegetarian"
-    ],
-    "allergens": null,
-    "review_status": "unverified"
+    "vegetarian": true,
+    "vegan": false,
+    "gluten_free": false,
+    "dairy_free": false
   },
   "source": {
     "type": "presentation",
@@ -143,6 +139,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:53:15Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

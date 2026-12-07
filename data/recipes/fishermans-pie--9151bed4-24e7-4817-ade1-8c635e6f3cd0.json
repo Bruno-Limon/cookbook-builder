@@ -17,12 +17,7 @@
     "tags": []
   },
   "difficulty": 2,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "White fish",
@@ -44,9 +39,9 @@
     },
     {
       "name": "Potatoes",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Potatoes",
+      "quantity": 116.67,
+      "unit": "g",
+      "original_text": "116.67 g potatoes",
       "preparation": null,
       "group": null,
       "optional": null
@@ -71,18 +66,18 @@
     },
     {
       "name": "Flour",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Flour",
+      "quantity": 4.17,
+      "unit": "g",
+      "original_text": "4.17 g flour",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Peas",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Peas",
+      "quantity": 19.17,
+      "unit": "g",
+      "original_text": "19.17 g peas",
       "preparation": null,
       "group": null,
       "optional": null
@@ -104,7 +99,9 @@
   ],
   "notes": [
     "Recipe text completed from an online reference: https://mds.culinarymedicine.org/recipes/maincourse/fish/fishermanspie.shtml",
-    "Slide difficulty: 1.5 of 3 markers filled."
+    "Slide difficulty: 1.5 of 3 markers filled.",
+    "Measured ingredients adapted to one serving from the 6-portion recipe at https://www.bhf.org.uk/informationsupport/support/healthy-living/healthy-eating/recipe-finder/fishermans-pie",
+    "Ingredient amounts still open for White fish, Smoked haddock, Milk, Butter."
   ],
   "images": [
     {
@@ -114,9 +111,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": false,
+    "vegan": false,
+    "gluten_free": null,
+    "dairy_free": false
   },
   "source": {
     "type": "presentation",
@@ -133,6 +131,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:57:30Z",
+  "yield": null,
+  "time": 40,
+  "calories": null
 }

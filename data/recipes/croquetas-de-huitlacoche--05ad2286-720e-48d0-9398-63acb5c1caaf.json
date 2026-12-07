@@ -19,81 +19,67 @@
     ]
   },
   "difficulty": 2,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "huitlacoche",
-      "quantity": {
-        "min": 1.5,
-        "max": 2
-      },
-      "unit": "cup",
-      "original_text": "1½–2 cups huitlacoche",
+      "quantity": 120,
+      "unit": "ml",
+      "original_text": "1/2 cup chopped huitlacoche",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "butter",
-      "quantity": 2,
-      "unit": "tbsp",
-      "original_text": "2 tbsp butter",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Butter",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "all-purpose flour",
-      "quantity": 2,
-      "unit": "tbsp",
-      "original_text": "2 tbsp all-purpose flour",
+      "quantity": null,
+      "unit": null,
+      "original_text": "All-purpose flour",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "whole milk",
-      "quantity": {
-        "min": 0.75,
-        "max": 1
-      },
-      "unit": "cup",
-      "original_text": "¾–1 cup whole milk",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Whole milk",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "chicken stock",
-      "quantity": 0.25,
-      "unit": "cup",
-      "original_text": "¼ cup chicken stock",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Chicken stock",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "small onion",
-      "quantity": 0.5,
-      "unit": null,
-      "original_text": "½ small onion, finely diced",
+      "quantity": 6.88,
+      "unit": "g",
+      "original_text": "1/16 medium onion, finely diced",
       "preparation": "finely diced",
       "group": null,
       "optional": null
     },
     {
       "name": "garlic",
-      "quantity": {
-        "min": 1,
-        "max": 2
-      },
-      "unit": "clove",
-      "original_text": "1–2 cloves garlic, minced",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Garlic",
       "preparation": "minced",
       "group": null,
       "optional": null
@@ -102,28 +88,25 @@
       "name": "Ground cumin",
       "quantity": null,
       "unit": null,
-      "original_text": "Ground cumin (optional)",
+      "original_text": "Ground cumin, optional",
       "preparation": null,
       "group": null,
       "optional": true
     },
     {
       "name": "egg (for breading)",
-      "quantity": 1,
+      "quantity": null,
       "unit": null,
-      "original_text": "1 egg (for breading)",
+      "original_text": "Egg (for breading)",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "breadcrumbs",
-      "quantity": {
-        "min": 1.5,
-        "max": 2
-      },
-      "unit": "cup",
-      "original_text": "1½–2 cups breadcrumbs",
+      "quantity": 120,
+      "unit": "ml",
+      "original_text": "1/2 cup breadcrumbs, for coating",
       "preparation": null,
       "group": null,
       "optional": null
@@ -132,7 +115,7 @@
       "name": "Vegetable oil for deep frying",
       "quantity": null,
       "unit": null,
-      "original_text": "Vegetable oil for deep frying",
+      "original_text": "Vegetable oil, for deep frying",
       "preparation": null,
       "group": null,
       "optional": null
@@ -165,7 +148,11 @@
     }
   ],
   "notes": [
-    "Slide difficulty: 1.5 of 3 markers filled."
+    "Slide difficulty: 1.5 of 3 markers filled.",
+    "Original slide or draft batch amounts with unconfirmed yield. 1½–2 cups huitlacoche · 2 tbsp butter · 2 tbsp all-purpose flour · ¾–1 cup whole milk · ¼ cup chicken stock · ½ small onion, finely diced · 1–2 cloves garlic, minced · 1 egg (for breading) · 1½–2 cups breadcrumbs",
+    "One-serving amounts adapted from the published 4-portion recipe at https://www.marianosandoval.com/recetas/Croquetas-de-huitlacoche-con-salsa-de-poblano-.php",
+    "The reference supplies portions for the huitlacoche, onion and breadcrumb coating. Its cheese filling differs from the cookbook’s stock-based béchamel.",
+    "Ingredient amounts still open for butter, all-purpose flour, whole milk, chicken stock, garlic, egg (for breading), Vegetable oil for deep frying."
   ],
   "images": [
     {
@@ -175,11 +162,10 @@
     }
   ],
   "dietary": {
-    "labels": [
-      "vegetarian"
-    ],
-    "allergens": null,
-    "review_status": "unverified"
+    "vegetarian": false,
+    "vegan": false,
+    "gluten_free": false,
+    "dairy_free": false
   },
   "source": {
     "type": "presentation",
@@ -197,6 +183,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:53:15Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

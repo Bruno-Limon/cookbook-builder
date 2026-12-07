@@ -4,7 +4,7 @@
   "name": "Verze sofegae",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Savoy cabbage slowly braised with pancetta, onion and a splash of stock.",
   "origins": [
     {
       "country": "IT",
@@ -17,12 +17,7 @@
     "tags": []
   },
   "difficulty": 1,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Savoy cabbage",
@@ -35,9 +30,9 @@
     },
     {
       "name": "Onion",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Onion",
+      "quantity": 27.5,
+      "unit": "g",
+      "original_text": "1/4 onion",
       "preparation": null,
       "group": null,
       "optional": null
@@ -85,7 +80,10 @@
     }
   ],
   "notes": [
-    "Recipe text completed from an online reference: https://www.akkiapparicette.it/ricette/verze-sofegae/"
+    "Recipe text completed from an online reference: https://www.akkiapparicette.it/ricette/verze-sofegae/",
+    "Measured ingredients adapted to one serving from the 4-portion recipe at https://vivimira.it/wp-content/uploads/2021/01/ricette-della-tradizione.pdf#page=18",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for Savoy cabbage, Pancetta, Olive oil, Stock."
   ],
   "images": [
     {
@@ -95,9 +93,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": false,
+    "vegan": false,
+    "gluten_free": null,
+    "dairy_free": null
   },
   "source": {
     "type": "presentation",
@@ -119,6 +118,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:57:30Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

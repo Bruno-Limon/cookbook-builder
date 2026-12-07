@@ -17,42 +17,31 @@
     "tags": []
   },
   "difficulty": 1,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "globe artichokes",
-      "quantity": {
-        "min": 4,
-        "max": 6
-      },
-      "unit": null,
-      "original_text": "4–6 globe artichokes",
+      "quantity": 120,
+      "unit": "g",
+      "original_text": "1 medium globe artichoke",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "lemons",
-      "quantity": {
-        "min": 1,
-        "max": 2
-      },
-      "unit": null,
-      "original_text": "1–2 lemons",
+      "quantity": 29,
+      "unit": "g",
+      "original_text": "1/2 lemon",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Extra virgin olive oil (for frying)",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Extra virgin olive oil (for frying)",
+      "quantity": 237.5,
+      "unit": "ml",
+      "original_text": "237.5 ml olive oil for frying",
       "preparation": null,
       "group": null,
       "optional": null
@@ -61,10 +50,28 @@
       "name": "Fresh parsley or mint",
       "quantity": null,
       "unit": null,
-      "original_text": "Fresh parsley or mint (optional)",
+      "original_text": "Fresh parsley or mint, optional",
       "preparation": null,
       "group": null,
       "optional": true
+    },
+    {
+      "name": "Sea salt",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Sea salt, to taste",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Ground black pepper",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Ground black pepper, to taste",
+      "preparation": null,
+      "group": null,
+      "optional": null
     }
   ],
   "instructions": [
@@ -97,7 +104,11 @@
       "group": null
     }
   ],
-  "notes": [],
+  "notes": [
+    "Original slide or draft batch amounts with unconfirmed yield. 4–6 globe artichokes · 1–2 lemons",
+    "One-serving amounts adapted from the published 4-portion recipe at https://textualchef.com/it/recipes/carciofi-alla-giudia/",
+    "The artichoke and lemon weights are estimates. Pour enough frying oil to reach the required depth in the chosen pan. The serving calculation records the source ratio."
+  ],
   "images": [
     {
       "asset_id": "carciofi-alla-giudia--img-855e9ca2f164cf301a04aa46e910449063b5cfcc98eca2522f8f419bfebea017-portrait-v1-center",
@@ -106,9 +117,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": true,
+    "vegan": true,
+    "gluten_free": true,
+    "dairy_free": true
   },
   "source": {
     "type": "presentation",
@@ -130,6 +142,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:42:48Z",
+  "yield": null,
+  "time": 45,
+  "calories": null
 }

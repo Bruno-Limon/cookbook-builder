@@ -4,7 +4,7 @@
   "name": "Gnocchi alla romana",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Semolina rounds enriched with milk and egg yolks, baked under butter and Parmesan.",
   "origins": [
     {
       "country": "IT",
@@ -19,12 +19,7 @@
     ]
   },
   "difficulty": 1,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Semolina",
@@ -37,36 +32,36 @@
     },
     {
       "name": "Milk",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Milk",
+      "quantity": 250.0,
+      "unit": "ml",
+      "original_text": "250 ml milk",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Butter",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Butter",
+      "quantity": 25.0,
+      "unit": "g",
+      "original_text": "25 g butter",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Egg yolks",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Egg yolks",
+      "quantity": 9.0,
+      "unit": "g",
+      "original_text": "1/2 egg yolks",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Parmesan",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Parmesan",
+      "quantity": 25.0,
+      "unit": "g",
+      "original_text": "25 g parmesan",
       "preparation": null,
       "group": null,
       "optional": null
@@ -96,7 +91,10 @@
     }
   ],
   "notes": [
-    "Recipe text completed from an online reference: https://www.regione.piemonte.it/web/media/8254/download"
+    "Recipe text completed from an online reference: https://www.regione.piemonte.it/web/media/8254/download",
+    "Measured ingredients adapted to one serving from the 4-portion recipe at https://www.aiafood.com/it/ricette/gnocchi-alla-romana-la-ricetta-originale/",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for Semolina, Nutmeg."
   ],
   "images": [
     {
@@ -106,11 +104,10 @@
     }
   ],
   "dietary": {
-    "labels": [
-      "vegetarian"
-    ],
-    "allergens": null,
-    "review_status": "unverified"
+    "vegetarian": true,
+    "vegan": false,
+    "gluten_free": false,
+    "dairy_free": false
   },
   "source": {
     "type": "presentation",
@@ -133,6 +130,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:53:15Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

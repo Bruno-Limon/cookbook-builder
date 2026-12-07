@@ -4,7 +4,7 @@
   "name": "Sole meunière",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Lightly floured sole pan-fried in butter and finished with brown butter, lemon and parsley.",
   "origins": [
     {
       "country": "FR",
@@ -17,12 +17,7 @@
     "tags": []
   },
   "difficulty": 1,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Sole",
@@ -35,27 +30,27 @@
     },
     {
       "name": "Flour",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Flour",
+      "quantity": 11.25,
+      "unit": "g",
+      "original_text": "1 1/2 tablespoons flour",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Butter",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Butter",
+      "quantity": 21.25,
+      "unit": "g",
+      "original_text": "21.25 g butter",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Lemon",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Lemon",
+      "quantity": 14.5,
+      "unit": "g",
+      "original_text": "1/4 lemon",
       "preparation": null,
       "group": null,
       "optional": null
@@ -85,7 +80,10 @@
     }
   ],
   "notes": [
-    "Recipe text completed from an online reference: https://www.bbcgoodfood.com/recipes/sole-meuniere"
+    "Recipe text completed from an online reference: https://www.bbcgoodfood.com/recipes/sole-meuniere",
+    "Measured ingredients adapted to one serving from the 4-portion recipe at https://www.bbcgoodfood.com/recipes/sole-meuniere",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for Sole, Parsley."
   ],
   "images": [
     {
@@ -95,9 +93,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": null,
+    "vegan": false,
+    "gluten_free": null,
+    "dairy_free": false
   },
   "source": {
     "type": "presentation",
@@ -118,6 +117,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:53:15Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

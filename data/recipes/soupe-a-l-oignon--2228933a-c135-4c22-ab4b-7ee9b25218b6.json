@@ -20,12 +20,7 @@
     ]
   },
   "difficulty": 2,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Onions",
@@ -47,9 +42,9 @@
     },
     {
       "name": "Beef stock",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Beef stock",
+      "quantity": 300.0,
+      "unit": "ml",
+      "original_text": "300 ml beef stock",
       "preparation": null,
       "group": null,
       "optional": null
@@ -65,18 +60,18 @@
     },
     {
       "name": "Baguette",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Baguette",
+      "quantity": 50.0,
+      "unit": "g",
+      "original_text": "2 slices baguette",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Gruyère",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Gruyère",
+      "quantity": 25.0,
+      "unit": "g",
+      "original_text": "25 g gruyère",
       "preparation": null,
       "group": null,
       "optional": null
@@ -98,7 +93,10 @@
   ],
   "notes": [
     "Recipe text completed from an online reference: https://www.miele.fr/media/ex/fr/Livres%20Recettes%20G6000/DGC%20XXL%20G6000.pdf",
-    "Slide difficulty: 1.5 of 3 markers filled."
+    "Slide difficulty: 1.5 of 3 markers filled.",
+    "Measured ingredients adapted to one serving from the 4-portion recipe at https://www.swissmilk.ch/fr/recettes-idees/recettes/KB_BB_1995_051/soupe-a-loignon/",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for Onions, Butter, Thyme."
   ],
   "images": [
     {
@@ -108,11 +106,10 @@
     }
   ],
   "dietary": {
-    "labels": [
-      "vegetarian"
-    ],
-    "allergens": null,
-    "review_status": "unverified"
+    "vegetarian": false,
+    "vegan": false,
+    "gluten_free": false,
+    "dairy_free": false
   },
   "source": {
     "type": "presentation",
@@ -132,6 +129,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:53:15Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

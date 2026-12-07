@@ -17,12 +17,7 @@
     "tags": []
   },
   "difficulty": 1,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Argentine chorizo",
@@ -67,7 +62,8 @@
     }
   ],
   "notes": [
-    "Recipe text completed from an online reference: https://dspace.sti.ufcg.edu.br/bitstream/riufcg/42456/1/ARYCLENIO%20COSTA%20FERNANDES%20-%20TCC%20BACHARELADO%20EM%20%20NUTRI%C3%87%C3%83O%20CES%202022.pdf"
+    "Recipe text completed from an online reference: https://dspace.sti.ufcg.edu.br/bitstream/riufcg/42456/1/ARYCLENIO%20COSTA%20FERNANDES%20-%20TCC%20BACHARELADO%20EM%20%20NUTRI%C3%87%C3%83O%20CES%202022.pdf",
+    "One-serving ingredient amounts are pending a compatible source with a stated yield."
   ],
   "images": [
     {
@@ -77,9 +73,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": false,
+    "vegan": false,
+    "gluten_free": null,
+    "dairy_free": null
   },
   "source": {
     "type": "presentation",
@@ -100,6 +97,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:42:48Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

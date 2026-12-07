@@ -15,12 +15,7 @@
     ]
   },
   "difficulty": 1,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Cooked grain",
@@ -33,18 +28,18 @@
     },
     {
       "name": "Chickpeas",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Chickpeas",
+      "quantity": 60.0,
+      "unit": "g",
+      "original_text": "60 g chickpeas",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Sweet potato",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Sweet potato",
+      "quantity": 100.0,
+      "unit": "g",
+      "original_text": "100 g sweet potato",
       "preparation": null,
       "group": null,
       "optional": null
@@ -60,18 +55,18 @@
     },
     {
       "name": "Avocado",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Avocado",
+      "quantity": 37.5,
+      "unit": "g",
+      "original_text": "1/4 avocado",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Tahini",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Tahini",
+      "quantity": 11.25,
+      "unit": "ml",
+      "original_text": "3/4 tablespoon tahini",
       "preparation": null,
       "group": null,
       "optional": null
@@ -101,7 +96,10 @@
     }
   ],
   "notes": [
-    "Recipe text completed from an online reference: https://www.bccancer.bc.ca/nutrition-site/Documents/buddha_bowl.pdf"
+    "Recipe text completed from an online reference: https://www.bccancer.bc.ca/nutrition-site/Documents/buddha_bowl.pdf",
+    "Measured ingredients adapted to one serving from the 4-portion recipe at https://www.svcs.bg/en/catalogs/recipes/buddha-bowl",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for Cooked grain, Greens, Lemon."
   ],
   "images": [
     {
@@ -111,11 +109,10 @@
     }
   ],
   "dietary": {
-    "labels": [
-      "vegetarian"
-    ],
-    "allergens": null,
-    "review_status": "unverified"
+    "vegetarian": true,
+    "vegan": null,
+    "gluten_free": null,
+    "dairy_free": null
   },
   "source": {
     "type": "presentation",
@@ -138,6 +135,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:53:15Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

@@ -17,84 +17,67 @@
     "tags": []
   },
   "difficulty": 1,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "stale rustic bread",
-      "quantity": {
-        "min": 4,
-        "max": 6
-      },
-      "unit": "slice",
-      "original_text": "4–6 slices stale rustic bread",
+      "quantity": 75,
+      "unit": "g",
+      "original_text": "75 g stale rustic bread",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "ripe tomatoes",
-      "quantity": {
-        "min": 3,
-        "max": 4
-      },
-      "unit": null,
-      "original_text": "3–4 ripe tomatoes, chopped",
+      "quantity": 61.5,
+      "unit": "g",
+      "original_text": "1/2 ripe tomato",
       "preparation": "chopped",
       "group": null,
       "optional": null
     },
     {
       "name": "cucumber",
-      "quantity": 1,
-      "unit": null,
-      "original_text": "1 cucumber, sliced",
+      "quantity": 50,
+      "unit": "g",
+      "original_text": "1/4 cucumber",
       "preparation": "sliced",
       "group": null,
       "optional": null
     },
     {
       "name": "red onion",
-      "quantity": 0.5,
-      "unit": null,
-      "original_text": "½ red onion, thinly sliced",
+      "quantity": 27.5,
+      "unit": "g",
+      "original_text": "1/4 red onion, thinly sliced",
       "preparation": "thinly sliced",
       "group": null,
       "optional": null
     },
     {
       "name": "handful fresh basil leaves",
-      "quantity": 1,
+      "quantity": null,
       "unit": null,
-      "original_text": "1 handful fresh basil leaves",
+      "original_text": "Fresh basil leaves, to taste",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "extra virgin olive oil",
-      "quantity": {
-        "min": 3,
-        "max": 4
-      },
-      "unit": "tbsp",
-      "original_text": "3–4 tbsp extra virgin olive oil",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Extra-virgin olive oil, to taste",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "white wine vinegar",
-      "quantity": {
-        "min": 1,
-        "max": 2
-      },
-      "unit": "tbsp",
-      "original_text": "1–2 tbsp white wine vinegar",
+      "quantity": null,
+      "unit": null,
+      "original_text": "White wine vinegar, to taste",
       "preparation": null,
       "group": null,
       "optional": null
@@ -103,39 +86,61 @@
       "name": "Capers or olives",
       "quantity": null,
       "unit": null,
-      "original_text": "Capers or olives (optional)",
+      "original_text": "Capers or olives, optional",
       "preparation": null,
       "group": null,
       "optional": true
+    },
+    {
+      "name": "Salt",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Salt, to taste",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Ground black pepper",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Ground black pepper, to taste",
+      "preparation": null,
+      "group": null,
+      "optional": null
     }
   ],
   "instructions": [
     {
-      "text": "Soak stale bread briefly and squeeze out excess water",
+      "text": "Soak the stale bread in cold water for about 10 minutes, then squeeze out the excess.",
       "group": null
     },
     {
-      "text": "Chop tomatoes, cucumber, and onion",
+      "text": "Chop the tomato and slice the cucumber and red onion.",
       "group": null
     },
     {
-      "text": "Toss vegetables with olive oil, vinegar, salt, and pepper",
+      "text": "Toss the vegetables with olive oil, white wine vinegar, salt and black pepper.",
       "group": null
     },
     {
-      "text": "Tear bread into pieces and mix with vegetables",
+      "text": "Tear the bread into bite-size pieces and mix it into the vegetables.",
       "group": null
     },
     {
-      "text": "Add basil and adjust seasoning",
+      "text": "Add torn basil and adjust the seasoning. Add capers or olives if using.",
       "group": null
     },
     {
-      "text": "Rest before serving to blend flavors",
+      "text": "Refrigerate for 30 minutes to let the bread absorb the dressing.",
       "group": null
     }
   ],
-  "notes": [],
+  "notes": [
+    "Original slide or draft batch amounts with unconfirmed yield. 4–6 slices stale rustic bread · 3–4 ripe tomatoes, chopped · 1 cucumber, sliced · ½ red onion, thinly sliced · 1 handful fresh basil leaves · 3–4 tbsp extra virgin olive oil · 1–2 tbsp white wine vinegar",
+    "One-serving amounts adapted from the published 4-portion recipe at https://www.visittuscany.com/en/recipes/panzanella-recipe-juls-kitchen/",
+    "Produce weights are estimates. The cookbook keeps white wine vinegar in place of the reference’s red wine vinegar and allows capers or olives."
+  ],
   "images": [
     {
       "asset_id": "panzanella--img-a83e74c038f12789f6161631fb4036a54927f5669b901ecd69d981abd6f4162a-portrait-v1-left",
@@ -144,9 +149,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": true,
+    "vegan": true,
+    "gluten_free": false,
+    "dairy_free": true
   },
   "source": {
     "type": "presentation",
@@ -168,6 +174,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:42:48Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

@@ -4,7 +4,7 @@
   "name": "Pasta alLA genovese",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Ziti tossed with beef braised in white wine and onions cooked until meltingly soft.",
   "origins": [
     {
       "country": "IT",
@@ -19,12 +19,7 @@
     ]
   },
   "difficulty": 2,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Ziti",
@@ -64,9 +59,9 @@
     },
     {
       "name": "Celery",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Celery",
+      "quantity": 5.0,
+      "unit": "g",
+      "original_text": "1/8 celery",
       "preparation": null,
       "group": null,
       "optional": null
@@ -110,7 +105,10 @@
   ],
   "notes": [
     "Recipe text completed from an online reference: https://www.lacucinaitaliana.it/ricetta/primi/pasta-alla-genovese/",
-    "Slide difficulty: 1.5 of 3 markers filled."
+    "Slide difficulty: 1.5 of 3 markers filled.",
+    "Measured ingredients adapted to one serving from the 4-portion recipe at https://www.cookist.it/pasta-alla-genovese-la-ricetta/",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for Ziti, Beef chuck, Lots of onions, Carrot, White wine, Parmesan."
   ],
   "images": [
     {
@@ -120,9 +118,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": false,
+    "vegan": false,
+    "gluten_free": null,
+    "dairy_free": false
   },
   "source": {
     "type": "presentation",
@@ -141,6 +140,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:57:30Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

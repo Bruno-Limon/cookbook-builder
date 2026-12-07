@@ -4,7 +4,7 @@
   "name": "Cotoletta alLA milanese",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Bone-in veal chop breaded and fried in clarified butter until golden.",
   "origins": [
     {
       "country": "IT",
@@ -17,12 +17,7 @@
     "tags": []
   },
   "difficulty": 2,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Bone-in veal chops",
@@ -35,9 +30,9 @@
     },
     {
       "name": "Eggs",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Eggs",
+      "quantity": 25.0,
+      "unit": "g",
+      "original_text": "1/2 egg",
       "preparation": null,
       "group": null,
       "optional": null
@@ -53,9 +48,9 @@
     },
     {
       "name": "Clarified butter",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Clarified butter",
+      "quantity": 37.5,
+      "unit": "g",
+      "original_text": "37.5 g clarified butter",
       "preparation": null,
       "group": null,
       "optional": null
@@ -82,7 +77,10 @@
   ],
   "notes": [
     "Recipe text completed from an online reference: https://www.gamberorosso.it/ricette/scheda-ricetta/cotoletta-alla-milanese/",
-    "Slide difficulty: 1.5 of 3 markers filled."
+    "Slide difficulty: 1.5 of 3 markers filled.",
+    "Measured ingredients adapted to one serving from the 4-portion recipe at https://www.lacucinaitaliana.it/ricetta/secondi/cotoletta-alla-milanese/",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for Bone-in veal chops, Breadcrumbs, Salt."
   ],
   "images": [
     {
@@ -92,9 +90,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": false,
+    "vegan": false,
+    "gluten_free": false,
+    "dairy_free": false
   },
   "source": {
     "type": "presentation",
@@ -112,6 +111,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:53:15Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

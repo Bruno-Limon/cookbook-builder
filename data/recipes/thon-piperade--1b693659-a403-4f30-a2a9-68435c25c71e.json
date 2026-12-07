@@ -4,7 +4,7 @@
   "name": "Thon piperade",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Seared tuna with a Basque pepper, onion and tomato stew seasoned with Espelette.",
   "origins": [
     {
       "country": "FR",
@@ -17,12 +17,7 @@
     "tags": []
   },
   "difficulty": 1,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Tuna steaks",
@@ -53,18 +48,18 @@
     },
     {
       "name": "Onion",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Onion",
+      "quantity": 27.5,
+      "unit": "g",
+      "original_text": "1/4 onion",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Garlic",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Garlic",
+      "quantity": 0.75,
+      "unit": "g",
+      "original_text": "1/4 clove garlic",
       "preparation": null,
       "group": null,
       "optional": null
@@ -94,7 +89,10 @@
     }
   ],
   "notes": [
-    "Recipe text completed from an online reference: https://www.editions-larousse.fr/recette/tournedos-de-thon-mi-cuit-en-piperade-de-legumes/"
+    "Recipe text completed from an online reference: https://www.editions-larousse.fr/recette/tournedos-de-thon-mi-cuit-en-piperade-de-legumes/",
+    "Measured ingredients adapted to one serving from the 4-portion recipe at https://www.onacook.com/fr/nos-recettes/42-recette-steak-de-thon-a-la-piperade",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for Tuna steaks, Tomatoes, Red peppers, Espelette pepper."
   ],
   "images": [
     {
@@ -104,9 +102,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": false,
+    "vegan": false,
+    "gluten_free": null,
+    "dairy_free": null
   },
   "source": {
     "type": "presentation",
@@ -128,6 +127,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:53:15Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

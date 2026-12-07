@@ -4,7 +4,7 @@
   "name": "Bacalao a la vizcaína",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Salt cod simmered in a smooth sauce of choricero peppers, onions and garlic.",
   "origins": [
     {
       "country": "ES",
@@ -17,12 +17,7 @@
     "tags": []
   },
   "difficulty": 1,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Salt cod",
@@ -53,18 +48,18 @@
     },
     {
       "name": "Garlic",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Garlic",
+      "quantity": 1.0,
+      "unit": "g",
+      "original_text": "1/3 clove garlic",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Olive oil",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Olive oil",
+      "quantity": 50.0,
+      "unit": "ml",
+      "original_text": "50 ml olive oil",
       "preparation": null,
       "group": null,
       "optional": null
@@ -89,7 +84,10 @@
     }
   ],
   "notes": [
-    "Recipe text completed from an online reference: https://turismo.granada.org/en/bacalao-vizcaina"
+    "Recipe text completed from an online reference: https://turismo.granada.org/en/bacalao-vizcaina",
+    "Measured ingredients adapted to one serving from the 6-portion recipe at https://realacademiadegastronomia.com/recetas/bacalao-a-la-vizcaina/",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for Salt cod, Choricero peppers, Onions."
   ],
   "images": [
     {
@@ -99,9 +97,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": false,
+    "vegan": false,
+    "gluten_free": null,
+    "dairy_free": null
   },
   "source": {
     "type": "presentation",
@@ -123,6 +122,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:57:30Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

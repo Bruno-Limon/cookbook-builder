@@ -14,90 +14,85 @@
     ]
   },
   "difficulty": 2,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Beets",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Beets",
+      "quantity": 83.33,
+      "unit": "g",
+      "original_text": "83.33 g beets",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Cabbage",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Cabbage",
+      "quantity": 50.0,
+      "unit": "g",
+      "original_text": "50 g cabbage",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Potatoes",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Potatoes",
+      "quantity": 66.67,
+      "unit": "g",
+      "original_text": "66.67 g potatoes",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Carrots",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Carrots",
+      "quantity": 33.33,
+      "unit": "g",
+      "original_text": "33.33 g carrots",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Onion",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Onion",
+      "quantity": 25.0,
+      "unit": "g",
+      "original_text": "25 g onion",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Stock",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Stock",
+      "quantity": 300.0,
+      "unit": "ml",
+      "original_text": "300 ml stock",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Vinegar",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Vinegar",
+      "quantity": 5.0,
+      "unit": "ml",
+      "original_text": "5 ml vinegar",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Sour cream",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Sour cream",
+      "quantity": 25.0,
+      "unit": "g",
+      "original_text": "25 g sour cream",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Dill",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Dill",
+      "quantity": 3.33,
+      "unit": "g",
+      "original_text": "3.33 g dill",
       "preparation": null,
       "group": null,
       "optional": null
@@ -123,7 +118,8 @@
   ],
   "notes": [
     "Recipe text completed from an online reference: https://i.citrus.world/uploads/files/recipe-ardesto-2023-ua-en-block-printpdf.pdf",
-    "Slide difficulty: 1.5 of 3 markers filled."
+    "Slide difficulty: 1.5 of 3 markers filled.",
+    "Measured ingredients adapted to one serving from the 6-portion recipe at https://recipes.jagccontent.com/recipes/borscht"
   ],
   "images": [
     {
@@ -133,9 +129,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": null,
+    "vegan": false,
+    "gluten_free": null,
+    "dairy_free": false
   },
   "source": {
     "type": "presentation",
@@ -153,6 +150,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:57:30Z",
+  "yield": null,
+  "time": 70,
+  "calories": null
 }

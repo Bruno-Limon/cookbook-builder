@@ -4,7 +4,7 @@
   "name": "Al Ragù di fegatini",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Pasta tossed with chicken livers simmered in wine and tomato paste with a soffritto.",
   "origins": [
     {
       "country": "IT",
@@ -17,12 +17,7 @@
     "tags": []
   },
   "difficulty": 2,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Pasta",
@@ -35,9 +30,9 @@
     },
     {
       "name": "Chicken livers",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Chicken livers",
+      "quantity": 133.33,
+      "unit": "g",
+      "original_text": "133.33 g chicken livers",
       "preparation": null,
       "group": null,
       "optional": null
@@ -53,27 +48,27 @@
     },
     {
       "name": "Carrot",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Carrot",
+      "quantity": 13.33,
+      "unit": "g",
+      "original_text": "13.33 g carrot",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Celery",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Celery",
+      "quantity": 13.33,
+      "unit": "g",
+      "original_text": "13.33 g celery",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Wine",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Wine",
+      "quantity": 33.33,
+      "unit": "g",
+      "original_text": "33.33 g wine",
       "preparation": null,
       "group": null,
       "optional": null
@@ -104,7 +99,9 @@
   ],
   "notes": [
     "Recipe text completed from an online reference: https://blog.giallozafferano.it/zialora/pasta-con-ragu-di-fegatini/",
-    "Slide difficulty: 1.5 of 3 markers filled."
+    "Slide difficulty: 1.5 of 3 markers filled.",
+    "Measured ingredients adapted to one serving from the 6-portion recipe at https://www.soniaperonaci.it/ragu-di-fegatini/",
+    "Ingredient amounts still open for Pasta, Onion, Tomato paste."
   ],
   "images": [
     {
@@ -114,9 +111,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": false,
+    "vegan": false,
+    "gluten_free": false,
+    "dairy_free": null
   },
   "source": {
     "type": "presentation",
@@ -133,6 +131,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:53:15Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

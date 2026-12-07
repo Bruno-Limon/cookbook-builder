@@ -4,7 +4,7 @@
   "name": "Migas de pastor",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Torn bread fried in bacon and chorizo fat with garlic, served with grapes.",
   "origins": [
     {
       "country": "ES",
@@ -17,12 +17,7 @@
     "tags": []
   },
   "difficulty": 1,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Stale bread",
@@ -98,7 +93,8 @@
     }
   ],
   "notes": [
-    "Recipe text completed from an online reference: https://canalcocina.amcchannels.es/receta/migas-de-pastor"
+    "Recipe text completed from an online reference: https://canalcocina.amcchannels.es/receta/migas-de-pastor",
+    "One-serving ingredient amounts are pending a compatible source with a stated yield."
   ],
   "images": [
     {
@@ -108,9 +104,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": false,
+    "vegan": false,
+    "gluten_free": false,
+    "dairy_free": null
   },
   "source": {
     "type": "presentation",
@@ -132,6 +129,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:53:15Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

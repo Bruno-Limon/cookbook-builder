@@ -15,45 +15,40 @@
     ]
   },
   "difficulty": 1,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Potatoes",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Potatoes",
+      "quantity": 141.67,
+      "unit": "g",
+      "original_text": "5/6 potato",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Onion",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Onion",
+      "quantity": 18.33,
+      "unit": "g",
+      "original_text": "1/6 onion",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Butter",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Butter",
+      "quantity": 2.36,
+      "unit": "g",
+      "original_text": "1/6 tablespoon butter",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Stock",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Stock",
+      "quantity": 250.0,
+      "unit": "ml",
+      "original_text": "250 ml stock",
       "preparation": null,
       "group": null,
       "optional": null
@@ -92,7 +87,10 @@
     }
   ],
   "notes": [
-    "Recipe text completed from an online reference: https://www.bbcgoodfood.com/recipes/potato-soup"
+    "Recipe text completed from an online reference: https://www.bbcgoodfood.com/recipes/potato-soup",
+    "Measured ingredients adapted to one serving from the 6-portion recipe at https://www.bbcgoodfood.com/recipes/potato-soup",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for Cream, Chives."
   ],
   "images": [
     {
@@ -102,11 +100,10 @@
     }
   ],
   "dietary": {
-    "labels": [
-      "vegetarian"
-    ],
-    "allergens": null,
-    "review_status": "unverified"
+    "vegetarian": null,
+    "vegan": false,
+    "gluten_free": null,
+    "dairy_free": false
   },
   "source": {
     "type": "presentation",
@@ -129,6 +126,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:53:15Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

@@ -4,7 +4,7 @@
   "name": "Moscardini alla busara",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Baby octopus simmered in tomato and white wine with garlic, chile and parsley.",
   "origins": [
     {
       "country": "IT",
@@ -17,12 +17,7 @@
     "tags": []
   },
   "difficulty": 2,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Baby octopus",
@@ -44,18 +39,18 @@
     },
     {
       "name": "Garlic",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Garlic",
+      "quantity": 0.75,
+      "unit": "g",
+      "original_text": "1/4 clove garlic",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "White wine",
-      "quantity": null,
-      "unit": null,
-      "original_text": "White wine",
+      "quantity": 50.0,
+      "unit": "ml",
+      "original_text": "50 ml white wine",
       "preparation": null,
       "group": null,
       "optional": null
@@ -64,7 +59,7 @@
       "name": "Chile",
       "quantity": null,
       "unit": null,
-      "original_text": "Chile",
+      "original_text": "Chile, to taste",
       "preparation": null,
       "group": null,
       "optional": null
@@ -73,7 +68,7 @@
       "name": "Parsley",
       "quantity": null,
       "unit": null,
-      "original_text": "Parsley",
+      "original_text": "Parsley, to taste",
       "preparation": null,
       "group": null,
       "optional": null
@@ -99,7 +94,10 @@
   ],
   "notes": [
     "Recipe text completed from an online reference: https://cookidoo.it/recipes/recipe/it-IT/r759344",
-    "Slide difficulty: 1.5 of 3 markers filled."
+    "Slide difficulty: 1.5 of 3 markers filled.",
+    "Measured ingredients adapted to one serving from the 4-portion recipe at https://www.cucinare.it/ricetta/moscardini-alla-busara",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for Baby octopus, Tomatoes."
   ],
   "images": [
     {
@@ -109,9 +107,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": false,
+    "vegan": false,
+    "gluten_free": null,
+    "dairy_free": null
   },
   "source": {
     "type": "presentation",
@@ -129,6 +128,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:57:30Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

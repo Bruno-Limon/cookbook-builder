@@ -14,12 +14,7 @@
     ]
   },
   "difficulty": 2,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Beef strips",
@@ -32,9 +27,9 @@
     },
     {
       "name": "Mushrooms",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Mushrooms",
+      "quantity": 100.0,
+      "unit": "g",
+      "original_text": "100 g mushrooms",
       "preparation": null,
       "group": null,
       "optional": null
@@ -50,9 +45,9 @@
     },
     {
       "name": "Stock",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Stock",
+      "quantity": 25.0,
+      "unit": "ml",
+      "original_text": "25 ml stock",
       "preparation": null,
       "group": null,
       "optional": null
@@ -68,9 +63,9 @@
     },
     {
       "name": "Sour cream",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Sour cream",
+      "quantity": 50.0,
+      "unit": "ml",
+      "original_text": "50 ml sour cream",
       "preparation": null,
       "group": null,
       "optional": null
@@ -92,7 +87,9 @@
   ],
   "notes": [
     "Recipe text completed from an online reference: https://albertabeef.org/wp-content/uploads/2024/09/Skillet-Ground-Beef-Stroganoff.pdf",
-    "Slide difficulty: 1.5 of 3 markers filled."
+    "Slide difficulty: 1.5 of 3 markers filled.",
+    "Measured ingredients adapted to one serving from the 4-portion recipe at https://www.cuisine-du-quotidien.fr/recette/boeuf-stroganoff-a-la-francaise?commentPage=2",
+    "Ingredient amounts still open for Beef strips, Onion, Mustard."
   ],
   "images": [
     {
@@ -102,9 +99,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": false,
+    "vegan": false,
+    "gluten_free": null,
+    "dairy_free": false
   },
   "source": {
     "type": "presentation",
@@ -122,6 +120,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:57:30Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

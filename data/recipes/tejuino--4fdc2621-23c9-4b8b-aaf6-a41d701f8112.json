@@ -17,45 +17,40 @@
     "tags": []
   },
   "difficulty": 1,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Masa harina",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Masa harina",
+      "quantity": 20.0,
+      "unit": "g",
+      "original_text": "20 g masa harina",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Piloncillo",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Piloncillo",
+      "quantity": 36.67,
+      "unit": "g",
+      "original_text": "36.67 g piloncillo",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Water",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Water",
+      "quantity": 320.0,
+      "unit": "ml",
+      "original_text": "320 ml water",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Lime",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Lime",
+      "quantity": 43.33,
+      "unit": "g",
+      "original_text": "2/3 lime",
       "preparation": null,
       "group": null,
       "optional": null
@@ -86,7 +81,10 @@
   ],
   "notes": [
     "Recipe text completed from an online reference: https://cdnc.heyzine.com/files/uploaded/3a9f12573995de4fc697747803eabbd99b2ad914.pdf",
-    "Slide difficulty: 0.5 of 3 markers filled."
+    "Slide difficulty: 0.5 of 3 markers filled.",
+    "Measured ingredients adapted to one serving from the 6-portion recipe at https://pantryhand.com/recipes/jalisco-tejuino/",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for Salt."
   ],
   "images": [
     {
@@ -96,9 +94,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": null,
+    "vegan": null,
+    "gluten_free": null,
+    "dairy_free": null
   },
   "source": {
     "type": "presentation",
@@ -116,6 +115,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:53:15Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

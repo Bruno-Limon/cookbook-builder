@@ -17,51 +17,40 @@
     "tags": []
   },
   "difficulty": 2,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "eggs (fried)",
-      "quantity": {
-        "min": 2,
-        "max": 4
-      },
-      "unit": null,
-      "original_text": "2–4 eggs (fried)",
+      "quantity": 50,
+      "unit": "g",
+      "original_text": "1 large egg, for frying",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "butter",
-      "quantity": 2,
-      "unit": "tbsp",
-      "original_text": "2 tbsp butter",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Butter",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "all-purpose flour",
-      "quantity": 2,
-      "unit": "tbsp",
-      "original_text": "2 tbsp all-purpose flour",
+      "quantity": null,
+      "unit": null,
+      "original_text": "All-purpose flour",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "whole milk",
-      "quantity": {
-        "min": 1,
-        "max": 1.25
-      },
-      "unit": "cup",
-      "original_text": "1–1¼ cups whole milk",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Whole milk",
       "preparation": null,
       "group": null,
       "optional": null
@@ -70,37 +59,34 @@
       "name": "Pinch of nutmeg",
       "quantity": null,
       "unit": null,
-      "original_text": "Pinch of nutmeg",
+      "original_text": "Nutmeg, to taste",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "all-purpose flour (for breading)",
-      "quantity": 0.5,
-      "unit": "cup",
-      "original_text": "½ cup all-purpose flour (for breading)",
+      "quantity": null,
+      "unit": null,
+      "original_text": "All-purpose flour (for breading)",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "beaten eggs (for breading)",
-      "quantity": 2,
+      "quantity": null,
       "unit": null,
-      "original_text": "2 beaten eggs (for breading)",
+      "original_text": "Beaten eggs (for breading)",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "breadcrumbs",
-      "quantity": {
-        "min": 1,
-        "max": 2
-      },
-      "unit": "cup",
-      "original_text": "1–2 cups breadcrumbs",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Breadcrumbs",
       "preparation": null,
       "group": null,
       "optional": null
@@ -109,7 +95,7 @@
       "name": "Olive oil or vegetable oil, for deep frying",
       "quantity": null,
       "unit": null,
-      "original_text": "Olive oil or vegetable oil, for deep frying",
+      "original_text": "Olive or vegetable oil, for deep frying",
       "preparation": null,
       "group": null,
       "optional": null
@@ -142,7 +128,11 @@
     }
   ],
   "notes": [
-    "Slide difficulty: 1.5 of 3 markers filled."
+    "Slide difficulty: 1.5 of 3 markers filled.",
+    "Original slide or draft batch amounts with unconfirmed yield. 2–4 eggs (fried) · 2 tbsp butter · 2 tbsp all-purpose flour · 1–1¼ cups whole milk · ½ cup all-purpose flour (for breading) · 2 beaten eggs (for breading) · 1–2 cups breadcrumbs",
+    "One-serving amounts adapted from the published 2-portion recipe at https://www.cocinatusrecetas.com/huevos-y-tortillas/huevos-encapotados",
+    "The reference gives one fried egg per portion. The separate amounts for the cookbook’s béchamel and coating still need a yield match.",
+    "Ingredient amounts still open for butter, all-purpose flour, whole milk, all-purpose flour (for breading), beaten eggs (for breading), breadcrumbs, Olive oil or vegetable oil, for deep frying."
   ],
   "images": [
     {
@@ -152,9 +142,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": true,
+    "vegan": false,
+    "gluten_free": false,
+    "dairy_free": false
   },
   "source": {
     "type": "presentation",
@@ -172,6 +163,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:42:48Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

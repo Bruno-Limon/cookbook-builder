@@ -4,7 +4,7 @@
   "name": "Gulyás Goulash",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Beef and potato stew with sweet Hungarian paprika, caraway and peppers.",
   "origins": [
     {
       "country": "HU",
@@ -19,18 +19,13 @@
     ]
   },
   "difficulty": 2,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Beef chuck",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Beef chuck",
+      "quantity": 170.1,
+      "unit": "g",
+      "original_text": "3/8 pound beef chuck",
       "preparation": null,
       "group": null,
       "optional": null
@@ -46,9 +41,9 @@
     },
     {
       "name": "Sweet Hungarian paprika",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Sweet Hungarian paprika",
+      "quantity": 7.5,
+      "unit": "ml",
+      "original_text": "1/2 tablespoon sweet hungarian paprika",
       "preparation": null,
       "group": null,
       "optional": null
@@ -106,7 +101,10 @@
   ],
   "notes": [
     "Recipe text completed from an online reference: https://tastehungary.com/wp-content/uploads/2019/12/FoodGuidetoHungary.pdf",
-    "Slide difficulty: 1.5 of 3 markers filled."
+    "Slide difficulty: 1.5 of 3 markers filled.",
+    "Measured ingredients adapted to one serving from the 4-portion recipe at https://eathungarian.com/en/recipes/gulyas/",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for Onions, Caraway, Peppers, Potatoes, Stock."
   ],
   "images": [
     {
@@ -116,9 +114,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": false,
+    "vegan": false,
+    "gluten_free": null,
+    "dairy_free": null
   },
   "source": {
     "type": "presentation",
@@ -136,6 +135,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:57:30Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

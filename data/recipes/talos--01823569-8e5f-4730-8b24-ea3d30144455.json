@@ -17,81 +17,67 @@
     "tags": []
   },
   "difficulty": 1,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "stone-ground corn flour (not pre-cooked cornmeal)",
-      "quantity": 2,
-      "unit": "cup",
-      "original_text": "2 cups stone-ground corn flour (not pre-cooked cornmeal)",
+      "quantity": 87.5,
+      "unit": "g",
+      "original_text": "87.5 g stone-ground corn flour",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "all-purpose flour (optional, for a more pliable dough)",
-      "quantity": 0.5,
-      "unit": "cup",
-      "original_text": "½ cup all-purpose flour (optional, for a more pliable dough)",
+      "quantity": null,
+      "unit": null,
+      "original_text": "All-purpose flour (optional, for a more pliable dough)",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "salt",
-      "quantity": 1,
-      "unit": "tsp",
-      "original_text": "1 tsp salt",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Salt, to taste",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "hot water",
-      "quantity": {
-        "min": 1,
-        "max": 1.25
-      },
-      "unit": "cup",
-      "original_text": "1–1¼ cups hot water",
+      "quantity": 62.5,
+      "unit": "ml",
+      "original_text": "62.5 ml hot water",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "olive oil",
-      "quantity": 1,
-      "unit": "tbsp",
-      "original_text": "1 tbsp olive oil",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Olive oil, as needed",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "txistorras or fresh chorizos",
-      "quantity": {
-        "min": 2,
-        "max": 4
-      },
-      "unit": null,
-      "original_text": "2–4 txistorras or fresh chorizos",
+      "quantity": 50,
+      "unit": "g",
+      "original_text": "50 g txistorra or fresh chorizo",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Idiazabal or other semi-cured cheese",
-      "quantity": {
-        "min": 4,
-        "max": 6
-      },
-      "unit": "slice",
-      "original_text": "4–6 slices Idiazabal or other semi-cured cheese (optional)",
+      "quantity": 31.25,
+      "unit": "g",
+      "original_text": "31.25 g Idiazabal or other semi-cured cheese, optional",
       "preparation": null,
       "group": null,
       "optional": true
@@ -123,7 +109,11 @@
       "group": null
     }
   ],
-  "notes": [],
+  "notes": [
+    "Original slide or draft batch amounts with unconfirmed yield. 2 cups stone-ground corn flour (not pre-cooked cornmeal) · ½ cup all-purpose flour (optional, for a more pliable dough) · 1 tsp salt · 1–1¼ cups hot water · 1 tbsp olive oil · 2–4 txistorras or fresh chorizos · 4–6 slices Idiazabal or other semi-cured cheese (optional)",
+    "One-serving amounts adapted from the published 4-portion recipe at https://www.hogarmania.com/cocina/recetas/carnes/talos-variados-22877.html",
+    "Use the published corn flour, water and fillings for one of four portions. The cookbook’s optional wheat flour changes the gluten-free status."
+  ],
   "images": [
     {
       "asset_id": "talos--img-230dc255bc7890516b671d170ba788f68369c2cbe3bbec07095606ba3e030a99-portrait-v1-center",
@@ -132,9 +122,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": false,
+    "vegan": false,
+    "gluten_free": null,
+    "dairy_free": null
   },
   "source": {
     "type": "presentation",
@@ -156,6 +147,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:42:48Z",
+  "yield": null,
+  "time": 37,
+  "calories": null
 }

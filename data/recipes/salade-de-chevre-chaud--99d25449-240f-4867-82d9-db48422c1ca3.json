@@ -19,7 +19,7 @@
     ]
   },
   "difficulty": 1,
-  "servings": null,
+  "servings": 1,
   "time": 15,
   "calories": 450,
   "ingredients": [
@@ -27,24 +27,24 @@
       "name": "Mixed greens, or lettuce",
       "quantity": null,
       "unit": null,
-      "original_text": "Mixed greens, or lettuce",
+      "original_text": "1/4 small lettuce or a handful of mixed greens",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Baguette",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Baguette",
+      "quantity": 50,
+      "unit": "g",
+      "original_text": "2 slices baguette",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "goat cheese",
-      "quantity": 2,
-      "unit": "slice",
+      "quantity": 50,
+      "unit": "g",
       "original_text": "2 slices goat cheese",
       "preparation": null,
       "group": null,
@@ -52,54 +52,45 @@
     },
     {
       "name": "walnuts",
-      "quantity": {
-        "min": 0.25,
-        "max": 0.5
-      },
-      "unit": "cup",
-      "original_text": "¼–½ cup walnuts",
+      "quantity": 12.5,
+      "unit": "g",
+      "original_text": "12.5 g walnuts",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "honey",
-      "quantity": {
-        "min": 1,
-        "max": 2
-      },
-      "unit": "tbsp",
-      "original_text": "1–2 tbsp honey (optional)",
+      "quantity": 10.5,
+      "unit": "g",
+      "original_text": "1/2 tablespoon honey, optional",
       "preparation": null,
       "group": null,
       "optional": true
     },
     {
       "name": "olive oil (for toasts)",
-      "quantity": {
-        "min": 1,
-        "max": 2
-      },
-      "unit": "tbsp",
-      "original_text": "1–2 tbsp olive oil (for toasts)",
+      "quantity": 11.25,
+      "unit": "ml",
+      "original_text": "3/4 tablespoon olive oil",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Vinegar of choice",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Vinegar of choice",
+      "quantity": 3.75,
+      "unit": "ml",
+      "original_text": "1/4 tablespoon vinegar of choice",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Dijon mustard",
-      "quantity": 1,
-      "unit": "tsp",
-      "original_text": "1 tsp Dijon mustard",
+      "quantity": 1.25,
+      "unit": "ml",
+      "original_text": "1/4 teaspoon Dijon mustard",
       "preparation": null,
       "group": null,
       "optional": null
@@ -108,19 +99,37 @@
       "name": "Herbs",
       "quantity": null,
       "unit": null,
-      "original_text": "Herbs (optional)",
+      "original_text": "Herbs, optional",
       "preparation": null,
       "group": null,
       "optional": true
     },
     {
       "name": "small shallot",
-      "quantity": 1,
+      "quantity": null,
       "unit": null,
-      "original_text": "1 small shallot, finely minced (optional)",
+      "original_text": "Finely minced shallot, optional",
       "preparation": "finely minced",
       "group": null,
       "optional": true
+    },
+    {
+      "name": "Salt",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Salt, to taste",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Ground black pepper",
+      "quantity": null,
+      "unit": null,
+      "original_text": "Ground black pepper, to taste",
+      "preparation": null,
+      "group": null,
+      "optional": null
     }
   ],
   "instructions": [
@@ -149,7 +158,12 @@
       "group": null
     }
   ],
-  "notes": [],
+  "notes": [
+    "Original slide or draft batch amounts with unconfirmed yield. 2 slices goat cheese · ¼–½ cup walnuts · 1–2 tbsp honey (optional) · 1–2 tbsp olive oil (for toasts) · 1 tsp Dijon mustard · 1 small shallot, finely minced (optional)",
+    "One-serving amounts adapted from the published 4-portion recipe at https://mamiefaitmaison.fr/salade-de-chevre-chaud-miel-noix/",
+    "The weight of a baguette slice is estimated at 25 g. A quarter of the dressing makes one portion. The cookbook’s 15-minute time and 450 kcal are the existing card values.",
+    "Ingredient amounts still open for Mixed greens, or lettuce."
+  ],
   "images": [
     {
       "asset_id": "salade-de-chevre-chaud--img-bd5676cff35d7e9549c184ff455341262777cdafbc091f41f95b99af97c176de-portrait-v1-center",
@@ -158,11 +172,10 @@
     }
   ],
   "dietary": {
-    "labels": [
-      "vegetarian"
-    ],
-    "allergens": null,
-    "review_status": "unverified"
+    "vegetarian": true,
+    "vegan": false,
+    "gluten_free": false,
+    "dairy_free": false
   },
   "source": {
     "type": "presentation",
@@ -184,6 +197,6 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
+  "updated_at": "2026-12-06T23:42:48Z",
   "yield": null
 }

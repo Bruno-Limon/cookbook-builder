@@ -4,7 +4,7 @@
   "name": "Salmorejo",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "A thick chilled tomato and bread soup topped with hard-boiled egg and jamón.",
   "origins": [
     {
       "country": "ES",
@@ -17,36 +17,31 @@
     "tags": []
   },
   "difficulty": 1,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Ripe tomatoes",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Ripe tomatoes",
+      "quantity": 340.19,
+      "unit": "g",
+      "original_text": "3/4 pound ripe tomatoes",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Stale white bread",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Stale white bread",
+      "quantity": 42.52,
+      "unit": "g",
+      "original_text": "1 1/2 ounces stale white bread",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Garlic",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Garlic",
+      "quantity": 0.31,
+      "unit": "ml",
+      "original_text": "1/16 teaspoon garlic",
       "preparation": null,
       "group": null,
       "optional": null
@@ -62,9 +57,9 @@
     },
     {
       "name": "Hard-boiled egg",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Hard-boiled egg",
+      "quantity": 25.0,
+      "unit": "g",
+      "original_text": "1/2 egg",
       "preparation": null,
       "group": null,
       "optional": null
@@ -94,7 +89,10 @@
     }
   ],
   "notes": [
-    "Recipe text completed from an online reference: https://www.spain.info/en/recipe/salmorejo/"
+    "Recipe text completed from an online reference: https://www.spain.info/en/recipe/salmorejo/",
+    "Measured ingredients adapted to one serving from the 4-portion recipe at https://www.americastestkitchen.com/recipes/16957-salmorejo-spanish-chilled-tomato-soup",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for Olive oil, Jamón."
   ],
   "images": [
     {
@@ -104,9 +102,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": null,
+    "vegan": false,
+    "gluten_free": false,
+    "dairy_free": null
   },
   "source": {
     "type": "presentation",
@@ -128,6 +127,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:53:15Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

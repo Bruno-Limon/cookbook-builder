@@ -4,7 +4,7 @@
   "name": "Κοτόπουλο λεμονάτο Lemon chicken",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Chicken thighs and potatoes roasted with lemon, garlic and oregano.",
   "origins": [
     {
       "country": "GR",
@@ -17,12 +17,7 @@
     "tags": []
   },
   "difficulty": 2,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Chicken thighs",
@@ -35,45 +30,45 @@
     },
     {
       "name": "Potatoes",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Potatoes",
+      "quantity": 113.4,
+      "unit": "g",
+      "original_text": "1/4 pound potatoes",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Lemon",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Lemon",
+      "quantity": 14.5,
+      "unit": "g",
+      "original_text": "1/4 lemon",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Garlic",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Garlic",
+      "quantity": 3.0,
+      "unit": "g",
+      "original_text": "1 clove garlic",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Oregano",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Oregano",
+      "quantity": 3.75,
+      "unit": "ml",
+      "original_text": "1/4 tablespoon oregano",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Olive oil",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Olive oil",
+      "quantity": 20.0,
+      "unit": "ml",
+      "original_text": "1/12 cup olive oil",
       "preparation": null,
       "group": null,
       "optional": null
@@ -100,7 +95,10 @@
   ],
   "notes": [
     "Recipe text completed from an online reference: https://kitchen2mytable.com/view_recipe_data.php?id=14215",
-    "Slide difficulty: 1.5 of 3 markers filled."
+    "Slide difficulty: 1.5 of 3 markers filled.",
+    "Measured ingredients adapted to one serving from the 4-portion recipe at https://kitchen2mytable.com/view_recipe_data.php?id=14215",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for Chicken thighs, Stock."
   ],
   "images": [
     {
@@ -110,9 +108,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": false,
+    "vegan": false,
+    "gluten_free": null,
+    "dairy_free": null
   },
   "source": {
     "type": "presentation",
@@ -129,6 +128,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:53:15Z",
+  "yield": null,
+  "time": 70,
+  "calories": null
 }

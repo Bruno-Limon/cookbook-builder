@@ -4,7 +4,7 @@
   "name": "Tortellini panna e prosciutto",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Tortellini tossed with sautéed ham in a butter, cream and Parmesan sauce.",
   "origins": [
     {
       "country": "IT",
@@ -17,12 +17,7 @@
     "tags": []
   },
   "difficulty": 2,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Tortellini",
@@ -35,9 +30,9 @@
     },
     {
       "name": "Cooked ham",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Cooked ham",
+      "quantity": 50.0,
+      "unit": "g",
+      "original_text": "50 g cooked ham",
       "preparation": null,
       "group": null,
       "optional": null
@@ -86,7 +81,9 @@
   ],
   "notes": [
     "Recipe text completed from an online reference: https://www.tortellini.it/ricettapanna.htm",
-    "Slide difficulty: 1.5 of 3 markers filled."
+    "Slide difficulty: 1.5 of 3 markers filled.",
+    "Measured ingredients adapted to one serving from the 4-portion recipe at https://www.prodottitipicitoscani.it/ricette-con-pasta/ricetta-con-prosciutto/tortellini-panna-e-prosciutto",
+    "Ingredient amounts still open for Tortellini, Cream, Butter, Parmesan."
   ],
   "images": [
     {
@@ -96,9 +93,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": false,
+    "vegan": false,
+    "gluten_free": null,
+    "dairy_free": false
   },
   "source": {
     "type": "presentation",
@@ -116,6 +114,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:57:30Z",
+  "yield": null,
+  "time": 15,
+  "calories": null
 }

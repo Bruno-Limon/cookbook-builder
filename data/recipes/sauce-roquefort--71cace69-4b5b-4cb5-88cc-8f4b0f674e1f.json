@@ -4,7 +4,7 @@
   "name": "Sauce roquefort",
   "alternative_names": [],
   "language": "en",
-  "description": null,
+  "description": "Roquefort melted gently into butter and cream and seasoned with black pepper.",
   "origins": [
     {
       "country": "FR",
@@ -17,12 +17,7 @@
     "tags": []
   },
   "difficulty": 1,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Roquefort",
@@ -44,9 +39,9 @@
     },
     {
       "name": "Butter",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Butter",
+      "quantity": 12.5,
+      "unit": "g",
+      "original_text": "12.5 g butter",
       "preparation": null,
       "group": null,
       "optional": null
@@ -76,7 +71,9 @@
     }
   ],
   "notes": [
-    "Recipe text completed from an online reference: https://philippeetchebest.com/recettes/sauce-roquefort/"
+    "Recipe text completed from an online reference: https://philippeetchebest.com/recettes/sauce-roquefort/",
+    "Measured ingredients adapted to one serving from the 4-portion recipe at https://cookidoo.it/recipes/recipe/it-it/r68682",
+    "Ingredient amounts still open for Roquefort, Cream, Black pepper."
   ],
   "images": [
     {
@@ -86,9 +83,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": null,
+    "vegan": false,
+    "gluten_free": null,
+    "dairy_free": false
   },
   "source": {
     "type": "presentation",
@@ -109,6 +107,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:57:30Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }

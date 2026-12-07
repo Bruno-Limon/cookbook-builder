@@ -19,18 +19,13 @@
     ]
   },
   "difficulty": 2,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Zucchini",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Zucchini",
+      "quantity": 125.0,
+      "unit": "g",
+      "original_text": "125 g zucchini",
       "preparation": null,
       "group": null,
       "optional": null
@@ -46,18 +41,18 @@
     },
     {
       "name": "Onion",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Onion",
+      "quantity": 15.0,
+      "unit": "ml",
+      "original_text": "1/16 cup onion",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Tomato",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Tomato",
+      "quantity": 62.5,
+      "unit": "g",
+      "original_text": "62.5 g tomato",
       "preparation": null,
       "group": null,
       "optional": null
@@ -97,7 +92,10 @@
   ],
   "notes": [
     "Recipe text completed from an online reference: https://peopleenespanol.com/recetas/389-calabacitas-con-elote/",
-    "Slide difficulty: 1.5 of 3 markers filled."
+    "Slide difficulty: 1.5 of 3 markers filled.",
+    "Measured ingredients adapted to one serving from the 4-portion recipe at https://peopleenespanol.com/recetas/389-calabacitas-con-elote/",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for Corn, Poblano, Queso fresco."
   ],
   "images": [
     {
@@ -107,11 +105,10 @@
     }
   ],
   "dietary": {
-    "labels": [
-      "vegetarian"
-    ],
-    "allergens": null,
-    "review_status": "unverified"
+    "vegetarian": true,
+    "vegan": false,
+    "gluten_free": null,
+    "dairy_free": false
   },
   "source": {
     "type": "presentation",
@@ -129,6 +126,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:57:30Z",
+  "yield": null,
+  "time": 40,
+  "calories": null
 }

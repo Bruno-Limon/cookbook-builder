@@ -19,18 +19,13 @@
     ]
   },
   "difficulty": 2,
-  "servings": null,
-  "times": {
-    "prep_minutes": null,
-    "cook_minutes": null,
-    "rest_minutes": null
-  },
+  "servings": 1,
   "ingredients": [
     {
       "name": "Pork shoulder",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Pork shoulder",
+      "quantity": 170.1,
+      "unit": "g",
+      "original_text": "3/8 pound pork shoulder",
       "preparation": null,
       "group": null,
       "optional": null
@@ -46,18 +41,18 @@
     },
     {
       "name": "Vinegar",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Vinegar",
+      "quantity": 7.5,
+      "unit": "ml",
+      "original_text": "1/32 cup vinegar",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Garlic",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Garlic",
+      "quantity": 1.12,
+      "unit": "g",
+      "original_text": "3/8 clove garlic",
       "preparation": null,
       "group": null,
       "optional": null
@@ -97,7 +92,10 @@
   ],
   "notes": [
     "Recipe text completed from an online reference: https://www.mccormick.com/blogs/el-guapo-recipes/chilorio",
-    "Slide difficulty: 1.5 of 3 markers filled."
+    "Slide difficulty: 1.5 of 3 markers filled.",
+    "Measured ingredients adapted to one serving from the 8-portion recipe at https://www.mccormick.com/blogs/el-guapo-recipes/chilorio",
+    "Household conversions are approximate. Teaspoons use 5 ml, tablespoons 15 ml and cups 240 ml. Produce weights vary with size.",
+    "Ingredient amounts still open for Ancho and guajillo chiles, Oregano, Cumin."
   ],
   "images": [
     {
@@ -107,9 +105,10 @@
     }
   ],
   "dietary": {
-    "labels": null,
-    "allergens": null,
-    "review_status": "unknown"
+    "vegetarian": false,
+    "vegan": false,
+    "gluten_free": null,
+    "dairy_free": null
   },
   "source": {
     "type": "presentation",
@@ -128,6 +127,8 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-11-29T21:31:37Z",
-  "yield": null
+  "updated_at": "2026-12-06T23:42:48Z",
+  "yield": null,
+  "time": null,
+  "calories": null
 }
