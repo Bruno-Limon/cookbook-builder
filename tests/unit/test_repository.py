@@ -2,7 +2,7 @@ import pytest
 
 from src.models.recipe import Conflict, CookbookError, NotFound
 from src.repositories import files
-from src.repositories.files import within
+from src.repositories.files import json_bytes, within
 
 
 def test_crud_utf8_and_filters(contracts, workspace, sample):
@@ -46,6 +46,18 @@ def test_legacy_and_renamed_files_lookup_and_duplicate_ids(contracts, workspace,
         repo.list()
     with pytest.raises(Conflict, match="multiple recipe files"):
         repo.list_summaries()
+
+
+def test_cookbook_create_rejects_id_in_hand_named_file(contracts, workspace, sample):
+    book = contracts.book({"id": sample["id"], "title": "Favorites", "entries": [sample["id"]]})
+    repo = workspace.books
+    repo.directory.mkdir(parents=True)
+    path = repo.directory / "favorites.json"
+    path.write_bytes(json_bytes(book.document()))
+
+    with pytest.raises(Conflict, match="already exists"):
+        repo.create(book)
+    assert list(repo.directory.glob("*.json")) == [path]
 
 
 def test_failed_atomic_write_preserves_old_record(contracts, workspace, sample, monkeypatch):

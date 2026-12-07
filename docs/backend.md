@@ -9,18 +9,36 @@ Run `python -m src.cli --help` from the checkout. Put the optional `--workspace 
 | Command | Behavior |
 | --- | --- |
 | `optimize img/original/photo.jpg [--focus right] [--crop-box LEFT TOP RIGHT BOTTOM]` | Register the original and write a named JPEG. Returns `asset_id` for the recipe's primary image and `file` for the JPEG's path. Use a path relative to `assets/` with forward slashes. |
-| `validate FILE` | Check the recipe contract and semantic rules. Drafts can return `asset_issues`. Unresolved references on a reviewed or published record cause an error. |
+| `validate RECIPE_UUID_OR_FILE` | Check the recipe contract and semantic rules for a saved recipe UUID or a JSON file. Drafts can return `asset_issues`. Unresolved references on a reviewed or published record cause an error. |
 | `create FILE` | Store a new recipe with the supplied UUID. The repository assigns UTC timestamps. |
-| `list [--query TEXT] [--offset N] [--limit N]` | List recipe IDs, names, and statuses. The query searches recipe names case-insensitively. |
+| `list [FILTERS] [--offset N] [--limit N]` | List recipe IDs, names, and statuses for the whole library or a [filtered selection](#recipe-selection). |
 | `get UUID [--out NEW_FILE]` | Read the current record or export it to a new UTF-8 interchange file. |
 | `update FILE` | Replace the saved recipe with the edited JSON after validation. Preserves the UUID and creation time. |
-| `make-book --title TITLE --recipe UUID [--recipe UUID ...] [--copies N]` | Generate a cookbook JSON file from existing recipe IDs for scripts and demos. `--copies` repeats the entire sequence. |
+| `make-book --title TITLE [--copies N]` | Save a cookbook selected by `--all`, repeated `--recipe UUID` options, or [filters](#recipe-selection). `--copies` repeats the entire sequence. |
 | `card RECIPE_UUID --out NEW_FILE.pdf [--browser-channel chrome]` | Export one 210 × 99 mm card, or a 210 × 198 mm double card if needed. |
-| `build BOOK_FILE_OR_UUID --out NEW_FILE.pdf [--browser-channel chrome]` | Export one paginated A4 cookbook PDF from a saved JSON file or a cookbook UUID. |
+| `build BOOK_UUID_OR_FILE --out NEW_FILE.pdf [--browser-channel chrome]` | Export one paginated A4 cookbook PDF from a saved cookbook UUID or a JSON file. |
 
 Commands return JSON. Each PDF command returns the output path and accepts an installed Chrome, Edge or Playwright Chromium. Expected validation, input and rendering failures write an error to stderr and return exit code 2. Application code can delete a recipe by UUID through the repository.
 
 The CLI list validates the three fields it displays and checks that each file has a unique, matching recipe ID. Use `validate` to check the complete recipe. `make-book` checks the referenced recipe records' summaries. `card` and `build` validate the recipe content used for print and require a resolved primary photo. A category such as `"Salad"` fails full validation because category keys are lowercase. Exports can proceed while that library metadata is being edited. The category schema expresses the same rule with a clearer error and requires no data migration.
+
+## Recipe selection
+
+`list` and `make-book` accept the same filters. A recipe must satisfy every supplied filter.
+
+| Options | Match |
+| --- | --- |
+| `--query TEXT` | Recipe names containing the text, case-insensitively. |
+| `--country IT`, `--region Sicily` | Exact country code and region, case-insensitively. When both are set, one origin must match both. |
+| `--category appetizer` | Exact classification category, case-insensitively. |
+| `--difficulty 2` | Exact difficulty rating from 1 to 5. |
+| `--vegetarian`, `--vegan`, `--gluten-free`, `--dairy-free` | The corresponding dietary flag. Pass `true` or `false`. A flag used by itself means `true`. Unknown values match neither. |
+| `--time-gt 10`, `--time-lt 30` | Total time in minutes, strictly above or below the threshold. Only known times can match. |
+| `--calories-gt 200`, `--calories-lt 450` | Stored calories in kcal, strictly above or below the threshold. Only known calorie values can match. |
+
+With `--all`, both commands select every saved recipe. `list` also does this by default and applies `--offset` and `--limit` after filtering in recipe filename order. `make-book` requires an explicit selection. Use `--all`, one or more filters, or repeated `--recipe UUID` options to choose an explicit order. It reports an error for an empty selection. A filtered cookbook stores the matching recipe IDs in the same order as `list` without pagination. Run `make-book` again to refresh the selection after library edits.
+
+The cookbook schema and model allow more than 300 recipe placements so that `--all` can include larger libraries. Existing cookbook JSON files still validate under the same format, and the 4 MiB JSON file size limit applies. The CLI tests include a synthetic 301-recipe library.
 
 ## Authoring and editing recipes
 
@@ -39,14 +57,14 @@ The [recipe contract](../schemas/recipe.schema.json) uses JSON Schema Draft 2020
 | Location | Contents |
 | --- | --- |
 | `data/recipes/<slug>--<uuid>.json` | One canonical UTF-8 recipe. Books reference its UUID. |
-| `data/cookbooks/` | A JSON file per book with a title, a book UUID, and an ordered list of recipe UUIDs in `entries`. Use `<uuid>.json` or `<label>--<uuid>.json` for lookup by UUID. [Cookbook schema](../schemas/cookbook.schema.json) |
+| `data/cookbooks/` | A JSON file per book with a title, a book UUID, and an ordered list of recipe UUIDs in `entries`. [Cookbook schema](../schemas/cookbook.schema.json) |
 | `assets/manifest.json` | Content-derived IDs, relative original and derivative paths, byte counts, media types, dimensions, checksums and known rights or attribution. |
 | `assets/img/optimized/` | Ready-to-print portrait JPEGs. |
 | `output/` | Card and cookbook PDFs. |
 
 New recipes with a slug use the first 100 characters of that slug as a filename prefix. Files named `<uuid>.json` also work, including recipes with a null slug. The repository finds recipes by the UUID suffix and rejects duplicate files for one UUID. Updates preserve the current filename. You can rename the prefix manually while keeping the same lowercase UUID suffix and one file per recipe. Register photos explicitly with `optimize` before saving a recipe that references them.
 
-Edit a cookbook file directly to change the title or the order of its `entries`. Repeat an entry to print a recipe more than once. Give `build` the file path to select that exact book. Each build reads the latest saved recipe for each UUID. Keep exported PDFs for exact print copies. Back up the recipe and cookbook directories, the asset manifest and its referenced originals and derivatives together.
+Edit a cookbook file directly to change the title or the order of its `entries`. Repeat an entry to print a recipe more than once. `build` looks for the cookbook UUID in filenames such as `<uuid>.json` or `<label>--<uuid>.json` first. It can also find the UUID in the `id` field of a file such as `kitchen-favorites.json`. If multiple files match at either step, pass the path to the specific book you want to build. Each build reads the latest saved recipe for each UUID. Keep exported PDFs for exact print copies. Back up the recipe and cookbook directories, the asset manifest and its referenced originals and derivatives together.
 
 ## Images and print
 

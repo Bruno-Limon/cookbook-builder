@@ -1,10 +1,11 @@
 from uuid import uuid4
 
-from src.models.recipe import Book, CookbookError, PrintableRecipe
+from src.models.recipe import Book, CookbookError, PrintableRecipe, RecipeFilters, RecipeSummary
 from src.renderers.classic import ClassicRenderer, PrintCard
 from src.repositories.assets import PORTRAIT, Asset
 from src.repositories.books import BookRepository
 from src.repositories.contracts import Contracts
+from src.repositories.files import MAX_JSON_BYTES
 from src.services.library import Library
 
 
@@ -15,9 +16,22 @@ class CookbookBuilder:
         self.contracts = contracts
 
     def define(self, title: str, ids: list[str], copies: int) -> Book:
-        if copies < 1 or not ids or len(ids) * copies > 300:
-            raise CookbookError("select between 1 and 300 recipe placements")
-        entries = [str(self.library.recipes.get_summary(recipe_id).id) for recipe_id in ids]
+        recipes = [self.library.recipes.get_summary(recipe_id) for recipe_id in ids]
+        return self._save_definition(title, recipes, copies)
+
+    def define_matching(self, title: str, query: str, filters: RecipeFilters, copies: int) -> Book:
+        recipes = self.library.recipes.list_summaries(query, filters=filters)
+        return self._save_definition(title, recipes, copies)
+
+    def _save_definition(self, title: str, recipes: list[RecipeSummary], copies: int) -> Book:
+        if copies < 1:
+            raise CookbookError("copies must be at least 1")
+        if not recipes:
+            raise CookbookError("no recipes match the selection")
+        # A canonical UUID takes at least 36 bytes in JSON.
+        if len(recipes) * copies * 36 > MAX_JSON_BYTES:
+            raise CookbookError(f"cookbook exceeds the {MAX_JSON_BYTES}-byte JSON size limit")
+        entries = [str(recipe.id) for recipe in recipes]
         book = self.contracts.book({"id": str(uuid4()), "title": title, "entries": entries * copies})
         self.books.create(book)
         return book

@@ -19,7 +19,7 @@
   "difficulty": 1,
   "servings": 1,
   "time": 10,
-  "calories": 400,
+  "calories": null,
   "ingredients": [
     {
       "name": "Ripe tomatoes",

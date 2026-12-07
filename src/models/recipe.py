@@ -140,6 +140,31 @@ class RecipeSummary(Record):
     status: RecipeStatus
 
 
+class RecipeFilters(Record):
+    country: str | None = Field(default=None, pattern=r"^[A-Za-z]{2}$")
+    region: str | None = Field(default=None, min_length=1)
+    category: str | None = Field(default=None, min_length=1)
+    difficulty: int | None = Field(default=None, ge=1, le=5)
+    vegetarian: StrictBool | None = None
+    vegan: StrictBool | None = None
+    gluten_free: StrictBool | None = None
+    dairy_free: StrictBool | None = None
+    time_gt: int | None = Field(default=None, ge=0)
+    time_lt: int | None = Field(default=None, ge=0)
+    calories_gt: float | None = Field(default=None, ge=0)
+    calories_lt: float | None = Field(default=None, ge=0)
+
+    @model_validator(mode="after")
+    def ordered_bounds(self) -> Self:
+        for field, lower, upper in (
+            ("time", self.time_gt, self.time_lt),
+            ("calories", self.calories_gt, self.calories_lt),
+        ):
+            if lower is not None and upper is not None and lower >= upper:
+                raise ValueError(f"{field} lower bound must be smaller than its upper bound")
+        return self
+
+
 class PrintableRecipe(RecipeSummary):
     language: str | None
     description: str | None
@@ -216,4 +241,4 @@ class Recipe(Record):
 class Book(Record):
     id: UUID
     title: str
-    entries: tuple[UUID, ...] = Field(min_length=1, max_length=300)
+    entries: tuple[UUID, ...] = Field(min_length=1)

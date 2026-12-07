@@ -83,7 +83,7 @@ Measure overflow after layout. Try the regular card down to 9 pt and switch to t
 
 ## 9. Cookbooks and future services
 
-Cookbook definitions store a UUID, title and ordered recipe UUIDs. Each build uses the current recipe files, including edits made since the book was defined. Keep the exported PDF when a particular print copy matters. Chapters, template selection and Schema.org Recipe adapters are possible future features.
+Cookbook definitions store a UUID, title and ordered recipe UUIDs. The CLI can save an ordered selection from explicit UUIDs, recipe filters or the entire library. Filtered selections use the same matching and order as the recipe list. The chosen IDs are saved at creation time, and each build uses the current recipe files for those IDs. Keep the exported PDF when a particular print copy matters. Chapters, template selection and Schema.org Recipe adapters are possible future features.
 
 For a hosted service, introduce tenant/user ownership at the persistence boundary, enforce authorization for every read/write and asset request, use transactional database updates and object storage, implement backups and restore tests, account export/deletion, rate limits, secure upload processing and monitoring. Keep private user data out of Git. Do not claim allergens, nutrition, licensing or food safety information is verified without evidence. Commercial licensing and privacy review are release gates.
 

@@ -126,14 +126,36 @@ In your recipe, replace the `"images": [],` line with this block. Replace `PASTE
 
 ### 3. Check and export
 
-Run `validate` first and look for `"asset_issues": []`. Cookbook reads your saved recipe directly from `data/recipes/`. In the same PowerShell window, run `card` to export it by ID. If `output/my-card.pdf` already exists, choose a new filename after `--out`.
+Run `validate` with the recipe ID and look for `"asset_issues": []`. In the same PowerShell window, use that ID with `card` to export the recipe. If `output/cards/my-card.pdf` already exists, choose a new filename after `--out`.
 
 ~~~powershell
-.\.venv\Scripts\python.exe -m src.cli validate $recipeFile
-.\.venv\Scripts\python.exe -m src.cli card <RECIPE-ID> --out output/cards/<CARD>.pdf
+.\.venv\Scripts\python.exe -m src.cli validate $recipeId
+.\.venv\Scripts\python.exe -m src.cli card $recipeId --out output/cards/my-card.pdf
 ~~~
 
+You can also pass a JSON file path to `validate` to check a recipe before adding it to the library.
+
 ## Assemble and print a cookbook
+
+### Select recipes with filters
+
+Run `list` to preview the matching recipe IDs. Pass the same filters to `make-book` to save those recipes as a cookbook. Use the returned cookbook ID to export the PDF. Each recipe needs a primary photo for the PDF export.
+
+~~~powershell
+.\.venv\Scripts\python.exe -m src.cli list --country IT --category appetizer --region Veneto
+$book = .\.venv\Scripts\python.exe -m src.cli make-book --title 'Veneto appetizers' --country IT --category appetizer --region Veneto | ConvertFrom-Json
+.\.venv\Scripts\python.exe -m src.cli build $book.id --out output/books/veneto-appetizers.pdf
+~~~
+
+Use `--all` to save a cookbook with every recipe in the library.
+
+~~~powershell
+.\.venv\Scripts\python.exe -m src.cli make-book --title 'All recipes' --all
+~~~
+
+You can combine region, difficulty, dietary flags, time, and calories with country and category. For example, `--region Sicily --vegetarian true --time-lt 30` selects vegetarian Sicilian recipes that take less than 30 minutes. See the [full filter reference](docs/backend.md#recipe-selection).
+
+### Edit the cookbook JSON by hand
 
 Open your cookbook JSON file under `data/cookbooks/` in a plain-text editor. In `entries`, put the recipe IDs in the order you want them printed. Repeat an ID to print that recipe again. Keep the book's `id` when you edit it. The PDF uses the `title` inside the file.
 
@@ -161,23 +183,24 @@ For a new cookbook, save a plain-text UTF-8 file such as `data/cookbooks/kitchen
 
 </details>
 
-Save the JSON and run this one command from the project folder. Replace the path after `build` with the exact path to your cookbook file. `--out` names the PDF. Choose a new PDF filename for each export.
+Save the JSON and run these commands from the project folder. When prompted, enter the cookbook's `id` from its JSON file. `--out` names the PDF. Choose a new PDF filename for each export.
 
 ~~~powershell
-.\.venv\Scripts\python.exe -m src.cli build "data/cookbooks/kitchen-favorites.json" --out "output/books/kitchen-favorites.pdf"
+$bookId = Read-Host 'Enter the cookbook ID'
+.\.venv\Scripts\python.exe -m src.cli build $bookId --out output/books/kitchen-favorites.pdf
 ~~~
 
-`build` uses the latest saved version of every recipe. Keep the exported PDF when you want to reprint that exact version.
+`build` uses the latest saved version of every recipe. You can also give it a JSON file path to select a specific cookbook file. Keep the exported PDF when you want to reprint that exact version.
 
 In your PDF viewer's print dialog, choose **Actual size** or **100%**. For a cookbook on A4 paper, choose **A4** and **Portrait**. A regular card measures **210 × 99 mm** and a double card measures **210 × 198 mm**. The layout reaches the edges of the sheet, so use borderless A4 or print at 100% on larger paper and trim if your printer has margins.
 
 ## Edit a saved recipe
 
-To edit a draft, open its JSON file in `data/recipes/`. Edit and save that file, keeping its ID and filename. When PowerShell asks for the path, enter it relative to the project folder, starting with `data/recipes/`. `validate` checks the saved file.
+To edit a draft, open its JSON file in `data/recipes/`. Edit and save that file, keeping its ID and filename. When PowerShell prompts you for the recipe ID, enter the `id` from the saved file.
 
 ~~~powershell
-$recipeFile = Read-Host 'Enter the recipe file path'
-.\.venv\Scripts\python.exe -m src.cli validate $recipeFile
+$recipeId = Read-Host 'Enter the recipe ID'
+.\.venv\Scripts\python.exe -m src.cli validate $recipeId
 ~~~
 
 ## Troubleshooting

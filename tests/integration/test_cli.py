@@ -1,10 +1,120 @@
 import json
 from uuid import uuid4
 
+import pytest
 from pypdf import PdfReader
 
 from src.cli import main
 from src.repositories.files import json_bytes, read_json
+
+
+@pytest.fixture
+def recipe_catalog(workspace, sample):
+    flags = tuple(sample["dietary"])
+    sample.pop("time", None)
+    sample.pop("calories", None)
+    records = [
+        {"name": "Apricot bites", "origins": [{"country": "IT", "region": "Sicily"}],
+         "category": "Appetizer", "difficulty": 2, "dietary": dict.fromkeys(flags, True),
+         "time": 20, "calories": 300.5},
+        {"name": "Garden bites", "origins": [{"country": "IT", "region": "Tuscany"},
+                                              {"country": "FR", "region": "Sicily"}],
+         "category": "appetizer", "difficulty": 4, "dietary": dict.fromkeys(flags, False),
+         "time": 30, "calories": 450},
+        {"name": "Side dish", "origins": [{"country": "IT", "region": "Sicily"}],
+         "category": "main", "difficulty": None, "dietary": dict.fromkeys(flags)},
+        {"name": "Brioche bites", "origins": [{"country": "FR", "region": "Brittany"}],
+         "category": "appetizer", "difficulty": 2,
+         "dietary": {"vegetarian": True, "vegan": False, "gluten_free": False, "dairy_free": None},
+         "time": 0, "calories": 0},
+    ]
+    directory = workspace.recipes.directory
+    directory.mkdir(parents=True)
+    ids = []
+    for index, fields in enumerate(records):
+        recipe_id = str(uuid4())
+        category = fields.pop("category")
+        document = {**sample, **fields, "id": recipe_id,
+                    "classification": {**sample["classification"], "category": category}}
+        (directory / f"recipe-{index}--{recipe_id}.json").write_bytes(json_bytes(document))
+        ids.append(recipe_id)
+    return ids
+
+
+@pytest.mark.parametrize(("filters", "matching"), [
+    (["--country", "it"], [0, 1, 2]),
+    (["--region", "sicily"], [0, 1, 2]),
+    (["--country", "IT", "--region", "Sicily"], [0, 2]),
+    (["--country", "IT", "--region", "Sicily", "--category", "appetizer"], [0]),
+    (["--difficulty", "2"], [0, 3]),
+    (["--vegetarian"], [0, 3]),
+    (["--vegetarian", "false"], [1]),
+    (["--vegan", "TRUE"], [0]),
+    (["--vegan", "false"], [1, 3]),
+    (["--gluten-free", "true"], [0]),
+    (["--gluten-free", "false"], [1, 3]),
+    (["--dairy-free", "true"], [0]),
+    (["--dairy-free", "false"], [1]),
+    (["--time-lt", "30"], [0, 3]),
+    (["--time-gt", "20"], [1]),
+    (["--calories-lt", "450"], [0, 3]),
+    (["--calories-gt", "300.5"], [1]),
+    (["--time-gt", "0", "--time-lt", "30", "--calories-gt", "0", "--calories-lt", "450"], [0]),
+    (["--query", "BITES", "--country", "IT", "--category", "appetizer"], [0, 1]),
+])
+def test_list_and_make_book_use_the_same_filters(workspace, recipe_catalog, capsys, filters, matching):
+    prefix = ["--workspace", str(workspace.root)]
+    expected = [recipe_catalog[index] for index in matching]
+
+    assert main([*prefix, "list", *filters]) == 0
+    summaries = json.loads(capsys.readouterr().out)
+    assert [row["id"] for row in summaries] == expected
+    assert all(set(row) == {"id", "name", "status"} for row in summaries)
+
+    assert main([*prefix, "make-book", "--title", "Selection", "--copies", "2", *filters]) == 0
+    book = json.loads(capsys.readouterr().out)
+    assert book["entries"] == expected * 2
+    assert workspace.books.get(book["id"]).document() == book
+
+
+def test_list_paginates_after_filtering(workspace, recipe_catalog, capsys):
+    assert main(["--workspace", str(workspace.root), "list", "--difficulty", "2", "--offset", "1", "--limit", "1"]) == 0
+    assert [row["id"] for row in json.loads(capsys.readouterr().out)] == [recipe_catalog[3]]
+
+
+def test_make_book_selects_all_recipes_in_a_library_larger_than_300(workspace, sample, capsys):
+    directory = workspace.recipes.directory
+    directory.mkdir(parents=True)
+    ids = []
+    for index in range(301):
+        recipe_id = str(uuid4())
+        (directory / f"recipe-{index:03d}--{recipe_id}.json").write_bytes(json_bytes({**sample, "id": recipe_id}))
+        ids.append(recipe_id)
+    prefix = ["--workspace", str(workspace.root)]
+
+    assert main([*prefix, "list", "--all"]) == 0
+    assert [row["id"] for row in json.loads(capsys.readouterr().out)] == ids
+    assert main([*prefix, "make-book", "--title", "All recipes", "--all"]) == 0
+    book = json.loads(capsys.readouterr().out)
+    assert book["entries"] == ids
+    assert workspace.books.get(book["id"]).document() == book
+
+
+@pytest.mark.parametrize(("selection", "message"), [
+    ([], "choose --recipe, --all"),
+    (["--all", "--country", "IT"], "choose --recipe, --all"),
+    (["--recipe", "550e8400-e29b-41d4-a716-446655440000", "--category", "appetizer"], "choose --recipe, --all"),
+    (["--country", "JP"], "no recipes match"),
+    (["--all", "--copies", "0"], "copies must be at least 1"),
+    (["--all", "--copies", "1000000000"], "JSON size limit"),
+    (["--difficulty", "6"], "difficulty"),
+    (["--time-gt", "30", "--time-lt", "20"], "time lower bound"),
+    (["--calories-lt", "nan"], "finite number"),
+])
+def test_make_book_reports_invalid_or_empty_selections(workspace, recipe_catalog, capsys, selection, message):
+    assert main(["--workspace", str(workspace.root), "make-book", "--title", "Selection", *selection]) == 2
+    assert message in json.loads(capsys.readouterr().err)["error"]
+    assert not list(workspace.books.directory.glob("*.json"))
 
 
 def test_list_shows_recipe_summaries_even_with_an_invalid_category(workspace, sample, capsys):
@@ -26,12 +136,13 @@ def test_list_shows_recipe_summaries_even_with_an_invalid_category(workspace, sa
         "id": other["id"], "name": "Demo pancakes", "status": "draft",
     }]
 
-    for args in (["validate", str(salad_path)], ["get", sample["id"]]):
+    for args in (["validate", str(salad_path)], ["validate", sample["id"]], ["get", sample["id"]]):
         assert main([*prefix, *args]) == 2
         assert "$.classification.category" in capsys.readouterr().err
 
 
-def test_build_reads_an_edited_book_file_and_uses_print_fields(workspace, contracts, saved, capsys):
+@pytest.mark.parametrize("by_id", [False, True], ids=["path", "id"])
+def test_build_reads_an_edited_book_file_and_uses_print_fields(workspace, contracts, saved, capsys, by_id):
     recipe = saved.document()
     recipe["classification"]["category"] = "Salad"
     recipe.update(time=20, calories=650)
@@ -47,13 +158,14 @@ def test_build_reads_an_edited_book_file_and_uses_print_fields(workspace, contra
     assert recipe_file.name in error and "lowercase category" in error
 
     book = {"id": str(uuid4()), "title": "Kitchen favorites", "entries": [str(second.id), str(saved.id)]}
-    book_file = workspace.books.directory / f"Kitchen Favorites--{book['id']}.json"
+    book_file = workspace.books.directory / "Kitchen Favorites.json"
     book_file.parent.mkdir(parents=True)
     book_file.write_bytes(json_bytes(book))
-    assert workspace.books.get(book["id"]).document() == book
+    (book_file.parent / "unfinished.json").write_text("{", encoding="utf-8")
+    book_reference = book["id"] if by_id else str(book_file)
 
     out = workspace.root / "output" / "books" / "favorites.pdf"
-    assert main([*prefix, "build", str(book_file), "--out", str(out)]) == 0
+    assert main([*prefix, "build", book_reference, "--out", str(out)]) == 0
     capsys.readouterr()
     pdf = PdfReader(out)
     assert pdf.metadata.title == book["title"]
@@ -65,9 +177,32 @@ def test_build_reads_an_edited_book_file_and_uses_print_fields(workspace, contra
 
     recipe_file.write_bytes(json_bytes({**recipe, "difficulty": 6}))
     invalid_out = workspace.root / "invalid.pdf"
-    assert main([*prefix, "build", str(book_file), "--out", str(invalid_out)]) == 2
+    assert main([*prefix, "build", book_reference, "--out", str(invalid_out)]) == 2
     error = json.loads(capsys.readouterr().err)["error"]
     assert recipe_file.name in error and "$.difficulty" in error and not invalid_out.exists()
+
+
+def test_validate_reports_unknown_recipe_id(workspace, sample, capsys):
+    recipe_id = sample["id"]
+    assert main(["--workspace", str(workspace.root), "validate", recipe_id]) == 2
+    assert json.loads(capsys.readouterr().err)["error"] == f"recipe {recipe_id} not found"
+
+
+def test_build_reports_unknown_and_duplicate_cookbook_ids(workspace, sample, capsys):
+    book_id = str(uuid4())
+    out = workspace.root / "cookbook.pdf"
+    command = ["--workspace", str(workspace.root), "build", book_id, "--out", str(out)]
+    assert main(command) == 2
+    assert json.loads(capsys.readouterr().err)["error"] == f"cookbook {book_id} not found"
+
+    book = {"id": book_id, "title": "Favorites", "entries": [sample["id"]]}
+    directory = workspace.books.directory
+    directory.mkdir(parents=True)
+    for filename in ("favorites.json", "backup.json"):
+        (directory / filename).write_bytes(json_bytes(book))
+    assert main(command) == 2
+    assert json.loads(capsys.readouterr().err)["error"] == f"multiple cookbook files for {book_id}"
+    assert not out.exists()
 
 
 def test_first_run_via_cli_exports_only_requested_pdf(workspace, sample, photo, capsys):
@@ -81,8 +216,10 @@ def test_first_run_via_cli_exports_only_requested_pdf(workspace, sample, photo, 
     sample.update(name="Demo café", images=[{"asset_id": asset["asset_id"], "role": "primary"}])
     source = workspace.root / "recipe.json"
     source.write_bytes(json_bytes(sample))
-    assert command("validate", str(source))["asset_issues"] == []
+    validation = command("validate", str(source))
+    assert validation["asset_issues"] == []
     created = command("create", str(source))
+    assert command("validate", created["id"]) == validation
     assert command("get", created["id"]) == read_json(workspace.recipes.path(created["id"]))
     exported = workspace.root / "export.json"
     command("get", created["id"], "--out", str(exported))
@@ -91,11 +228,14 @@ def test_first_run_via_cli_exports_only_requested_pdf(workspace, sample, photo, 
     sample["description"] = "Updated from JSON."
     source.write_bytes(json_bytes(sample))
     assert command("update", str(source))["description"] == "Updated from JSON."
-    book = command("make-book", "--title", "Test book", "--recipe", created["id"], "--copies", "3")
+    manual = command("make-book", "--title", "Manual book", "--recipe", created["id"], "--copies", "3")
+    assert manual["entries"] == [created["id"]] * 3
+    book = command("make-book", "--title", "Test book", "--query", "café", "--time-lt", "11", "--copies", "3")
     assert book["entries"] == [created["id"]] * 3
     folder = workspace.root / "proof"
     out = folder / "cookbook.pdf"
     assert command("build", book["id"], "--out", str(out)) == {"file": str(out.resolve())}
+    assert PdfReader(out).pages[0].extract_text().count("Demo café") == 3
     assert list(folder.iterdir()) == [out]
     card = folder / "card.pdf"
     assert command("card", created["id"], "--out", str(card)) == {"file": str(card.resolve())}

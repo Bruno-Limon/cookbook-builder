@@ -8,6 +8,8 @@ from uuid import UUID
 
 from src.models.recipe import Conflict, CookbookError
 
+MAX_JSON_BYTES = 4 * 1024 * 1024
+
 
 def digest(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
@@ -37,7 +39,7 @@ def read_json(path: Path) -> dict:
             result[key] = value
         return result
 
-    result = json.loads(read_bytes(path, 4 * 1024 * 1024).decode("utf-8-sig"),
+    result = json.loads(read_bytes(path, MAX_JSON_BYTES).decode("utf-8-sig"),
                         object_pairs_hook=unique, parse_constant=reject_constant)
     if not isinstance(result, dict):
         raise CookbookError(f"{path.name}: expected a JSON object")

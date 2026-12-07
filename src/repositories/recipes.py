@@ -2,14 +2,54 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from datetime import datetime, timezone
+from math import inf
 from pathlib import Path
 from uuid import UUID
 
 from filelock import FileLock
 
-from src.models.recipe import Conflict, CookbookError, NotFound, PrintableRecipe, Recipe, RecipeSummary
+from src.models.recipe import Conflict, CookbookError, Dietary, NotFound, PrintableRecipe, Recipe, RecipeFilters, RecipeSummary
 from src.repositories.contracts import Contracts
 from src.repositories.files import atomic_write, json_bytes, read_json, uuid_json_path, uuid_name, within
+
+
+def _text_matches(value: object, expected: str | None) -> bool:
+    return expected is None or (isinstance(value, str) and value.casefold() == expected.casefold())
+
+
+def _within_bounds(value: object, lower: int | float | None, upper: int | float | None) -> bool:
+    if lower is None and upper is None:
+        return True
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not 0 <= value < inf:
+        return False
+    return (lower is None or value > lower) and (upper is None or value < upper)
+
+
+def _matches_metadata(document: dict, filters: RecipeFilters) -> bool:
+    if filters.country is not None or filters.region is not None:
+        origins = document.get("origins")
+        if not isinstance(origins, list) or not any(
+            isinstance(origin, dict)
+            and _text_matches(origin.get("country"), filters.country)
+            and _text_matches(origin.get("region"), filters.region)
+            for origin in origins
+        ):
+            return False
+    if filters.category is not None:
+        classification = document.get("classification")
+        if not isinstance(classification, dict) or not _text_matches(classification.get("category"), filters.category):
+            return False
+    difficulty = document.get("difficulty")
+    if filters.difficulty is not None and (isinstance(difficulty, bool) or difficulty != filters.difficulty):
+        return False
+    dietary = document.get("dietary")
+    for field in Dietary.model_fields:
+        expected = getattr(filters, field)
+        if expected is not None and (not isinstance(dietary, dict) or dietary.get(field) is not expected):
+            return False
+    return _within_bounds(document.get("time"), filters.time_gt, filters.time_lt) and _within_bounds(
+        document.get("calories"), filters.calories_gt, filters.calories_lt
+    )
 
 
 class JsonRecipeRepository:
@@ -23,6 +63,10 @@ class JsonRecipeRepository:
     def get(self, recipe_id: UUID | str) -> Recipe:
         return self._get(recipe_id, self.contracts.recipe)
 
+    def get_file(self, path: Path) -> Recipe:
+        recipe, _ = self._read(path, self.contracts.recipe)
+        return recipe
+
     def get_summary(self, recipe_id: UUID | str) -> RecipeSummary:
         return self._get(recipe_id, self.contracts.recipe_summary)
 
@@ -34,25 +78,31 @@ class JsonRecipeRepository:
         path = self.path(key)
         if not path.is_file():
             raise NotFound(f"recipe {key} not found")
-        return self._read(path, key, parse)
+        recipe, _ = self._read(path, parse, key=key)
+        return recipe
 
-    def _read[T: Recipe | RecipeSummary](self, path: Path, key: str, parse: Callable[[dict], T]) -> T:
+    def _read[T: Recipe | RecipeSummary](
+        self, path: Path, parse: Callable[[dict], T], *, key: str | None = None
+    ) -> tuple[T, dict]:
         try:
-            recipe = parse(read_json(path))
+            document = read_json(path)
+            recipe = parse(document)
         except ValueError as exc:
             raise CookbookError(f"{path.name}: {exc}") from exc
-        if str(recipe.id) != key:
+        if key is not None and str(recipe.id) != key:
             raise CookbookError(f"record ID differs from filename {path.name}")
-        return recipe
+        return recipe, document
 
     def list(self, query: str = "", offset: int = 0, limit: int | None = None) -> list[Recipe]:
         return self._list(query, offset, limit, self.contracts.recipe)
 
-    def list_summaries(self, query: str = "", offset: int = 0, limit: int | None = None) -> list[RecipeSummary]:
-        return self._list(query, offset, limit, self.contracts.recipe_summary)
+    def list_summaries(
+        self, query: str = "", offset: int = 0, limit: int | None = None, *, filters: RecipeFilters | None = None
+    ) -> list[RecipeSummary]:
+        return self._list(query, offset, limit, self.contracts.recipe_summary, filters=filters)
 
     def _list[T: (Recipe, RecipeSummary)](
-        self, query: str, offset: int, limit: int | None, parse: Callable[[dict], T]
+        self, query: str, offset: int, limit: int | None, parse: Callable[[dict], T], *, filters: RecipeFilters | None = None
     ) -> list[T]:
         if offset < 0 or (limit is not None and limit < 0):
             raise CookbookError("pagination values must be nonnegative")
@@ -67,8 +117,8 @@ class JsonRecipeRepository:
             if key in seen:
                 raise Conflict(f"multiple recipe files for {key}")
             seen.add(key)
-            recipe = self._read(within(self.directory, path.name), key, parse)
-            if query in recipe.name.casefold():
+            recipe, document = self._read(within(self.directory, path.name), parse, key=key)
+            if query in recipe.name.casefold() and (filters is None or _matches_metadata(document, filters)):
                 matches.append(recipe)
         return matches[offset:] if limit is None else matches[offset:offset + limit]
 

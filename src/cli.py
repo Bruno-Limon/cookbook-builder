@@ -3,21 +3,48 @@ import argparse
 import json
 import sys
 from pathlib import Path
+from uuid import UUID
 
 from filelock import Timeout
 from pypdf.errors import PdfReadError
 
-from src.models.recipe import Conflict, CookbookError
+from src.models.recipe import Conflict, CookbookError, Dietary, RecipeFilters
 from src.renderers.classic import ClassicRenderer
 from src.repositories.assets import PORTRAIT, AssetStore
 from src.repositories.books import BookRepository
 from src.repositories.contracts import Contracts
-from src.repositories.files import atomic_write, json_bytes, read_json
+from src.repositories.files import atomic_write, json_bytes
 from src.repositories.recipes import JsonRecipeRepository
 from src.services.cookbooks import CookbookBuilder
 from src.services.library import Library
 
 PROJECT = Path(__file__).resolve().parents[1]
+
+
+def _dietary_value(value: str) -> bool:
+    match value.casefold():
+        case "true":
+            return True
+        case "false":
+            return False
+    raise argparse.ArgumentTypeError("expected true or false")
+
+
+def _add_recipe_filters(command: argparse.ArgumentParser) -> None:
+    filters = command.add_argument_group("recipe selection")
+    filters.add_argument("--all", action="store_true", help="select every saved recipe")
+    filters.add_argument("--query", default="", help="match text within recipe names")
+    filters.add_argument("--country", type=str.strip, metavar="CODE", help="match a two-letter origin country code")
+    filters.add_argument("--region", type=str.strip, help="match an origin region")
+    filters.add_argument("--category", type=str.strip, help="match a classification category")
+    filters.add_argument("--difficulty", type=int, metavar="1-5", help="match a difficulty rating")
+    for field in Dietary.model_fields:
+        filters.add_argument(f"--{field.replace('_', '-')}", type=_dietary_value, nargs="?", const=True,
+                             metavar="{true,false}", help=f"match the {field.replace('_', ' ')} flag (default true if used)")
+    filters.add_argument("--time-gt", type=int, metavar="MINUTES", help="match times greater than MINUTES")
+    filters.add_argument("--time-lt", type=int, metavar="MINUTES", help="match times less than MINUTES")
+    filters.add_argument("--calories-gt", type=float, metavar="KCAL", help="match calories greater than KCAL")
+    filters.add_argument("--calories-lt", type=float, metavar="KCAL", help="match calories less than KCAL")
 
 
 def parser() -> argparse.ArgumentParser:
@@ -29,20 +56,23 @@ def parser() -> argparse.ArgumentParser:
     optimize.add_argument("--focus", choices=("left", "center", "right"), default="center")
     optimize.add_argument("--crop-box", nargs=4, type=int, metavar=("LEFT", "TOP", "RIGHT", "BOTTOM"),
                           help="fit this pixel box from the oriented original to the print frame")
-    for name in ("validate", "create", "update"):
+    validate = commands.add_parser("validate", help="check a recipe and its asset references")
+    validate.add_argument("recipe", metavar="RECIPE_UUID_OR_FILE", help="saved recipe UUID or path to a recipe file")
+    for name in ("create", "update"):
         cmd = commands.add_parser(name)
         cmd.add_argument("file", type=Path)
-    listing = commands.add_parser("list")
-    listing.add_argument("--query", default="")
+    listing = commands.add_parser("list", help="list recipe IDs, names, and statuses")
+    _add_recipe_filters(listing)
     listing.add_argument("--offset", type=int, default=0)
     listing.add_argument("--limit", type=int)
     get = commands.add_parser("get")
     get.add_argument("id")
     get.add_argument("--out", type=Path, help="write to a new UTF-8 interchange file")
-    book = commands.add_parser("make-book")
+    book = commands.add_parser("make-book", help="save a cookbook from recipe IDs, filters, or the whole library")
     book.add_argument("--title", required=True)
-    book.add_argument("--recipe", action="append", required=True, help="ordered recipe UUID; repeat for multiple dishes")
+    book.add_argument("--recipe", action="append", help="ordered recipe UUID; repeat for multiple dishes")
     book.add_argument("--copies", type=int, default=1, help="repeat the ordered selection")
+    _add_recipe_filters(book)
     for name, help_text in (("card", "export one recipe card"), ("build", "export one cookbook")):
         export = commands.add_parser(name, help=help_text)
         export.add_argument("id", help="recipe UUID" if name == "card" else "cookbook UUID or path to a .json file")
@@ -64,16 +94,19 @@ def run(args: argparse.Namespace) -> dict | list:
             asset_id = library.assets.optimize_photo(args.photo, args.focus, crop_box)
             portrait = Path(library.assets.resolve(asset_id, PORTRAIT).metadata.path)
             return {"asset_id": portrait.stem, "file": portrait.as_posix()}
-        case "validate" | "create" | "update":
+        case "validate":
             try:
-                recipe = contracts.recipe(read_json(args.file))
-            except ValueError as exc:
-                raise CookbookError(f"{args.file.name}: {exc}") from exc
-            if args.command == "validate":
-                issues = library.asset_issues(recipe)
-                if recipe.status in ("reviewed", "published") and issues:
-                    raise CookbookError(", ".join(issues))
-                return {"id": str(recipe.id), "status": recipe.status, "asset_issues": issues}
+                recipe_id = UUID(args.recipe)
+            except ValueError:
+                recipe = recipes.get_file(Path(args.recipe))
+            else:
+                recipe = recipes.get(recipe_id)
+            issues = library.asset_issues(recipe)
+            if recipe.status in ("reviewed", "published") and issues:
+                raise CookbookError(", ".join(issues))
+            return {"id": str(recipe.id), "status": recipe.status, "asset_issues": issues}
+        case "create" | "update":
+            recipe = recipes.get_file(args.file)
             return library.save(recipe, update=args.command == "update").document()
         case "get":
             document = recipes.get(args.id).document()
@@ -81,10 +114,19 @@ def run(args: argparse.Namespace) -> dict | list:
                 atomic_write(args.out, json_bytes(document), replace=False)
                 return {"id": args.id, "file": str(args.out)}
             return document
-        case "list":
-            return [recipe.document() for recipe in recipes.list_summaries(args.query, args.offset, args.limit)]
-        case "make-book":
-            return builder.define(args.title, args.recipe, args.copies).document()
+        case "list" | "make-book":
+            filters = RecipeFilters(**{field: getattr(args, field) for field in RecipeFilters.model_fields})
+            has_filters = bool(args.query or filters.model_dump(exclude_defaults=True))
+            if args.command == "list":
+                if args.all and has_filters:
+                    raise CookbookError("use --all on its own or select recipes with filters")
+                matches = recipes.list_summaries(args.query, args.offset, args.limit, filters=filters)
+                return [recipe.document() for recipe in matches]
+            if sum((bool(args.recipe), args.all, has_filters)) != 1:
+                raise CookbookError("choose --recipe, --all, or one or more recipe filters")
+            if args.recipe:
+                return builder.define(args.title, args.recipe, args.copies).document()
+            return builder.define_matching(args.title, args.query, filters, args.copies).document()
         case "card" | "build":
             if args.out.suffix.lower() != ".pdf":
                 raise CookbookError("choose an output filename ending in .pdf")
