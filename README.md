@@ -4,7 +4,6 @@
 
 <p align="center">
   <a href="#get-started">Get started</a> ·
-  <a href="#print-the-demo">Print the demo</a> ·
   <a href="#add-your-own-recipe">Add a recipe</a> ·
   <a href="#troubleshooting">Troubleshooting</a>
 </p>
@@ -22,7 +21,7 @@ Cookbook runs on your computer. You write recipes in **JSON** files, choose a ph
 | **One recipe card** | One 210 × 99 mm PDF with a portrait photo and a five-circle difficulty scale. Long recipes automatically use a 210 × 198 mm card. |
 | **An A4 cookbook** | One PDF with three 99 mm slots per portrait page. A double card uses two consecutive slots. Choose the order, reuse a recipe, or repeat an entire selection. |
 
-## Get started
+# Get started
 
 This walkthrough uses **Windows PowerShell** and **Python 3.12**. Run the commands in the same PowerShell window, from the folder that contains `README.md`
 
@@ -76,7 +75,7 @@ Cookbook uses a browser in the background to turn the card layout into a PDF. Th
 .\.venv\Scripts\python.exe -m src.cli validate examples/recipe.example.json
 ~~~
 
-## Add recipes
+# Add recipes
 
 These commands use your regular recipe library in `data/recipes/`. The demo used its own library through `--workspace`.
 
@@ -110,7 +109,7 @@ Keep the field names from the example. JSON uses double quotes around text and c
 Copy a JPEG into `assets/img/original/` and name the copy `my-photo.jpg`. `optimize` looks inside `assets/`, so the path in the command starts with `img/original`. The `--focus` option tells Cookbook which part to keep in a tall crop. It accepts `left`, `center`, or `right`.
 
 ~~~powershell
-.\.venv\Scripts\python.exe -m src.cli optimize img/original/<PHOTO.jpg> --focus center
+.\.venv\Scripts\python.exe -m src.cli optimize img/original/<PHOTO-NAME>.jpg --focus center
 ~~~
 
 In your recipe, replace the `"images": [],` line with this block. Replace `PASTE_ASSET_ID_HERE` with the returned `asset_id` value, leaving the quotes in place.
@@ -130,20 +129,51 @@ Run `validate` with the recipe ID and look for `"asset_issues": []`. In the same
 
 ~~~powershell
 .\.venv\Scripts\python.exe -m src.cli validate $recipeId
-.\.venv\Scripts\python.exe -m src.cli card $recipeId --out output/cards/my-card.pdf
+.\.venv\Scripts\python.exe -m src.cli card $recipeId --out output/cards/<CARD-NAME>.pdf
 ~~~
 
 You can also pass a JSON file path to `validate` to check a recipe before adding it to the library.
 
-## Assemble and print a cookbook
+# Assemble and print a cookbook
 
 ### Select recipes with filters
+
+These options work with both `list` and `make-book`. Each recipe must match every filter you supply. With `--all`, skip the filters.
+
+| Filter | Example | What it selects |
+| --- | --- | --- |
+| `--all` | `--all` | Every saved recipe. This is also the default for `list`. |
+| `--query TEXT` | `--query 'salad'` | Recipe names containing the text, ignoring case. |
+| `--country CODE` | `--country IT` | An origin with the given two-letter country code. |
+| `--region REGION` | `--region "Valle d'Aosta"` | An exact origin region, ignoring case. |
+| `--category CATEGORY` | `--category appetizer` | An exact category, ignoring case. |
+| `--difficulty 1-5` | `--difficulty 2` | The exact difficulty rating out of five. |
+| `--vegetarian [true or false]` | `--vegetarian` | Recipes marked vegetarian. |
+| `--vegan [true or false]` | `--vegan false` | Recipes explicitly marked as non-vegan. |
+| `--gluten-free [true or false]` | `--gluten-free true` | Recipes marked gluten-free. |
+| `--dairy-free [true or false]` | `--dairy-free true` | Recipes marked dairy-free. |
+| `--time-gt MINUTES` | `--time-gt 10` | Total time greater than 10 minutes. |
+| `--time-lt MINUTES` | `--time-lt 30` | Total time less than 30 minutes. |
+| `--calories-gt KCAL` | `--calories-gt 200` | Stored calories greater than 200 kcal. |
+| `--calories-lt KCAL` | `--calories-lt 450` | Stored calories less than 450 kcal. |
+
+Country matching ignores case. If you give both a country and a region, the same origin entry must match both. Each dietary flag accepts `true` or `false` and means `true` when used alone. Recipes with an unknown dietary value, time, or calorie count are excluded when you filter on that field. Time and calorie bounds exclude the endpoints.
+
+| Command | Option | Example | What it does |
+| --- | --- | --- | --- |
+| `list` | `--offset N` | `--offset 10` | Skip the first ten matches. |
+| `list` | `--limit N` | `--limit 10` | Show up to ten matches after any offset. |
+| `make-book` | `--title TITLE` | `--title 'Veneto appetizers'` | Set the cookbook title. Required. |
+| `make-book` | `--recipe UUID` | `--recipe 550e8400-e29b-41d4-a716-446655440000` | Choose a saved recipe by ID. Replace the example ID with one from `list`. Repeat the option to set the print order. |
+| `make-book` | `--copies N` | `--copies 2` | Repeat the entire selection twice. Defaults to one copy. |
+
+For `make-book`, pick one way to select recipes. Use `--all`, one or more filters, or explicit `--recipe` IDs. A filtered cookbook includes all matches in the same order as the unpaginated `list` results.
 
 Run `list` to preview the matching recipe IDs. Pass the same filters to `make-book` to save those recipes as a cookbook. Use the returned cookbook ID to export the PDF. Each recipe needs a primary photo for the PDF export.
 
 ~~~powershell
 .\.venv\Scripts\python.exe -m src.cli list --country IT --category appetizer --region Veneto
-$book = .\.venv\Scripts\python.exe -m src.cli make-book --title 'Veneto appetizers' --country IT --category appetizer --region Veneto | ConvertFrom-Json
+$book = .\.venv\Scripts\python.exe -m src.cli make-book --title '<COOKBOOK TITLE>' --country IT --category appetizer --region Veneto | ConvertFrom-Json
 .\.venv\Scripts\python.exe -m src.cli build $book.id --out output/books/veneto-appetizers.pdf
 ~~~
 
@@ -155,17 +185,25 @@ Use `--all` to save a cookbook with every recipe in the library.
 
 You can combine region, difficulty, dietary flags, time, and calories with country and category. For example, `--region Sicily --vegetarian true --time-lt 30` selects vegetarian Sicilian recipes that take less than 30 minutes. See the [full filter reference](docs/backend.md#recipe-selection).
 
+You can also bundle filters into a single definition, e.g.
+
+~~~powershell
+$filters = @('--country', 'IT', '--category', 'appetizer', '--region', 'Veneto')
+.\.venv\Scripts\python.exe -m src.cli list @filters
+$book = .\.venv\Scripts\python.exe -m src.cli make-book --title 'Veneto appetizers' @filters | ConvertFrom-Json
+.\.venv\Scripts\python.exe src.cli build $book.id --out output/books/veneto-appetizers.pdf
+~~~
+
 ### Edit the cookbook JSON by hand
 
 Open your cookbook JSON file under `data/cookbooks/` in a plain-text editor. In `entries`, put the recipe IDs in the order you want them printed. Repeat an ID to print that recipe again. Keep the book's `id` when you edit it. The PDF uses the `title` inside the file.
 
-<details>
-<summary>Find a recipe ID or start a new cookbook file</summary>
+### Find a recipe ID or start a new cookbook file
 
-Run `list` in PowerShell from the project folder. This example finds recipes whose names contain `salad` and shows up to ten matches. Copy each recipe's `id` from the results.
+Run `list` in PowerShell from the project folder. This example finds recipes whose names contain `salad` and shows up to 50 matches. Copy each recipe's `id` from the results.
 
 ~~~powershell
-.\.venv\Scripts\python.exe -m src.cli list --query 'salad' --limit 10
+.\.venv\Scripts\python.exe -m src.cli list --query 'salad' --limit 50
 ~~~
 
 For a new cookbook, save a plain-text UTF-8 file such as `data/cookbooks/kitchen-favorites.json`. Use `[guid]::NewGuid().ToString()` in PowerShell to generate the book's own ID. Replace the three placeholders below with that ID and two recipe IDs.
@@ -181,12 +219,9 @@ For a new cookbook, save a plain-text UTF-8 file such as `data/cookbooks/kitchen
 }
 ~~~
 
-</details>
-
 Save the JSON and run these commands from the project folder. When prompted, enter the cookbook's `id` from its JSON file. `--out` names the PDF. Choose a new PDF filename for each export.
 
 ~~~powershell
-$bookId = Read-Host 'Enter the cookbook ID'
 .\.venv\Scripts\python.exe -m src.cli build $bookId --out output/books/kitchen-favorites.pdf
 ~~~
 
@@ -194,7 +229,7 @@ $bookId = Read-Host 'Enter the cookbook ID'
 
 In your PDF viewer's print dialog, choose **Actual size** or **100%**. For a cookbook on A4 paper, choose **A4** and **Portrait**. A regular card measures **210 × 99 mm** and a double card measures **210 × 198 mm**. The layout reaches the edges of the sheet, so use borderless A4 or print at 100% on larger paper and trim if your printer has margins.
 
-## Edit a saved recipe
+# Edit a saved recipe
 
 To edit a draft, open its JSON file in `data/recipes/`. Edit and save that file, keeping its ID and filename. When PowerShell prompts you for the recipe ID, enter the `id` from the saved file.
 
@@ -203,7 +238,7 @@ $recipeId = Read-Host 'Enter the recipe ID'
 .\.venv\Scripts\python.exe -m src.cli validate $recipeId
 ~~~
 
-## Troubleshooting
+# Troubleshooting
 
 | What you see | What to do |
 | --- | --- |
@@ -218,7 +253,7 @@ $recipeId = Read-Host 'Enter the recipe ID'
 | `Print overflow` | The recipe exceeded the double card at 9 pt. The error names the recipe and the sections to review. |
 | A Windows file error shows a very long path | Try putting the project in a shallower folder. For tests, use the short scratch folder in [Project checks](#project-checks). |
 
-## Where Cookbook keeps your files
+# Where Cookbook keeps your files
 
 | Folder or file | Contents |
 | --- | --- |
@@ -230,7 +265,7 @@ $recipeId = Read-Host 'Enter the recipe ID'
 
 To back up your library, copy `data/` and `assets/` together. Keep any final PDFs you want to reprint. Keep private recipes, original photos, and generated PDFs out of Git commits.
 
-## Project checks
+# Project checks
 
 Run these from the project folder. `pip check` checks that the installed packages agree on their requirements. `pytest` checks recipe validation, storage, and PDF output. It uses a fresh test folder under `output` to keep scratch paths short on Windows.
 
