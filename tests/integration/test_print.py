@@ -39,13 +39,14 @@ def long_recipe(workspace, contracts, saved):
     return workspace.library.save(contracts.recipe(record))
 
 
-def test_prints_vector_text_markers_portraits_and_stable_pdf(workspace, contracts, saved):
+def test_prints_vector_text_markers_portraits_and_stable_pdf(workspace, contracts, saved, monkeypatch):
+    monkeypatch.setattr(classic, "MAX_BATCH_CARDS", 4)
     notes = ["https://example.com/" + "a" * 140, "A short editorial note."]
     workspace.recipes.update(contracts.recipe({
         **saved.document(), "notes": notes, "time": 20, "calories": 650,
         "origins": [{"country": "FR", "region": "Occitania"}],
     }))
-    book = workspace.builder.define("Synthetic proof", [str(saved.id)], 4)
+    book = workspace.builder.define("Synthetic proof", [str(saved.id)], 7)
     # Only optimized files are available to the renderer.
     original_path = workspace.assets.resolve(saved.primary.asset_id).metadata.path
     (workspace.assets.root / original_path).unlink()
@@ -55,7 +56,7 @@ def test_prints_vector_text_markers_portraits_and_stable_pdf(workspace, contract
     assert output == repeat
     single = PdfReader(BytesIO(workspace.builder.build_card(str(saved.id), renderer)))
     full = PdfReader(BytesIO(output))
-    assert len(single.pages) == 1 and len(full.pages) == 2
+    assert len(single.pages) == 1 and len(full.pages) == 3
     assert_trim(single, 210, 99)
     assert_trim(full, 210, 297)
     assert "Demo café" in single.pages[0].extract_text()
@@ -64,9 +65,10 @@ def test_prints_vector_text_markers_portraits_and_stable_pdf(workspace, contract
             text = page.extract_text()
             assert "https://example.com/" not in text
             assert "A short editorial note." not in text
-    assert all(p.extract_text().count("Café leaves") == n for p, n in zip(full.pages, (3, 1)))
+    assert all(p.extract_text().count("Café leaves") == n for p, n in zip(full.pages, (3, 3, 1), strict=True))
     with pdfplumber.open(BytesIO(output)) as pdf:
-        for page, expected in zip(pdf.pages, (3, 1)):
+        for page, photo_x in zip(pdf.pages, ((0, 150, 0), (150, 0, 150), (0,)), strict=True):
+            expected = len(photo_x)
             # A masked photo can be reported twice at the same position in the PDF.
             mm = 25.4 / 72
             photos = {(i["x0"], i["top"]): i for i in page.images if i["height"] * mm > 90}
@@ -75,7 +77,7 @@ def test_prints_vector_text_markers_portraits_and_stable_pdf(workspace, contract
                 assert im["width"] * mm == pytest.approx(60, abs=.5)
                 assert im["height"] * mm == pytest.approx(99, abs=.35)
                 assert im["top"] * mm == pytest.approx(99 * position, abs=.35)
-                assert im["x0"] * mm == pytest.approx(150 if position == 1 else 0, abs=.35)
+                assert im["x0"] * mm == pytest.approx(photo_x[position], abs=.35)
             ratings = [image for image in page.images if image["srcsize"] == (450, 80)]
             assert len(ratings) == expected
             assert all(image["width"] / image["height"] == pytest.approx(450 / 80, abs=.01) for image in ratings)
@@ -114,6 +116,7 @@ def test_book_keeps_available_photos_and_prints_regular_and_double_cards_without
 ):
     without_photo = workspace.recipes.create(contracts.recipe({
         **saved.document(), "id": str(uuid4()), "name": "Photo-free dish", "images": [],
+        "description": "A longer description that wraps across multiple lines. " * 4,
     }))
     workspace.recipes.update(contracts.recipe({
         **long_recipe.document(), "images": [{"asset_id": "unregistered-photo", "role": "primary"}],
@@ -131,6 +134,9 @@ def test_book_keeps_available_photos_and_prints_regular_and_double_cards_without
     assert pdf.pages[1].extract_text().count("Ingredient ") == 25
     with pdfplumber.open(BytesIO(output)) as printed:
         mm = 25.4 / 72
+        titles = printed.pages[0].search(r"Demo caf.|Photo-free dish")
+        title_offsets = [title["top"] * mm - 99 * slot for slot, title in enumerate(titles)]
+        assert title_offsets == pytest.approx([title_offsets[0]] * 2, abs=.35)
         photo_positions = {
             (image["x0"] * mm, image["top"] * mm)
             for image in printed.pages[0].images if image["height"] * mm > 50
@@ -213,21 +219,23 @@ def test_overflow_uses_a_double_card_with_ordered_groups(workspace, long_recipe)
 def test_mixed_sizes_keep_book_order_and_cut_lines(workspace, saved, long_recipe, monkeypatch, batch_limit):
     monkeypatch.setattr(classic, "MAX_BATCH_CARDS", batch_limit)
     short, long = str(saved.id), str(long_recipe.id)
-    book = workspace.builder.define("Mixed sizes", [short, short, long, short, short, long, long], 1)
+    book = workspace.builder.define("Mixed sizes", [short, short, long, short, short, long, short, long], 1)
     output = workspace.builder.build(book, ClassicRenderer(PROJECT / "templates"))
     pdf = PdfReader(BytesIO(output))
     assert_trim(pdf, 210, 297)
     assert [re.findall(r"Demo café|Long recipe", page.extract_text()) for page in pdf.pages] == [
-        ["Demo café", "Demo café"], ["Long recipe", "Demo café"], ["Demo café", "Long recipe"], ["Long recipe"],
+        ["Demo café", "Demo café"], ["Long recipe", "Demo café"], ["Demo café", "Long recipe"],
+        ["Demo café", "Long recipe"],
     ]
     with pdfplumber.open(BytesIO(output)) as proof:
         mm = 25.4 / 72
-        for page, expected in zip(proof.pages, ([99], [198], [99], []), strict=True):
+        for page, expected in zip(proof.pages, ([99], [198], [99], [99]), strict=True):
             cuts = [rect["top"] * mm for rect in page.rects if rect["width"] * mm > 205 and rect["height"] * mm < 1]
             assert cuts == pytest.approx(expected, abs=.4)
 
         # Check the crop, fade and flush divider with the photo on either side.
-        for page, edge, top, inward in ((proof.pages[1], 0, 0, 1), (proof.pages[2], 210, 99, -1)):
+        for page, edge, top, inward in ((proof.pages[1], 210, 0, -1), (proof.pages[2], 210, 99, -1),
+                                        (proof.pages[3], 0, 99, 1)):
             dividers = [rect["top"] * mm for rect in page.rects
                         if 190 < rect["width"] * mm < 205 and rect["height"] * mm < 1]
             assert dividers == pytest.approx([top + 60], abs=.4)

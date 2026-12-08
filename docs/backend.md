@@ -70,7 +70,7 @@ Edit a cookbook file directly to change the title or the order of its `entries`.
 
 ## Images and print
 
-The regular card layout uses a 60 × 99 mm frame with a centered crop of the optimized 2:3 portrait. The first and third cards on a page place it against the left edge and the second card places it against the right edge. A double card crops the same portrait to a 60 × 60 mm square beside the title and metadata. The dividing line meets the bottom edge of the photo, with ingredients and steps across the full width below. Photos fade into the ivory background along the side facing the text. Both layouts use the same bullet style and spacing for ingredients and method steps.
+The regular card layout uses a 60 × 99 mm frame with a centered crop of the optimized 2:3 portrait. Photos on odd-numbered pages alternate left, right, left. On even-numbered pages they alternate right, left, right. The pattern follows the page number in the finished PDF across rendering batches. A double card crops the same portrait to a 60 × 60 mm square beside the title and metadata. The dividing line meets the bottom edge of the photo, with ingredients and steps across the full width below. Photos fade into the ivory background along the side facing the text. Both layouts use the same bullet style and spacing for ingredients and method steps.
 
 Cookbook builds keep this photo area blank when a recipe lacks a primary photo or its optimized portrait is unavailable. The recipe uses the same text layout and card sizes as recipes with photos.
 

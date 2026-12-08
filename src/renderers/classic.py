@@ -200,6 +200,7 @@ class ClassicRenderer:
             if card.recipe.id not in views:
                 views[card.recipe.id] = card.view()
         ordered = [views[card.recipe.id] for card in cards]
+        page_offset = len(writer.pages)
         context = browser.new_context(offline=True, service_workers="block", locale="en-US", timezone_id="UTC")
         try:
             page = context.new_page()
@@ -213,7 +214,7 @@ class ClassicRenderer:
                 height_mm = CARD_HEIGHT_MM * page_slots
                 page.set_content(self.template.render(
                     title=title, language=cards[0].recipe.language or "und", css=self.css,
-                    height_mm=height_mm, sheets=sheets, double_cards=double_cards,
+                    height_mm=height_mm, sheets=sheets, double_cards=double_cards, page_offset=page_offset,
                     clock_icon=self.clock_icon, difficulty_icons=self.difficulty_icons,
                 ))
                 try:

@@ -10,10 +10,12 @@
 </head>
 <body>
 {% for sheet in sheets %}
-<main class="sheet" aria-label="Page {{ loop.index }}">
+{% set page_number = page_offset + loop.index %}
+<main class="sheet" aria-label="Page {{ page_number }}">
   {% for card in sheet %}
   {% set double = card.id in double_cards %}
-  <article class="card{{ ' double' if double }}{{ ' image-right' if loop.index == 2 }}"
+  {% set image_right = (page_number + loop.index) is odd %}
+  <article class="card{{ ' double' if double }}{{ ' image-right' if image_right }}"
            data-recipe="{{ card.id }}" lang="{{ card.language or 'und' }}">
     <figure class="photo">{% if card.photo %}<img src="{{ card.photo }}" alt="{{ card.alt }}">{% endif %}</figure>
     <div class="copy">
