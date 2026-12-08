@@ -48,13 +48,42 @@ def test_legacy_and_renamed_files_lookup_and_duplicate_ids(contracts, workspace,
         repo.list_summaries()
 
 
-def test_cookbook_create_rejects_id_in_hand_named_file(contracts, workspace, sample):
+@pytest.mark.parametrize(("title", "label"), [
+    ("Veneto appetizers", "veneto-appetizers"),
+    ("../Crème: Coffee?", "creme-coffee"),
+    ("!?!", "cookbook"),
+])
+def test_cookbook_create_uses_title_in_filename(contracts, workspace, sample, title, label):
+    book = contracts.book({"id": sample["id"], "title": title, "entries": [sample["id"]]})
+    repo = workspace.books
+    repo.create(book)
+
+    assert list(repo.directory.glob("*.json")) == [repo.directory / f"{label}--{book.id}.json"]
+    assert repo.get(str(book.id)) == book
+
+
+def test_cookbook_long_title_fits_in_a_nested_workspace(contracts, workspace, sample):
+    title = "A" * 99 + " / Coffee " * 20
+    book = contracts.book({"id": sample["id"], "title": title, "entries": [sample["id"]]})
+    repo = workspace.books
+    repo.create(book)
+
+    path, = repo.directory.glob("*.json")
+    label, suffix = path.name.split("--")
+    assert 1 <= len(label) <= 99 and label == "a" * len(label)
+    assert suffix == f"{book.id}.json"
+    assert repo.get(str(book.id)) == book
+
+
+@pytest.mark.parametrize("filename", ["favorites.json", "{id}.json", "old-title--{id}.json"])
+def test_cookbook_create_rejects_existing_id(contracts, workspace, sample, filename):
     book = contracts.book({"id": sample["id"], "title": "Favorites", "entries": [sample["id"]]})
     repo = workspace.books
     repo.directory.mkdir(parents=True)
-    path = repo.directory / "favorites.json"
+    path = repo.directory / filename.format(id=book.id)
     path.write_bytes(json_bytes(book.document()))
 
+    assert repo.get(str(book.id)) == book
     with pytest.raises(Conflict, match="already exists"):
         repo.create(book)
     assert list(repo.directory.glob("*.json")) == [path]

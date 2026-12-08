@@ -1,10 +1,13 @@
+import os
 from pathlib import Path
 
 from filelock import FileLock
 
 from src.models.recipe import Book, Conflict, CookbookError, NotFound
 from src.repositories.contracts import Contracts
-from src.repositories.files import MAX_JSON_BYTES, atomic_write, json_bytes, read_json, uuid_json_path, uuid_name, within
+from src.repositories.files import (
+    MAX_JSON_BYTES, atomic_write, filename_slug, json_bytes, read_json, uuid_json_path, uuid_name, within,
+)
 
 
 class BookRepository:
@@ -18,9 +21,17 @@ class BookRepository:
             raise CookbookError(f"cookbook exceeds the {MAX_JSON_BYTES}-byte JSON size limit")
         self.directory.mkdir(parents=True, exist_ok=True)
         with FileLock(self.directory / ".write.lock", timeout=10):
-            path = uuid_json_path(self.directory, book.id, "cookbook")
-            if path.exists() or self._find_by_contents(str(book.id)) is not None:
+            existing = uuid_json_path(self.directory, book.id, "cookbook")
+            if existing.exists() or self._find_by_contents(str(book.id)) is not None:
                 raise Conflict(f"cookbook {book.id} already exists")
+            label = filename_slug(book.title, fallback="cookbook")
+            suffix = f"--{book.id}.json"
+            if os.name == "nt":
+                # Windows reserves one of the 260 UTF-16 path units for the terminator.
+                suffix_path = self.directory.resolve() / suffix
+                available = 259 - len(str(suffix_path).encode("utf-16-le")) // 2
+                label = label[:max(1, available)].rstrip("-")
+            path = within(self.directory, label + suffix)
             atomic_write(path, content)
 
     def get(self, book_id: str) -> Book:

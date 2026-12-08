@@ -169,7 +169,7 @@ Country matching ignores case. If you give both a country and a region, the same
 
 For `make-book`, pick one way to select recipes. Use `--all`, one or more filters, or explicit `--recipe` IDs. A filtered cookbook includes all matches in the same order as the unpaginated `list` results.
 
-Run `list` to preview the matching recipe IDs. Pass the same filters to `make-book` to save those recipes as a cookbook. Use the returned cookbook ID to export the PDF. Each recipe needs a primary photo for the PDF export.
+Run `list` to preview the matching recipe IDs. Pass the same filters to `make-book` to save those recipes as a cookbook. A book titled `Veneto appetizers` is saved as `data/cookbooks/veneto-appetizers--<uuid>.json`. Use the returned cookbook ID to export the PDF. Each recipe needs a primary photo for the PDF export.
 
 ~~~powershell
 .\.venv\Scripts\python.exe -m src.cli list --country IT --category appetizer --region Veneto
@@ -191,7 +191,7 @@ You can also bundle filters into a single definition, e.g.
 $filters = @('--country', 'IT', '--category', 'appetizer', '--region', 'Veneto')
 .\.venv\Scripts\python.exe -m src.cli list @filters
 $book = .\.venv\Scripts\python.exe -m src.cli make-book --title 'Veneto appetizers' @filters | ConvertFrom-Json
-.\.venv\Scripts\python.exe src.cli build $book.id --out output/books/veneto-appetizers.pdf
+.\.venv\Scripts\python.exe -m src.cli build $book.id --out output/books/veneto-appetizers.pdf
 ~~~
 
 ### Edit the cookbook JSON by hand

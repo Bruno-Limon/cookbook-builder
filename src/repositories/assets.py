@@ -10,7 +10,7 @@ from PIL import Image, ImageOps
 from pydantic import Field
 
 from src.models.recipe import Conflict, CookbookError, NotFound, Origin, Record
-from src.repositories.files import atomic_write, digest, json_bytes, read_bytes, read_json, within
+from src.repositories.files import atomic_write, digest, filename_slug, json_bytes, read_bytes, read_json, within
 
 MAX_IMAGE_BYTES = 32 * 1024 * 1024
 MAX_PIXELS = 24_000_000
@@ -128,8 +128,7 @@ class AssetStore:
         data = read_bytes(within(self.root, relative), MAX_IMAGE_BYTES)
         original = inspect_image(data, relative)
         asset_id = "img-" + original.sha256
-        name = normalize("NFKD", Path(relative).stem).encode("ascii", "ignore").decode().lower()
-        label = re.sub(r"[^a-z0-9]+", "-", name).strip("-")[:100].rstrip("-") or "photo"
+        label = filename_slug(Path(relative).stem, fallback="photo")
         legacy_path = f"img/optimized/{asset_id}-{PORTRAIT}-{focus}.jpg"
         portrait_path = f"img/optimized/{label}--{asset_id}-{PORTRAIT}-{focus}.jpg"
         variant, encoded = _portrait(data, portrait_path, focus, crop_box)

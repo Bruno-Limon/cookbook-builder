@@ -74,6 +74,7 @@ def test_list_and_make_book_use_the_same_filters(workspace, recipe_catalog, caps
     assert main([*prefix, "make-book", "--title", "Selection", "--copies", "2", *filters]) == 0
     book = json.loads(capsys.readouterr().out)
     assert book["entries"] == expected * 2
+    assert read_json(workspace.books.directory / f"selection--{book['id']}.json") == book
     assert workspace.books.get(book["id"]).document() == book
 
 

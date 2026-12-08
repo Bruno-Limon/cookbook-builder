@@ -64,6 +64,8 @@ The [recipe contract](../schemas/recipe.schema.json) uses JSON Schema Draft 2020
 
 New recipes with a slug use the first 100 characters of that slug as a filename prefix. Files named `<uuid>.json` also work, including recipes with a null slug. The repository finds recipes by the UUID suffix and rejects duplicate files for one UUID. Updates preserve the current filename. You can rename the prefix manually while keeping the same lowercase UUID suffix and one file per recipe. Register photos explicitly with `optimize` before saving a recipe that references them.
 
+`make-book` saves new books as `<title-slug>--<uuid>.json`. The prefix uses lowercase ASCII letters, digits and hyphens, with a limit of 100 characters. On Windows, the prefix may be shorter to fit the full path. `Veneto appetizers` becomes `veneto-appetizers`. If the title yields an empty prefix, the filename uses `cookbook`.
+
 Edit a cookbook file directly to change the title or the order of its `entries`. Repeat an entry to print a recipe more than once. `build` looks for the cookbook UUID in filenames such as `<uuid>.json` or `<label>--<uuid>.json` first. It can also find the UUID in the `id` field of a file such as `kitchen-favorites.json`. If multiple files match at either step, pass the path to the specific book you want to build. Each build reads the latest saved recipe for each UUID. Keep exported PDFs for exact print copies. Back up the recipe and cookbook directories, the asset manifest and its referenced originals and derivatives together.
 
 ## Images and print

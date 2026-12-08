@@ -2,8 +2,10 @@
 import hashlib
 import json
 import os
+import re
 from pathlib import Path, PureWindowsPath
 from tempfile import NamedTemporaryFile
+from unicodedata import normalize
 from uuid import UUID
 
 from src.models.recipe import Conflict, CookbookError
@@ -13,6 +15,11 @@ MAX_JSON_BYTES = 4 * 1024 * 1024
 
 def digest(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
+
+
+def filename_slug(value: str, *, fallback: str) -> str:
+    text = normalize("NFKD", value).encode("ascii", "ignore").decode("ascii").lower()
+    return re.sub(r"[^a-z0-9]+", "-", text).strip("-")[:100].rstrip("-") or fallback
 
 
 def json_bytes(data: object) -> bytes:
