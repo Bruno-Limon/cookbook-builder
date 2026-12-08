@@ -176,11 +176,12 @@ def test_build_reads_an_edited_book_file_and_uses_print_fields(workspace, contra
     assert "20 min" in text and "650 kcal" in text
     assert recipe_file.read_bytes() == original_recipe
 
+    original_pdf = out.read_bytes()
     recipe_file.write_bytes(json_bytes({**recipe, "difficulty": 6}))
-    invalid_out = workspace.root / "invalid.pdf"
-    assert main([*prefix, "build", book_reference, "--out", str(invalid_out)]) == 2
+    assert main([*prefix, "build", book_reference, "--out", str(out)]) == 2
     error = json.loads(capsys.readouterr().err)["error"]
-    assert recipe_file.name in error and "$.difficulty" in error and not invalid_out.exists()
+    assert recipe_file.name in error and "$.difficulty" in error
+    assert out.read_bytes() == original_pdf
 
 
 def test_validate_reports_unknown_recipe_id(workspace, sample, capsys):
@@ -239,8 +240,10 @@ def test_first_run_via_cli_exports_only_requested_pdf(workspace, sample, photo, 
     assert PdfReader(out).pages[0].extract_text().count("Demo café") == 3
     assert list(folder.iterdir()) == [out]
     card = folder / "card.pdf"
+    card.write_bytes(out.read_bytes())
     assert command("card", created["id"], "--out", str(card)) == {"file": str(card.resolve())}
+    assert PdfReader(card).pages[0].extract_text().count("Demo café") == 1
+    out.write_bytes(card.read_bytes())
+    assert command("build", book["id"], "--out", str(out)) == {"file": str(out.resolve())}
+    assert PdfReader(out).pages[0].extract_text().count("Demo café") == 3
     assert set(folder.iterdir()) == {out, card}
-    before = out.read_bytes()
-    assert main(["--workspace", str(workspace.root), "build", book["id"], "--out", str(out)]) == 2
-    assert "new PDF file" in capsys.readouterr().err and out.read_bytes() == before

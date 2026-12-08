@@ -8,7 +8,7 @@ from uuid import UUID
 from filelock import Timeout
 from pypdf.errors import PdfReadError
 
-from src.models.recipe import Conflict, CookbookError, Dietary, RecipeFilters
+from src.models.recipe import CookbookError, Dietary, RecipeFilters
 from src.renderers.classic import ClassicRenderer
 from src.repositories.assets import PORTRAIT, AssetStore
 from src.repositories.books import BookRepository
@@ -76,7 +76,7 @@ def parser() -> argparse.ArgumentParser:
     for name, help_text in (("card", "export one recipe card"), ("build", "export one cookbook")):
         export = commands.add_parser(name, help=help_text)
         export.add_argument("id", help="recipe UUID" if name == "card" else "cookbook UUID or path to a .json file")
-        export.add_argument("--out", type=Path, required=True, help="new .pdf file")
+        export.add_argument("--out", type=Path, required=True, help=".pdf file to write or replace")
         export.add_argument("--browser-channel", choices=("chrome", "msedge", "chromium"))
     return cli
 
@@ -130,8 +130,6 @@ def run(args: argparse.Namespace) -> dict | list:
         case "card" | "build":
             if args.out.suffix.lower() != ".pdf":
                 raise CookbookError("choose an output filename ending in .pdf")
-            if args.out.exists():
-                raise Conflict(f"choose a new PDF file: {args.out}")
             renderer = ClassicRenderer(PROJECT / "templates", args.browser_channel)
             if args.command == "card":
                 content = builder.build_card(args.id, renderer)
@@ -139,7 +137,7 @@ def run(args: argparse.Namespace) -> dict | list:
                 book_path = Path(args.id)
                 book = books.get_file(book_path) if book_path.suffix.lower() == ".json" else books.get(args.id)
                 content = builder.build(book, renderer)
-            atomic_write(args.out, content, replace=False)
+            atomic_write(args.out, content)
             return {"file": str(args.out.resolve())}
     raise CookbookError("unknown command")
 

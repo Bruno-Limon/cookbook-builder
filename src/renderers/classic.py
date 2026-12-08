@@ -1,11 +1,12 @@
 from base64 import b64encode
+from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
 from io import BytesIO
-from itertools import groupby
+from itertools import chain, groupby
 from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
-from playwright.sync_api import Error as BrowserError, sync_playwright
+from playwright.sync_api import Browser, Error as BrowserError, sync_playwright
 from pypdf import PdfReader, PdfWriter
 from pypdf.generic import RectangleObject
 
@@ -16,13 +17,16 @@ from src.repositories.files import read_bytes
 
 CARD_HEIGHT_MM = 99
 SLOTS_PER_SHEET = 3
+MAX_BATCH_CARDS = 18
+MAX_BATCH_IMAGE_BYTES = 12 * 1024 * 1024
+MAX_BATCH_IMAGE_PIXELS = 24_000_000
 
 
 def _groups[T: (Ingredient, Instruction)](items: tuple[T, ...]) -> list[tuple[str | None, list[T]]]:
     return [(label, list(run)) for label, run in groupby(items, key=lambda item: item.group)]
 
 
-def _paginate(cards: list[dict], double_cards: set[str]) -> list[list[dict]]:
+def _paginate(cards: list[dict], double_cards: set[str]) -> tuple[list[list[dict]], int]:
     sheets = []
     remaining = 0
     for card in cards:
@@ -32,13 +36,13 @@ def _paginate(cards: list[dict], double_cards: set[str]) -> list[list[dict]]:
             remaining = SLOTS_PER_SHEET
         sheets[-1].append(card)
         remaining -= slots
-    return sheets
+    return sheets, remaining
 
 
 @dataclass(frozen=True)
 class PrintCard:
     recipe: PrintableRecipe
-    portrait: ResolvedImage
+    portrait: ResolvedImage | None
     photo_alt: str | None
     flags: tuple[LabeledImage, ...] = ()
     icons: tuple[LabeledImage, ...] = ()
@@ -52,7 +56,8 @@ class PrintCard:
 
         first, _, rest = self.recipe.name.partition(" ")
         return {"id": str(self.recipe.id), "language": self.recipe.language, "first": first,
-                "rest": rest, "photo": uri(self.portrait), "alt": self.photo_alt or self.recipe.name,
+                "rest": rest, "photo": uri(self.portrait) if self.portrait else None,
+                "alt": self.photo_alt or self.recipe.name,
                 "difficulty": self.recipe.difficulty,
                 "time": self.recipe.time, "calories": self.recipe.calories,
                 "flags": [labeled(flag) for flag in self.flags], "icons": [labeled(icon) for icon in self.icons],
@@ -61,22 +66,40 @@ class PrintCard:
                 "ingredient_groups": _groups(self.recipe.ingredients), "step_groups": _groups(self.recipe.instructions)}
 
 
-def checked_pdf(raw: bytes, title: str, expected_pages: int, height_mm: int) -> bytes:
-    reader = PdfReader(BytesIO(raw))
-    if len(reader.pages) != expected_pages:
-        raise CookbookError(f"expected {expected_pages} PDF pages, got {len(reader.pages)}")
-    writer = PdfWriter()
-    for page in reader.pages:
-        sizes = (float(page.mediabox.width), float(page.mediabox.height))
-        if any(abs(pt * 25.4 / 72 - mm) > 0.5 for pt, mm in zip(sizes, (210, height_mm))):
-            raise CookbookError(f"unexpected PDF MediaBox {sizes}")
-        # Chromium rounds up to device pixels. Record the actual nominal trim in points.
-        page.mediabox = RectangleObject([0, 0, 210 * 72 / 25.4, height_mm * 72 / 25.4])
-        writer.add_page(page)
-    writer.add_metadata({"/Title": title, "/Creator": "Cookbook Builder", "/Producer": "Cookbook Builder"})
-    output = BytesIO()
-    writer.write(output)
-    return output.getvalue()
+def _card_batches(cards: Iterable[PrintCard]) -> Iterator[tuple[list[PrintCard], bool]]:
+    batch = []
+    image_bytes = image_pixels = 0
+    for card in cards:
+        images = (card.portrait, *(item.image for item in (*card.flags, *card.icons)))
+        card_bytes = sum(len(image.content) for image in images if image is not None)
+        card_pixels = sum(image.metadata.width * image.metadata.height for image in images if image is not None)
+        if batch and (
+            len(batch) >= MAX_BATCH_CARDS
+            or image_bytes + card_bytes > MAX_BATCH_IMAGE_BYTES
+            or image_pixels + card_pixels > MAX_BATCH_IMAGE_PIXELS
+        ):
+            yield batch, False
+            batch = []
+            image_bytes = image_pixels = 0
+        batch.append(card)
+        image_bytes += card_bytes
+        image_pixels += card_pixels
+    if batch:
+        yield batch, True
+
+
+def _append_checked_pages(writer: PdfWriter, raw: bytes, expected_pages: int, height_mm: int) -> None:
+    with BytesIO(raw) as stream, PdfReader(stream) as reader:
+        if len(reader.pages) != expected_pages:
+            raise CookbookError(f"expected {expected_pages} PDF pages, got {len(reader.pages)}")
+        for page in reader.pages:
+            sizes = (float(page.mediabox.width), float(page.mediabox.height))
+            if any(abs(pt * 25.4 / 72 - mm) > 0.5 for pt, mm in zip(sizes, (210, height_mm))):
+                raise CookbookError(f"unexpected PDF MediaBox {sizes}")
+            # Chromium rounds up to device pixels. Record the actual nominal trim in points.
+            page.mediabox = RectangleObject([0, 0, 210 * 72 / 25.4, height_mm * 72 / 25.4])
+            writer.add_page(page)
+        writer.reset_translation(reader)
 
 
 class ClassicRenderer:
@@ -95,16 +118,16 @@ class ClassicRenderer:
         self.clock_icon = png_uri(icons / "clock.png")
         self.difficulty_icons = tuple(png_uri(icons / f"difficulty-{score}.png") for score in range(6))
 
-    def render(self, title: str, cards: list[PrintCard], *, single: bool = False) -> bytes:
-        if not cards:
+    def render(self, title: str, cards: Iterable[PrintCard], *, single: bool = False) -> bytes:
+        source = iter(cards)
+        first = next(source, None)
+        if first is None:
             raise CookbookError("a cookbook needs at least one card")
-        if single and len(cards) != 1:
+        if single and next(source, None) is not None:
             raise CookbookError("a card export requires exactly one recipe")
-        views = {}
-        for card in cards:
-            if card.recipe.id not in views:
-                views[card.recipe.id] = card.view()
-        ordered = [views[card.recipe.id] for card in cards]
+        writer = PdfWriter()
+        carry: list[PrintCard] = []
+        double_cards: set[str] = set()
         with sync_playwright() as playwright:
             browser = None
             last_error = None
@@ -119,36 +142,65 @@ class ClassicRenderer:
                 raise CookbookError(f"cannot start Chromium; install it with playwright install chromium "
                                     f"or select --browser-channel chrome/msedge. {last_error}")
             try:
-                context = browser.new_context(offline=True, service_workers="block", locale="en-US", timezone_id="UTC")
-                page = context.new_page()
-                page.route("**/*", lambda route: route.abort())
-                page.emulate_media(media="print")
-                double_cards: set[str] = set()
-                while True:
-                    sheets = _paginate(ordered, double_cards)
-                    page_slots = SLOTS_PER_SHEET
-                    if single:
-                        page_slots = 2 if double_cards else 1
-                    height_mm = CARD_HEIGHT_MM * page_slots
-                    page.set_content(self.template.render(
-                        title=title, language=cards[0].recipe.language or "und", css=self.css,
-                        height_mm=height_mm, sheets=sheets, double_cards=double_cards,
-                        clock_icon=self.clock_icon, difficulty_icons=self.difficulty_icons,
-                    ))
-                    try:
-                        overflows = page.evaluate(self.preflight)
-                    except BrowserError as exc:
-                        raise CookbookError(f"print preflight failed: {exc}") from exc
-                    if not overflows:
-                        break
-                    for overflow in overflows:
-                        if overflow["id"] in double_cards:
-                            areas = ", ".join(overflow["areas"])
-                            raise CookbookError(
-                                f"Print overflow for {overflow['id']} in {areas} on the double card at the 9 pt minimum"
-                            )
-                    double_cards.update(overflow["id"] for overflow in overflows)
-                raw = page.pdf(prefer_css_page_size=True, print_background=True, display_header_footer=False)
-                return checked_pdf(raw, title, len(sheets), height_mm)
+                for batch, final in _card_batches(chain((first,), source)):
+                    carry = self._render_batch(browser, writer, title, carry + batch, double_cards,
+                                               single=single, final=final)
+            except BrowserError as exc:
+                raise CookbookError(f"Chromium could not render the PDF: {exc}") from exc
             finally:
                 browser.close()
+
+        writer.add_metadata({"/Title": title, "/Creator": "Cookbook Builder", "/Producer": "Cookbook Builder"})
+        output = BytesIO()
+        writer.write(output)
+        return output.getvalue()
+
+    def _render_batch(
+        self, browser: Browser, writer: PdfWriter, title: str, cards: list[PrintCard], double_cards: set[str],
+        *, single: bool, final: bool,
+    ) -> list[PrintCard]:
+        views = {}
+        for card in cards:
+            if card.recipe.id not in views:
+                views[card.recipe.id] = card.view()
+        ordered = [views[card.recipe.id] for card in cards]
+        context = browser.new_context(offline=True, service_workers="block", locale="en-US", timezone_id="UTC")
+        try:
+            page = context.new_page()
+            page.route("**/*", lambda route: route.abort())
+            page.emulate_media(media="print")
+            while True:
+                sheets, remaining = _paginate(ordered, double_cards)
+                page_slots = SLOTS_PER_SHEET
+                if single:
+                    page_slots = 2 if double_cards else 1
+                height_mm = CARD_HEIGHT_MM * page_slots
+                page.set_content(self.template.render(
+                    title=title, language=cards[0].recipe.language or "und", css=self.css,
+                    height_mm=height_mm, sheets=sheets, double_cards=double_cards,
+                    clock_icon=self.clock_icon, difficulty_icons=self.difficulty_icons,
+                ))
+                try:
+                    overflows = page.evaluate(self.preflight)
+                except BrowserError as exc:
+                    raise CookbookError(f"print preflight failed: {exc}") from exc
+                if not overflows:
+                    break
+                for overflow in overflows:
+                    if overflow["id"] in double_cards:
+                        areas = ", ".join(overflow["areas"])
+                        raise CookbookError(
+                            f"Print overflow for {overflow['id']} in {areas} on the double card at the 9 pt minimum"
+                        )
+                double_cards.update(overflow["id"] for overflow in overflows)
+
+            # The next batch may fill the last sheet. All earlier sheets have final placements.
+            carry = cards[-len(sheets[-1]):] if not final and remaining else []
+            page_count = len(sheets) - (1 if carry else 0)
+            if page_count:
+                raw = page.pdf(prefer_css_page_size=True, print_background=True, display_header_footer=False,
+                               page_ranges=f"1-{page_count}" if carry else "")
+                _append_checked_pages(writer, raw, page_count, height_mm)
+            return carry
+        finally:
+            context.close()

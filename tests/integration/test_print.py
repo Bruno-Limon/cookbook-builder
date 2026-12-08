@@ -8,6 +8,7 @@ from pypdf import PdfReader
 
 from src.cli import PROJECT, main
 from src.models.recipe import CookbookError
+from src.renderers import classic
 from src.renderers.classic import ClassicRenderer
 from src.repositories.assets import PORTRAIT
 
@@ -90,11 +91,60 @@ def test_prints_vector_text_markers_portraits_and_stable_pdf(workspace, contract
             assert all(r["height"] == pytest.approx(separators[0]["height"], abs=.05) for r in separators)
 
 
-def test_missing_derivative(workspace, saved):
+def test_book_prints_with_a_missing_derivative(workspace, saved):
     book = workspace.builder.define("Proof", [str(saved.id)], 3)
     image = workspace.assets.resolve(saved.primary.asset_id, PORTRAIT)
     (workspace.assets.root / image.metadata.path).unlink()
+    renderer = ClassicRenderer(PROJECT / "templates")
     with pytest.raises(CookbookError, match="missing asset file"):
+        workspace.builder.build_card(str(saved.id), renderer)
+
+    output = workspace.builder.build(book, renderer)
+    pdf = PdfReader(BytesIO(output))
+    assert len(pdf.pages) == 1
+    assert_trim(pdf, 210, 297)
+    assert pdf.pages[0].extract_text().count("Demo café") == 3
+    with pdfplumber.open(BytesIO(output)) as printed:
+        assert all(image["height"] * 25.4 / 72 < 50 for image in printed.pages[0].images)
+
+
+def test_book_keeps_available_photos_and_prints_regular_and_double_cards_without_them(
+    workspace, contracts, saved, long_recipe,
+):
+    without_photo = workspace.recipes.create(contracts.recipe({
+        **saved.document(), "id": str(uuid4()), "name": "Photo-free dish", "images": [],
+    }))
+    workspace.recipes.update(contracts.recipe({
+        **long_recipe.document(), "images": [{"asset_id": "unregistered-photo", "role": "primary"}],
+    }))
+    ids = [str(recipe.id) for recipe in (saved, without_photo, long_recipe)]
+    book = workspace.builder.define("Mixed photos", ids, 1)
+    output = workspace.builder.build(book, ClassicRenderer(PROJECT / "templates"))
+
+    pdf = PdfReader(BytesIO(output))
+    assert len(pdf.pages) == 2
+    assert_trim(pdf, 210, 297)
+    text = pdf.pages[0].extract_text()
+    assert text.index("Demo café") < text.index("Photo-free dish")
+    assert "Long recipe" in pdf.pages[1].extract_text()
+    assert pdf.pages[1].extract_text().count("Ingredient ") == 25
+    with pdfplumber.open(BytesIO(output)) as printed:
+        mm = 25.4 / 72
+        photo_positions = {
+            (image["x0"] * mm, image["top"] * mm)
+            for image in printed.pages[0].images if image["height"] * mm > 50
+        }
+        assert len(photo_positions) == 1
+        assert next(iter(photo_positions)) == pytest.approx((0, 0), abs=.35)
+        assert all(image["height"] * mm < 50 for image in printed.pages[1].images)
+
+
+def test_book_reports_a_changed_portrait(workspace, saved):
+    book = workspace.builder.define("Proof", [str(saved.id)], 1)
+    portrait = workspace.assets.resolve(saved.primary.asset_id, PORTRAIT)
+    original = workspace.assets.resolve(saved.primary.asset_id)
+    (workspace.assets.root / portrait.metadata.path).write_bytes(original.content)
+    with pytest.raises(CookbookError, match="asset bytes or dimensions changed"):
         workspace.builder.build(book, ClassicRenderer(PROJECT / "templates"))
 
 
@@ -126,7 +176,9 @@ def test_overflow_uses_a_double_card_with_ordered_groups(workspace, long_recipe)
     assert method_rows[1] - method_rows[0] == pytest.approx(ingredient_rows[1] - ingredient_rows[0], abs=.3)
 
 
-def test_mixed_sizes_keep_book_order_and_cut_lines(workspace, saved, long_recipe):
+@pytest.mark.parametrize("batch_limit", [3, 18], ids=["multiple-batches", "single-batch"])
+def test_mixed_sizes_keep_book_order_and_cut_lines(workspace, saved, long_recipe, monkeypatch, batch_limit):
+    monkeypatch.setattr(classic, "MAX_BATCH_CARDS", batch_limit)
     short, long = str(saved.id), str(long_recipe.id)
     book = workspace.builder.define("Mixed sizes", [short, short, long, short, short, long, long], 1)
     output = workspace.builder.build(book, ClassicRenderer(PROJECT / "templates"))
@@ -158,11 +210,14 @@ def test_mixed_sizes_keep_book_order_and_cut_lines(workspace, saved, long_recipe
 
 
 @pytest.mark.parametrize("field", ["name", "instructions"])
-def test_unprintable_content_has_no_partial_pdf(workspace, contracts, saved, field, capsys):
+def test_unprintable_content_has_no_partial_pdf(workspace, contracts, saved, field, capsys, monkeypatch):
+    monkeypatch.setattr(classic, "MAX_BATCH_CARDS", 3)
     record = saved.document()
+    record["id"] = str(uuid4())
     record[field] = "Long dish " * 200 if field == "name" else [{"text": "Stir gently. " * 1000, "group": None}]
-    workspace.recipes.update(contracts.recipe(record))
-    book = workspace.builder.define("Long content", [str(saved.id)], 3)
+    unprintable = workspace.recipes.create(contracts.recipe(record))
+    # The first batches render successfully before the final recipe fails preflight.
+    book = workspace.builder.define("Long content", [str(saved.id)] * 6 + [str(unprintable.id)], 1)
     out = workspace.root / "proof.pdf"
     assert main(["--workspace", str(workspace.root), "build", str(book.id), "--out", str(out)]) == 2
     error = capsys.readouterr().err

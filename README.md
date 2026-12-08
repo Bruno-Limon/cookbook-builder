@@ -125,7 +125,7 @@ In your recipe, replace the `"images": [],` line with this block. Replace `PASTE
 
 ### 3. Check and export
 
-Run `validate` with the recipe ID and look for `"asset_issues": []`. In the same PowerShell window, use that ID with `card` to export the recipe. If `output/cards/my-card.pdf` already exists, choose a new filename after `--out`.
+Run `validate` with the recipe ID and look for `"asset_issues": []`. In the same PowerShell window, use that ID with `card` to export the recipe. A successful export replaces an existing PDF at the `--out` path.
 
 ~~~powershell
 .\.venv\Scripts\python.exe -m src.cli validate $recipeId
@@ -169,7 +169,7 @@ Country matching ignores case. If you give both a country and a region, the same
 
 For `make-book`, pick one way to select recipes. Use `--all`, one or more filters, or explicit `--recipe` IDs. A filtered cookbook includes all matches in the same order as the unpaginated `list` results.
 
-Run `list` to preview the matching recipe IDs. Pass the same filters to `make-book` to save those recipes as a cookbook. A book titled `Veneto appetizers` is saved as `data/cookbooks/veneto-appetizers--<uuid>.json`. Use the returned cookbook ID to export the PDF. Each recipe needs a primary photo for the PDF export.
+Run `list` to preview the matching recipe IDs. Pass the same filters to `make-book` to save those recipes as a cookbook. A book titled `Veneto appetizers` is saved as `data/cookbooks/veneto-appetizers--<uuid>.json`. Use the returned cookbook ID to export the PDF. Recipes without an available primary photo print with a blank photo area.
 
 ~~~powershell
 .\.venv\Scripts\python.exe -m src.cli list --country IT --category appetizer --region Veneto
@@ -180,7 +180,7 @@ $book = .\.venv\Scripts\python.exe -m src.cli make-book --title '<COOKBOOK TITLE
 Use `--all` to save a cookbook with every recipe in the library.
 
 ~~~powershell
-.\.venv\Scripts\python.exe -m src.cli make-book --title 'All recipes' --all
+.\.venv\Scripts\python.exe -m src.cli make-book --title 'All recipes' --all | ConvertFrom-Json
 ~~~
 
 You can combine region, difficulty, dietary flags, time, and calories with country and category. For example, `--region Sicily --vegetarian true --time-lt 30` selects vegetarian Sicilian recipes that take less than 30 minutes. See the [full filter reference](docs/backend.md#recipe-selection).
@@ -219,7 +219,7 @@ For a new cookbook, save a plain-text UTF-8 file such as `data/cookbooks/kitchen
 }
 ~~~
 
-Save the JSON and run these commands from the project folder. When prompted, enter the cookbook's `id` from its JSON file. `--out` names the PDF. Choose a new PDF filename for each export.
+Save the JSON and run these commands from the project folder. When prompted, enter the cookbook's `id` from its JSON file. `--out` names the PDF to write or replace.
 
 ~~~powershell
 .\.venv\Scripts\python.exe -m src.cli build $bookId --out output/books/kitchen-favorites.pdf
@@ -249,7 +249,6 @@ $recipeId = Read-Host 'Enter the recipe ID'
 | Invalid JSON or a specific recipe field is flagged | Check the field named in the error. Look for missing quotes or commas, and compare the entry with the [example recipe](examples/recipe.example.json). |
 | `validate` flags `classification.category` | Use a lowercase key such as `"salad"`, or `null` if unknown. The category is library metadata. You can export the card or cookbook while fixing the category separately. |
 | A primary photo is missing | Check for a single `primary` entry in `images` and copy the exact ID returned by `optimize`. If the optimized image is missing, rerun `optimize` with the same original and crop settings. |
-| `choose a new PDF file` | Give `--out` a new name ending in `.pdf`, such as `output/card-v2.pdf`. |
 | `Print overflow` | The recipe exceeded the double card at 9 pt. The error names the recipe and the sections to review. |
 | A Windows file error shows a very long path | Try putting the project in a shallower folder. For tests, use the short scratch folder in [Project checks](#project-checks). |
 

@@ -1,6 +1,7 @@
-from uuid import uuid4
+from collections.abc import Iterator
+from uuid import UUID, uuid4
 
-from src.models.recipe import Book, CookbookError, PrintableRecipe, RecipeFilters, RecipeSummary
+from src.models.recipe import Book, CookbookError, NotFound, PrintableRecipe, RecipeFilters, RecipeSummary
 from src.renderers.classic import ClassicRenderer, PrintCard
 from src.repositories.assets import PORTRAIT, Asset
 from src.repositories.books import BookRepository
@@ -36,25 +37,35 @@ class CookbookBuilder:
         self.books.create(book)
         return book
 
-    def _print_card(self, recipe: PrintableRecipe, inventory: dict[str, Asset]) -> PrintCard:
+    def _print_card(self, recipe: PrintableRecipe, inventory: dict[str, Asset], *, require_photo: bool) -> PrintCard:
         primary = recipe.primary
-        if primary is None:
-            raise CookbookError(f"{recipe.name}: select and optimize a primary photo before printing")
         assets = self.library.assets
-        portrait = assets.resolve(primary.asset_id, PORTRAIT, inventory=inventory)
+        portrait = None
+        if primary is not None:
+            try:
+                portrait = assets.resolve(primary.asset_id, PORTRAIT, inventory=inventory)
+            except (NotFound, FileNotFoundError):
+                if require_photo:
+                    raise
+        elif require_photo:
+            raise CookbookError(f"{recipe.name}: select and optimize a primary photo before printing")
         flags, icons = assets.card_symbols(recipe.origins, recipe.source.symbols, inventory=inventory,
                                            vegetarian=recipe.dietary.vegetarian)
-        return PrintCard(recipe, portrait, primary.alt_text, flags, icons)
+        return PrintCard(recipe, portrait, primary.alt_text if primary else None, flags, icons)
 
     def build_card(self, recipe_id: str, renderer: ClassicRenderer) -> bytes:
         recipe = self.library.recipes.get_for_print(recipe_id)
-        return renderer.render(recipe.name, [self._print_card(recipe, self.library.assets.inventory())], single=True)
+        card = self._print_card(recipe, self.library.assets.inventory(), require_photo=True)
+        return renderer.render(recipe.name, [card], single=True)
 
     def build(self, book: Book, renderer: ClassicRenderer) -> bytes:
-        cards, ordered = {}, []
         inventory = self.library.assets.inventory()
-        for recipe_id in book.entries:
-            if recipe_id not in cards:
-                cards[recipe_id] = self._print_card(self.library.recipes.get_for_print(recipe_id), inventory)
-            ordered.append(cards[recipe_id])
-        return renderer.render(book.title, ordered)
+
+        def ordered_cards() -> Iterator[PrintCard]:
+            recipes: dict[UUID, PrintableRecipe] = {}
+            for recipe_id in book.entries:
+                if recipe_id not in recipes:
+                    recipes[recipe_id] = self.library.recipes.get_for_print(recipe_id)
+                yield self._print_card(recipes[recipe_id], inventory, require_photo=False)
+
+        return renderer.render(book.title, ordered_cards())

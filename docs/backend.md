@@ -15,12 +15,12 @@ Run `python -m src.cli --help` from the checkout. Put the optional `--workspace 
 | `get UUID [--out NEW_FILE]` | Read the current record or export it to a new UTF-8 interchange file. |
 | `update FILE` | Replace the saved recipe with the edited JSON after validation. Preserves the UUID and creation time. |
 | `make-book --title TITLE [--copies N]` | Save a cookbook selected by `--all`, repeated `--recipe UUID` options, or [filters](#recipe-selection). `--copies` repeats the entire sequence. |
-| `card RECIPE_UUID --out NEW_FILE.pdf [--browser-channel chrome]` | Export one 210 × 99 mm card, or a 210 × 198 mm double card if needed. |
-| `build BOOK_UUID_OR_FILE --out NEW_FILE.pdf [--browser-channel chrome]` | Export one paginated A4 cookbook PDF from a saved cookbook UUID or a JSON file. |
+| `card RECIPE_UUID --out FILE.pdf [--browser-channel chrome]` | Export one 210 × 99 mm card, or a 210 × 198 mm double card if needed. |
+| `build BOOK_UUID_OR_FILE --out FILE.pdf [--browser-channel chrome]` | Export one paginated A4 cookbook PDF from a saved cookbook UUID or a JSON file. |
 
-Commands return JSON. Each PDF command returns the output path and accepts an installed Chrome, Edge or Playwright Chromium. Expected validation, input and rendering failures write an error to stderr and return exit code 2. Application code can delete a recipe by UUID through the repository.
+Commands return JSON. Each PDF command returns the output path and accepts an installed Chrome, Edge or Playwright Chromium. A successful render replaces an existing PDF at `--out` atomically. Expected validation, input and rendering failures write an error to stderr and return exit code 2. Application code can delete a recipe by UUID through the repository.
 
-The CLI list validates the three fields it displays and checks that each file has a unique, matching recipe ID. Use `validate` to check the complete recipe. `make-book` checks the referenced recipe records' summaries. `card` and `build` validate the recipe content used for print and require a resolved primary photo. A category such as `"Salad"` fails full validation because category keys are lowercase. Exports can proceed while that library metadata is being edited. The category schema expresses the same rule with a clearer error and requires no data migration.
+The CLI list validates the three fields it displays and checks that each file has a unique, matching recipe ID. Use `validate` to check the complete recipe. `make-book` checks the referenced recipe records' summaries. `card` and `build` validate the recipe content used for print. The `card` command requires a resolved primary photo. A category such as `"Salad"` fails full validation because category keys are lowercase. Exports can proceed while that library metadata is being edited. The category schema expresses the same rule with a clearer error and requires no data migration.
 
 ## Recipe selection
 
@@ -72,6 +72,8 @@ Edit a cookbook file directly to change the title or the order of its `entries`.
 
 The regular card layout uses a 60 × 99 mm frame with a centered crop of the optimized 2:3 portrait. The first and third cards on a page place it against the left edge and the second card places it against the right edge. A double card crops the same portrait to a 60 × 60 mm square beside the title and metadata. The dividing line meets the bottom edge of the photo, with ingredients and steps across the full width below. Photos fade into the ivory background along the side facing the text. Both layouts use the same bullet style and spacing for ingredients and method steps.
 
+Cookbook builds keep this photo area blank when a recipe lacks a primary photo or its optimized portrait is unavailable. The recipe uses the same text layout and card sizes as recipes with photos.
+
 The optimizer applies EXIF orientation, crops with a declared left, center or right focus, resamples with Lanczos and strips source metadata. The portrait limit is 800 × 1200 px, about 308 ppi at trim size. Small originals produce a smaller exact 2:3 pixel grid. If a JPEG re-encode grows the file at full color resolution, the optimizer tries chroma subsampling and lower quality. The renderer verifies the optimized file's checksum and dimensions before reading it. Restore a missing portrait by rerunning `optimize` with the same original and focus.
 
 The JPEG filename uses `<photo-name>--img-<SHA-256>-portrait-v1-<focus>.jpg`. Use the returned `asset_id` (the filename without `.jpg`) in a recipe. Older references can still use the stable `img-<SHA-256>` ID. For a deck that already defines a crop, `--crop-box` fits the specified pixel bounds of the oriented original into the 2:3 print frame. The Salade périgourdine pilot uses `--focus right --crop-box 878 0 1900 1200`. Include the same pixel bounds when restoring that portrait.
@@ -86,6 +88,8 @@ Titles use Georgia and body text uses Segoe UI when available. Both have local f
 
 Three 99 mm slots fill a 297 mm A4 sheet. A double card uses two consecutive slots. When the next double card cannot fit on the current sheet, it starts the next sheet to preserve recipe order. Horizontal rules mark cuts between cards. Home printer margins can affect the result. For the physical acceptance test, print at 100% on borderless A4 or on larger stock and trim. Measure a card and check the smallest type and the inner photo edge.
 
+Large cookbook builds load recipes and photos in small batches. Each batch adds up to 18 cards and can end sooner based on the artwork's encoded size and pixel count. The renderer carries an unfinished page into the next batch so it can fill its remaining slots. It validates each group of printed pages and merges them into one A4 PDF in recipe order. Each PDF page is one printed side.
+
 ## Verification and scope
 
 Run the following commands with the project interpreter.
@@ -96,6 +100,6 @@ python -m pip check
 python -m src.cli validate examples/recipe.example.json
 ~~~
 
-The tests use synthetic JSON and artwork. They cover schema validation, UTF-8 round-trips, atomic write failures, asset metadata and pixel limits, publication checks, crop size, missing derivatives and overflow. Print tests open the generated PDFs to check physical page boxes, alternating photo placement, circle counts, Unicode and pagination across more than one sheet. Repeated builds with the same inputs are compared byte for byte in the same environment.
+The tests use synthetic JSON and artwork. They cover schema validation, UTF-8 round-trips, atomic write failures, asset metadata and pixel limits, publication checks, crop size, missing derivatives and overflow. Print tests open the generated PDFs to check physical page boxes, alternating photo placement, circle counts, Unicode and pagination across batch boundaries. Repeated builds with the same inputs are compared byte for byte in the same environment.
 
 The initial release is a local CLI proof. The roadmap tracks an HTTP interface, library editing UI, chapter and contents pages, hosted storage and a full publication archive. Automated source extraction is deferred. Physical print approval and source rights review are still open.

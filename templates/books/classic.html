@@ -15,7 +15,7 @@
   {% set double = card.id in double_cards %}
   <article class="card{{ ' double' if double }}{{ ' image-right' if loop.index == 2 }}"
            data-recipe="{{ card.id }}" lang="{{ card.language or 'und' }}">
-    <figure class="photo"><img src="{{ card.photo }}" alt="{{ card.alt }}"></figure>
+    <figure class="photo">{% if card.photo %}<img src="{{ card.photo }}" alt="{{ card.alt }}">{% endif %}</figure>
     <div class="copy">
       <header class="card-header">
         <h1 class="title">{{ card.first }}{% if card.rest %} <em>{{ card.rest }}</em>{% endif %}</h1>
