@@ -8,7 +8,9 @@
   "origins": [],
   "classification": {
     "category": "dessert",
-    "course": [],
+    "course": [
+      "dessert"
+    ],
     "tags": [
       "vegetarian"
     ]

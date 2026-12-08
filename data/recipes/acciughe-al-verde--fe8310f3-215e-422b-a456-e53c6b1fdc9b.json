@@ -5,6 +5,15 @@
   "alternative_names": [],
   "language": "en",
   "description": "Salted anchovies layered with a chilled parsley, garlic and vinegar dressing.",
+  "translations": {
+    "it": {
+      "name": "Acciughe al verde",
+      "description": "Acciughe sotto sale disposte a strati con una salsa fredda di prezzemolo, aglio e aceto.",
+      "region_labels": {
+        "Piedmont": "Piemonte"
+      }
+    }
+  },
   "origins": [
     {
       "country": "IT",
@@ -13,17 +22,22 @@
   ],
   "classification": {
     "category": "appetizer",
-    "course": [],
+    "course": [
+      "appetizer"
+    ],
     "tags": []
   },
-  "difficulty": 2,
+  "difficulty": 1,
   "servings": 1,
   "ingredients": [
     {
       "name": "Salted anchovies",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Salted anchovies",
+      "quantity": 100,
+      "unit": "g",
+      "original_text": "100g Salted anchovies",
+      "translations": {
+        "it": { "display_text": "100g di acciughe sotto sale" }
+      },
       "preparation": null,
       "group": null,
       "optional": null
@@ -33,42 +47,57 @@
       "quantity": null,
       "unit": null,
       "original_text": "Parsley",
+      "translations": {
+        "it": { "display_text": "Prezzemolo" }
+      },
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Garlic",
-      "quantity": 2.25,
+      "quantity": 20,
       "unit": "g",
-      "original_text": "3/4 clove garlic",
+      "original_text": "2 cloves of garlic",
+      "translations": {
+        "it": { "display_text": "2 spicchi d’aglio" }
+      },
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Stale bread",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Stale bread",
+      "quantity": 50,
+      "unit": "g",
+      "original_text": "50g Stale bread",
+      "translations": {
+        "it": { "display_text": "50g di pane raffermo" }
+      },
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Wine vinegar",
-      "quantity": 7.5,
+      "quantity": 15,
       "unit": "ml",
-      "original_text": "1/2 tablespoon wine vinegar",
+      "original_text": "1 tablespoon wine vinegar",
+      "translations": {
+        "it": { "display_text": "1 cucchiaio di aceto di vino" }
+      },
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Olive oil",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Olive oil, as needed",
+      "quantity": 45,
+      "unit": "ml",
+      "original_text": "3 tablespoons Olive oil",
+      "translations": {
+        "it": { "display_text": "3 cucchiai di olio d’oliva" }
+      },
       "preparation": null,
       "group": null,
       "optional": null
@@ -77,14 +106,23 @@
   "instructions": [
     {
       "text": "Rinse, debone and dry anchovies",
+      "translations": {
+        "it": { "text": "Sciacqua le acciughe, diliscale e asciugale." }
+      },
       "group": null
     },
     {
       "text": "Blend parsley, garlic and vinegar-soaked bread with oil",
+      "translations": {
+        "it": { "text": "Frulla con l’olio il prezzemolo, l’aglio e il pane ammollato nell’aceto." }
+      },
       "group": null
     },
     {
       "text": "Layer with anchovies and chill",
+      "translations": {
+        "it": { "text": "Alterna strati di acciughe e salsa, poi fai raffreddare in frigorifero." }
+      },
       "group": null
     }
   ],
@@ -126,6 +164,6 @@
   "created_at": "2026-11-29T21:31:37Z",
   "updated_at": "2026-12-06T23:53:15Z",
   "yield": null,
-  "time": null,
-  "calories": null
+  "time": 10,
+  "calories": 300
 }

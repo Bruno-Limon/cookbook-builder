@@ -4,6 +4,43 @@
   "description": "Portable recipe record; draft fields may be unknown. Validate semantic constraints separately.",
   "$comment": "Use slug--UUID.json or UUID.json filenames. The UUID identifies the record.",
   "$defs": {
+    "print_language": {
+      "type": "string",
+      "maxLength": 2,
+      "pattern": "^[a-z]{2}$"
+    },
+    "translation_text": {
+      "type": ["string", "null"],
+      "pattern": "\\S"
+    },
+    "translation_labels": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/translation_text" }
+    },
+    "recipe_translation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": { "$ref": "#/$defs/translation_text" },
+        "description": { "$ref": "#/$defs/translation_text" },
+        "group_labels": { "$ref": "#/$defs/translation_labels" },
+        "region_labels": { "$ref": "#/$defs/translation_labels" }
+      }
+    },
+    "ingredient_translation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "display_text": { "$ref": "#/$defs/translation_text" }
+      }
+    },
+    "instruction_translation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "text": { "$ref": "#/$defs/translation_text" }
+      }
+    },
     "origin": {
       "type": "object",
       "additionalProperties": false,
@@ -131,6 +168,11 @@
               "type": "null"
             }
           ]
+        },
+        "translations": {
+          "type": "object",
+          "propertyNames": { "$ref": "#/$defs/print_language" },
+          "additionalProperties": { "$ref": "#/$defs/ingredient_translation" }
         }
       },
       "required": [
@@ -161,6 +203,11 @@
               "type": "null"
             }
           ]
+        },
+        "translations": {
+          "type": "object",
+          "propertyNames": { "$ref": "#/$defs/print_language" },
+          "additionalProperties": { "$ref": "#/$defs/instruction_translation" }
         }
       },
       "required": [
@@ -413,6 +460,11 @@
           "type": "null"
         }
       ]
+    },
+    "translations": {
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/print_language" },
+      "additionalProperties": { "$ref": "#/$defs/recipe_translation" }
     },
     "origins": {
       "type": "array",

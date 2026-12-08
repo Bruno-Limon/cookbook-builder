@@ -4,10 +4,11 @@ from uuid import uuid4
 
 import pdfplumber
 import pytest
-from PIL import Image
+from PIL import Image, ImageColor
 from pypdf import PdfReader
 
 from src.cli import PROJECT, main
+from src.course_settings import COURSE_COLORS
 from src.models.recipe import CookbookError
 from src.renderers import classic
 from src.renderers.classic import ClassicRenderer, PrintCard
@@ -109,6 +110,50 @@ def test_book_prints_with_a_missing_derivative(workspace, saved):
     assert pdf.pages[0].extract_text().count("DEMO CAFÉ") == 3
     with pdfplumber.open(BytesIO(output)) as printed:
         assert all(image["height"] * 25.4 / 72 < 50 for image in printed.pages[0].images)
+
+
+def test_course_accent_and_strip_follow_the_fore_edge(workspace, contracts, saved, long_recipe, monkeypatch):
+    monkeypatch.setattr(classic, "MAX_BATCH_CARDS", 3)
+    starter = workspace.recipes.update(contracts.recipe({
+        **saved.document(),
+        "classification": {"category": "main", "course": ["appetizer", "side"], "tags": []},
+    }))
+    chowder = workspace.recipes.create(contracts.recipe({
+        **saved.document(), "id": str(uuid4()), "name": "Chowder",
+        "classification": {"category": "soup", "course": ["first-course"], "tags": []},
+    }))
+    legacy = workspace.recipes.create(contracts.recipe({
+        **saved.document(), "id": str(uuid4()), "name": "Legacy dish",
+        "classification": {"category": "main", "course": [], "tags": []},
+    }))
+    side = workspace.recipes.update(contracts.recipe({
+        **long_recipe.document(),
+        "classification": {"category": "side", "course": ["side"], "tags": []},
+    }))
+    ids = [str(recipe.id) for recipe in (starter, chowder, legacy, side, starter)]
+    book = workspace.builder.define("Course colors", ids, 1)
+    output = workspace.builder.build(book, ClassicRenderer(PROJECT / "templates"))
+    assert_trim(PdfReader(BytesIO(output)), 210, 297)
+
+    def color_of(item):
+        return tuple(round(component * 255) for component in item["non_stroking_color"])
+
+    with pdfplumber.open(BytesIO(output)) as proof:
+        mm = 25.4 / 72
+        expected = (
+            [(207.6, 0, 99, "appetizer"), (207.6, 99, 99, "first-course")],
+            [(0, 0, 198, "side"), (0, 198, 99, "appetizer")],
+        )
+        for page, strips in zip(proof.pages, expected, strict=True):
+            marks = [r for r in page.rects if 2 < r["width"] * mm < 3 and r["height"] * mm > 95]
+            for mark, (left, top, height, course) in zip(marks, strips, strict=True):
+                assert (mark["x0"] * mm, mark["top"] * mm, mark["height"] * mm) == pytest.approx(
+                    (left, top, height), abs=.4,
+                )
+                assert color_of(mark) == ImageColor.getrgb(COURSE_COLORS[course])
+
+        title = proof.pages[0].search("CHOWDER")[0]
+        assert {color_of(char) for char in title["chars"]} == {ImageColor.getrgb(COURSE_COLORS["first-course"])}
 
 
 def test_book_keeps_available_photos_and_prints_regular_and_double_cards_without_them(

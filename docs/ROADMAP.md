@@ -30,6 +30,8 @@ Implement local web API and React/TypeScript UI for browsing, filtering, creatin
 
 The book contract stores an ordered list of recipe UUIDs and uses the current recipe for each entry when building. It supports repeated placements and paginates single- and double-height cards across A4 sheets in one PDF. Chapters, covers and contents remain planned.
 
+Card and book exports accept `--language` for manually authored translations stored in the recipe file. The export checks coverage before rendering. The Italian proof uses a regular card and a double card on the same A4 sheet.
+
 Define cookbook schema and repository, ordered chapters, cover, contents, themes, recipe selection and page composition. Acceptance criteria include reusing recipes across books by UUID, preserving chapter and recipe order, verifying layout and contents, and producing repeatable exports from the same inputs.
 
 ## Phase 6 — Commercial expansion (planned; separate release gates)
@@ -38,7 +40,7 @@ Validate market and deployment requirements before choosing infrastructure. Add 
 
 ## Deferred features
 
-Serving scaling, shopping lists, nutrition and verified allergens, translations, recipe variants, sharing, Schema.org Recipe interchange, AI-assisted imports, custom themes and cloud sync. Model for portability now; implement only against a validated use case.
+Serving scaling, shopping lists, nutrition and verified allergens, recipe variants, sharing, Schema.org Recipe interchange, AI-assisted imports, custom themes and cloud sync. Model for portability now; implement only against a validated use case.
 
 ## First implementation ticket
 

@@ -15,12 +15,14 @@ Run `python -m src.cli --help` from the checkout. Put the optional `--workspace 
 | `get UUID [--out NEW_FILE]` | Read the current record or export it to a new UTF-8 interchange file. |
 | `update FILE` | Replace the saved recipe with the edited JSON after validation. Preserves the UUID and creation time. |
 | `make-book --title TITLE [--copies N]` | Save a cookbook selected by `--all`, repeated `--recipe UUID` options, or [filters](#recipe-selection). `--copies` repeats the entire sequence. |
-| `card RECIPE_UUID --out FILE.pdf [--browser-channel chrome]` | Export one 210 × 99 mm card, or a 210 × 198 mm double card if needed. |
-| `build BOOK_UUID_OR_FILE --out FILE.pdf [--browser-channel chrome]` | Export one paginated A4 cookbook PDF from a saved cookbook UUID or a JSON file. |
+| `card RECIPE_UUID --out FILE.pdf [--language CODE] [--browser-channel chrome]` | Export one 210 × 99 mm card, or a 210 × 198 mm double card if needed. |
+| `build BOOK_UUID_OR_FILE --out FILE.pdf [--language CODE] [--browser-channel chrome]` | Export one paginated A4 cookbook PDF from a saved cookbook UUID or a JSON file. |
 
 Commands return JSON. Each PDF command returns the output path and accepts an installed Chrome, Edge or Playwright Chromium. A successful render replaces an existing PDF at `--out` atomically. Expected validation, input and rendering failures write an error to stderr and return exit code 2. Application code can delete a recipe by UUID through the repository.
 
 The CLI list validates the three fields it displays and checks that each file has a unique, matching recipe ID. Use `validate` to check the complete recipe. `make-book` checks the referenced recipe records' summaries. `card` and `build` validate the recipe content used for print. The `card` command requires a resolved primary photo. A category such as `"Salad"` fails full validation because category keys are lowercase. Exports can proceed while that library metadata is being edited. The category schema expresses the same rule with a clearer error and requires no data migration.
+
+Omit `--language` to print the original text. With `--language`, the original text is used when the recipe's language matches the request. Otherwise a complete translation is required. `build` checks each distinct recipe for that language before rendering, and missing translations are reported in the JSON error's `recipes` list.
 
 ## Recipe selection
 
@@ -49,6 +51,8 @@ Enter the source's total time in whole minutes in `time` and include `calories` 
 The recipe and print contracts require `vegetarian`, `vegan`, `gluten_free` and `dairy_free` under `dietary`. Use `true` or `false` when supported and `null` when unknown. To migrate a recipe with `labels`, `allergens` and `review_status`, replace its `dietary` object with the four flags directly in the saved JSON file, then run `validate` on that file.
 
 To edit a saved recipe, export it with `get UUID --out NEW_FILE`, edit the copy, then run `update FILE`.
+
+Optional translation maps use two lowercase letters as keys. Recipe-level entries provide a title, description, and any group or origin-region labels. Ingredient entries provide `display_text` and instruction entries provide `text`. Supplied translations are checked by full recipe validation, which accepts incomplete translations while they are being written. See the [README examples](../README.md#print-in-another-language).
 
 ## Records, storage and recovery
 
@@ -80,7 +84,7 @@ The JPEG filename uses `<photo-name>--img-<SHA-256>-portrait-v1-<focus>.jpg`. Us
 
 For the existing deck photos, the crop comes from the matching PowerPoint picture's saved crop percentages. Include any clipping at the slide boundary and round to source pixels within the original photo. This preserves the deck's framing in the rectangular print image.
 
-The metadata row starts with country and region flags from `origins`, then shows total time with a charcoal clock, calories, five orange difficulty circles and recipe symbols. Uniform vertical dividers separate these groups. The renderer uses the bundled `clock.png` and `difficulty-0.png` through `difficulty-5.png` under `assets/img/optimized/icons/`. The renderer colors the circles with the same orange used in the title and bullets. Flags resolve from the manifest entries under `assets/img/optimized/flags/`. An origin with no available flag appears as text. IDs in `source.symbols` that resolve under `assets/img/optimized/icons/` appear in source order. Cards with `dietary.vegetarian: true` include the registered `vegetarian.png` once. Notes and other source information stay in the JSON.
+The metadata row starts with country and region flags from `origins`, then shows total time with a charcoal clock, calories, five difficulty circles and recipe symbols. Uniform vertical dividers separate these groups. The renderer uses the bundled `clock.png` and `difficulty-0.png` through `difficulty-5.png` under `assets/img/optimized/icons/`. The first entry in `classification.course` supplies the color for the title accent, difficulty circles, bullets and double-card group headings. A 2.4 mm course-colored strip runs at the outside edge of each card, on the right of odd pages and the left of even pages. Orange is the fallback accent for recipes without a recognized course. Flags resolve from the manifest entries under `assets/img/optimized/flags/`. An origin with no available flag appears as text. Source symbols from `assets/img/optimized/icons/` retain their order. A `true` dietary flag adds the corresponding registered icon once. The files are `vegetarian.png`, `vegan.png`, `gluten-free.png` and `dairy-free.png`. A legacy source leaf can still appear when vegetarian status is unknown. Notes and other source information stay in the JSON. [Course color settings](../README.md#course-colors-and-assignments)
 
 The [sheet template](../templates/books/classic.html), [double-card template](../templates/cards/double.html) and [card styles](../templates/cards/classic.css) define the layout. The mask mirrors on the right-hand side and clears the straight boundary of the photo frame. JPEGs stay rectangular for reuse. User text is escaped. Headless Chromium runs offline, waits for the images and fonts and measures each card. Titles start at 40 pt. The regular body starts at 11 pt and shrinks to 9 pt if needed. If the recipe still overflows, it moves to a double card, which starts at 11.5 pt and can also shrink to 9 pt. A recipe that overflows the double card stops the build and reports the affected sections.
 

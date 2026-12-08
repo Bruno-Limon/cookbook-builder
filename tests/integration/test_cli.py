@@ -6,6 +6,7 @@ from PIL import Image
 from pypdf import PdfReader
 
 from src.cli import main
+from src.course_settings import COURSE_BY_CATEGORY
 from src.repositories.assets import PORTRAIT
 from src.repositories.files import json_bytes, read_json
 
@@ -120,6 +121,32 @@ def test_make_book_reports_invalid_or_empty_selections(workspace, recipe_catalog
     assert not list(workspace.books.directory.glob("*.json"))
 
 
+def test_assign_courses_uses_the_configured_mapping(workspace, sample, capsys, monkeypatch):
+    directory = workspace.recipes.directory
+    directory.mkdir(parents=True)
+    sample["classification"] = {"category": "soup", "course": ["first-course"], "tags": ["beans"]}
+    recipe = directory / f'{sample["id"]}.json'
+    original = json_bytes(sample)
+    recipe.write_bytes(original)
+    pastry = {**sample, "id": str(uuid4()), "classification": {"category": "pastry", "course": [], "tags": []}}
+    unmapped = directory / f'{pastry["id"]}.json'
+    unmapped.write_bytes(json_bytes(pastry))
+
+    monkeypatch.setitem(COURSE_BY_CATEGORY, "soup", "main")
+    command = ["--workspace", str(workspace.root), "assign-courses"]
+    assert main([*command, "--dry-run"]) == 0
+    assert json.loads(capsys.readouterr().out) == {"would_update": 1, "unmapped": {"pastry": 1}}
+    assert recipe.read_bytes() == original
+
+    assert main(command) == 0
+    assert json.loads(capsys.readouterr().out) == {"updated": 1, "unmapped": {"pastry": 1}}
+    sample["classification"]["course"] = ["main"]
+    assert read_json(recipe) == sample
+    assert read_json(unmapped) == pastry
+    assert main(command) == 0
+    assert json.loads(capsys.readouterr().out) == {"updated": 0, "unmapped": {"pastry": 1}}
+
+
 def test_list_shows_recipe_summaries_even_with_an_invalid_category(workspace, sample, capsys):
     recipes = workspace.recipes.directory
     recipes.mkdir(parents=True)
@@ -184,6 +211,86 @@ def test_build_reads_an_edited_book_file_and_uses_print_fields(workspace, contra
     error = json.loads(capsys.readouterr().err)["error"]
     assert recipe_file.name in error and "$.difficulty" in error
     assert out.read_bytes() == original_pdf
+
+
+def test_prints_translated_card_and_book(workspace, contracts, saved, capsys):
+    record = saved.document()
+    record.update(
+        translations={"it": {
+            "name": "Frittelle al caffè",
+            "description": "Un esempio di frittelle.",
+            "group_labels": {"Batter": "Pastella"},
+            "region_labels": {"Tuscany": "Toscana"},
+        }},
+        origins=[{"country": "IT", "region": "Tuscany"}],
+        time=20,
+        calories=123.5,
+    )
+    record["ingredients"][0]["group"] = "Batter"
+    for row, text in zip(
+        record["ingredients"], ["50 g di farina", "75 ml di latte", "1/2 uovo grande", "Foglie di caffè"], strict=True
+    ):
+        row["translations"] = {"it": {"display_text": text}}
+    for row, text in zip(
+        record["instructions"], ["Mescola fino a ottenere una pastella liscia.", "Cuoci finché sono dorate."], strict=True
+    ):
+        row["translations"] = {"it": {"text": text}}
+    workspace.recipes.update(contracts.recipe(record))
+    assert workspace.recipes.get(saved.id).translations["it"].name == "Frittelle al caffè"
+    book = workspace.builder.define("Colazione", [str(saved.id)], 2)
+
+    prefix = ["--workspace", str(workspace.root)]
+    for command, reference, copies in (("card", saved.id, 1), ("build", book.id, 2)):
+        out = workspace.root / f"{command}.pdf"
+        assert main([*prefix, command, str(reference), "--language", "it", "--out", str(out)]) == 0
+        capsys.readouterr()
+        pdf = PdfReader(out)
+        assert pdf.metadata.title == ("Frittelle al caffè" if command == "card" else "Colazione")
+        text = " ".join(pdf.pages[0].extract_text().split())
+        assert text.count("FRITTELLE AL CAFFÈ") == copies
+        assert all(phrase in text for phrase in (
+            "Un esempio di frittelle.", "Pastella", "Toscana", "50 g di farina", "Foglie di caffè",
+            "Cuoci finché sono dorate.", "20 min", "123.5 kcal",
+        ))
+        assert "DEMO CAFÉ" not in text and "Whisk ingredients" not in text
+    assert workspace.recipes.get(saved.id).name == saved.name
+
+
+def test_reports_missing_card_and_book_translations_before_rendering(workspace, contracts, saved, capsys, monkeypatch):
+    def unexpected_render(*args, **kwargs):
+        pytest.fail("render started with missing translations")
+
+    monkeypatch.setattr("src.cli.ClassicRenderer.render", unexpected_render)
+    partial = saved.document()
+    partial["translations"] = {"it": {"name": "Frittelle"}}
+    partial["ingredients"][0]["group"] = "Batter"
+    partial["origins"] = [{"country": "IT", "region": "Piedmont"}]
+    workspace.recipes.update(contracts.recipe(partial))
+    second = workspace.recipes.create(contracts.recipe({
+        **saved.document(), "id": str(uuid4()), "slug": "other-dish", "name": "Other dish",
+    }))
+    book = workspace.builder.define("Two recipes", [str(saved.id), str(second.id), str(saved.id)], 1)
+
+    prefix = ["--workspace", str(workspace.root)]
+    out = workspace.root / "existing.pdf"
+    out.write_bytes(b"existing output")
+    for command, reference, missing_count in (("card", saved.id, 1), ("build", book.id, 2)):
+        assert main([*prefix, command, str(reference), "--language", "it", "--out", str(out)]) == 2
+        error = json.loads(capsys.readouterr().err)
+        assert "missing 'it' translation" in error["error"]
+        assert len(error["recipes"]) == missing_count
+        first = error["recipes"][0]
+        assert workspace.recipes.path(saved.id).name in first
+        assert "translations.it.description" in first
+        assert "ingredients[0].translations.it.display_text" in first
+        assert "instructions[0].translations.it.text" in first
+        assert "translations.it.group_labels['Batter']" in first
+        assert "translations.it.region_labels['Piedmont']" in first
+        assert "translations.it.name" not in first
+        if command == "build":
+            assert workspace.recipes.path(second.id).name in error["recipes"][1]
+            assert "translations.it.name" in error["recipes"][1]
+        assert out.read_bytes() == b"existing output"
 
 
 def test_validate_reports_unknown_recipe_id(workspace, sample, capsys):

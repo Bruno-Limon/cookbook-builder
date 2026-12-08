@@ -1,6 +1,8 @@
 """Immutable domain records. Storage locations and print layout belong to adapters."""
+from dataclasses import dataclass, field
 from datetime import datetime, timedelta
-from typing import Literal, Self
+from itertools import chain
+from typing import Annotated, Literal, Self
 from uuid import UUID
 
 import langcodes
@@ -20,11 +22,39 @@ class NotFound(CookbookError):
     pass
 
 
+class MissingTranslation(CookbookError):
+    def __init__(self, language: str, details: list[str]):
+        self.language = language
+        self.message = f"missing '{language}' translation"
+        self.details = details
+        super().__init__("\n".join([self.message, *details]))
+
+
 class Record(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True, allow_inf_nan=False)
 
     def document(self) -> dict:
         return self.model_dump(mode="json", by_alias=True, exclude_unset=True)
+
+
+PRINT_LANGUAGE_PATTERN = r"^[a-z]{2}$"
+type LanguageCode = Annotated[str, Field(pattern=PRINT_LANGUAGE_PATTERN)]
+type TranslationText = Annotated[str, Field(pattern=r"\S")] | None
+
+
+class RecipeTranslation(Record):
+    name: TranslationText = None
+    description: TranslationText = None
+    group_labels: dict[str, TranslationText] = Field(default_factory=dict)
+    region_labels: dict[str, TranslationText] = Field(default_factory=dict)
+
+
+class IngredientTranslation(Record):
+    display_text: TranslationText = None
+
+
+class InstructionTranslation(Record):
+    text: TranslationText = None
 
 
 class QuantityRange(Record):
@@ -46,11 +76,13 @@ class Ingredient(Record):
     preparation: str | None
     group: str | None
     optional: bool | None
+    translations: dict[LanguageCode, IngredientTranslation] = Field(default_factory=dict)
 
 
 class Instruction(Record):
     text: str
     group: str | None
+    translations: dict[LanguageCode, InstructionTranslation] = Field(default_factory=dict)
 
 
 class Origin(Record):
@@ -68,6 +100,10 @@ class Classification(Record):
     category: str | None
     course: tuple[str, ...]
     tags: tuple[str, ...]
+
+
+class PrintClassification(Record):
+    course: tuple[str, ...] = ()
 
 
 class Dietary(Record):
@@ -165,10 +201,26 @@ class RecipeFilters(Record):
         return self
 
 
+type PrintLine = tuple[str | None, str]
+
+
+@dataclass(frozen=True)
+class RecipePrintText:
+    language: str | None
+    name: str
+    description: str | None
+    ingredients: tuple[PrintLine, ...]
+    instructions: tuple[PrintLine, ...]
+    group_labels: dict[str, str] = field(default_factory=dict)
+    region_labels: dict[str, str] = field(default_factory=dict)
+
+
 class PrintableRecipe(RecipeSummary):
     language: str | None
     description: str | None
+    translations: dict[LanguageCode, RecipeTranslation] = Field(default_factory=dict)
     origins: tuple[Origin, ...]
+    classification: PrintClassification = Field(default_factory=PrintClassification)
     difficulty: int | None = Field(ge=1, le=5)
     time: int | None = Field(default=None, ge=0)
     calories: int | float | None = Field(default=None, ge=0)
@@ -187,6 +239,51 @@ class PrintableRecipe(RecipeSummary):
     def primary(self) -> ImageRef | None:
         return _primary_image(self.images)
 
+    def print_text(self, language: str | None = None) -> RecipePrintText:
+        if language is None or language == (self.language or "").lower():
+            return RecipePrintText(
+                language or self.language, self.name, self.description,
+                tuple((item.group, item.original_text) for item in self.ingredients),
+                tuple((step.group, step.text) for step in self.instructions),
+            )
+
+        missing: list[str] = []
+
+        def require(value: str | None, path: str) -> str:
+            if value is None:
+                missing.append(path)
+                return ""
+            return value
+
+        key = f"translations.{language}"
+        translation = self.translations.get(language, RecipeTranslation())
+        name = require(translation.name, f"{key}.name")
+        description = translation.description
+        if self.description is not None:
+            description = require(description, f"{key}.description")
+
+        empty_ingredient = IngredientTranslation()
+        empty_instruction = InstructionTranslation()
+        ingredients = tuple(
+            (item.group, require(item.translations.get(language, empty_ingredient).display_text,
+                                 f"ingredients[{index}].{key}.display_text"))
+            for index, item in enumerate(self.ingredients)
+        )
+        instructions = tuple(
+            (step.group, require(step.translations.get(language, empty_instruction).text,
+                                 f"instructions[{index}].{key}.text"))
+            for index, step in enumerate(self.instructions)
+        )
+        groups = dict.fromkeys(group for group, _ in chain(ingredients, instructions) if group is not None)
+        group_labels = {group: require(translation.group_labels.get(group), f"{key}.group_labels[{group!r}]")
+                        for group in groups}
+        regions = dict.fromkeys(origin.region for origin in self.origins if origin.region is not None)
+        region_labels = {region: require(translation.region_labels.get(region), f"{key}.region_labels[{region!r}]")
+                         for region in regions}
+        if missing:
+            raise MissingTranslation(language, [f"{self.name}: {', '.join(missing)}"])
+        return RecipePrintText(language, name, description, ingredients, instructions, group_labels, region_labels)
+
 
 class Recipe(Record):
     id: UUID
@@ -195,6 +292,7 @@ class Recipe(Record):
     alternative_names: tuple[str, ...]
     language: str | None
     description: str | None
+    translations: dict[LanguageCode, RecipeTranslation] = Field(default_factory=dict)
     origins: tuple[Origin, ...]
     classification: Classification
     difficulty: int | None = Field(ge=1, le=5)

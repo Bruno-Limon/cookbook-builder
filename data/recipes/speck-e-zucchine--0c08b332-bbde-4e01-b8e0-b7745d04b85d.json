@@ -13,7 +13,9 @@
   ],
   "classification": {
     "category": "first-course",
-    "course": [],
+    "course": [
+      "first-course"
+    ],
     "tags": [
       "variations"
     ]

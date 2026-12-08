@@ -8,7 +8,9 @@
   "origins": [],
   "classification": {
     "category": "main",
-    "course": [],
+    "course": [
+      "main"
+    ],
     "tags": [
       "winter"
     ]

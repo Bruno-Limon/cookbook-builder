@@ -11,7 +11,8 @@ from playwright.sync_api import Browser, Error as BrowserError, sync_playwright
 from pypdf import PdfReader, PdfWriter
 from pypdf.generic import RectangleObject
 
-from src.models.recipe import CookbookError, Ingredient, Instruction, PrintableRecipe
+from src.course_settings import COURSE_COLORS
+from src.models.recipe import CookbookError, PrintableRecipe, PrintLine, RecipePrintText
 from src.repositories.assets import MAX_IMAGE_BYTES, LabeledImage, ResolvedImage, inspect_image
 from src.repositories.files import read_bytes
 
@@ -26,8 +27,8 @@ MAX_BATCH_IMAGE_BYTES = 12 * 1024 * 1024
 MAX_BATCH_IMAGE_PIXELS = 24_000_000
 
 
-def _groups[T: (Ingredient, Instruction)](items: tuple[T, ...]) -> list[tuple[str | None, list[T]]]:
-    return [(label, list(run)) for label, run in groupby(items, key=lambda item: item.group)]
+def _groups(lines: tuple[PrintLine, ...]) -> list[tuple[str | None, list[str]]]:
+    return [(group, [text for _, text in run]) for group, run in groupby(lines, key=lambda line: line[0])]
 
 
 def _paginate(cards: list[dict], double_cards: set[str]) -> tuple[list[list[dict]], int]:
@@ -50,6 +51,7 @@ class PrintCard:
     photo_alt: str | None
     flags: tuple[LabeledImage, ...] = ()
     icons: tuple[LabeledImage, ...] = ()
+    text: RecipePrintText | None = None
 
     def view(self) -> dict:
         def uri(image: ResolvedImage) -> str:
@@ -58,16 +60,19 @@ class PrintCard:
         def labeled(artwork: LabeledImage) -> dict:
             return {"label": artwork.label, "src": uri(artwork.image) if artwork.image else None}
 
-        first, _, rest = self.recipe.name.partition(" ")
-        return {"id": str(self.recipe.id), "language": self.recipe.language, "first": first,
+        text = self.text or self.recipe.print_text()
+        first, _, rest = text.name.partition(" ")
+        courses = self.recipe.classification.course
+        return {"id": str(self.recipe.id), "language": text.language, "first": first,
                 "rest": rest, "photo": uri(self.portrait) if self.portrait else None,
-                "alt": self.photo_alt or self.recipe.name,
+                "alt": self.photo_alt or text.name,
                 "difficulty": self.recipe.difficulty,
+                "course_color": COURSE_COLORS.get(courses[0]) if courses else None,
                 "time": self.recipe.time, "calories": self.recipe.calories,
                 "flags": [labeled(flag) for flag in self.flags], "icons": [labeled(icon) for icon in self.icons],
-                "description": self.recipe.description, "ingredients": self.recipe.ingredients,
-                "instructions": self.recipe.instructions,
-                "ingredient_groups": _groups(self.recipe.ingredients), "step_groups": _groups(self.recipe.instructions)}
+                "description": text.description, "ingredients": text.ingredients, "instructions": text.instructions,
+                "group_labels": text.group_labels,
+                "ingredient_groups": _groups(text.ingredients), "step_groups": _groups(text.instructions)}
 
 
 def _card_batches(cards: Iterable[PrintCard]) -> Iterator[tuple[list[PrintCard], bool]]:
@@ -131,15 +136,17 @@ class ClassicRenderer:
         self.photo_mask = png_uri(images / "effects/torn-paper.png")
         icons = images / "optimized/icons"
         self.clock_icon = png_uri(icons / "clock.png")
-        difficulty_icons = []
+        difficulty_icons: dict[str, list[str]] = {color: [] for color in (ACCENT_COLOR, *COURSE_COLORS.values())}
         for score in range(6):
             source = read_bytes(icons / f"difficulty-{score}.png", MAX_IMAGE_BYTES)
-            with Image.open(BytesIO(source)) as icon, BytesIO() as data:
-                colored = Image.new("RGBA", icon.size, ACCENT_COLOR)
-                colored.putalpha(icon.convert("RGBA").getchannel("A"))
-                colored.save(data, format="PNG")
-                difficulty_icons.append("data:image/png;base64," + b64encode(data.getvalue()).decode("ascii"))
-        self.difficulty_icons = tuple(difficulty_icons)
+            with Image.open(BytesIO(source)) as icon:
+                alpha = icon.convert("RGBA").getchannel("A")
+            for color, variants in difficulty_icons.items():
+                with Image.new("RGBA", alpha.size, color) as colored, BytesIO() as data:
+                    colored.putalpha(alpha)
+                    colored.save(data, format="PNG")
+                    variants.append("data:image/png;base64," + b64encode(data.getvalue()).decode("ascii"))
+        self.difficulty_icons = difficulty_icons
 
     def _prepare_card(self, card: PrintCard) -> PrintCard:
         photo = card.portrait
@@ -224,7 +231,7 @@ class ClassicRenderer:
                     page_slots = 2 if double_cards else 1
                 height_mm = CARD_HEIGHT_MM * page_slots
                 page.set_content(self.template.render(
-                    title=title, language=cards[0].recipe.language or "und", css=self.css,
+                    title=title, language=ordered[0]["language"] or "und", css=self.css,
                     height_mm=height_mm, sheets=sheets, double_cards=double_cards, page_offset=page_offset,
                     clock_icon=self.clock_icon, difficulty_icons=self.difficulty_icons, accent=ACCENT_COLOR,
                     photo_mask=self.photo_mask,

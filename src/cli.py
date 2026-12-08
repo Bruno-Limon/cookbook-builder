@@ -3,12 +3,14 @@ import argparse
 import json
 import sys
 from pathlib import Path
+from re import fullmatch
 from uuid import UUID
 
 from filelock import Timeout
 from pypdf.errors import PdfReadError
 
-from src.models.recipe import CookbookError, Dietary, RecipeFilters
+from src.course_settings import COURSE_BY_CATEGORY, COURSE_COLORS
+from src.models.recipe import PRINT_LANGUAGE_PATTERN, CookbookError, Dietary, MissingTranslation, RecipeFilters
 from src.renderers.classic import CARD_HEIGHT_MM, PHOTO_RESOLUTION_HEIGHTS, ClassicRenderer
 from src.repositories.assets import PORTRAIT, AssetStore
 from src.repositories.books import BookRepository
@@ -28,6 +30,12 @@ def _dietary_value(value: str) -> bool:
         case "false":
             return False
     raise argparse.ArgumentTypeError("expected true or false")
+
+
+def _print_language(value: str) -> str:
+    if not fullmatch(PRINT_LANGUAGE_PATTERN, value):
+        raise argparse.ArgumentTypeError("use a two-letter lowercase language code such as en or it")
+    return value
 
 
 def _add_recipe_filters(command: argparse.ArgumentParser) -> None:
@@ -61,6 +69,8 @@ def parser() -> argparse.ArgumentParser:
     for name in ("create", "update"):
         cmd = commands.add_parser(name)
         cmd.add_argument("file", type=Path)
+    courses = commands.add_parser("assign-courses", help="apply the default category-to-course mapping")
+    courses.add_argument("--dry-run", action="store_true", help="report changes without writing recipe files")
     listing = commands.add_parser("list", help="list recipe IDs, names, and statuses")
     _add_recipe_filters(listing)
     listing.add_argument("--offset", type=int, default=0)
@@ -77,6 +87,8 @@ def parser() -> argparse.ArgumentParser:
         export = commands.add_parser(name, help=help_text)
         export.add_argument("id", help="recipe UUID" if name == "card" else "cookbook UUID or path to a .json file")
         export.add_argument("--out", type=Path, required=True, help=".pdf file to write or replace")
+        export.add_argument("--language", type=_print_language, metavar="CODE",
+                            help="print recipe text in a language such as it or en")
         export.add_argument("--browser-channel", choices=("chrome", "msedge", "chromium"))
         resolution = export.add_mutually_exclusive_group()
         resolution.add_argument("--photo-resolution", choices=PHOTO_RESOLUTION_HEIGHTS,
@@ -113,6 +125,11 @@ def run(args: argparse.Namespace) -> dict | list:
         case "create" | "update":
             recipe = recipes.get_file(args.file)
             return library.save(recipe, update=args.command == "update").document()
+        case "assign-courses":
+            missing = sorted(set(COURSE_BY_CATEGORY.values()) - COURSE_COLORS.keys())
+            if missing:
+                raise CookbookError(f"add a print color for each mapped course: {', '.join(missing)}")
+            return recipes.assign_courses(COURSE_BY_CATEGORY, dry_run=args.dry_run)
         case "get":
             document = recipes.get(args.id).document()
             if args.out:
@@ -144,11 +161,11 @@ def run(args: argparse.Namespace) -> dict | list:
             renderer = ClassicRenderer(PROJECT / "templates", args.browser_channel,
                                        max_photo_height=max_photo_height, jpeg_quality=args.jpeg_quality)
             if args.command == "card":
-                content = builder.build_card(args.id, renderer)
+                content = builder.build_card(args.id, renderer, language=args.language)
             else:
                 book_path = Path(args.id)
                 book = books.get_file(book_path) if book_path.suffix.lower() == ".json" else books.get(args.id)
-                content = builder.build(book, renderer)
+                content = builder.build(book, renderer, language=args.language)
             atomic_write(args.out, content)
             return {"file": str(args.out.resolve())}
     raise CookbookError("unknown command")
@@ -158,6 +175,9 @@ def main(argv: list[str] | None = None) -> int:
     args = parser().parse_args(argv)
     try:
         result = run(args)
+    except MissingTranslation as exc:
+        print(json.dumps({"error": exc.message, "recipes": exc.details}, ensure_ascii=True, indent=2), file=sys.stderr)
+        return 2
     except (ValueError, OSError, Timeout, PdfReadError) as exc:
         print(json.dumps({"error": str(exc)}, ensure_ascii=True), file=sys.stderr)
         return 2

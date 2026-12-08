@@ -13,7 +13,9 @@
   ],
   "classification": {
     "category": "appetizer",
-    "course": [],
+    "course": [
+      "appetizer"
+    ],
     "tags": [
       "variations"
     ]

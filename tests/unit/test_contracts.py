@@ -1,7 +1,7 @@
 import pytest
 from pydantic import ValidationError
 
-from src.models.recipe import CookbookError, Dietary
+from src.models.recipe import CookbookError, Dietary, MissingTranslation, Recipe
 
 
 @pytest.mark.parametrize("value", [None, 1, 2, 3, 4, 5])
@@ -97,3 +97,33 @@ def test_time_and_calorie_fields(contracts, sample):
     sample.update(time=20, times={"prep_minutes": 8, "cook_minutes": 25, "rest_minutes": 3})
     with pytest.raises(CookbookError, match=r"\$\.times"):
         contracts.printable_recipe(sample)
+
+
+@pytest.mark.parametrize("translations", [
+    {"it-IT": {"name": "Frittelle"}},
+    {"IT": {"name": "Frittelle"}},
+    {"it": {"name": " \t"}},
+    {"it": {"quantity": 2}},
+])
+def test_translation_contract_rejects_malformed_entries(contracts, sample, translations):
+    sample["translations"] = translations
+    with pytest.raises(CookbookError, match="translations"):
+        contracts.recipe(sample)
+    with pytest.raises(ValidationError, match="translations"):
+        Recipe.model_validate(sample)
+
+
+def test_partial_translations_round_trip_and_are_checked_for_the_requested_language(contracts, sample):
+    sample["translations"] = {"it": {"name": "Frittelle"}}
+    sample["ingredients"][0]["translations"] = {"it": {"display_text": "50 g di farina"}, "de": {}}
+    sample["instructions"][0]["translations"] = {"it": {"text": None}}
+    assert contracts.recipe(sample).document() == sample
+
+    original = contracts.printable_recipe(sample, language="en").print_text("en")
+    assert original.name == sample["name"]
+    assert original.ingredients[0][1] == sample["ingredients"][0]["original_text"]
+    with pytest.raises(MissingTranslation) as error:
+        contracts.printable_recipe(sample, language="it").print_text("it")
+    assert "translations.it.description" in str(error.value)
+    assert "instructions[0].translations.it.text" in str(error.value)
+    assert "ingredients[0].translations.it.display_text" not in str(error.value)

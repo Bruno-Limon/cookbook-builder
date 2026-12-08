@@ -1,7 +1,9 @@
 from collections.abc import Iterator
 from uuid import UUID, uuid4
 
-from src.models.recipe import Book, CookbookError, NotFound, PrintableRecipe, RecipeFilters, RecipeSummary
+from src.models.recipe import (
+    Book, CookbookError, MissingTranslation, NotFound, PrintableRecipe, RecipeFilters, RecipePrintText, RecipeSummary,
+)
 from src.renderers.classic import ClassicRenderer, PrintCard
 from src.repositories.assets import PORTRAIT, Asset
 from src.repositories.books import BookRepository
@@ -37,7 +39,19 @@ class CookbookBuilder:
         self.books.create(book)
         return book
 
-    def _print_card(self, recipe: PrintableRecipe, inventory: dict[str, Asset], *, require_photo: bool) -> PrintCard:
+    def _recipe_for_print(
+        self, recipe_id: UUID | str, language: str | None
+    ) -> tuple[PrintableRecipe, RecipePrintText]:
+        recipe = self.library.recipes.get_for_print(recipe_id, language=language)
+        try:
+            return recipe, recipe.print_text(language)
+        except MissingTranslation as exc:
+            filename = self.library.recipes.path(recipe.id).name
+            raise MissingTranslation(exc.language, [f"{filename}: {detail}" for detail in exc.details]) from exc
+
+    def _print_card(
+        self, recipe: PrintableRecipe, text: RecipePrintText, inventory: dict[str, Asset], *, require_photo: bool
+    ) -> PrintCard:
         primary = recipe.primary
         assets = self.library.assets
         portrait = None
@@ -50,22 +64,35 @@ class CookbookBuilder:
         elif require_photo:
             raise CookbookError(f"{recipe.name}: select and optimize a primary photo before printing")
         flags, icons = assets.card_symbols(recipe.origins, recipe.source.symbols, inventory=inventory,
-                                           vegetarian=recipe.dietary.vegetarian)
-        return PrintCard(recipe, portrait, primary.alt_text if primary else None, flags, icons)
+                                           dietary=recipe.dietary, region_labels=text.region_labels)
+        translated = text.language is not None and text.language.lower() != (recipe.language or "").lower()
+        photo_alt = primary.alt_text if primary and not translated else None
+        return PrintCard(recipe, portrait, photo_alt, flags, icons, text=text)
 
-    def build_card(self, recipe_id: str, renderer: ClassicRenderer) -> bytes:
-        recipe = self.library.recipes.get_for_print(recipe_id)
-        card = self._print_card(recipe, self.library.assets.inventory(), require_photo=True)
-        return renderer.render(recipe.name, [card], single=True)
+    def build_card(self, recipe_id: str, renderer: ClassicRenderer, *, language: str | None = None) -> bytes:
+        recipe, text = self._recipe_for_print(recipe_id, language)
+        card = self._print_card(recipe, text, self.library.assets.inventory(), require_photo=True)
+        return renderer.render(text.name, [card], single=True)
 
-    def build(self, book: Book, renderer: ClassicRenderer) -> bytes:
+    def build(self, book: Book, renderer: ClassicRenderer, *, language: str | None = None) -> bytes:
+        recipes: dict[UUID, tuple[PrintableRecipe, RecipePrintText]] = {}
+        if language is not None:
+            missing = []
+            for recipe_id in dict.fromkeys(book.entries):
+                try:
+                    recipes[recipe_id] = self._recipe_for_print(recipe_id, language)
+                except MissingTranslation as exc:
+                    missing.extend(exc.details)
+            if missing:
+                raise MissingTranslation(language, missing)
+
         inventory = self.library.assets.inventory()
 
         def ordered_cards() -> Iterator[PrintCard]:
-            recipes: dict[UUID, PrintableRecipe] = {}
             for recipe_id in book.entries:
                 if recipe_id not in recipes:
-                    recipes[recipe_id] = self.library.recipes.get_for_print(recipe_id)
-                yield self._print_card(recipes[recipe_id], inventory, require_photo=False)
+                    recipes[recipe_id] = self._recipe_for_print(recipe_id, language)
+                recipe, text = recipes[recipe_id]
+                yield self._print_card(recipe, text, inventory, require_photo=False)
 
         return renderer.render(book.title, ordered_cards())

@@ -13,7 +13,9 @@
   ],
   "classification": {
     "category": "brunch",
-    "course": [],
+    "course": [
+      "main"
+    ],
     "tags": [
       "spicy",
       "vegetarian"

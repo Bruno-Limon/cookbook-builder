@@ -13,7 +13,9 @@
   ],
   "classification": {
     "category": "main",
-    "course": [],
+    "course": [
+      "main"
+    ],
     "tags": []
   },
   "difficulty": 1,

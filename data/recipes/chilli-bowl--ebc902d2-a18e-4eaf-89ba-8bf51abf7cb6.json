@@ -13,7 +13,9 @@
   ],
   "classification": {
     "category": "salad-and-bowl",
-    "course": [],
+    "course": [
+      "appetizer"
+    ],
     "tags": []
   },
   "difficulty": 1,

@@ -9,13 +9,18 @@ from filelock import FileLock
 from PIL import Image, ImageOps
 from pydantic import Field
 
-from src.models.recipe import Conflict, CookbookError, NotFound, Origin, Record
+from src.models.recipe import Conflict, CookbookError, Dietary, NotFound, Origin, Record
 from src.repositories.files import atomic_write, digest, filename_slug, json_bytes, read_bytes, read_json, within
 
 MAX_IMAGE_BYTES = 32 * 1024 * 1024
 MAX_PIXELS = 24_000_000
 PORTRAIT = "portrait-v1"
-VEGETARIAN_ICON = "img/optimized/icons/vegetarian.png"
+DIETARY_ICON_PATHS = {
+    "vegetarian": "img/optimized/icons/vegetarian.png",
+    "vegan": "img/optimized/icons/vegan.png",
+    "gluten_free": "img/optimized/icons/gluten-free.png",
+    "dairy_free": "img/optimized/icons/dairy-free.png",
+}
 
 
 class ImageFile(Record):
@@ -160,7 +165,8 @@ class AssetStore:
         return asset_id
 
     def card_symbols(self, origins: tuple[Origin, ...], symbol_ids: tuple[str, ...],
-                     *, inventory: dict[str, Asset], vegetarian: bool | None = None
+                     *, inventory: dict[str, Asset], dietary: Dietary | None = None,
+                     region_labels: dict[str, str] | None = None,
                      ) -> tuple[tuple[LabeledImage, ...], tuple[LabeledImage, ...]]:
         flag_ids = {_flag_key(Path(a.path).stem): a.id for a in inventory.values()
                     if Path(a.path).parent.as_posix() == "img/optimized/flags"}
@@ -180,14 +186,21 @@ class AssetStore:
                 flags.append(LabeledImage(country, find(flag_ids.get(_flag_key(country)))))
             if origin.region:
                 key = _flag_key(f"{origin.country}_{origin.region}") if origin.country else None
-                flags.append(LabeledImage(origin.region, find(flag_ids.get(key) if key else None)))
+                label = (region_labels or {}).get(origin.region, origin.region)
+                flags.append(LabeledImage(label, find(flag_ids.get(key) if key else None)))
 
-        if vegetarian is not None:
-            leaf_id = next((asset.id for asset in inventory.values() if asset.path == VEGETARIAN_ICON), None)
-            if vegetarian and leaf_id and leaf_id not in symbol_ids:
-                symbol_ids = (*symbol_ids, leaf_id)
-            elif vegetarian is False:
-                symbol_ids = tuple(asset_id for asset_id in symbol_ids if asset_id != leaf_id)
+        if dietary is not None:
+            registered = {asset.path: asset.id for asset in inventory.values()
+                          if asset.path in DIETARY_ICON_PATHS.values()}
+            for field, path in DIETARY_ICON_PATHS.items():
+                icon_id = registered.get(path)
+                if icon_id is None:
+                    continue
+                status = getattr(dietary, field)
+                if status is True and icon_id not in symbol_ids:
+                    symbol_ids = (*symbol_ids, icon_id)
+                elif status is False or (status is None and field != "vegetarian"):
+                    symbol_ids = tuple(asset_id for asset_id in symbol_ids if asset_id != icon_id)
 
         icons = []
         for asset_id in symbol_ids:

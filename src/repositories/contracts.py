@@ -23,6 +23,11 @@ class Contracts:
                 properties["source"] = {
                     "type": "object", "properties": {"symbols": {"$ref": "#/$defs/source_symbols"}},
                 }
+            if "classification" in properties:
+                properties["classification"] = {
+                    "type": "object",
+                    "properties": {"course": {"$ref": "#/$defs/classification/properties/course"}},
+                }
             self.validators[key] = recipe.evolve(schema={
                 "type": "object",
                 "$defs": recipe.schema["$defs"],
@@ -45,17 +50,41 @@ class Contracts:
     def _recipe_view[T: RecipeSummary](self, key: str, model: type[T], data: dict) -> T:
         self.check(key, data)
         projected = {field: data[field] for field in model.model_fields if field in data}
-        if "source" in projected:
-            projected["source"] = {key: value for key, value in data["source"].items() if key == "symbols"}
+        for field, printed_key in (("source", "symbols"), ("classification", "course")):
+            if field in projected:
+                projected[field] = {key: value for key, value in projected[field].items() if key == printed_key}
         return model.model_validate(projected)
 
     def recipe_summary(self, data: dict) -> RecipeSummary:
         return self._recipe_view("recipe summary", RecipeSummary, data)
 
-    def printable_recipe(self, data: dict) -> PrintableRecipe:
+    def printable_recipe(self, data: dict, *, language: str | None = None) -> PrintableRecipe:
         if "times" in data:
             raise CookbookError("print recipe $.times: replace times with time in minutes")
-        return self._recipe_view("print recipe", PrintableRecipe, data)
+        source_language = data.get("language")
+        if isinstance(source_language, str) and source_language.lower() == language:
+            language = None
+
+        def for_language(record: dict) -> dict:
+            if "translations" not in record:
+                return record
+            selected = record.copy()
+            translations = selected.pop("translations")
+            if language is not None:
+                if not isinstance(translations, dict):
+                    selected["translations"] = translations
+                elif language in translations:
+                    selected["translations"] = {language: translations[language]}
+            return selected
+
+        projected = for_language(data).copy()
+        if not isinstance(projected.get("classification"), dict):
+            projected.pop("classification", None)
+        for field in ("ingredients", "instructions"):
+            rows = projected.get(field)
+            if isinstance(rows, list):
+                projected[field] = [for_language(row) if isinstance(row, dict) else row for row in rows]
+        return self._recipe_view("print recipe", PrintableRecipe, projected)
 
     def book(self, data: dict) -> Book:
         self.check("book", data)

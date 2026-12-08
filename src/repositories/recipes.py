@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from collections.abc import Callable
+from collections.abc import Callable, Iterator, Mapping
 from datetime import datetime, timezone
 from math import inf
 from pathlib import Path
@@ -70,8 +70,8 @@ class JsonRecipeRepository:
     def get_summary(self, recipe_id: UUID | str) -> RecipeSummary:
         return self._get(recipe_id, self.contracts.recipe_summary)
 
-    def get_for_print(self, recipe_id: UUID | str) -> PrintableRecipe:
-        return self._get(recipe_id, self.contracts.printable_recipe)
+    def get_for_print(self, recipe_id: UUID | str, *, language: str | None = None) -> PrintableRecipe:
+        return self._get(recipe_id, lambda data: self.contracts.printable_recipe(data, language=language))
 
     def _get[T: Recipe | RecipeSummary](self, recipe_id: UUID | str, parse: Callable[[dict], T]) -> T:
         key = uuid_name(recipe_id)
@@ -107,8 +107,15 @@ class JsonRecipeRepository:
         if offset < 0 or (limit is not None and limit < 0):
             raise CookbookError("pagination values must be nonnegative")
         matches = []
-        seen = set()
         query = query.casefold()
+        for path, key in self._recipe_files():
+            recipe, document = self._read(path, parse, key=key)
+            if query in recipe.name.casefold() and (filters is None or _matches_metadata(document, filters)):
+                matches.append(recipe)
+        return matches[offset:] if limit is None else matches[offset:offset + limit]
+
+    def _recipe_files(self) -> Iterator[tuple[Path, str]]:
+        seen = set()
         for path in sorted(self.directory.glob("*.json", case_sensitive=False)):
             suffix = path.stem.rsplit("--", 1)[-1]
             key = uuid_name(suffix)
@@ -117,10 +124,28 @@ class JsonRecipeRepository:
             if key in seen:
                 raise Conflict(f"multiple recipe files for {key}")
             seen.add(key)
-            recipe, document = self._read(within(self.directory, path.name), parse, key=key)
-            if query in recipe.name.casefold() and (filters is None or _matches_metadata(document, filters)):
-                matches.append(recipe)
-        return matches[offset:] if limit is None else matches[offset:offset + limit]
+            yield within(self.directory, path.name), key
+
+    def assign_courses(self, mapping: Mapping[str, str], *, dry_run: bool = False) -> dict:
+        changes: dict[Path, bytes] = {}
+        unmapped: dict[str, int] = {}
+        with self._lock():
+            for path, key in self._recipe_files():
+                recipe, document = self._read(path, self.contracts.recipe, key=key)
+                category = recipe.classification.category
+                if category is None or category not in mapping:
+                    label = category if category is not None else "(unknown)"
+                    unmapped[label] = unmapped.get(label, 0) + 1
+                    continue
+                course = mapping[category]
+                if recipe.classification.course != (course,):
+                    document["classification"]["course"] = [course]
+                    self.contracts.check("recipe", document)
+                    changes[path] = json_bytes(document)
+            if not dry_run:
+                for path, data in changes.items():
+                    atomic_write(path, data)
+        return {"would_update" if dry_run else "updated": len(changes), "unmapped": unmapped}
 
     def _lock(self):
         self.directory.mkdir(parents=True, exist_ok=True)

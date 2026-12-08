@@ -13,7 +13,9 @@
   ],
   "classification": {
     "category": "soup",
-    "course": [],
+    "course": [
+      "first-course"
+    ],
     "tags": [
       "vegetarian"
     ]

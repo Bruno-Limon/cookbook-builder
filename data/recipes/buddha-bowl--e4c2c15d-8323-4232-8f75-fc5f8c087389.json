@@ -8,7 +8,9 @@
   "origins": [],
   "classification": {
     "category": "salad-and-bowl",
-    "course": [],
+    "course": [
+      "appetizer"
+    ],
     "tags": [
       "vegetarian",
       "variations"

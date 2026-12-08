@@ -13,7 +13,9 @@
   ],
   "classification": {
     "category": "dessert",
-    "course": [],
+    "course": [
+      "dessert"
+    ],
     "tags": [
       "variations"
     ]

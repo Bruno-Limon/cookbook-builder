@@ -13,7 +13,9 @@
   ],
   "classification": {
     "category": "salad",
-    "course": [],
+    "course": [
+      "appetizer"
+    ],
     "tags": []
   },
   "difficulty": 1,

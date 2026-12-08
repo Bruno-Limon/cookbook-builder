@@ -3,8 +3,8 @@ from random import Random
 import pytest
 from PIL import Image
 
-from src.models.recipe import Conflict, CookbookError
-from src.repositories.assets import PORTRAIT
+from src.models.recipe import Conflict, CookbookError, Dietary
+from src.repositories.assets import PORTRAIT, inspect_image
 from src.repositories.files import json_bytes, read_json
 
 
@@ -29,6 +29,30 @@ def test_manifest_path_hash_and_pixel_checks(workspace, saved, monkeypatch):
         stream.write(b"modified")
     with pytest.raises(Conflict, match="changed"):
         store.resolve(saved.primary.asset_id, PORTRAIT)
+
+
+def test_dietary_symbols_follow_flags_and_preserve_source_order(workspace):
+    store = workspace.assets
+    directory = store.root / "img/optimized/icons"
+    directory.mkdir(parents=True)
+    entries = []
+    for index, name in enumerate(("spicy", "vegetarian", "vegan", "gluten-free", "dairy-free"), start=1):
+        path = directory / f"{name}.png"
+        Image.new("RGBA", (16, 16), (index * 40, 100, 60, 255)).save(path)
+        metadata = inspect_image(path.read_bytes(), path.relative_to(store.root).as_posix())
+        entries.append({**metadata.document(), "id": name, "rights": None, "attribution": None, "variants": {}})
+    store.manifest_path.write_bytes(json_bytes({"schema_version": 1, "assets": entries}))
+    inventory = store.inventory()
+
+    _, icons = store.card_symbols((), ("spicy", "vegan"), inventory=inventory,
+                                  dietary=Dietary(vegetarian=True, vegan=True, gluten_free=True, dairy_free=True))
+    assert [icon.label for icon in icons] == ["Spicy", "Vegan", "Vegetarian", "Gluten free", "Dairy free"]
+
+    _, icons = store.card_symbols(
+        (), ("vegetarian", "vegan", "gluten-free", "dairy-free", "spicy"), inventory=inventory,
+        dietary=Dietary(vegetarian=None, vegan=False, gluten_free=None, dairy_free=False),
+    )
+    assert [icon.label for icon in icons] == ["Vegetarian", "Spicy"]
 
 
 def test_unresolved_refs_reported_and_block_review(contracts, workspace, sample):

@@ -5,6 +5,17 @@
   "alternative_names": [],
   "language": "en",
   "description": "Stir-fried chicken with peanuts or cashews, dried chili peppers, and a savory & sweet soy-based sauce",
+  "translations": {
+    "it": {
+      "name": "Pollo kung pao",
+      "description": "Pollo saltato al wok con arachidi o anacardi, peperoncini secchi e una salsa dolce e saporita a base di soia.",
+      "group_labels": {
+        "Marinade": "Marinata",
+        "Sauce": "Salsa",
+        "Stir-fry": "Cottura al wok"
+      }
+    }
+  },
   "origins": [
     {
       "country": "CN",
@@ -13,10 +24,12 @@
   ],
   "classification": {
     "category": "main",
-    "course": [],
+    "course": [
+      "main"
+    ],
     "tags": []
   },
-  "difficulty": 1,
+  "difficulty": 2,
   "servings": 1,
   "ingredients": [
     {
@@ -24,6 +37,9 @@
       "quantity": 227,
       "unit": "g",
       "original_text": "1/2 pound boneless, skinless chicken breast or thigh",
+      "translations": {
+        "it": { "display_text": "250g di petto o coscia di pollo, senza ossa né pelle" }
+      },
       "preparation": "Cut into small cubes",
       "group": null,
       "optional": null
@@ -33,6 +49,9 @@
       "quantity": 7.5,
       "unit": "ml",
       "original_text": "1/2 tablespoon peanut or vegetable oil",
+      "translations": {
+        "it": { "display_text": "1/2 cucchiaio di olio di arachidi o di olio vegetale" }
+      },
       "preparation": null,
       "group": null,
       "optional": null
@@ -42,6 +61,9 @@
       "quantity": 2,
       "unit": "g",
       "original_text": "4 Chinese dried red chiles, split and seeded",
+      "translations": {
+        "it": { "display_text": "4 peperoncini rossi cinesi secchi, aperti e privati dei semi" }
+      },
       "preparation": "Split lengthwise and remove seeds",
       "group": null,
       "optional": null
@@ -51,6 +73,9 @@
       "quantity": 1,
       "unit": "g",
       "original_text": "1/2 teaspoon Sichuan peppercorns",
+      "translations": {
+        "it": { "display_text": "1/2 cucchiaino di pepe del Sichuan in grani" }
+      },
       "preparation": null,
       "group": null,
       "optional": null
@@ -60,6 +85,9 @@
       "quantity": 6,
       "unit": "g",
       "original_text": "2 garlic cloves, minced",
+      "translations": {
+        "it": { "display_text": "2 spicchi d’aglio tritati" }
+      },
       "preparation": "Minced",
       "group": null,
       "optional": null
@@ -69,6 +97,9 @@
       "quantity": 3,
       "unit": "g",
       "original_text": "1/2 tablespoon minced fresh ginger",
+      "translations": {
+        "it": { "display_text": "1/2 cucchiaio di zenzero fresco tritato" }
+      },
       "preparation": "Minced",
       "group": null,
       "optional": null
@@ -78,6 +109,9 @@
       "quantity": 22.5,
       "unit": "g",
       "original_text": "1 1/2 scallions, whites sliced, greens in 1-inch strips",
+      "translations": {
+        "it": { "display_text": "1 1/2 cipollotti, parte bianca a fettine e parte verde a strisce da 1 pollice" }
+      },
       "preparation": "Thinly slice whites and cut greens into 2.5 cm strips",
       "group": null,
       "optional": null
@@ -87,6 +121,9 @@
       "quantity": 24,
       "unit": "g",
       "original_text": "1/6 cup unsalted dry-roasted peanuts",
+      "translations": {
+        "it": { "display_text": "1/6 di tazza di arachidi tostate a secco e non salate" }
+      },
       "preparation": null,
       "group": null,
       "optional": null
@@ -96,6 +133,9 @@
       "quantity": 5,
       "unit": "ml",
       "original_text": "1 teaspoon soy sauce",
+      "translations": {
+        "it": { "display_text": "1 cucchiaino di salsa di soia" }
+      },
       "preparation": null,
       "group": "Marinade",
       "optional": null
@@ -105,6 +145,9 @@
       "quantity": 5,
       "unit": "ml",
       "original_text": "1 teaspoon Chinese rice wine",
+      "translations": {
+        "it": { "display_text": "1 cucchiaino di vino di riso cinese" }
+      },
       "preparation": null,
       "group": "Marinade",
       "optional": null
@@ -114,6 +157,9 @@
       "quantity": 2.35,
       "unit": "g",
       "original_text": "1 teaspoon cornstarch",
+      "translations": {
+        "it": { "display_text": "1 cucchiaino di amido di mais" }
+      },
       "preparation": null,
       "group": "Marinade",
       "optional": null
@@ -123,6 +169,9 @@
       "quantity": 1,
       "unit": "g",
       "original_text": "1/2 teaspoon Sichuan peppercorns",
+      "translations": {
+        "it": { "display_text": "1/2 cucchiaino di pepe del Sichuan in grani" }
+      },
       "preparation": null,
       "group": "Marinade",
       "optional": null
@@ -132,6 +181,9 @@
       "quantity": 7.5,
       "unit": "ml",
       "original_text": "1/2 tablespoon Chinese black vinegar",
+      "translations": {
+        "it": { "display_text": "1/2 cucchiaio di aceto nero cinese" }
+      },
       "preparation": null,
       "group": "Sauce",
       "optional": null
@@ -141,6 +193,9 @@
       "quantity": 7.5,
       "unit": "ml",
       "original_text": "1/2 tablespoon chicken stock or broth",
+      "translations": {
+        "it": { "display_text": "1/2 cucchiaio di fondo o brodo di pollo" }
+      },
       "preparation": null,
       "group": "Sauce",
       "optional": null
@@ -150,6 +205,9 @@
       "quantity": 6.25,
       "unit": "g",
       "original_text": "1 1/2 teaspoons sugar",
+      "translations": {
+        "it": { "display_text": "1 1/2 cucchiaini di zucchero" }
+      },
       "preparation": null,
       "group": "Sauce",
       "optional": null
@@ -159,6 +217,9 @@
       "quantity": 7.5,
       "unit": "ml",
       "original_text": "1 1/2 teaspoons soy sauce",
+      "translations": {
+        "it": { "display_text": "1 1/2 cucchiaini di salsa di soia" }
+      },
       "preparation": null,
       "group": "Sauce",
       "optional": null
@@ -168,6 +229,9 @@
       "quantity": 2.35,
       "unit": "g",
       "original_text": "1 teaspoon cornstarch",
+      "translations": {
+        "it": { "display_text": "1 cucchiaino di amido di mais" }
+      },
       "preparation": null,
       "group": "Sauce",
       "optional": null
@@ -177,6 +241,9 @@
       "quantity": 1.25,
       "unit": "ml",
       "original_text": "1/4 teaspoon sesame oil",
+      "translations": {
+        "it": { "display_text": "1/4 di cucchiaino di olio di sesamo" }
+      },
       "preparation": null,
       "group": "Sauce",
       "optional": null
@@ -185,27 +252,57 @@
   "instructions": [
     {
       "group": "Marinade",
-      "text": "Whisk until the starch dissolves. Dice chicken to 1.3–1.9 cm, rub with marinade for 30 seconds and chill for at least 20 minutes."
+      "text": "Whisk until the starch dissolves. Dice chicken into small cubes, rub with marinade for 30 seconds and chill for at least 20 minutes.",
+      "translations": {
+        "it": {
+          "text": "Sbatti con una frusta finché l’amido si scioglie. Taglia il pollo a cubetti, massaggialo con la marinata per 30 secondi e mettilo in frigorifero per almeno 20 minuti."
+        }
+      }
     },
     {
       "group": "Sauce",
-      "text": "Adjust sugar or soy to taste and whisk until the starch dissolves."
+      "text": "Adjust sugar or soy to taste and whisk until the starch dissolves.",
+      "translations": {
+        "it": {
+          "text": "Regola la quantità di zucchero o di salsa di soia a piacere e mescola con una frusta finché l’amido si scioglie."
+        }
+      }
     },
     {
       "group": "Stir-fry",
-      "text": "Heat oil in a wok on high. When it starts to smoke, turn off the heat and stir the chiles and peppercorns for 1 minute without scorching."
+      "text": "Heat oil in a wok on high. When it starts to smoke, turn off the heat and stir the chiles and peppercorns for 1 minute without scorching.",
+      "translations": {
+        "it": {
+          "text": "Scalda l’olio in un wok a fuoco alto. Appena inizia a fumare, spegni il fuoco e mescola i peperoncini e i grani di pepe per 1 minuto, senza bruciarli."
+        }
+      }
     },
     {
       "group": "Stir-fry",
-      "text": "Add chicken and return to medium-high heat. Once opaque outside, add ginger, garlic and scallion whites. Cook 2 minutes, stirring occasionally."
+      "text": "Add chicken and return to medium-high heat. Once opaque outside, add ginger, garlic and scallion whites. Cook 2 minutes, stirring occasionally.",
+      "translations": {
+        "it": {
+          "text": "Aggiungi il pollo e riporta il wok a fuoco medio-alto. Quando il pollo è opaco all’esterno, aggiungi lo zenzero, l’aglio e la parte bianca dei cipollotti. Cuoci per 2 minuti, mescolando di tanto in tanto."
+        }
+      }
     },
     {
       "group": "Stir-fry",
-      "text": "Add sauce 1/2 tablespoon at a time, letting each addition coat the chicken before adding more."
+      "text": "Add sauce 1/2 tablespoon at a time, letting each addition coat the chicken before adding more.",
+      "translations": {
+        "it": {
+          "text": "Aggiungi la salsa 1/2 cucchiaio alla volta, lasciando che ricopra il pollo prima di versarne altra."
+        }
+      }
     },
     {
       "group": "Stir-fry",
-      "text": "When chicken reaches 74°C, add scallion greens and peanuts. Stir-fry 1–2 minutes and serve immediately."
+      "text": "When chicken reaches 74°C, add scallion greens and peanuts. Stir-fry 1–2 minutes and serve immediately.",
+      "translations": {
+        "it": {
+          "text": "Quando il pollo raggiunge 74°C, aggiungi la parte verde dei cipollotti e le arachidi. Salta nel wok per 1–2 minuti e servi subito."
+        }
+      }
     }
   ],
   "notes": [
@@ -252,5 +349,5 @@
   "updated_at": "2026-12-05T22:24:15Z",
   "yield": null,
   "time": 25,
-  "calories": null
+  "calories": 500
 }

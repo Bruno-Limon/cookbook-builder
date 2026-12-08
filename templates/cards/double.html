@@ -1,17 +1,17 @@
 <div class="columns">
   <section class="ingredient-column" aria-label="Ingredients">
     {% for group, ingredients in card.ingredient_groups %}
-      {% if group %}<h2 class="group-title">{{ group }}</h2>{% endif %}
+      {% if group %}<h2 class="group-title">{{ card.group_labels.get(group, group) }}</h2>{% endif %}
       <ul class="ingredients">
-        {% for item in ingredients %}<li>{{ item.original_text }}</li>{% endfor %}
+        {% for text in ingredients %}<li>{{ text }}</li>{% endfor %}
       </ul>
     {% endfor %}
   </section>
   <section class="method-column" aria-label="Instructions">
     {% for group, instructions in card.step_groups %}
-      {% if group %}<h2 class="group-title">{{ group }}</h2>{% endif %}
+      {% if group %}<h2 class="group-title">{{ card.group_labels.get(group, group) }}</h2>{% endif %}
       <ul class="steps">
-        {% for step in instructions %}<li>{{ step.text }}</li>{% endfor %}
+        {% for text in instructions %}<li>{{ text }}</li>{% endfor %}
       </ul>
     {% endfor %}
   </section>
