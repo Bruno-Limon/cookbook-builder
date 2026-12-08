@@ -9,7 +9,7 @@ from filelock import Timeout
 from pypdf.errors import PdfReadError
 
 from src.models.recipe import CookbookError, Dietary, RecipeFilters
-from src.renderers.classic import ClassicRenderer
+from src.renderers.classic import CARD_HEIGHT_MM, PHOTO_RESOLUTION_HEIGHTS, ClassicRenderer
 from src.repositories.assets import PORTRAIT, AssetStore
 from src.repositories.books import BookRepository
 from src.repositories.contracts import Contracts
@@ -78,6 +78,11 @@ def parser() -> argparse.ArgumentParser:
         export.add_argument("id", help="recipe UUID" if name == "card" else "cookbook UUID or path to a .json file")
         export.add_argument("--out", type=Path, required=True, help=".pdf file to write or replace")
         export.add_argument("--browser-channel", choices=("chrome", "msedge", "chromium"))
+        resolution = export.add_mutually_exclusive_group()
+        resolution.add_argument("--photo-resolution", choices=PHOTO_RESOLUTION_HEIGHTS,
+                                help="cap portraits at 480x720, 640x960, or 800x1200 pixels")
+        resolution.add_argument("--ppi", type=int, help="set a custom photo PPI target at regular card size")
+        export.add_argument("--jpeg-quality", type=int, metavar="1-95", help="re-encode JPEG portraits at this quality")
     return cli
 
 
@@ -130,7 +135,14 @@ def run(args: argparse.Namespace) -> dict | list:
         case "card" | "build":
             if args.out.suffix.lower() != ".pdf":
                 raise CookbookError("choose an output filename ending in .pdf")
-            renderer = ClassicRenderer(PROJECT / "templates", args.browser_channel)
+            max_photo_height = PHOTO_RESOLUTION_HEIGHTS.get(args.photo_resolution)
+            if args.ppi is not None:
+                if args.ppi < 1:
+                    raise CookbookError("photo PPI must be a positive integer")
+                # The regular portrait fills the 99 mm height. One inch is 25.4 mm.
+                max_photo_height = args.ppi * CARD_HEIGHT_MM * 10 // 254
+            renderer = ClassicRenderer(PROJECT / "templates", args.browser_channel,
+                                       max_photo_height=max_photo_height, jpeg_quality=args.jpeg_quality)
             if args.command == "card":
                 content = builder.build_card(args.id, renderer)
             else:

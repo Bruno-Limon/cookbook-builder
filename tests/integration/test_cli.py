@@ -2,9 +2,11 @@ import json
 from uuid import uuid4
 
 import pytest
+from PIL import Image
 from pypdf import PdfReader
 
 from src.cli import main
+from src.repositories.assets import PORTRAIT
 from src.repositories.files import json_bytes, read_json
 
 
@@ -204,6 +206,47 @@ def test_build_reports_unknown_and_duplicate_cookbook_ids(workspace, sample, cap
         (directory / filename).write_bytes(json_bytes(book))
     assert main(command) == 2
     assert json.loads(capsys.readouterr().err)["error"] == f"multiple cookbook files for {book_id}"
+    assert not out.exists()
+
+
+def test_photo_controls_apply_to_card_and_book_pdfs(workspace, contracts, sample, photo, capsys):
+    with Image.open(photo) as source:
+        large = source.resize((800, 1200))
+    with large:
+        large.save(photo)
+    asset_id = workspace.assets.optimize_photo(photo.relative_to(workspace.assets.root).as_posix())
+    portrait = workspace.assets.resolve(asset_id, PORTRAIT)
+    manifest = workspace.assets.manifest_path.read_bytes()
+    sample["images"] = [{"role": "primary", "asset_id": asset_id}]
+    recipe = workspace.recipes.create(contracts.recipe(sample))
+    book = workspace.builder.define("Photo size test", [str(recipe.id)], 1)
+    prefix = ["--workspace", str(workspace.root)]
+
+    for command, record_id, options, size, height_mm in (
+        ("card", recipe.id, ["--photo-resolution", "low", "--jpeg-quality", "85"], (480, 720), 99),
+        ("build", book.id, ["--ppi", "200", "--jpeg-quality", "88"], (518, 777), 297),
+    ):
+        out = workspace.root / f"{command}.pdf"
+        assert main([*prefix, command, str(record_id), "--out", str(out), *options]) == 0
+        assert json.loads(capsys.readouterr().out)["file"] == str(out.resolve())
+        with PdfReader(out) as pdf:
+            page = pdf.pages[0]
+            assert float(page.mediabox.height) * 25.4 / 72 == pytest.approx(height_mm, abs=.01)
+            assert sample["name"] in page.extract_text()
+            assert {image.image.size for image in page.images if image.image.height > 450} == {size}
+
+    assert workspace.assets.manifest_path.read_bytes() == manifest
+    assert (workspace.assets.root / portrait.metadata.path).read_bytes() == portrait.content
+
+
+@pytest.mark.parametrize(("options", "message"), [
+    (["--ppi", "0"], "PPI must be a positive integer"),
+    (["--jpeg-quality", "96"], "JPEG quality must be between 1 and 95"),
+])
+def test_pdf_commands_reject_invalid_photo_options(workspace, sample, capsys, options, message):
+    out = workspace.root / "card.pdf"
+    assert main(["--workspace", str(workspace.root), "card", sample["id"], "--out", str(out), *options]) == 2
+    assert message in json.loads(capsys.readouterr().err)["error"]
     assert not out.exists()
 
 

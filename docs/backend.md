@@ -90,6 +90,27 @@ Three 99 mm slots fill a 297 mm A4 sheet. A double card uses two consecutive slo
 
 Large cookbook builds load recipes and photos in small batches. Each batch adds up to 18 cards and can end sooner based on the artwork's encoded size and pixel count. The renderer carries an unfinished page into the next batch so it can fill its remaining slots. It validates each group of printed pages and merges them into one A4 PDF in recipe order. Each PDF page is one printed side.
 
+## Photo settings for PDF exports
+
+Both `card` and `build` accept `--photo-resolution` or `--ppi`. Each is a way to cap the pixel dimensions of photos, and the renderer preserves their 2:3 ratio. A source below the cap prints at its native pixel dimensions.
+
+| `--photo-resolution` | Maximum pixels | Approximate PPI on a regular 99 mm card |
+| --- | --- | --- |
+| `low` | 480 × 720 | 185 |
+| `medium` | 640 × 960 | 246 |
+| `high` | 800 × 1200 | 308 |
+
+Use a positive whole number with `--ppi` to set a custom target based on the regular card's 99 mm photo height. For example, `--ppi 200` caps photos at 518 × 777 pixels. Choose either `--ppi` or `--photo-resolution` for an export.
+
+Set `--jpeg-quality` from 1 to 95 independently of either size option. A smaller value compresses detail more aggressively, usually saving bytes and making fine textures softer. The encoder uses 4:2:0 color sampling for re-encoded JPEGs. Resized JPEGs default to quality 88. PNG portraits are resized as PNG so they retain transparency. With the default options, the PDF embeds the stored portraits directly. Export settings prepare pictures in memory from the registered print portraits.
+
+Compare two exports at the same resolution by giving them distinct `--out` paths and varying `--jpeg-quality`.
+
+~~~powershell
+.\.venv\Scripts\python.exe -m src.cli build $bookId --photo-resolution medium --jpeg-quality 88 --out output/books/medium-q88.pdf
+.\.venv\Scripts\python.exe -m src.cli build $bookId --photo-resolution medium --jpeg-quality 85 --out output/books/medium-q85.pdf
+~~~
+
 ## Verification and scope
 
 Run the following commands with the project interpreter.

@@ -4,13 +4,14 @@ from uuid import uuid4
 
 import pdfplumber
 import pytest
+from PIL import Image
 from pypdf import PdfReader
 
 from src.cli import PROJECT, main
 from src.models.recipe import CookbookError
 from src.renderers import classic
-from src.renderers.classic import ClassicRenderer
-from src.repositories.assets import PORTRAIT
+from src.renderers.classic import ClassicRenderer, PrintCard
+from src.repositories.assets import PORTRAIT, ResolvedImage, inspect_image
 
 
 def assert_trim(reader, w, h):
@@ -146,6 +147,38 @@ def test_book_reports_a_changed_portrait(workspace, saved):
     (workspace.assets.root / portrait.metadata.path).write_bytes(original.content)
     with pytest.raises(CookbookError, match="asset bytes or dimensions changed"):
         workspace.builder.build(book, ClassicRenderer(PROJECT / "templates"))
+
+
+def test_export_quality_applies_at_native_size_when_photo_is_below_the_resolution_cap(workspace, saved):
+    photo = workspace.assets.resolve(saved.primary.asset_id, PORTRAIT)
+    card = PrintCard(workspace.recipes.get_for_print(saved.id), photo, None)
+    size_cap = 720
+    renderer = ClassicRenderer(PROJECT / "templates", max_photo_height=size_cap)
+    assert renderer._prepare_card(card) is card
+
+    quantization = []
+    for quality in (85, 88):
+        renderer = ClassicRenderer(PROJECT / "templates", max_photo_height=size_cap, jpeg_quality=quality)
+        prepared = renderer._prepare_card(card).portrait
+        assert prepared is not None
+        with Image.open(BytesIO(prepared.content)) as encoded:
+            assert encoded.size == (photo.metadata.width, photo.metadata.height)
+            quantization.append(sum(encoded.quantization[0]))
+    assert quantization[0] > quantization[1]
+
+
+def test_export_resolution_preserves_png_transparency(workspace, saved):
+    with Image.new("RGBA", (10, 15), (10, 20, 30, 128)) as original, BytesIO() as buffer:
+        original.save(buffer, format="PNG")
+        content = buffer.getvalue()
+    photo = ResolvedImage(inspect_image(content, "portrait.png"), content)
+    card = PrintCard(workspace.recipes.get_for_print(saved.id), photo, None)
+    renderer = ClassicRenderer(PROJECT / "templates", max_photo_height=10, jpeg_quality=85)
+    prepared = renderer._prepare_card(card).portrait
+    assert prepared is not None
+    with Image.open(BytesIO(prepared.content)) as encoded:
+        assert encoded.format == "PNG" and encoded.size == (6, 9)
+        assert encoded.getpixel((0, 0))[3] == 128
 
 
 def test_saved_book_uses_current_recipe(workspace, contracts, saved):

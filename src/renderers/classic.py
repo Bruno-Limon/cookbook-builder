@@ -1,22 +1,25 @@
 from base64 import b64encode
 from collections.abc import Iterable, Iterator
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from io import BytesIO
 from itertools import chain, groupby
 from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
+from PIL import Image
 from playwright.sync_api import Browser, Error as BrowserError, sync_playwright
 from pypdf import PdfReader, PdfWriter
 from pypdf.generic import RectangleObject
 
 from src.models.recipe import CookbookError, Ingredient, Instruction, PrintableRecipe
-from src.repositories.assets import MAX_IMAGE_BYTES, LabeledImage, ResolvedImage
+from src.repositories.assets import MAX_IMAGE_BYTES, LabeledImage, ResolvedImage, inspect_image
 from src.repositories.files import read_bytes
 
 
 CARD_HEIGHT_MM = 99
 SLOTS_PER_SHEET = 3
+PHOTO_RESOLUTION_HEIGHTS = {"low": 720, "medium": 960, "high": 1200}
+DEFAULT_EXPORT_JPEG_QUALITY = 88
 MAX_BATCH_CARDS = 18
 MAX_BATCH_IMAGE_BYTES = 12 * 1024 * 1024
 MAX_BATCH_IMAGE_PIXELS = 24_000_000
@@ -103,7 +106,16 @@ def _append_checked_pages(writer: PdfWriter, raw: bytes, expected_pages: int, he
 
 
 class ClassicRenderer:
-    def __init__(self, templates: Path, channel: str | None = None):
+    def __init__(
+        self, templates: Path, channel: str | None = None, *, max_photo_height: int | None = None,
+        jpeg_quality: int | None = None,
+    ):
+        if max_photo_height is not None and max_photo_height < 3:
+            raise CookbookError("photo height must be at least 3 pixels")
+        if jpeg_quality is not None and not 1 <= jpeg_quality <= 95:
+            raise CookbookError("JPEG quality must be between 1 and 95")
+        self.max_photo_height = max_photo_height
+        self.jpeg_quality = jpeg_quality
         self.env = Environment(loader=FileSystemLoader(templates), autoescape=select_autoescape(["html"]),
                                undefined=StrictUndefined)
         self.template = self.env.get_template("books/classic.html")
@@ -117,6 +129,29 @@ class ClassicRenderer:
         icons = templates.parent / "assets/img/optimized/icons"
         self.clock_icon = png_uri(icons / "clock.png")
         self.difficulty_icons = tuple(png_uri(icons / f"difficulty-{score}.png") for score in range(6))
+
+    def _prepare_card(self, card: PrintCard) -> PrintCard:
+        photo = card.portrait
+        if photo is None or (self.max_photo_height is None and self.jpeg_quality is None):
+            return card
+        original_height = photo.metadata.height
+        unit = min(original_height, self.max_photo_height or original_height) // 3
+        size = (2 * unit, 3 * unit)
+        jpeg = photo.metadata.media_type == "image/jpeg"
+        if size == (photo.metadata.width, original_height) and (self.jpeg_quality is None or not jpeg):
+            return card
+
+        with Image.open(BytesIO(photo.content)) as source, BytesIO() as data:
+            image = source.convert("RGB" if jpeg else "RGBA")
+            if image.size != size:
+                image = image.resize(size, Image.Resampling.LANCZOS)
+            if jpeg:
+                image.save(data, format="JPEG", quality=self.jpeg_quality or DEFAULT_EXPORT_JPEG_QUALITY,
+                           subsampling=2, optimize=True)
+            else:
+                image.save(data, format="PNG", optimize=True)
+            content = data.getvalue()
+        return replace(card, portrait=ResolvedImage(inspect_image(content, photo.metadata.path), content))
 
     def render(self, title: str, cards: Iterable[PrintCard], *, single: bool = False) -> bytes:
         source = iter(cards)
@@ -142,7 +177,8 @@ class ClassicRenderer:
                 raise CookbookError(f"cannot start Chromium; install it with playwright install chromium "
                                     f"or select --browser-channel chrome/msedge. {last_error}")
             try:
-                for batch, final in _card_batches(chain((first,), source)):
+                prepared = (self._prepare_card(card) for card in chain((first,), source))
+                for batch, final in _card_batches(prepared):
                     carry = self._render_batch(browser, writer, title, carry + batch, double_cards,
                                                single=single, final=final)
             except BrowserError as exc:
