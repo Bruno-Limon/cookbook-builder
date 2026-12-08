@@ -5,7 +5,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src 'self'">
   <title>{{ title }}</title>
   <style>@page { size: 210mm {{ height_mm }}mm; margin: 0; }
-:root { --sheet-height: {{ height_mm }}mm; }
+:root { --sheet-height: {{ height_mm }}mm; --accent: {{ accent }}; --photo-mask: url("{{ photo_mask }}"); }
 {{ css | safe }}</style>
 </head>
 <body>
@@ -20,7 +20,7 @@
     <figure class="photo">{% if card.photo %}<img src="{{ card.photo }}" alt="{{ card.alt }}">{% endif %}</figure>
     <div class="copy">
       <header class="card-header">
-        <h1 class="title">{{ card.first }}{% if card.rest %} <em>{{ card.rest }}</em>{% endif %}</h1>
+        <h1 class="title">{{ card.first }}{% if card.rest %} <span class="accent">{{ card.rest }}</span>{% endif %}</h1>
         <div class="metadata">
           {% if card.flags %}
           <span class="origins" aria-label="Country and region">

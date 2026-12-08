@@ -17,6 +17,7 @@ from src.repositories.files import read_bytes
 
 
 CARD_HEIGHT_MM = 99
+ACCENT_COLOR = "#ff9900"
 SLOTS_PER_SHEET = 3
 PHOTO_RESOLUTION_HEIGHTS = {"low": 720, "medium": 960, "high": 1200}
 DEFAULT_EXPORT_JPEG_QUALITY = 88
@@ -126,9 +127,19 @@ class ClassicRenderer:
         def png_uri(path: Path) -> str:
             return "data:image/png;base64," + b64encode(read_bytes(path, MAX_IMAGE_BYTES)).decode("ascii")
 
-        icons = templates.parent / "assets/img/optimized/icons"
+        images = templates.parent / "assets/img"
+        self.photo_mask = png_uri(images / "effects/torn-paper.png")
+        icons = images / "optimized/icons"
         self.clock_icon = png_uri(icons / "clock.png")
-        self.difficulty_icons = tuple(png_uri(icons / f"difficulty-{score}.png") for score in range(6))
+        difficulty_icons = []
+        for score in range(6):
+            source = read_bytes(icons / f"difficulty-{score}.png", MAX_IMAGE_BYTES)
+            with Image.open(BytesIO(source)) as icon, BytesIO() as data:
+                colored = Image.new("RGBA", icon.size, ACCENT_COLOR)
+                colored.putalpha(icon.convert("RGBA").getchannel("A"))
+                colored.save(data, format="PNG")
+                difficulty_icons.append("data:image/png;base64," + b64encode(data.getvalue()).decode("ascii"))
+        self.difficulty_icons = tuple(difficulty_icons)
 
     def _prepare_card(self, card: PrintCard) -> PrintCard:
         photo = card.portrait
@@ -215,7 +226,8 @@ class ClassicRenderer:
                 page.set_content(self.template.render(
                     title=title, language=cards[0].recipe.language or "und", css=self.css,
                     height_mm=height_mm, sheets=sheets, double_cards=double_cards, page_offset=page_offset,
-                    clock_icon=self.clock_icon, difficulty_icons=self.difficulty_icons,
+                    clock_icon=self.clock_icon, difficulty_icons=self.difficulty_icons, accent=ACCENT_COLOR,
+                    photo_mask=self.photo_mask,
                 ))
                 try:
                     overflows = page.evaluate(self.preflight)

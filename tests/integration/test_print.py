@@ -59,7 +59,7 @@ def test_prints_vector_text_markers_portraits_and_stable_pdf(workspace, contract
     assert len(single.pages) == 1 and len(full.pages) == 3
     assert_trim(single, 210, 99)
     assert_trim(full, 210, 297)
-    assert "Demo café" in single.pages[0].extract_text()
+    assert "DEMO CAFÉ" in single.pages[0].extract_text()
     for pdf in (single, full):
         for page in pdf.pages:
             text = page.extract_text()
@@ -106,7 +106,7 @@ def test_book_prints_with_a_missing_derivative(workspace, saved):
     pdf = PdfReader(BytesIO(output))
     assert len(pdf.pages) == 1
     assert_trim(pdf, 210, 297)
-    assert pdf.pages[0].extract_text().count("Demo café") == 3
+    assert pdf.pages[0].extract_text().count("DEMO CAFÉ") == 3
     with pdfplumber.open(BytesIO(output)) as printed:
         assert all(image["height"] * 25.4 / 72 < 50 for image in printed.pages[0].images)
 
@@ -129,12 +129,12 @@ def test_book_keeps_available_photos_and_prints_regular_and_double_cards_without
     assert len(pdf.pages) == 2
     assert_trim(pdf, 210, 297)
     text = pdf.pages[0].extract_text()
-    assert text.index("Demo café") < text.index("Photo-free dish")
-    assert "Long recipe" in pdf.pages[1].extract_text()
+    assert text.index("DEMO CAFÉ") < text.index("PHOTO-FREE DISH")
+    assert "LONG RECIPE" in pdf.pages[1].extract_text()
     assert pdf.pages[1].extract_text().count("Ingredient ") == 25
     with pdfplumber.open(BytesIO(output)) as printed:
         mm = 25.4 / 72
-        titles = printed.pages[0].search(r"Demo caf.|Photo-free dish")
+        titles = printed.pages[0].search(r"DEMO CAF.|PHOTO-FREE DISH")
         title_offsets = [title["top"] * mm - 99 * slot for slot, title in enumerate(titles)]
         assert title_offsets == pytest.approx([title_offsets[0]] * 2, abs=.35)
         photo_positions = {
@@ -223,9 +223,9 @@ def test_mixed_sizes_keep_book_order_and_cut_lines(workspace, saved, long_recipe
     output = workspace.builder.build(book, ClassicRenderer(PROJECT / "templates"))
     pdf = PdfReader(BytesIO(output))
     assert_trim(pdf, 210, 297)
-    assert [re.findall(r"Demo café|Long recipe", page.extract_text()) for page in pdf.pages] == [
-        ["Demo café", "Demo café"], ["Long recipe", "Demo café"], ["Demo café", "Long recipe"],
-        ["Demo café", "Long recipe"],
+    assert [re.findall(r"DEMO CAFÉ|LONG RECIPE", page.extract_text()) for page in pdf.pages] == [
+        ["DEMO CAFÉ", "DEMO CAFÉ"], ["LONG RECIPE", "DEMO CAFÉ"], ["DEMO CAFÉ", "LONG RECIPE"],
+        ["DEMO CAFÉ", "LONG RECIPE"],
     ]
     with pdfplumber.open(BytesIO(output)) as proof:
         mm = 25.4 / 72
@@ -233,21 +233,31 @@ def test_mixed_sizes_keep_book_order_and_cut_lines(workspace, saved, long_recipe
             cuts = [rect["top"] * mm for rect in page.rects if rect["width"] * mm > 205 and rect["height"] * mm < 1]
             assert cuts == pytest.approx(expected, abs=.4)
 
-        # Check the crop, fade and flush divider with the photo on either side.
-        for page, edge, top, inward in ((proof.pages[1], 210, 0, -1), (proof.pages[2], 210, 99, -1),
-                                        (proof.pages[3], 0, 99, 1)):
+        # Check that the divider meets the bottom of the square photo.
+        for page, top in ((proof.pages[1], 0), (proof.pages[2], 99), (proof.pages[3], 99)):
             dividers = [rect["top"] * mm for rect in page.rects
                         if 190 < rect["width"] * mm < 205 and rect["height"] * mm < 1]
             assert dividers == pytest.approx([top + 60], abs=.4)
+
+        # Check both directions on regular and double cards.
+        for page, edge, top, inward, height in (
+            (proof.pages[0], 0, 0, 1, 99),
+            (proof.pages[0], 210, 99, -1, 99),
+            (proof.pages[1], 210, 0, -1, 60),
+            (proof.pages[2], 210, 99, -1, 60),
+            (proof.pages[3], 0, 99, 1, 60),
+        ):
             image = page.to_image(resolution=127).original  # 5 pixels per mm
             x = (edge + inward * 30) * 5
-            y = (top + 30) * 5
-            center = image.getpixel((x, y))
-            faded = image.getpixel(((edge + inward * 58) * 5, y))
-            paper = image.getpixel(((edge + inward * 63) * 5, y))
-            assert center[1] < faded[1] < paper[1]
-            assert image.getpixel((x, (top + 59) * 5)) == center
-            assert image.getpixel((x, (top + 61) * 5)) == paper
+            center = image.getpixel((x, (top + 30) * 5))
+            paper = image.getpixel(((edge + inward * 63) * 5, (top + 30) * 5))
+            rows = range((top + 1) * 5, (top + height - 1) * 5)
+            torn_side = (edge + inward * 57) * 5
+            frame_edge = round((edge + inward * 59.8) * 5)
+            assert {center, paper} <= {image.getpixel((torn_side, y)) for y in rows}
+            assert all(image.getpixel((frame_edge, y)) == paper for y in rows)
+            assert image.getpixel((x, top * 5 + 2)) == center
+            assert image.getpixel((x, (top + height) * 5 - 2)) == center
 
 
 @pytest.mark.parametrize("field", ["name", "instructions"])
@@ -279,7 +289,7 @@ def test_mixed_book_order_escaped_text_and_unknown_four_five_ratings(workspace, 
     page = PdfReader(BytesIO(output)).pages[0]
     text = page.extract_text()
     assert "<script>test</script> & crème" in text
-    assert text.index("Demo café") < text.index("Level 4") < text.index("Level 5")
+    assert text.index("DEMO CAFÉ") < text.index("LEVEL 4") < text.index("LEVEL 5")
     ratings = [image.image.convert("RGBA") for image in page.images if image.image.size == (450, 80)]
     assert sorted(sum(image.getpixel((41 + 92 * n, 40))[3] > 127 for n in range(5))
                   for image in ratings) == [0, 4, 5]

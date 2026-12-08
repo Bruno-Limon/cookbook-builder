@@ -174,7 +174,7 @@ def test_build_reads_an_edited_book_file_and_uses_print_fields(workspace, contra
     assert pdf.metadata.title == book["title"]
     assert len(pdf.pages) == 1
     text = pdf.pages[0].extract_text()
-    assert text.index("Second dish") < text.index("Demo café")
+    assert text.index("SECOND DISH") < text.index("DEMO CAFÉ")
     assert "20 min" in text and "650 kcal" in text
     assert recipe_file.read_bytes() == original_recipe
 
@@ -232,7 +232,7 @@ def test_photo_controls_apply_to_card_and_book_pdfs(workspace, contracts, sample
         with PdfReader(out) as pdf:
             page = pdf.pages[0]
             assert float(page.mediabox.height) * 25.4 / 72 == pytest.approx(height_mm, abs=.01)
-            assert sample["name"] in page.extract_text()
+            assert sample["name"].upper() in page.extract_text()
             assert {image.image.size for image in page.images if image.image.height > 450} == {size}
 
     assert workspace.assets.manifest_path.read_bytes() == manifest
@@ -280,13 +280,13 @@ def test_first_run_via_cli_exports_only_requested_pdf(workspace, sample, photo, 
     folder = workspace.root / "proof"
     out = folder / "cookbook.pdf"
     assert command("build", book["id"], "--out", str(out)) == {"file": str(out.resolve())}
-    assert PdfReader(out).pages[0].extract_text().count("Demo café") == 3
+    assert PdfReader(out).pages[0].extract_text().count("DEMO CAFÉ") == 3
     assert list(folder.iterdir()) == [out]
     card = folder / "card.pdf"
     card.write_bytes(out.read_bytes())
     assert command("card", created["id"], "--out", str(card)) == {"file": str(card.resolve())}
-    assert PdfReader(card).pages[0].extract_text().count("Demo café") == 1
+    assert PdfReader(card).pages[0].extract_text().count("DEMO CAFÉ") == 1
     out.write_bytes(card.read_bytes())
     assert command("build", book["id"], "--out", str(out)) == {"file": str(out.resolve())}
-    assert PdfReader(out).pages[0].extract_text().count("Demo café") == 3
+    assert PdfReader(out).pages[0].extract_text().count("DEMO CAFÉ") == 3
     assert set(folder.iterdir()) == {out, card}
