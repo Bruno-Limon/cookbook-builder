@@ -17,10 +17,10 @@ def test_breakdowns_count_distinct_recipes_and_preserve_unknowns(contracts, samp
     sample["classification"]["course"] = ["breakfast", "dessert"]
     first = contracts.recipe(sample)
     sample.update(id=str(uuid4()), origins=[{"country": None, "region": "West"}], time=30, calories=150.5,
-                  status="archived", images=[{"asset_id": "demo", "role": "primary", "alt_text": "Pancakes"}])
+                  status="archived", images=[{"asset_id": "demo", "alt_text": "Pancakes"}], icons=["spicy"])
     second = contracts.recipe(sample)
     sample.update(id=str(uuid4()), origins=[], time=None, calories=None, difficulty=None, language=None, images=[],
-                  classification={"category": None, "course": [], "tags": []})
+                  classification={"category": None, "course": [], "tags": []}, icons=[])
     sample["dietary"]["vegetarian"] = False
     third = contracts.recipe(sample)
 
@@ -39,7 +39,10 @@ def test_breakdowns_count_distinct_recipes_and_preserve_unknowns(contracts, samp
     assert report.dietary["vegetarian"].model_dump() == {"yes": 2, "no": 1, "unknown": 0}
     assert report.dietary["gluten_free"].unknown == 3
     assert report.coverage["dietary.vegetarian"].present == 3
-    assert report.coverage["images.primary"].present == 1
+    assert report.coverage["images"].present == 1
+    assert report.coverage["icons"].present == 1
+    assert {row.value: row.count for row in report.counts["photo_count"]} == {0: 2, 1: 1}
+    assert {row.value: row.count for row in report.counts["icon"]} == {"spicy": 1}
     assert report.coverage["images.alt_text"].present == 1
     assert report.coverage["calories"].present == 2
     assert report.numeric["time"].model_dump() == {

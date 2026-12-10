@@ -47,6 +47,6 @@ def photo(workspace):
 def saved(workspace, contracts, sample, photo):
     relative = photo.relative_to(workspace.assets.root).as_posix()
     asset_id = workspace.assets.optimize_photo(relative, "right")
-    sample.update(name="Demo café", slug="demo-cafe", images=[{"asset_id": asset_id, "role": "primary"}])
+    sample.update(name="Demo café", slug="demo-cafe", images=[{"asset_id": asset_id}])
     sample["ingredients"][-1].update(name="Café leaves", original_text="Café leaves")
     return workspace.library.save(contracts.recipe(sample))

@@ -74,9 +74,9 @@ class RecipeAnalyticsRow(RecipeSummary):
     ingredient_count: int
     instruction_count: int
     ingredient_names: tuple[str, ...]
-    image_roles: tuple[str, ...]
+    photo_count: int
     source_type: str
-    source_symbols: tuple[str, ...]
+    icons: tuple[str, ...]
     translation_languages: tuple[str, ...]
     created_at: datetime | None
     updated_at: datetime | None

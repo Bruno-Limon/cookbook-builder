@@ -27,8 +27,8 @@ _RECIPE_FIELDS: dict[str, Callable[[Recipe], object]] = {
     for name in (
         "slug", "alternative_names", "language", "description", "classification.category", "classification.course",
         "classification.tags", "difficulty", "servings", "time", "calories", "ingredients", "instructions", "notes",
-        "images", "source.file", "source.page", "source.card", "source.slide", "source.url", "source.author",
-        "source.rights", "source.sha256", "source.raw_text", "source.original_difficulty", "source.symbols",
+        "images", "icons", "source.file", "source.page", "source.card", "source.slide", "source.url", "source.author",
+        "source.rights", "source.sha256", "source.raw_text", "source.original_difficulty",
         "created_at", "updated_at",
     )
 }
@@ -36,7 +36,6 @@ _RECIPE_FIELDS.update({
     "yield": attrgetter("yield_text"),
     "origins.country": lambda recipe: next((origin.country for origin in recipe.origins if origin.country), None),
     "origins.region": lambda recipe: next((origin.region for origin in recipe.origins if _present(origin.region)), None),
-    "images.primary": attrgetter("primary"),
     "images.alt_text": lambda recipe: next((image.alt_text for image in recipe.images if _present(image.alt_text)), None),
     **{f"dietary.{field}": attrgetter(f"dietary.{field}") for field in Dietary.model_fields},
 })
@@ -92,8 +91,8 @@ def _recipe_row(recipe: Recipe) -> RecipeAnalyticsRow:
         classification=recipe.classification, difficulty=recipe.difficulty, servings=recipe.servings, time=recipe.time,
         calories=recipe.calories, dietary=recipe.dietary, ingredient_count=len(recipe.ingredients),
         instruction_count=len(recipe.instructions), ingredient_names=tuple(sorted(names - {""})),
-        image_roles=tuple(sorted({image.role for image in recipe.images})), source_type=recipe.source.type,
-        source_symbols=recipe.source.symbols, translation_languages=translations, created_at=recipe.created_at,
+        photo_count=len(recipe.images), source_type=recipe.source.type,
+        icons=recipe.icons, translation_languages=translations, created_at=recipe.created_at,
         updated_at=recipe.updated_at, missing_fields=tuple(missing),
     )
 
@@ -124,9 +123,9 @@ def _recipe_counts(rows: tuple[RecipeAnalyticsRow, ...]) -> dict[str, tuple[Freq
         "difficulty": _frequencies(row.difficulty for row in rows),
         "language": _frequencies(row.language for row in rows),
         "translation_language": _frequencies(language for row in rows for language in row.translation_languages),
-        "image_role": _frequencies(role for row in rows for role in row.image_roles),
+        "photo_count": _frequencies(row.photo_count for row in rows),
         "source_type": _frequencies(row.source_type for row in rows),
-        "source_symbol": _frequencies(symbol for row in rows for symbol in row.source_symbols),
+        "icon": _frequencies(icon for row in rows for icon in row.icons),
         "created_month": _frequencies(row.created_at.strftime("%Y-%m") for row in rows if row.created_at is not None),
         "updated_month": _frequencies(row.updated_at.strftime("%Y-%m") for row in rows if row.updated_at is not None),
     }

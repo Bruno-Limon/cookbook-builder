@@ -34,6 +34,18 @@ Follow the [web app setup guide](docs/web-app.md#set-up-on-windows) to install t
 
 Open [Cookbook](http://127.0.0.1:8765/) while the command is running. The app opens the current workspace and starts in **Recipes**. The guide covers each screen, asset imports, printing, backups, and troubleshooting. [Web app guide](docs/web-app.md)
 
+## Reload the web app
+
+- **New icons or flags.** Copy PNG or JPEG files into `assets/img/optimized/icons/` or `assets/img/optimized/flags/` in the active workspace. Use **Refresh assets** in Assets or the recipe picker. For example, name a national flag `IT.png` and a regional flag `IT_Piemonte.png`. Save your edits and reload the browser tab with **Ctrl+R** to refresh a card preview or see saved JSON edits.
+- **Changes under `web/`.** From the project folder run the command below to rebuild the browser interface, then reload the tab. If PowerShell cannot find pnpm, complete the [Node.js and pnpm setup](docs/web-app.md#set-up-on-windows) and reopen your terminal.
+- **Python, schema, or print-template changes.** Press **Ctrl+C** in the same terminal that is running Cookbook. Restart it with `.\.venv\Scripts\python.exe -m src.web` and any startup options you used before. Then reload the tab. If Windows reports **port 8765 is already in use** and you cannot find that terminal, use the [port recovery commands](docs/web-app.md#restart-when-port-8765-is-in-use).
+
+~~~powershell
+pnpm.cmd --dir web build
+~~~
+
+For changes that touch the frontend and backend, rebuild, restart, and then reload the tab. [Reload and restart guide](docs/web-app.md#reload-the-app)
+
 # Get started
 
 This walkthrough uses **Windows PowerShell** and **Python 3.12**. Run the commands in the same PowerShell window, from the folder that contains `README.md`
@@ -131,11 +143,12 @@ In your recipe, replace the `"images": [],` line with this block. Replace `PASTE
 ~~~json
 "images": [
   {
-    "asset_id": "<PASTE_ASSET_ID_HERE>",
-    "role": "primary"
+    "asset_id": "<PASTE_ASSET_ID_HERE>"
   }
 ],
 ~~~
+
+Use one entry in `images` for the printed photo, or an empty list for a recipe without a photo.
 
 ### 3. Check and export
 
@@ -183,7 +196,7 @@ Country matching ignores case. If you give both a country and a region, the same
 
 For `make-book`, pick one way to select recipes. Use `--all`, one or more filters, or explicit `--recipe` IDs. A filtered cookbook includes all matches in the same order as the unpaginated `list` results.
 
-Run `list` to preview the matching recipe IDs. Pass the same filters to `make-book` to save those recipes as a cookbook. A book titled `Veneto appetizers` is saved as `data/cookbooks/veneto-appetizers--<uuid>.json`. Use the returned cookbook ID to export the PDF. Recipes without an available primary photo print with a blank photo area.
+Run `list` to preview the matching recipe IDs. Pass the same filters to `make-book` to save those recipes as a cookbook. A book titled `Veneto appetizers` is saved as `data/cookbooks/veneto-appetizers--<uuid>.json`. Use the returned cookbook ID to export the PDF. If a recipe has no available portrait, the cookbook prints it with a blank photo area.
 
 ~~~powershell
 .\.venv\Scripts\python.exe -m src.cli list --country IT --category appetizer --region Veneto
@@ -314,7 +327,7 @@ Run these commands from the project folder in PowerShell after creating `.venv`.
 .\.venv\Scripts\python.exe -m jupyterlab notebooks/recipe_library_analytics.ipynb
 ~~~
 
-Select **Run → Run All Cells**. The first table shows the selection size and how many recipes have recorded time, calories, a primary image, or translations. Edit **Selection** and run the notebook again to compare a subset. See the [analytics guide](docs/analytics.md) for all views and the Python API.
+Select **Run → Run All Cells**. The first table shows the selection size and how many recipes have recorded time, calories, photo references, or translations. Edit **Selection** and run the notebook again to compare a subset. See the [analytics guide](docs/analytics.md) for all views and the Python API.
 
 # Troubleshooting
 
@@ -327,7 +340,7 @@ Select **Run → Run All Cells**. The first table shows the selection size and h
 | Invalid JSON or a specific recipe field is flagged | Check the field named in the error. Look for missing quotes or commas, and compare the entry with the [example recipe](examples/recipe.example.json). |
 | `validate` flags `classification.category` | Use a lowercase key such as `"salad"`, or `null` if unknown. The category is library metadata. You can export the card or cookbook while fixing the category separately. |
 | `missing 'it' translation` | Open the recipe files listed in the error and add the indicated fields. Use [Print in another language](#print-in-another-language) for examples. |
-| A primary photo is missing | Check for a single `primary` entry in `images` and copy the exact ID returned by `optimize`. If the optimized image is missing, rerun `optimize` with the same original and crop settings. |
+| The card photo is missing | Check the entry in `images` and use the exact ID returned by `optimize`. If the optimized image is missing, rerun `optimize` with the same original and crop settings. |
 | `Print overflow` | The recipe exceeded the double card at the fixed text sizes. The error names the recipe and the sections to review. |
 | A Windows file error shows a very long path | Try putting the project in a shallower folder. For tests, use the short scratch folder in [Project checks](#project-checks). |
 
@@ -337,7 +350,7 @@ Select **Run → Run All Cells**. The first table shows the selection size and h
 | --- | --- |
 | `data/recipes/` | Your saved recipe JSON files, named with their IDs. |
 | `data/cookbooks/` | Saved book titles and ordered lists of recipe IDs. |
-| `data/libraries/` | Named collections of recipe IDs, used in the web app. |
+| `data/recipes/<library name>/` | One folder per named library. **All recipes** saves directly in `data/recipes/` and browses both root and library recipes. |
 | `notebooks/recipe_library_analytics.ipynb` | Interactive local report on saved recipes. |
 | `assets/img/original/` | Original photos that you copy into the project. |
 | `assets/img/optimized/` and `assets/manifest.json` | Print-ready portraits and the index connecting photo IDs to files. |

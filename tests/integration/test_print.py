@@ -49,7 +49,7 @@ def test_prints_vector_text_markers_portraits_and_stable_pdf(workspace, contract
     }))
     book = workspace.builder.define("Synthetic proof", [str(saved.id)], 7)
     # Only optimized files are available to the renderer.
-    original_path = workspace.assets.resolve(saved.primary.asset_id).metadata.path
+    original_path = workspace.assets.resolve(saved.images[0].asset_id).metadata.path
     (workspace.assets.root / original_path).unlink()
     renderer = ClassicRenderer(PROJECT / "templates")
     output = workspace.builder.build(book, renderer)
@@ -97,7 +97,7 @@ def test_prints_vector_text_markers_portraits_and_stable_pdf(workspace, contract
 
 def test_book_prints_with_a_missing_derivative(workspace, saved):
     book = workspace.builder.define("Proof", [str(saved.id)], 3)
-    image = workspace.assets.resolve(saved.primary.asset_id, PORTRAIT)
+    image = workspace.assets.resolve(saved.images[0].asset_id, PORTRAIT)
     (workspace.assets.root / image.metadata.path).unlink()
     renderer = ClassicRenderer(PROJECT / "templates")
     with pytest.raises(CookbookError, match="missing asset file"):
@@ -165,7 +165,7 @@ def test_book_keeps_available_photos_and_prints_regular_and_double_cards_without
         "description": "A longer description that wraps across multiple lines. " * 4,
     }))
     workspace.recipes.update(contracts.recipe({
-        **long_recipe.document(), "images": [{"asset_id": "unregistered-photo", "role": "primary"}],
+        **long_recipe.document(), "images": [{"asset_id": "unregistered-photo"}],
     }))
     ids = [str(recipe.id) for recipe in (saved, without_photo, long_recipe)]
     book = workspace.builder.define("Mixed photos", ids, 1)
@@ -194,15 +194,15 @@ def test_book_keeps_available_photos_and_prints_regular_and_double_cards_without
 
 def test_book_reports_a_changed_portrait(workspace, saved):
     book = workspace.builder.define("Proof", [str(saved.id)], 1)
-    portrait = workspace.assets.resolve(saved.primary.asset_id, PORTRAIT)
-    original = workspace.assets.resolve(saved.primary.asset_id)
+    portrait = workspace.assets.resolve(saved.images[0].asset_id, PORTRAIT)
+    original = workspace.assets.resolve(saved.images[0].asset_id)
     (workspace.assets.root / portrait.metadata.path).write_bytes(original.content)
     with pytest.raises(CookbookError, match="asset bytes or dimensions changed"):
         workspace.builder.build(book, ClassicRenderer(PROJECT / "templates"))
 
 
 def test_export_quality_applies_at_native_size_when_photo_is_below_the_resolution_cap(workspace, saved):
-    photo = workspace.assets.resolve(saved.primary.asset_id, PORTRAIT)
+    photo = workspace.assets.resolve(saved.images[0].asset_id, PORTRAIT)
     card = PrintCard(workspace.recipes.get_for_print(saved.id), photo, None)
     size_cap = 720
     renderer = ClassicRenderer(PROJECT / "templates", max_photo_height=size_cap)

@@ -4,7 +4,7 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { api, query, useDebounced, useResource } from "./api";
 import { DeleteRecipesDialog, type RecipeRemoval, type RecipeToDelete } from "./DeleteRecipes";
 import type { BookRow, LibraryRow, Options, Paged, Recipe, RecipeRow, Saved } from "./types";
-import { Dialog, dietaryLabels, ErrorBox, label, PageHeading, Pagination, statuses, Thumbnail } from "./ui";
+import { Dialog, dietaryLabels, ErrorBox, label, PageHeading, Pagination, SelectRecipePage, statuses, Thumbnail } from "./ui";
 
 export type Filters = Record<string, string>;
 const pageSize = 24;
@@ -87,13 +87,16 @@ export function FilterBar({ filters, onChange, onClear, analytics = false }: {
   </div>;
 }
 
-function RecipeTable({ rows, picked, onPick, picker, onDelete }: {
+function RecipeTable({ rows, picked, onPick, onPickPage, picker, onDelete }: {
   rows: RecipeRow[]; picked: Map<string, RecipeRow>; onPick: (row: RecipeRow) => void; picker?: boolean;
+  onPickPage: (rows: RecipeRow[], selected: boolean) => void;
   onDelete?: (row: RecipeRow) => void;
 }) {
   return <div className="table-scroll">
     <table className="recipe-table">
-      <thead><tr><th scope="col"><span className="sr-only">Selection</span></th><th scope="col">Recipe</th>
+      <thead><tr><th scope="col"><SelectRecipePage total={rows.length}
+        selected={rows.filter(row => picked.has(row.id)).length}
+        onChange={selected => onPickPage(rows, selected)} /></th><th scope="col">Recipe</th>
         <th scope="col">Course</th><th scope="col">Origin</th><th scope="col">Time</th><th scope="col">Status</th>
         {onDelete && <th scope="col" className="recipe-table-actions"><span className="sr-only">Actions</span></th>}
       </tr></thead>
@@ -115,10 +118,12 @@ function RecipeTable({ rows, picked, onPick, picker, onDelete }: {
   </div>;
 }
 
-function toggle(rows: Map<string, RecipeRow>, row: RecipeRow) {
-  const result = new Map(rows);
-  if (result.has(row.id)) result.delete(row.id);
-  else result.set(row.id, row);
+function selectRows(current: Map<string, RecipeRow>, rows: RecipeRow[], selected: boolean) {
+  const result = new Map(current);
+  for (const row of rows) {
+    if (selected) result.set(row.id, row);
+    else result.delete(row.id);
+  }
   return result;
 }
 
@@ -163,7 +168,8 @@ export function RecipePicker({ onClose, onAdd, initialLibrary, buttonText = "Add
     {results.pending && <p role="status" className="muted">Finding recipes…</p>}
     {results.data?.total === 0 && <p className="empty small-empty">No recipes match these filters.</p>}
     {!!results.data?.items.length && <RecipeTable picker rows={results.data.items} picked={picked}
-      onPick={row => setPicked(current => toggle(current, row))} />}
+      onPick={row => setPicked(current => selectRows(current, [row], !current.has(row.id)))}
+      onPickPage={(rows, selected) => setPicked(current => selectRows(current, rows, selected))} />}
     <Pagination page={page} size={pageSize} total={results.data?.total ?? 0} onPage={setPage} />
   </Dialog>;
 }
@@ -173,7 +179,7 @@ function AddTo({ kind, rows, close }: { kind: "libraries" | "cookbooks"; rows: R
   const [target, setTarget] = useState("new");
   const navigate = useNavigate();
   const type = kind === "libraries" ? "library" : "cookbook";
-  return <Dialog title={"Add to " + type} onClose={close}>
+  return <Dialog title={kind === "libraries" ? "Move to library" : "Add to cookbook"} onClose={close}>
     <ErrorBox error={results.error} />
     <label>{label(type)}
       <select value={target} onChange={event => setTarget(event.target.value)}>
@@ -257,16 +263,18 @@ export function RecipesPage() {
       <p className="muted" role="status">{results.pending ? "Finding recipes…" : results.data ? results.data.total + " recipes" : ""}</p>
       {!!picked.size && <div className="actions">
         <span>{picked.size} selected</span>
-        <button type="button" className="button small" onClick={() => setDestination("libraries")}><FolderPlus size={16} />Add to library</button>
+        <button type="button" className="button small" onClick={() => setDestination("libraries")}><FolderPlus size={16} />Move to library</button>
         <button type="button" className="button small" onClick={() => setDestination("cookbooks")}><BookPlus size={16} />Add to cookbook</button>
-        {picked.size > 2 && <button type="button" className="button small remove"
+        {picked.size >= 2 && <button type="button" className="button small remove"
           onClick={() => setToDelete([...picked.values()])}><Trash2 size={16} />Delete selected</button>}
         <button type="button" className="button plain small" onClick={() => setPicked(new Map())}>Clear selection</button>
       </div>}
     </div>
     {results.data?.total === 0 && <div className="empty">No recipes match these filters.</div>}
     {!!results.data?.items.length && <RecipeTable rows={results.data.items} picked={picked}
-      onPick={row => setPicked(current => toggle(current, row))} onDelete={row => setToDelete([row])} />}
+      onPick={row => setPicked(current => selectRows(current, [row], !current.has(row.id)))}
+      onPickPage={(rows, selected) => setPicked(current => selectRows(current, rows, selected))}
+      onDelete={row => setToDelete([row])} />}
     {results.data && <Pagination page={page} total={results.data.total} size={pageSize} onPage={next => setParams(previous => {
       const value = new URLSearchParams(previous);
       if (next) value.set("page", String(next));

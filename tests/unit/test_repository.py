@@ -4,6 +4,8 @@ import pytest
 
 from src.models.recipe import Conflict, CookbookError, NotFound
 from src.repositories import files
+from src.repositories import collections as collection_files
+from src.repositories.collections import CollectionRepository
 from src.repositories.files import atomic_write, json_bytes, within
 
 
@@ -41,13 +43,76 @@ def test_legacy_and_renamed_files_lookup_and_duplicate_ids(contracts, workspace,
     legacy.rename(renamed)
     assert repo.get(recipe.id) == recipe and repo.list() == [recipe]
 
-    legacy.write_bytes(renamed.read_bytes())
+    folder = repo.directory / "Family meals"
+    folder.mkdir()
+    nested = renamed.rename(folder / renamed.name)
+    assert repo.path(recipe.id) == nested and repo.get(recipe.id) == recipe
+    legacy.write_bytes(nested.read_bytes())
     with pytest.raises(Conflict, match="multiple recipe files"):
         repo.get(recipe.id)
     with pytest.raises(Conflict, match="multiple recipe files"):
         repo.list()
     with pytest.raises(Conflict, match="multiple recipe files"):
         repo.list_summaries()
+
+
+def test_library_move_rolls_back_if_writing_the_folder_marker_fails(contracts, workspace, sample, monkeypatch):
+    repo = workspace.recipes
+    recipe = repo.create(contracts.recipe(sample))
+    original = repo.path(recipe.id)
+    content = original.read_bytes()
+    libraries = CollectionRepository(repo)
+    library = contracts.collection({"id": str(uuid4()), "name": "Family meals", "recipe_ids": [str(recipe.id)]})
+
+    def fail(*args):
+        raise OSError("simulated marker write failure")
+
+    monkeypatch.setattr(collection_files, "atomic_write", fail)
+    with pytest.raises(OSError, match="marker write"):
+        libraries.save(library)
+    assert original.read_bytes() == content
+    assert libraries.list() == []
+
+
+def test_legacy_library_import_uses_existing_folder_and_preserves_bytes(contracts, workspace, sample):
+    repo = workspace.recipes
+    recipe = repo.create(contracts.recipe(sample))
+    original = repo.path(recipe.id)
+    original_bytes = original.read_bytes()
+    folder = repo.directory / "Family meals"
+    folder.mkdir()
+    library_id = uuid4()
+    legacy = workspace.root / "data/libraries"
+    definition = legacy / f"{library_id}.json"
+    record = {"id": str(library_id), "name": "Family meals", "recipe_ids": [str(recipe.id)]}
+    atomic_write(definition, json_bytes(record))
+    libraries = CollectionRepository(repo)
+
+    assert libraries.import_legacy(legacy) == {"libraries_converted": 1, "recipes_moved": 1}
+    assert libraries.get(library_id).document() == record
+    assert libraries.folder(library_id) == folder
+    assert not original.exists() and repo.path(recipe.id).read_bytes() == original_bytes
+    assert repo.path(recipe.id).parent == folder
+    assert definition.read_bytes() == json_bytes(record)
+    assert libraries.import_legacy(legacy) == {"libraries_converted": 0, "recipes_moved": 0}
+
+
+def test_legacy_library_import_checks_overlapping_members_before_moving(contracts, workspace, sample):
+    repo = workspace.recipes
+    recipe = repo.create(contracts.recipe(sample))
+    original = repo.path(recipe.id)
+    legacy = workspace.root / "data/libraries"
+    for name in ("Breakfast", "Favorites"):
+        library_id = uuid4()
+        atomic_write(legacy / f"{library_id}.json", json_bytes({
+            "id": str(library_id), "name": name, "recipe_ids": [str(recipe.id)],
+        }))
+
+    libraries = CollectionRepository(repo)
+    with pytest.raises(Conflict, match="another old library"):
+        libraries.import_legacy(legacy)
+    assert repo.path(recipe.id) == original
+    assert libraries.list() == []
 
 
 def test_existing_duplicate_recipe_names_can_be_resolved_in_place(contracts, workspace, sample):

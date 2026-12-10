@@ -22,7 +22,7 @@ from src.models.recipe import (
     Record,
 )
 from src.renderers.classic import CARD_HEIGHT_MM, PHOTO_RESOLUTION_HEIGHTS, ClassicRenderer
-from src.repositories.assets import MAX_IMAGE_BYTES, PORTRAIT, TEMPLATE_ICONS, Asset, AssetKind, AssetStore
+from src.repositories.assets import MAX_IMAGE_BYTES, PORTRAIT, Asset, AssetKind, AssetStore, dietary_badges
 from src.repositories.books import BookRepository
 from src.repositories.collections import CollectionRepository
 from src.repositories.contracts import Contracts
@@ -30,7 +30,7 @@ from src.repositories.files import MAX_JSON_BYTES, digest, filename_slug, json_b
 from src.repositories.recipes import JsonRecipeRepository
 from src.repositories.removal import RecipeRemoval, remove_recipes
 from src.services.analytics import analyze_recipes
-from src.services.asset_catalog import recipe_asset_usage
+from src.services.asset_catalog import flag_regions, recipe_asset_usage
 from src.services.cookbooks import CookbookBuilder
 from src.services.library import Library
 from src.web.exports import ExportQueue
@@ -120,8 +120,7 @@ async def _payload(request: Request, limit: int) -> bytes:
 
 
 def _asset_document(asset: Asset) -> dict:
-    return {**asset.document(), "kind": asset.kind, "label": asset.label,
-            "selectable": asset.kind == "icon" and asset.path not in TEMPLATE_ICONS}
+    return {**asset.document(), "kind": asset.kind, "label": asset.label, "dietary_field": asset.dietary_field}
 
 
 def _document(record: Record, token: str | None = None, **extra) -> dict:
@@ -138,11 +137,11 @@ def create_app(
     workspace: Path = PROJECT, *, browser_channel: str | None = None, ui_directory: Path | None = None,
 ) -> FastAPI:
     root = workspace.resolve()
-    contracts = Contracts(PROJECT / "schemas")
+    assets = AssetStore(root / "assets")
+    contracts = Contracts(PROJECT / "schemas", assets=assets)
     recipes = JsonRecipeRepository(root / "data/recipes", contracts)
     books = BookRepository(root / "data/cookbooks", contracts)
-    collections = CollectionRepository(root / "data/libraries", contracts)
-    assets = AssetStore(root / "assets")
+    collections = CollectionRepository(recipes)
     library = Library(recipes, assets)
     builder = CookbookBuilder(library, books, contracts)
     exports = ExportQueue(root / "output")
@@ -151,7 +150,7 @@ def create_app(
         return ClassicRenderer(PROJECT / "templates", browser_channel, max_photo_height=options.height(),
                                jpeg_quality=options.jpeg_quality)
 
-    # Preview assets and templates are read once. The recipe and manifest always come from disk.
+    # Templates and their artwork are loaded once. Recipe artwork is resolved on each request.
     preview_renderer = classic()
 
     @asynccontextmanager
@@ -214,6 +213,14 @@ def create_app(
             "categories": sorted(COURSE_BY_CATEGORY),
         }
 
+    @app.get("/api/options/artwork")
+    def artwork_options():
+        inventory = assets.inventory()
+        return {
+            "dietary_icons": {field: asset.id for field, asset in dietary_badges(inventory).items()},
+            "regions": flag_regions(inventory.values()),
+        }
+
     @app.get("/api/recipes")
     def recipe_list(selection: Annotated[RecipeSelection, Query()]):
         rows = recipes.list_browse(selection.q, filters=selection.filters(), ids=members(selection))
@@ -223,7 +230,7 @@ def create_app(
         return {"total": len(rows), "items": [
             {"id": str(row.id), "name": row.name, "status": row.status,
              "origins": [origin.document() for origin in row.origins], "courses": row.classification.course,
-             "time": row.time, "photo": row.primary.asset_id if row.primary else None}
+             "time": row.time, "photo": row.images[0].asset_id if row.images else None}
             for row in rows[selection.offset:end]
         ]}
 
@@ -275,7 +282,7 @@ def create_app(
 
     def card_preview(recipe: PrintableRecipe):
         html, photo = builder.preview_card(recipe, preview_renderer)
-        return {"html": html, "warnings": [] if photo else ["Choose a primary print photo to export a standalone card."]}
+        return {"html": html, "warnings": [] if photo else ["Add a photo with a print portrait to export a standalone card."]}
 
     @app.get("/api/recipes/{recipe_id}/preview")
     def open_card(recipe_id: UUID):
@@ -343,12 +350,18 @@ def create_app(
             names = named_entries(collection.recipe_ids)
             if missing := [key for key, name in names.items() if name is None]:
                 raise NotFound("Remove missing recipe references before saving: " + ", ".join(missing))
-            collections.save(collection, expected_token=token)
-        return _document(collection, names=names)
+            saved = collections.save(collection, expected_token=token)
+        return _document(saved, names=names)
 
     @app.post("/api/libraries", status_code=201)
     def create_library(record: Annotated[dict, Body()]):
         return save_collection(record)
+
+    @app.post("/api/libraries/{library_id}/recipes", status_code=201)
+    def create_recipe_in_library(library_id: UUID, record: Annotated[dict, Body()]):
+        recipe = contracts.recipe(record)
+        with recipes.write_lock():
+            return saved_recipe(library.save(recipe, folder=collections.folder(library_id)))
 
     @app.put("/api/libraries/{library_id}")
     def update_library(library_id: UUID, change: Change):
@@ -356,10 +369,9 @@ def create_app(
 
     @app.get("/api/assets")
     def asset_list(kind: AssetKind = "photo", q: str = "", offset: Annotated[int, Query(ge=0)] = 0,
-                   limit: Annotated[int, Query(ge=1, le=100)] = 30, selectable: bool = False):
+                   limit: Annotated[int, Query(ge=1, le=100)] = 30):
         matches = [asset for asset in assets.inventory().values()
-                   if asset.kind == kind and q.casefold() in f"{asset.label} {asset.path}".casefold()
-                   and (not selectable or asset.path not in TEMPLATE_ICONS)]
+                   if asset.kind == kind and q.casefold() in f"{asset.label} {asset.path}".casefold()]
         matches.sort(key=lambda asset: (asset.label, asset.id))
         return {"total": len(matches), "items": [_asset_document(asset) for asset in matches[offset:offset + limit]]}
 

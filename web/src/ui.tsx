@@ -65,6 +65,18 @@ export function Pagination({ page, total, size, onPage }: {
   </div>;
 }
 
+export function SelectRecipePage({ total, selected, onChange }: {
+  total: number; selected: number; onChange: (selected: boolean) => void;
+}) {
+  const checkbox = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (checkbox.current) checkbox.current.indeterminate = selected > 0 && selected < total;
+  }, [selected, total]);
+  return <input ref={checkbox} type="checkbox" aria-label="Select all recipes on this page"
+    title="Select all recipes on this page" disabled={!total} checked={total > 0 && selected === total}
+    onChange={event => onChange(event.target.checked)} />;
+}
+
 export function Thumbnail({ id, className = "" }: { id?: string | null; className?: string }) {
   const [failed, setFailed] = useState<string>();
   return <span className={"thumbnail " + className}>

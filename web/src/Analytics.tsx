@@ -16,6 +16,7 @@ type AnalyticsRow = {
   id: string; name: string; status: Status; origins: Origin[]; classification: Classification;
   time: number | null; calories: number | null; servings: number | null; difficulty: number | null; dietary: Dietary;
   ingredient_count: number; instruction_count: number; ingredient_names: string[]; missing_fields: string[];
+  photo_count: number; icons: string[];
 };
 type Report = {
   recipe_count: number; ingredient_line_count: number; counts: Record<string, Frequency[]>;
@@ -45,7 +46,7 @@ const charts: Record<Group, readonly (readonly [string, string])[]> = {
   coverage: [
     ["coverage", "Recipe field coverage"], ["ingredient_coverage", "Ingredient field coverage"], ["dates", "Creation and update dates"],
     ["language", "Original language"], ["translation_language", "Translation language"], ["source_type", "Source types"],
-    ["source_symbol", "Source symbols"], ["image_role", "Image roles"],
+    ["icon", "Attached icons"], ["photo_count", "Photos per recipe"],
   ],
 };
 
@@ -71,6 +72,8 @@ const bucketFilters: Partial<Record<string, (row: AnalyticsRow, value: Bucket) =
   tag: (row, value) => value === null ? !row.classification.tags.length : row.classification.tags.includes(String(value)),
   ingredient: (row, value) => row.ingredient_names.includes(String(value)),
   difficulty: (row, value) => row.difficulty === value,
+  photo_count: (row, value) => row.photo_count === value,
+  icon: (row, value) => row.icons.includes(String(value)),
 };
 
 function bars(rows: Frequency[], key: string, units = "Recipes"): Spec {

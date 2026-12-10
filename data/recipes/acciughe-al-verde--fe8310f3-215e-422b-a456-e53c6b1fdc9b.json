@@ -25,105 +25,128 @@
     "course": [
       "appetizer"
     ],
-    "tags": []
+    "tags": [
+      "fish"
+    ]
   },
   "difficulty": 1,
   "servings": 1,
+  "yield": null,
+  "time": 10,
+  "calories": 300,
   "ingredients": [
     {
       "name": "Salted anchovies",
       "quantity": 100,
       "unit": "g",
       "original_text": "100g Salted anchovies",
-      "translations": {
-        "it": { "display_text": "100g di acciughe sotto sale" }
-      },
       "preparation": null,
       "group": null,
-      "optional": null
+      "optional": null,
+      "translations": {
+        "it": {
+          "display_text": "100g di acciughe sotto sale"
+        }
+      }
     },
     {
       "name": "Parsley",
       "quantity": null,
       "unit": null,
       "original_text": "Parsley",
-      "translations": {
-        "it": { "display_text": "Prezzemolo" }
-      },
       "preparation": null,
       "group": null,
-      "optional": null
+      "optional": null,
+      "translations": {
+        "it": {
+          "display_text": "Prezzemolo"
+        }
+      }
     },
     {
       "name": "Garlic",
       "quantity": 20,
       "unit": "g",
       "original_text": "2 cloves of garlic",
-      "translations": {
-        "it": { "display_text": "2 spicchi d’aglio" }
-      },
       "preparation": null,
       "group": null,
-      "optional": null
+      "optional": null,
+      "translations": {
+        "it": {
+          "display_text": "2 spicchi d’aglio"
+        }
+      }
     },
     {
       "name": "Stale bread",
       "quantity": 50,
       "unit": "g",
       "original_text": "50g Stale bread",
-      "translations": {
-        "it": { "display_text": "50g di pane raffermo" }
-      },
       "preparation": null,
       "group": null,
-      "optional": null
+      "optional": null,
+      "translations": {
+        "it": {
+          "display_text": "50g di pane raffermo"
+        }
+      }
     },
     {
       "name": "Wine vinegar",
       "quantity": 15,
       "unit": "ml",
       "original_text": "1 tablespoon wine vinegar",
-      "translations": {
-        "it": { "display_text": "1 cucchiaio di aceto di vino" }
-      },
       "preparation": null,
       "group": null,
-      "optional": null
+      "optional": null,
+      "translations": {
+        "it": {
+          "display_text": "1 cucchiaio di aceto di vino"
+        }
+      }
     },
     {
       "name": "Olive oil",
       "quantity": 45,
       "unit": "ml",
       "original_text": "3 tablespoons Olive oil",
-      "translations": {
-        "it": { "display_text": "3 cucchiai di olio d’oliva" }
-      },
       "preparation": null,
       "group": null,
-      "optional": null
+      "optional": null,
+      "translations": {
+        "it": {
+          "display_text": "3 cucchiai di olio d’oliva"
+        }
+      }
     }
   ],
   "instructions": [
     {
       "text": "Rinse, debone and dry anchovies",
+      "group": null,
       "translations": {
-        "it": { "text": "Sciacqua le acciughe, diliscale e asciugale." }
-      },
-      "group": null
+        "it": {
+          "text": "Sciacqua le acciughe, diliscale e asciugale."
+        }
+      }
     },
     {
       "text": "Blend parsley, garlic and vinegar-soaked bread with oil",
+      "group": null,
       "translations": {
-        "it": { "text": "Frulla con l’olio il prezzemolo, l’aglio e il pane ammollato nell’aceto." }
-      },
-      "group": null
+        "it": {
+          "text": "Frulla con l’olio il prezzemolo, l’aglio e il pane ammollato nell’aceto."
+        }
+      }
     },
     {
       "text": "Layer with anchovies and chill",
+      "group": null,
       "translations": {
-        "it": { "text": "Alterna strati di acciughe e salsa, poi fai raffreddare in frigorifero." }
-      },
-      "group": null
+        "it": {
+          "text": "Alterna strati di acciughe e salsa, poi fai raffreddare in frigorifero."
+        }
+      }
     }
   ],
   "notes": [
@@ -136,15 +159,18 @@
   "images": [
     {
       "asset_id": "acciughe-al-verde--img-ffae138c7001ec554988c909a98d3f8f4dfd7e10c0acf248462c334b972108f9-portrait-v1-left",
-      "role": "primary",
       "alt_text": "Acciughe al verde"
     }
+  ],
+  "icons": [
+    "img-649937ffb5b2fbac343349390583a0375033c90f89e54183f1de9e9ba45b1e51",
+    "img-45e4c907204e2b10ff431c2ce575381cec5d42c4530a3924cd331fda4bf9b18e"
   ],
   "dietary": {
     "vegetarian": false,
     "vegan": false,
     "gluten_free": false,
-    "dairy_free": null
+    "dairy_free": true
   },
   "source": {
     "type": "presentation",
@@ -154,16 +180,9 @@
     "author": null,
     "rights": null,
     "raw_text": "acciughe\nal verde\nIngredients:\n2\nS",
-    "sha256": "5521132d05364809c329e8baaac187997ec3ff3eb6856412331f57d0de12ad7e",
-    "symbols": [
-      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1",
-      "img-4e842a1e3eba231f86a046d05076b4ca141ca9b00fcf10b721bf3ee57eb5f426"
-    ]
+    "sha256": "5521132d05364809c329e8baaac187997ec3ff3eb6856412331f57d0de12ad7e"
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-12-06T23:53:15Z",
-  "yield": null,
-  "time": 10,
-  "calories": 300
+  "updated_at": "2026-12-10T15:38:04.843951Z"
 }

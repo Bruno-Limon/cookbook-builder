@@ -324,7 +324,7 @@ def test_photo_controls_apply_to_card_and_book_pdfs(workspace, contracts, sample
     asset_id = workspace.assets.optimize_photo(photo.relative_to(workspace.assets.root).as_posix())
     portrait = workspace.assets.resolve(asset_id, PORTRAIT)
     manifest = workspace.assets.manifest_path.read_bytes()
-    sample["images"] = [{"role": "primary", "asset_id": asset_id}]
+    sample["images"] = [{"asset_id": asset_id}]
     recipe = workspace.recipes.create(contracts.recipe(sample))
     book = workspace.builder.define("Photo size test", [str(recipe.id)], 1)
     prefix = ["--workspace", str(workspace.root)]
@@ -365,7 +365,7 @@ def test_first_run_via_cli_exports_only_requested_pdf(workspace, sample, photo, 
     asset = command("optimize", relative, "--focus", "right")
     assert asset["asset_id"].startswith("demo-cafe--img-")
     assert asset["file"] == f'img/optimized/{asset["asset_id"]}.jpg'
-    sample.update(name="Demo café", images=[{"asset_id": asset["asset_id"], "role": "primary"}])
+    sample.update(name="Demo café", images=[{"asset_id": asset["asset_id"]}])
     source = workspace.root / "recipe.json"
     source.write_bytes(json_bytes(sample))
     validation = command("validate", str(source))

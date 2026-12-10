@@ -65,22 +65,21 @@ class CookbookBuilder:
     def _print_card(
         self, recipe: PrintableRecipe, text: RecipePrintText, inventory: dict[str, Asset], *, require_photo: bool
     ) -> PrintCard:
-        primary = recipe.primary
+        photo = recipe.images[0] if recipe.images else None
         assets = self.library.assets
         portrait = None
-        if primary is not None:
+        if photo is not None:
             try:
-                portrait = assets.resolve(primary.asset_id, PORTRAIT, inventory=inventory)
+                portrait = assets.resolve(photo.asset_id, PORTRAIT, inventory=inventory)
             except (NotFound, FileNotFoundError):
                 if require_photo:
                     raise
         elif require_photo:
-            raise CookbookError(f"{recipe.name}: select and optimize a primary photo before printing")
-        flags, icons = assets.card_symbols(recipe.origins, recipe.source.symbols, inventory=inventory,
-                                           dietary=recipe.dietary, region_labels=text.region_labels,
-                                           manual_ids=recipe.icons)
+            raise CookbookError(f"{recipe.name}: select and optimize a photo before printing")
+        flags, icons = assets.card_artwork(recipe.origins, recipe.icons, inventory=inventory,
+                                           dietary=recipe.dietary, region_labels=text.region_labels)
         translated = text.language is not None and text.language.lower() != (recipe.language or "").lower()
-        photo_alt = primary.alt_text if primary and not translated else None
+        photo_alt = photo.alt_text if photo and not translated else None
         return PrintCard(recipe, portrait, photo_alt, flags, icons, text=text)
 
     def build_card(self, recipe_id: str, renderer: ClassicRenderer, *, language: str | None = None) -> bytes:

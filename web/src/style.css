@@ -106,6 +106,7 @@ input[type="file"] { padding: .4rem; overflow: hidden }
 input::placeholder, textarea::placeholder { color: var(--muted); opacity: .9 }
 textarea { resize: vertical }
 .form-stack { display: grid; align-content: start; gap: .85rem }
+.recipe-destination { margin-bottom: .85rem }
 .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem }
 .form-grid.four { grid-template-columns: repeat(4, minmax(0, 1fr)) }
 .field-error { color: var(--danger); font-size: .87rem; overflow-wrap: anywhere }
@@ -190,9 +191,10 @@ td { overflow-wrap: anywhere }
 .recipe-row-fields > .row-actions { justify-self: end }
 .recipe-edit-row > .field-error { display: block; padding: .2rem .6rem .5rem }
 .artwork-line { display: flex; align-items: center; gap: .65rem; min-width: 0 }
-.artwork-line .thumbnail, .source-symbols .thumbnail { height: 38px }
-.artwork-line img, .source-symbols img { object-fit: contain; padding: 4px }
-.artwork-line .row-actions { margin-left: auto }
+.artwork-line .thumbnail { height: 38px }
+.artwork-line img { object-fit: contain; padding: 4px }
+.artwork-line .row-actions, .artwork-line > .icon-button { margin-left: auto }
+.flag-assets .button { justify-self: start }
 .proof-pane { min-width: 0; padding: .8rem; border-radius: 8px; background: var(--proof) }
 .proof-heading { margin-bottom: .72rem }
 .proof-heading h2 { font-size: 1rem }
@@ -242,7 +244,8 @@ dialog::backdrop { background: rgb(20 30 24 / 54%) }
 .delete-recipe-list { padding-inline-start: 1.4rem; margin-block: .45rem; overflow-wrap: anywhere }
 .delete-recipe-scope { margin-top: .45rem }
 .picker-actions { margin-bottom: .6rem }
-.inline-search { max-width: 380px; margin-bottom: .85rem }
+.asset-search { margin-bottom: .85rem }
+.asset-search .search-field { max-width: 380px }
 .asset-browser { margin-top: 1rem }
 .asset-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 145px), 1fr)); gap: .65rem }
 .asset-tile {

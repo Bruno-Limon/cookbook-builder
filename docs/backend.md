@@ -8,9 +8,10 @@ Run `python -m src.cli --help` from the checkout. Put the optional `--workspace 
 
 | Command | Behavior |
 | --- | --- |
-| `optimize img/original/photo.jpg [--focus right] [--crop-box LEFT TOP RIGHT BOTTOM]` | Register the original and write a named JPEG. Returns `asset_id` for the recipe's primary image and `file` for the JPEG's path. Use a path relative to `assets/` with forward slashes. |
+| `optimize img/original/photo.jpg [--focus right] [--crop-box LEFT TOP RIGHT BOTTOM]` | Register the original and write a named JPEG. Returns `asset_id` for the recipe's photo and `file` for the JPEG's path. Use a path relative to `assets/` with forward slashes. |
 | `validate RECIPE_UUID_OR_FILE` | Check the recipe contract and semantic rules for a saved recipe UUID or a JSON file. Drafts can return `asset_issues`. Unresolved references on a reviewed or published record cause an error. |
 | `create FILE` | Store a new recipe with the supplied UUID. The repository assigns UTC timestamps. |
+| `organize-libraries` | Move members of older library definitions into named recipe folders. [Convert older libraries](#convert-older-libraries) |
 | `list [FILTERS] [--offset N] [--limit N]` | List recipe IDs, names, and statuses for the whole library or a [filtered selection](#recipe-selection). |
 | `get UUID [--out NEW_FILE]` | Read the current record or export it to a new UTF-8 interchange file. |
 | `update FILE` | Replace the saved recipe with the edited JSON after validation. Preserves the UUID and creation time. |
@@ -20,7 +21,7 @@ Run `python -m src.cli --help` from the checkout. Put the optional `--workspace 
 
 Commands return JSON. Each PDF command returns the output path and accepts an installed Chrome, Edge or Playwright Chromium. A successful render replaces an existing PDF at `--out` atomically. Expected validation, input and rendering failures write an error to stderr and return exit code 2. Application code can delete a recipe by UUID through the repository.
 
-The CLI list validates the three fields it displays and checks that each file has a unique, matching recipe ID. Use `validate` to check the complete recipe. `make-book` checks the referenced recipe records' summaries. `card` and `build` validate the recipe content used for print. The `card` command requires a resolved primary photo. A category such as `"Salad"` fails full validation because category keys are lowercase. Exports can proceed while that library metadata is being edited. The category schema expresses the same rule with a clearer error and requires no data migration.
+The CLI list validates the three fields it displays and checks that each file has a unique, matching recipe ID. Use `validate` to check the complete recipe. `make-book` checks the referenced recipe records' summaries. `card` and `build` validate the recipe content used for print. The `card` command requires a resolved portrait. A category such as `"Salad"` fails full validation because category keys are lowercase. Exports can proceed while that library metadata is being edited. The category schema expresses the same rule with a clearer error and requires no data migration.
 
 Omit `--language` to print the original text. With `--language`, the original text is used when the recipe's language matches the request. Otherwise a complete translation is required. `build` checks each distinct recipe for that language before rendering, and missing translations are reported in the JSON error's `recipes` list.
 
@@ -58,13 +59,21 @@ Optional translation maps use two lowercase letters as keys. Recipe-level entrie
 
 ## Records, storage and recovery
 
-The [recipe contract](../schemas/recipe.schema.json) uses JSON Schema Draft 2020-12. Interchange enters through `Contracts.recipe`, which runs the portable schema with format checking before constructing an immutable Pydantic domain record. Semantic checks include quantity range ordering, UTC timestamp ordering, language and country codes, primary-image requirements and duplicate references. Application services resolve the referenced optimized media. Publication requires a saved reviewed recipe with the same editorial content.
+The [recipe contract](../schemas/recipe.schema.json) uses JSON Schema Draft 2020-12. Interchange enters through `Contracts.recipe`, which runs the portable schema with format checking before constructing an immutable Pydantic domain record. Semantic checks include quantity range ordering, UTC timestamp ordering, language and country codes, publication photo requirements and duplicate references. Application services resolve the referenced optimized media. Publication requires a saved reviewed recipe with the same editorial content.
+
+### Recipe artwork format
+
+The `images` array holds zero or one photo. Its entry contains an `asset_id` and may include `alt_text`. The optional `icons` array gives the display order for attached icons and explicitly positioned dietary badges. True values in `dietary` add their standard badges if they are available. Badges with no explicit position appear after the saved icon order.
+
+When reading a saved recipe with several photos, the app and CLI keep the photo previously used for the card. This is the former primary photo when designated, or the first photo in a record saved with an ordered list. The next recipe save writes just that single photo reference. You can select the other photos from Assets. Icon IDs from the former `source.symbols` field join the existing `icons` list once each. Card flags come from `origins`. Missing icon references can be removed or replaced in the editor.
+
+Lookups in the saved recipe library adapt older artwork in memory. The [JSON Schema](../schemas/recipe.schema.json) validates the current format directly. API tests exercise legacy reads and preview, verify that new submissions with multiple photos fail, and check that a replacement photo and an edited icon list round-trip.
 
 | Location | Contents |
 | --- | --- |
 | `data/recipes/<slug>--<uuid>.json` | One canonical UTF-8 recipe. Books reference its UUID. |
 | `data/cookbooks/` | A JSON file per book with a title, a book UUID, and an ordered list of recipe UUIDs in `entries`. Add recipes to an empty saved book before building it. [Cookbook schema](../schemas/cookbook.schema.json) |
-| `data/libraries/` | A JSON file per named library with its UUID, name and member recipe UUIDs. [Library schema](../schemas/library.schema.json) |
+| `data/recipes/<library name>/` | A named library. Its recipe files determine membership. The `.library.json` file holds the library UUID for stable links. |
 | `assets/manifest.json` | Content-derived IDs, relative original and derivative paths, byte counts, media types, dimensions, checksums and known rights or attribution. |
 | `assets/img/optimized/` | Ready-to-print portrait JPEGs. |
 | `output/` | Card and cookbook PDFs. |
@@ -75,11 +84,21 @@ New recipes with a slug use the first 100 characters of that slug as a filename 
 
 Edit a cookbook file directly to change the title or the order of its `entries`. Repeat an entry to print a recipe more than once. `build` looks for the cookbook UUID in filenames such as `<uuid>.json` or `<label>--<uuid>.json` first. It can also find the UUID in the `id` field of a file such as `kitchen-favorites.json`. If multiple files match at either step, pass the path to the specific book you want to build. Each build reads the latest saved recipe for each UUID. Keep exported PDFs for exact print copies. Back up the recipe and cookbook directories, the asset manifest and its referenced originals and derivatives together.
 
+### Convert older libraries
+
+Older workspaces stored library membership in `data/libraries/`. To convert an older workspace, stop its server and run this from the project folder.
+
+~~~powershell
+.\.venv\Scripts\python.exe -m src.cli organize-libraries
+~~~
+
+For a separate workspace, pass `--workspace DIRECTORY` before `organize-libraries`. The command moves recipe files into the matching named folders, preserves the recipe and library UUIDs, and reports the counts. The old definitions remain available as a record of the previous membership. Running the command again skips converted library UUIDs. If a recipe belongs to several old libraries, choose one folder before converting so that each recipe still has a single file.
+
 ## Images and print
 
 The regular card layout uses a 60 × 99 mm frame with a centered crop of the optimized 2:3 portrait. Photos on odd-numbered pages alternate left, right, left. On even-numbered pages they alternate right, left, right. The pattern follows the page number in the finished PDF across rendering batches. A double card crops the same portrait to a 60 × 60 mm square beside the title and metadata. The dividing line meets the bottom edge of the photo, with ingredients and steps across the full width below. The pancake demo's torn-paper mask textures the photo edge facing the text. The top and bottom of the photo stay straight. Both layouts use the same column proportions, bullet style and spacing for ingredients and method steps.
 
-Cookbook builds keep this photo area blank when a recipe lacks a primary photo or its optimized portrait is unavailable. The recipe uses the same text layout and card sizes as recipes with photos.
+Cookbook builds keep this photo area blank when a recipe has no available portrait. The recipe uses the same text layout and card sizes as recipes with photos.
 
 The optimizer applies EXIF orientation, crops with a declared left, center or right focus, resamples with Lanczos and strips source metadata. The portrait limit is 800 × 1200 px, about 308 ppi at trim size. Small originals produce a smaller exact 2:3 pixel grid. If a JPEG re-encode grows the file at full color resolution, the optimizer tries chroma subsampling and lower quality. The renderer verifies the optimized file's checksum and dimensions before reading it. Restore a missing portrait by rerunning `optimize` with the same original and focus.
 
@@ -87,7 +106,7 @@ The JPEG filename uses `<photo-name>--img-<SHA-256>-portrait-v1-<focus>.jpg`. Us
 
 For the existing deck photos, the crop comes from the matching PowerPoint picture's saved crop percentages. Include any clipping at the slide boundary and round to source pixels within the original photo. This preserves the deck's framing in the rectangular print image.
 
-The metadata row starts with country and region flags from `origins`, then shows total time with a charcoal clock, calories, five difficulty circles and recipe symbols. Uniform vertical dividers separate these groups. The renderer uses the bundled `clock.png` and `difficulty-0.png` through `difficulty-5.png` under `assets/img/optimized/icons/`. The first entry in `classification.course` supplies the color for the title accent, difficulty circles, bullets and double-card group headings. A 2.4 mm course-colored strip runs along the card edge on the text side, opposite the photo. Orange is the fallback accent for recipes without a recognized course. Flags resolve from the manifest entries under `assets/img/optimized/flags/`. An origin with no available flag appears as text. Source symbols from `assets/img/optimized/icons/` retain their order. A `true` dietary flag adds the corresponding registered icon once. The files are `vegetarian.png`, `vegan.png`, `gluten-free.png` and `dairy-free.png`. A legacy source leaf can still appear when vegetarian status is unknown. Notes and other source information stay in the JSON. [Course color settings](../README.md#course-colors-and-assignments)
+The metadata row starts with country and region flags from `origins`, then shows total time with a charcoal clock, calories, five difficulty circles and recipe icons. Uniform vertical dividers separate these groups. The renderer uses the bundled `clock.png` and `difficulty-0.png` through `difficulty-5.png` under `assets/img/optimized/icons/`. The first entry in `classification.course` supplies the color for the title accent, difficulty circles, bullets and double-card group headings. A 2.4 mm course-colored strip runs along the card edge on the text side, opposite the photo. Orange is the fallback accent for recipes without a recognized course. Flags resolve by country and region from the manifest and `assets/img/optimized/flags/`. An origin with no available flag appears as text. Available attached icons print in order. A `true` dietary declaration adds the standard icon once, and `false` suppresses it. The standard files are `vegetarian.png`, `vegan.png`, `gluten-free.png` and `dairy-free.png`. Use `validate` to check attached icon availability. [Course color settings](../README.md#course-colors-and-assignments)
 
 The [sheet template](../templates/books/classic.html), [double-card template](../templates/cards/double.html) and [card styles](../templates/cards/classic.css) define the layout. The mask mirrors on the right-hand side and clears the straight boundary of the photo frame. JPEGs stay rectangular for reuse. User text is escaped. Headless Chromium runs offline, waits for the images and fonts and measures each card. Both layouts use fixed sizes of 40 pt for titles, 9.75 pt for metadata and 11 pt for the description and body. A recipe that overflows a regular card uses a double card at the same text sizes. A recipe that overflows the double card stops the build and reports the affected sections.
 

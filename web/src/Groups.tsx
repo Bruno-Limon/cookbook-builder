@@ -7,7 +7,7 @@ import { DeleteRecipesDialog, type RecipeRemoval, type RecipeToDelete } from "./
 import { SheetPreview } from "./Preview";
 import { PrintButton } from "./Print";
 import type { Book, BookRow, Library, LibraryRow, RecipeRow, Saved } from "./types";
-import { Dialog, ErrorBox, MoveButtons, moved, PageHeading, useDirtyGuard } from "./ui";
+import { Dialog, ErrorBox, MoveButtons, moved, PageHeading, SelectRecipePage, useDirtyGuard } from "./ui";
 
 export function GroupsPage({ kind }: { kind: "cookbooks" | "libraries" }) {
   const books = kind === "cookbooks";
@@ -222,6 +222,7 @@ function LibraryEditor({ saved, selection }: { saved?: Saved<Library>; selection
   const [toDelete, setToDelete] = useState<RecipeToDelete[]>();
   const [error, setError] = useState<unknown>();
   const allowNavigation = useDirtyGuard(dirty);
+  const selectable = rows.filter(recipeId => names[recipeId]);
 
   function afterDelete(result: RecipeRemoval) {
     const deleted = new Set(result.deleted_ids);
@@ -240,6 +241,7 @@ function LibraryEditor({ saved, selection }: { saved?: Saved<Library>; selection
     try {
       const result = await saveRecord("libraries", { id, name, recipe_ids: rows }, token);
       setToken(result.token);
+      setRows(result.record.recipe_ids);
       setNames(result.names ?? {});
       setDirty(false);
       if (!token || selection.length) {
@@ -264,14 +266,20 @@ function LibraryEditor({ saved, selection }: { saved?: Saved<Library>; selection
           setName(event.target.value);
           setDirty(true);
         }} /></label>
-        <div className="section-heading"><h3>Recipes</h3><div className="actions">
-          {picked.size > 1 && <button className="button small remove" type="button"
+        <div className="section-heading"><div className="recipe-cell">
+          {!!selectable.length && <SelectRecipePage total={selectable.length}
+            selected={selectable.filter(recipeId => picked.has(recipeId)).length}
+            onChange={selected => setPicked(new Set(selected ? selectable : []))} />}
+          <h3>Recipes</h3>
+        </div><div className="actions">
+          {picked.size >= 2 && <button className="button small remove" type="button"
             onClick={() => setToDelete(rows.filter(recipeId => picked.has(recipeId)).map(recipeId =>
               ({ id: recipeId, name: names[recipeId] ?? "Recipe" })))}>
             <Trash2 size={16} />Delete selected
           </button>}
           <button className="button small" type="button" onClick={() => setPicker(true)}><Plus size={16} />Add recipes</button>
         </div></div>
+        <p className="muted">Saving moves added recipes into this folder. Removed recipes return to All recipes.</p>
         {!rows.length && <p className="empty small-empty">This library has no recipes yet.</p>}
         <ul className="reference-list">{rows.map(recipe => <li key={recipe}>
           <div className="recipe-cell">

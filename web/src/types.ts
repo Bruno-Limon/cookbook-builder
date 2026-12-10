@@ -13,7 +13,7 @@ export type Ingredient = {
   translations?: Record<string, unknown>;
 };
 export type Instruction = { text: string; group: string | null; translations?: Record<string, unknown> };
-export type ImageRef = { asset_id: string; role: "primary" | "additional" | "step"; alt_text?: string | null };
+export type ImageRef = { asset_id: string; alt_text?: string | null };
 export type Source = {
   type: "presentation" | "manual" | "website" | "book" | "file" | "other";
   file: string | null;
@@ -26,7 +26,6 @@ export type Source = {
   card?: number;
   sha256?: string;
   original_difficulty?: { filled: number; total: 3 | 5 };
-  symbols?: string[];
 };
 export type Recipe = {
   id: string;
@@ -70,13 +69,14 @@ export type Asset = ImageFile & {
   id: string;
   label: string;
   kind: AssetKind;
-  selectable: boolean;
+  dietary_field: keyof Dietary | null;
   variants: Record<string, ImageFile>;
   rights: string | null;
   attribution: string | null;
 };
-export type AssetDetail = Asset & { uses: { id: string; name: string; roles: string[] }[] };
+export type AssetDetail = Asset & { uses: { id: string; name: string; references: string[] }[] };
 export type Options = { countries: { code: string; name: string }[]; courses: string[]; categories: string[] };
+export type ArtworkOptions = { dietary_icons: Partial<Record<keyof Dietary, string>>; regions: Record<string, string[]> };
 export type PrintOptions = { resolution?: string; ppi?: number; jpeg_quality?: number };
 export type Export = { id: string; status: "rendering" | "ready" | "failed"; filename: string; message: string | null };
 export type Preview = { html: string; warnings?: string[]; has_next?: boolean };

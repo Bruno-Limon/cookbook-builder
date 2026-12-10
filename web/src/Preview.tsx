@@ -40,7 +40,7 @@ export function Paper({ html, height, onFit }: {
   </div>;
 }
 
-function useProof(path: string | null, body?: Book | Recipe, debounce = 0) {
+function useProof(path: string | null, body?: Book | Recipe, debounce = 0, revision = 0) {
   const [proof, setProof] = useState<Preview>();
   const [error, setError] = useState<unknown>();
   const [pending, setPending] = useState(false);
@@ -66,15 +66,15 @@ function useProof(path: string | null, body?: Book | Recipe, debounce = 0) {
       });
     }, debounce);
     return () => { window.clearTimeout(timer); controller.abort(); };
-  }, [path, body, debounce]);
+  }, [path, body, debounce, revision]);
   return { proof, pending, error };
 }
 
-export function CardPreview({ id, draft, expanded, onExpand }: {
-  id?: string; draft?: Recipe; expanded: boolean; onExpand: () => void;
+export function CardPreview({ id, draft, revision, expanded, onExpand }: {
+  id?: string; draft?: Recipe; revision?: number; expanded: boolean; onExpand: () => void;
 }) {
   const path = draft && (id || draft.name.trim()) ? "/previews/card" : id ? "/recipes/" + id + "/preview" : null;
-  const { proof, pending, error } = useProof(path, path === "/previews/card" ? draft : undefined, draft ? 280 : 0);
+  const { proof, pending, error } = useProof(path, path === "/previews/card" ? draft : undefined, draft ? 280 : 0, revision);
   return <MeasuredCard proof={proof} pending={pending} error={error}
     expanded={expanded} onExpand={onExpand} empty={path === null} />;
 }

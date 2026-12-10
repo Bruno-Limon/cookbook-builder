@@ -4,11 +4,39 @@ from jsonschema import Draft202012Validator, FormatChecker
 
 from src.models.collection import Collection
 from src.models.recipe import Book, CookbookError, InvalidField, PrintableRecipe, Recipe, RecipeBrowse, RecipeSummary
+from src.repositories.assets import AssetStore
 from src.repositories.files import read_json
 
 
+def _recipe_photo(data: dict, *, existing: bool) -> dict:
+    images = data.get("images")
+    if not isinstance(images, list):
+        return data
+    has_roles = any(isinstance(image, dict) and "role" in image for image in images)
+    if not has_roles:
+        if existing and len(images) > 1:
+            return {**data, "images": images[:1]}
+        return data
+    card_photo = None
+    ordered = []
+    for index, image in enumerate(images):
+        role = image.get("role") if isinstance(image, dict) else None
+        if role in ("primary", "additional", "step"):
+            image = {key: value for key, value in image.items() if key != "role"}
+        if role == "primary":
+            if card_photo is not None:
+                raise InvalidField("Older recipes can designate only one card photo.", ("images", index, "role"))
+            card_photo = image
+        else:
+            ordered.append(image)
+    if card_photo is not None:
+        ordered.insert(0, card_photo)
+    return {**data, "images": ordered[:1] if existing else ordered}
+
+
 class Contracts:
-    def __init__(self, directory: Path):
+    def __init__(self, directory: Path, *, assets: AssetStore | None = None):
+        self.assets = assets
         self.validators = {}
         for key, filename in (
             ("recipe", "recipe.schema.json"), ("book", "cookbook.schema.json"), ("library", "library.schema.json"),
@@ -17,16 +45,13 @@ class Contracts:
             Draft202012Validator.check_schema(schema)
             self.validators[key] = Draft202012Validator(schema, format_checker=FormatChecker())
         recipe = self.validators["recipe"]
+        self.icon_ids = Draft202012Validator(recipe.schema["$defs"]["icon_ids"])
         for key, model, content_rules in (
             ("recipe summary", RecipeSummary, {}),
             ("recipe list", RecipeBrowse, {}),
             ("print recipe", PrintableRecipe, {"allOf": recipe.schema["allOf"]}),
         ):
             properties = {field: recipe.schema["properties"][field] for field in model.model_fields}
-            if "source" in properties:
-                properties["source"] = {
-                    "type": "object", "properties": {"symbols": {"$ref": "#/$defs/source_symbols"}},
-                }
             if "classification" in properties:
                 properties["classification"] = {
                     "type": "object",
@@ -47,25 +72,50 @@ class Contracts:
             detail = f"{issue.message}. {description}" if description else issue.message
             raise InvalidField(f"{key} {issue.json_path}: {detail}", tuple(issue.absolute_path))
 
-    def recipe(self, data: dict) -> Recipe:
+    def recipe(self, data: dict, *, existing: bool = False) -> Recipe:
+        data = self._artwork(data, existing=existing)
         self.check("recipe", data)
         return Recipe.model_validate(data)
+
+    def _artwork(self, data: dict, *, existing: bool) -> dict:
+        data = _recipe_photo(data, existing=existing)
+        source = data.get("source")
+        if not isinstance(source, dict) or "symbols" not in source:
+            return data
+
+        older_ids = source["symbols"]
+        issue = next(self.icon_ids.iter_errors(older_ids), None)
+        if issue:
+            raise InvalidField(f"recipe $.source.symbols: {issue.message}", ("source", "symbols", *issue.path))
+        record = {**data, "source": {key: value for key, value in source.items() if key != "symbols"}}
+        attached = data.get("icons", [])
+        if older_ids and self.icon_ids.is_valid(attached):
+            registered = self.assets.registered_inventory() if self.assets else {}
+            # Older records mixed icons with flags and other source images.
+            icons = (key for key in older_ids if key not in registered or registered[key].kind == "icon")
+            merged = list(dict.fromkeys((*icons, *attached)))
+            if merged:
+                record["icons"] = merged
+        return record
 
     def _recipe_view[T: RecipeSummary](self, key: str, model: type[T], data: dict) -> T:
         self.check(key, data)
         projected = {field: data[field] for field in model.model_fields if field in data}
-        for field, printed_key in (("source", "symbols"), ("classification", "course")):
-            if field in projected:
-                projected[field] = {key: value for key, value in projected[field].items() if key == printed_key}
+        if "classification" in projected:
+            projected["classification"] = {
+                key: value for key, value in projected["classification"].items() if key == "course"
+            }
         return model.model_validate(projected)
 
     def recipe_summary(self, data: dict) -> RecipeSummary:
         return self._recipe_view("recipe summary", RecipeSummary, data)
 
     def recipe_browse(self, data: dict) -> RecipeBrowse:
-        return self._recipe_view("recipe list", RecipeBrowse, data)
+        return self._recipe_view("recipe list", RecipeBrowse, _recipe_photo(data, existing=True))
 
-    def printable_recipe(self, data: dict, *, language: str | None = None) -> PrintableRecipe:
+    def printable_recipe(
+        self, data: dict, *, language: str | None = None, existing: bool = False,
+    ) -> PrintableRecipe:
         if "times" in data:
             raise CookbookError("print recipe $.times: replace times with time in minutes")
         source_language = data.get("language")
@@ -84,7 +134,7 @@ class Contracts:
                     selected["translations"] = {language: translations[language]}
             return selected
 
-        projected = for_language(data).copy()
+        projected = for_language(self._artwork(data, existing=existing)).copy()
         if not isinstance(projected.get("classification"), dict):
             projected.pop("classification", None)
         for field in ("ingredients", "instructions"):

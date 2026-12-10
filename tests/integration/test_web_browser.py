@@ -1,10 +1,12 @@
 import os
+from pathlib import Path
 import socket
 from threading import Thread
 from time import monotonic, sleep
 from uuid import uuid4
 
 import pytest
+from PIL import Image
 from pypdf import PdfReader
 
 pytest.importorskip("fastapi")
@@ -14,15 +16,17 @@ from playwright.sync_api import Error as BrowserError, expect, sync_playwright
 
 from src.course_settings import COURSE_COLORS
 from src.repositories.collections import CollectionRepository
+from src.repositories.files import digest
 from src.web.app import PROJECT, create_app
 
 
 @pytest.fixture
 def local_app(workspace):
-    if not (PROJECT / "web/dist/index.html").is_file():
+    ui = Path(os.environ["COOKBOOK_TEST_UI_DIR"]) if "COOKBOOK_TEST_UI_DIR" in os.environ else PROJECT / "web/dist"
+    if not (ui / "index.html").is_file():
         pytest.skip("Run pnpm build in web/ to test the app in a browser.")
     channel = os.environ.get("COOKBOOK_TEST_BROWSER") or ("chrome" if os.name == "nt" else None)
-    app = create_app(workspace.root, browser_channel=channel)
+    app = create_app(workspace.root, browser_channel=channel, ui_directory=ui.resolve())
     with socket.socket() as listener:
         listener.bind(("127.0.0.1", 0))
         port = listener.getsockname()[1]
@@ -60,6 +64,14 @@ def assert_pdf(page, size, width, height, output):
 
 def test_local_browser_recipe_assets_book_library_and_charts(local_app, workspace, photo):
     url, channel = local_app
+    icon_dir = workspace.assets.root / "img/optimized/icons"
+    icon_dir.mkdir(parents=True)
+    Image.new("RGB", (20, 20), "#546c34").save(icon_dir / "vegetarian.png")
+    Image.new("RGB", (20, 20), "#34914f").save(icon_dir / "vegan.png")
+    flag_dir = workspace.assets.root / "img/optimized/flags"
+    flag_dir.mkdir()
+    Image.new("RGB", (20, 12), "#658f9e").save(flag_dir / "IT_Friuli-VeneziaGiulia.png")
+    Image.new("RGB", (20, 12), "#945132").save(flag_dir / "US_NewYork.png")
     with sync_playwright() as playwright:
         try:
             browser = playwright.chromium.launch(channel=channel, timeout=10000)
@@ -71,6 +83,14 @@ def test_local_browser_recipe_assets_book_library_and_charts(local_app, workspac
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.goto(url)
         page.get_by_role("link", name="New recipe").click()
+        destination = page.get_by_label("Save in library", exact=True)
+        expect(destination).to_have_value("")
+        destination.select_option("new")
+        new_library = page.get_by_role("dialog", name="New library")
+        new_library.get_by_label("Library name", exact=True).fill("Brunch")
+        new_library.get_by_role("button", name="Create library", exact=True).click()
+        expect(new_library).to_be_hidden()
+        expect(destination.locator("option:checked")).to_have_text("Brunch")
         page.get_by_label("Recipe name", exact=True).fill("Browser pancakes")
         page.get_by_label("Total time (min)", exact=True).fill("15")
         course = page.get_by_role("combobox", name="Course", exact=True)
@@ -80,8 +100,16 @@ def test_local_browser_recipe_assets_book_library_and_charts(local_app, workspac
         ]
         course.select_option("main")
         expect(page.get_by_role("button", name="Add origin", exact=True)).to_have_count(0)
-        page.get_by_label("Country", exact=True).select_option("IT")
+        country = page.get_by_label("Country", exact=True)
+        country.select_option("US")
+        expect(page.locator('datalist option[value="New York"]')).to_have_count(1)
+        expect(page.locator('datalist option[value="Friuli Venezia Giulia"]')).to_have_count(0)
+        country.select_option("IT")
+        expect(page.locator('datalist option[value="Friuli Venezia Giulia"]')).to_have_count(1)
+        expect(page.locator('datalist option[value="New York"]')).to_have_count(0)
         page.get_by_label("Region", exact=True).fill("Lazio")
+        page.get_by_label("Vegetarian", exact=True).select_option("true")
+        page.get_by_label("Vegan", exact=True).select_option("true")
         card = page.frame_locator('iframe[title="Printable recipe card"]')
         expect(card.get_by_role("heading", name="Browser pancakes", exact=True)).to_be_visible()
         page.get_by_role("button", name="Ingredients", exact=True).click()
@@ -103,24 +131,81 @@ def test_local_browser_recipe_assets_book_library_and_charts(local_app, workspac
         expect(step).to_have_attribute("aria-expanded", "false")
         expect(page.get_by_label("Instruction", exact=True)).to_have_count(0)
         page.get_by_role("button", name="Artwork", exact=True).click()
-        page.get_by_role("button", name="Choose primary", exact=True).click()
+        page.get_by_role("button", name="Add photo", exact=True).click()
         page.get_by_role("button", name="Import photo", exact=True).click()
         page.get_by_label("JPEG or PNG file").set_input_files(PROJECT / "examples/demo-pancakes.jpg")
         expect(page.get_by_alt_text("Optimized portrait")).to_be_visible()
         page.get_by_role("button", name="Import photo", exact=True).click()
         expect(card.locator(".photo img")).to_be_visible()
+        expect(page.get_by_role("button", name="Add photo", exact=True)).to_have_count(0)
+        page.get_by_role("button", name="Change photo", exact=True).click()
+        page.get_by_role("button", name="Import photo", exact=True).click()
+        photo_import = page.get_by_role("dialog", name="Import photo")
+        photo_import.get_by_label("JPEG or PNG file").set_input_files(photo)
+        expect(photo_import.get_by_alt_text("Optimized portrait")).to_be_visible()
+        photo_import.get_by_role("button", name="Import photo", exact=True).click()
+        expect(photo_import).to_be_hidden()
+        expect(page.get_by_label("Alternative text")).to_have_count(1)
+        page.get_by_label("Alternative text").fill("Replacement artwork")
+        expect(card.get_by_alt_text("Replacement artwork", exact=True)).to_be_visible()
+        for badge in ("Vegetarian", "Vegan"):
+            expect(page.get_by_role("link", name=badge, exact=True)).to_be_visible()
+            expect(card.get_by_alt_text(badge, exact=True)).to_be_visible()
+
         page.get_by_role("button", name="Add icon", exact=True).click()
         page.get_by_role("button", name="Import icon", exact=True).click()
         page.get_by_label("JPEG or PNG file").set_input_files(photo)
         page.get_by_label("Name", exact=True).fill("Kitchen")
         page.get_by_role("button", name="Import icon", exact=True).click()
         expect(card.get_by_alt_text("Kitchen", exact=True)).to_be_visible()
+        page.get_by_role("button", name="Add icon", exact=True).click()
+        picker = page.get_by_role("dialog", name="Choose icon")
+        expect(picker.get_by_role("button", name="Kitchen", exact=False)).to_be_visible()
+        Image.new("RGB", (20, 20), "#275432").save(icon_dir / "gluten-free.png")
+        Image.new("RGB", (20, 20), "#523427").save(icon_dir / "dairy-free.png")
+        picker.get_by_role("button", name="Refresh assets").click()
+        expect(picker.get_by_role("button", name="Gluten free", exact=False)).to_be_visible()
+        picker.get_by_role("button", name="Dairy free", exact=False).click()
+        expect(card.get_by_alt_text("Dairy free", exact=True)).to_be_visible()
+        expect(page.get_by_role("link", name="Dairy-free", exact=True)).to_be_visible()
+        page.get_by_role("button", name="Remove Dairy-free", exact=True).click()
+        expect(card.get_by_alt_text("Dairy free", exact=True)).to_have_count(0)
+        page.get_by_role("button", name="Details", exact=True).click()
+        expect(page.get_by_label("Dairy-free", exact=True)).to_have_value("")
+        page.get_by_label("Dairy-free", exact=True).select_option("true")
+        page.get_by_role("button", name="Artwork", exact=True).click()
+        expect(page.get_by_role("link", name="Dairy-free", exact=True)).to_be_visible()
+        page.get_by_role("button", name="Move Dairy-free up", exact=True).click()
+        page.get_by_role("button", name="Move Dairy-free up", exact=True).click()
+        page.get_by_role("button", name="Move icon 1 down", exact=True).click()
+        icon_order = ["Dairy free", "Kitchen", "Vegetarian", "Vegan"]
+        for index, name in enumerate(icon_order):
+            expect(card.locator(".symbols img").nth(index)).to_have_attribute("alt", name)
+
+        page.get_by_role("button", name="Add flag to Assets", exact=True).click()
+        flag_import = page.get_by_role("dialog", name="Import flag")
+        expect(flag_import.get_by_label("Country", exact=True)).to_have_value("IT")
+        expect(flag_import.get_by_label("Region")).to_have_value("Lazio")
+        flag_import.get_by_label("JPEG or PNG file").set_input_files(photo)
+        flag_import.get_by_role("button", name="Import flag", exact=True).click()
+        expect(card.get_by_alt_text("Lazio", exact=True)).to_be_visible()
+        expect(page.get_by_text("Unsaved changes", exact=True)).to_be_visible()
+        page.get_by_role("button", name="Details", exact=True).click()
+        expect(page.locator('datalist option[value="Lazio"]')).to_have_count(1)
+        expect(page.get_by_label("Region", exact=True)).to_have_value("Lazio")
         page.get_by_role("button", name="Save", exact=True).click()
         expect(page.get_by_text("Saved", exact=True)).to_be_visible()
         recipe_url = page.url
         authored = workspace.recipes.list()[0].document()
         assert authored["classification"]["course"] == ["main"]
         assert authored["origins"] == [{"country": "IT", "region": "Lazio"}]
+        assert authored["images"] == [{"asset_id": "img-" + digest(photo.read_bytes()), "alt_text": "Replacement artwork"}]
+        inventory = workspace.assets.inventory()
+        assert [inventory[icon].label for icon in authored["icons"]] == icon_order
+        assert workspace.recipes.path(authored["id"]).parent.name == "Brunch"
+        assert all(authored["dietary"][field] is True for field in ("vegetarian", "vegan", "dairy_free"))
+        page.get_by_role("button", name="Artwork", exact=True).click()
+        expect(page.locator(".artwork-line").first.get_by_role("link")).to_have_text("Dairy-free")
         page.screenshot(path=workspace.root / "recipe-screen.png")
         assert_pdf(page, 1, 210, 99, workspace.root / "output")
 
@@ -160,15 +245,15 @@ def test_local_browser_recipe_assets_book_library_and_charts(local_app, workspac
 
         page.get_by_role("navigation").get_by_role("link", name="Recipes", exact=True).click()
         page.get_by_role("checkbox", name="Select Browser pancakes").check()
-        page.get_by_role("button", name="Add to library").click()
+        page.get_by_role("button", name="Move to library").click()
         page.get_by_role("button", name="Continue with 1 selected").click()
-        page.get_by_label("Library name").fill("Brunch")
+        page.get_by_label("Library name").fill("Weekend plates")
         page.get_by_role("button", name="Save", exact=True).click()
         page.get_by_role("link", name="Browse recipes").click()
         expect(page.get_by_role("link", name="Browser pancakes", exact=True)).to_be_visible()
 
         page.get_by_role("link", name="Visualizations", exact=True).click()
-        page.get_by_label("Library", exact=True).select_option(label="Brunch")
+        page.get_by_label("Library", exact=True).select_option(label="Weekend plates")
         expect(page.get_by_role("heading", name="Recipes by course")).to_be_visible()
         page.get_by_role("button", name="Recipe measures", exact=True).click()
         expect(page.get_by_role("heading", name="Total time", exact=True)).to_be_visible()
@@ -228,7 +313,7 @@ def test_recipe_removal_controls_and_recipe_picker_actions(local_app, workspace,
     ]
     ids = [str(recipe.id) for recipe in recipes]
     book = workspace.builder.define("Original menu", [*ids[:3], ids[0]], 1)
-    libraries = CollectionRepository(workspace.root / "data/libraries", contracts)
+    libraries = CollectionRepository(workspace.recipes)
     library = contracts.collection({"id": str(uuid4()), "name": "Picker library", "recipe_ids": ids[:4]})
     libraries.save(library)
     url, channel = local_app
@@ -237,11 +322,16 @@ def test_recipe_removal_controls_and_recipe_picker_actions(local_app, workspace,
         page.get_by_role("button", name="Add recipes", exact=True).click()
         chooser = page.get_by_role("dialog", name="Choose recipes")
         expect(chooser.get_by_role("button", name="Add selected recipes (0)", exact=True)).to_be_in_viewport(ratio=1)
+        page_checkbox = chooser.get_by_role("checkbox", name="Select all recipes on this page")
+        page_checkbox.check()
+        expect(chooser.get_by_role("button", name="Add selected recipes (24)", exact=True)).to_be_enabled()
+        page_checkbox.uncheck()
         select = chooser.get_by_role("checkbox", name="Select Picker recipe 24", exact=True)
         select.scroll_into_view_if_needed()
         assert chooser.locator(".dialog-body").evaluate("body => body.scrollTop") > 0
         expect(chooser.get_by_role("button", name="Add all matches", exact=True)).to_be_in_viewport(ratio=1)
         select.check()
+        expect(page_checkbox).to_have_js_property("indeterminate", True)
         add = chooser.get_by_role("button", name="Add selected recipes (1)", exact=True)
         expect(add).to_be_in_viewport(ratio=1)
         add.click()
@@ -254,6 +344,18 @@ def test_recipe_removal_controls_and_recipe_picker_actions(local_app, workspace,
             pytest.skip(f"Install the browser used by Playwright or set COOKBOOK_TEST_BROWSER. {exc}")
         page = browser.new_page(base_url=url, viewport={"width": 1050, "height": 650})
         page.set_default_timeout(10000)
+        page.goto(url + "/recipes")
+        page_checkbox = page.get_by_role("checkbox", name="Select all recipes on this page")
+        page_checkbox.check()
+        expect(page.get_by_text("24 selected", exact=True)).to_be_visible()
+        page.get_by_role("button", name="Next results", exact=True).click()
+        expect(page_checkbox).not_to_be_checked()
+        page_checkbox.check()
+        expect(page.get_by_text("26 selected", exact=True)).to_be_visible()
+        page.get_by_role("button", name="Previous results", exact=True).click()
+        expect(page_checkbox).to_be_checked()
+        page_checkbox.uncheck()
+        expect(page.get_by_text("2 selected", exact=True)).to_be_visible()
         page.goto(url + "/cookbooks/new")
         open_picker_and_add(page)
         expect(page.get_by_role("link", name="Picker recipe 24", exact=True)).to_be_visible()
@@ -265,10 +367,14 @@ def test_recipe_removal_controls_and_recipe_picker_actions(local_app, workspace,
         page.goto(url + "/libraries/" + str(library.id))
         open_picker_and_add(page)
         page.get_by_label("Library name").fill("Renamed library")
-        for index in (1, 2):
-            page.get_by_role("checkbox", name=f"Select Picker recipe {index:02}", exact=True).check()
+        page_checkbox.check()
+        expect(page.get_by_role("checkbox", name="Select Picker recipe 24", exact=True)).to_be_checked()
+        page_checkbox.uncheck()
+        page.get_by_role("checkbox", name="Select Picker recipe 01", exact=True).check()
         bulk = page.get_by_role("button", name="Delete selected", exact=True)
         expect(bulk).to_have_count(0)
+        page.get_by_role("checkbox", name="Select Picker recipe 02", exact=True).check()
+        expect(bulk).to_be_visible()
         page.get_by_role("checkbox", name="Select Picker recipe 03", exact=True).check()
         bulk.click()
         page.get_by_role("dialog", name="Delete recipes?").get_by_role("button", name="Delete 3 recipes", exact=True).click()
@@ -285,11 +391,14 @@ def test_recipe_removal_controls_and_recipe_picker_actions(local_app, workspace,
 
         page.set_viewport_size({"width": 1050, "height": 650})
         page.goto(url + "/recipes")
-        for index in range(5, 8):
-            page.get_by_role("checkbox", name=f"Select Picker recipe {index:02}", exact=True).check()
-        page.get_by_role("button", name="Delete selected", exact=True).click()
-        page.get_by_role("dialog", name="Delete recipes?").get_by_role("button", name="Delete 3 recipes", exact=True).click()
+        page.get_by_role("checkbox", name="Select Picker recipe 05", exact=True).check()
+        expect(bulk).to_have_count(0)
+        page.get_by_role("checkbox", name="Select Picker recipe 06", exact=True).check()
+        expect(bulk).to_be_visible()
+        bulk.click()
+        page.get_by_role("dialog", name="Delete recipes?").get_by_role("button", name="Delete 2 recipes", exact=True).click()
         expect(page.get_by_role("link", name="Picker recipe 05", exact=True)).to_have_count(0)
+        expect(page.get_by_role("link", name="Picker recipe 07", exact=True)).to_be_visible()
         expect(page.get_by_role("button", name="Delete selected", exact=True)).to_have_count(0)
 
         page.get_by_role("button", name="Delete Picker recipe 08", exact=True).click()

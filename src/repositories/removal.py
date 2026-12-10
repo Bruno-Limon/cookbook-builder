@@ -30,7 +30,7 @@ def remove_recipes(
     if not ids:
         raise CookbookError("Choose at least one recipe to delete.")
     token_changes = []
-    with recipes.write_lock(), books.write_lock(), collections.write_lock():
+    with recipes.write_lock(), books.write_lock():
         for recipe_id in ids:
             recipes.get_summary(recipe_id)
         paths = [recipes.path(recipe_id) for recipe_id in ids]
@@ -45,7 +45,6 @@ def remove_recipes(
             if members != collection.recipe_ids:
                 updated = collection.model_copy(update={"recipe_ids": members})
                 content = json_bytes(updated.document())
-                rewrites[collections.path(collection.id)] = content
                 token_changes.append(LibraryTokenChange(
                     collection.id, digest(json_bytes(collection.document())), digest(content),
                 ))

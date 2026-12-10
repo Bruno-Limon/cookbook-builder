@@ -49,7 +49,7 @@ def test_invalid_records(contracts, sample, field, value):
 
 
 @pytest.mark.parametrize("change", ["missing", "range", "time-order", "country", "language",
-                                    "repeated-image", "reviewed-empty", "missing-primary", "source-path", "rating"])
+                                    "repeated-image", "reviewed-empty", "missing-photo", "source-path", "rating"])
 def test_semantic_and_structural_failures(contracts, sample, change):
     if change == "missing":
         del sample["servings"]
@@ -62,10 +62,10 @@ def test_semantic_and_structural_failures(contracts, sample, change):
     elif change == "language":
         sample["language"] = "zzzzzzzz"
     elif change == "repeated-image":
-        sample["images"] = [{"asset_id": "x", "role": "additional"}] * 2
+        sample["images"] = [{"asset_id": "x", "alt_text": "Pancakes"}, {"asset_id": "x"}]
     elif change == "reviewed-empty":
         sample.update(status="reviewed", instructions=[])
-    elif change == "missing-primary":
+    elif change == "missing-photo":
         sample["status"] = "published"
     elif change == "source-path":
         sample["source"]["file"] = "../private.pdf"
@@ -73,6 +73,29 @@ def test_semantic_and_structural_failures(contracts, sample, change):
         sample["source"]["original_difficulty"] = {"filled": 4, "total": 3}
     with pytest.raises((CookbookError, ValidationError)):
         contracts.recipe(sample)
+
+
+def test_current_contract_keeps_one_photo_and_reads_older_artwork(contracts, sample):
+    sample.update(images=[{"asset_id": "one", "alt_text": "The finished dish"}], icons=["vegan"])
+    contracts.check("recipe", sample)
+    assert contracts.recipe(sample).document() == sample
+    legacy = {**sample, "images": [{"asset_id": "one", "role": "primary"}]}
+    with pytest.raises(CookbookError, match="role"):
+        contracts.check("recipe", legacy)
+    with pytest.raises(ValidationError, match="role"):
+        Recipe.model_validate(legacy)
+    assert contracts.recipe(legacy).document()["images"] == [{"asset_id": "one"}]
+
+    before_the_photo_limit = {**sample, "images": [*sample["images"], {"asset_id": "two"}]}
+    with pytest.raises(CookbookError, match="one photo"):
+        contracts.recipe(before_the_photo_limit)
+    with pytest.raises(ValidationError):
+        Recipe.model_validate(before_the_photo_limit)
+    assert contracts.recipe(before_the_photo_limit, existing=True).document()["images"] == sample["images"]
+    before_roles_were_removed = {
+        **sample, "images": [{"asset_id": "two", "role": "step"}, {"asset_id": "one", "role": "primary"}],
+    }
+    assert contracts.recipe(before_roles_were_removed, existing=True).document()["images"] == [{"asset_id": "one"}]
 
 
 def test_cookbook_validates_each_reference(contracts, sample):

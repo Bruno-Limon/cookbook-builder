@@ -14,6 +14,7 @@ from src.models.recipe import PRINT_LANGUAGE_PATTERN, CookbookError, Dietary, Mi
 from src.renderers.classic import CARD_HEIGHT_MM, PHOTO_RESOLUTION_HEIGHTS, ClassicRenderer
 from src.repositories.assets import PORTRAIT, AssetStore
 from src.repositories.books import BookRepository
+from src.repositories.collections import CollectionRepository
 from src.repositories.contracts import Contracts
 from src.repositories.files import atomic_write, json_bytes
 from src.repositories.recipes import JsonRecipeRepository
@@ -71,6 +72,7 @@ def parser() -> argparse.ArgumentParser:
         cmd.add_argument("file", type=Path)
     courses = commands.add_parser("assign-courses", help="apply the default category-to-course mapping")
     courses.add_argument("--dry-run", action="store_true", help="report changes without writing recipe files")
+    commands.add_parser("organize-libraries", help="move recipes from old library definitions into named folders")
     listing = commands.add_parser("list", help="list recipe IDs, names, and statuses")
     _add_recipe_filters(listing)
     listing.add_argument("--offset", type=int, default=0)
@@ -100,9 +102,10 @@ def parser() -> argparse.ArgumentParser:
 
 def run(args: argparse.Namespace) -> dict | list:
     root = args.workspace.resolve()
-    contracts = Contracts(PROJECT / "schemas")
+    assets = AssetStore(root / "assets")
+    contracts = Contracts(PROJECT / "schemas", assets=assets)
     recipes = JsonRecipeRepository(root / "data/recipes", contracts)
-    library = Library(recipes, AssetStore(root / "assets"))
+    library = Library(recipes, assets)
     books = BookRepository(root / "data/cookbooks", contracts)
     builder = CookbookBuilder(library, books, contracts)
     match args.command:
@@ -130,6 +133,8 @@ def run(args: argparse.Namespace) -> dict | list:
             if missing:
                 raise CookbookError(f"add a print color for each mapped course: {', '.join(missing)}")
             return recipes.assign_courses(COURSE_BY_CATEGORY, dry_run=args.dry_run)
+        case "organize-libraries":
+            return CollectionRepository(recipes).import_legacy(root / "data/libraries")
         case "get":
             document = recipes.get(args.id).document()
             if args.out:

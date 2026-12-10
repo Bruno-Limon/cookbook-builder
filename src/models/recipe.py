@@ -121,19 +121,15 @@ class Dietary(Record):
 
 class ImageRef(Record):
     asset_id: str
-    role: Literal["primary", "additional", "step"]
     alt_text: str | None = None
 
 
-def _primary_image(images: tuple[ImageRef, ...]) -> ImageRef | None:
-    return next((image for image in images if image.role == "primary"), None)
+type RecipePhotos = Annotated[tuple[ImageRef, ...], Field(max_length=1)]
 
 
-def _check_language_and_images(language: str | None, images: tuple[ImageRef, ...]) -> None:
+def _check_language(language: str | None) -> None:
     if language and not langcodes.tag_is_valid(language):
         raise ValueError("unrecognized BCP 47 language tag")
-    if len({image.asset_id for image in images}) != len(images):
-        raise ValueError("duplicate recipe image ID")
 
 
 class SourceRating(Record):
@@ -147,11 +143,7 @@ class SourceRating(Record):
         return self
 
 
-class SourceSymbols(Record):
-    symbols: tuple[str, ...] = ()
-
-
-class Source(SourceSymbols):
+class Source(Record):
     type: Literal["presentation", "manual", "website", "book", "file", "other"]
     file: str | None
     slide: int | None
@@ -186,11 +178,7 @@ class RecipeBrowse(RecipeSummary):
     origins: tuple[Origin, ...]
     classification: PrintClassification = Field(default_factory=PrintClassification)
     time: int | None = Field(default=None, ge=0)
-    images: tuple[ImageRef, ...]
-
-    @property
-    def primary(self) -> ImageRef | None:
-        return _primary_image(self.images)
+    images: RecipePhotos
 
 
 class RecipeFilters(Record):
@@ -243,19 +231,14 @@ class PrintableRecipe(RecipeSummary):
     calories: int | float | None = Field(default=None, ge=0)
     ingredients: tuple[Ingredient, ...]
     instructions: tuple[Instruction, ...]
-    images: tuple[ImageRef, ...]
-    source: SourceSymbols = Field(default_factory=SourceSymbols)
+    images: RecipePhotos
     icons: tuple[str, ...] = ()
     dietary: Dietary
 
     @model_validator(mode="after")
     def semantic_checks(self) -> Self:
-        _check_language_and_images(self.language, self.images)
+        _check_language(self.language)
         return self
-
-    @property
-    def primary(self) -> ImageRef | None:
-        return _primary_image(self.images)
 
     def print_text(self, language: str | None = None) -> RecipePrintText:
         if language is None or language == (self.language or "").lower():
@@ -321,7 +304,7 @@ class Recipe(Record):
     ingredients: tuple[Ingredient, ...]
     instructions: tuple[Instruction, ...]
     notes: tuple[str, ...]
-    images: tuple[ImageRef, ...]
+    images: RecipePhotos
     icons: tuple[str, ...] = ()
     dietary: Dietary
     source: Source
@@ -331,14 +314,14 @@ class Recipe(Record):
 
     @model_validator(mode="after")
     def semantic_checks(self) -> Self:
-        _check_language_and_images(self.language, self.images)
+        _check_language(self.language)
         dates = (self.created_at, self.updated_at)
         if any(d is not None and d.utcoffset() != timedelta(0) for d in dates):
             raise ValueError("use UTC timestamps")
         if self.created_at and self.updated_at and self.created_at > self.updated_at:
             raise ValueError("updated_at precedes created_at")
-        if self.status == "published" and not self.primary:
-            raise ValueError("the classic template requires a primary photo for publication")
+        if self.status == "published" and not self.images:
+            raise ValueError("the classic template requires a photo for publication")
         return self
 
     def check_publication(self, prior: Self | None) -> None:
@@ -349,10 +332,6 @@ class Recipe(Record):
         ignore = {"status", "created_at", "updated_at"}
         if prior.model_dump(exclude=ignore) != self.model_dump(exclude=ignore):
             raise CookbookError("save changed content for review before publication")
-
-    @property
-    def primary(self) -> ImageRef | None:
-        return _primary_image(self.images)
 
 
 class Book(Record):

@@ -23,22 +23,22 @@ Keep `WORKSPACE = project` to read this checkout, or set `WORKSPACE` to a `Path`
 
 | Area | Measures | Notebook view |
 | --- | --- | --- |
-| Overview | Recipes in the selection, recorded time and calories, primary image references, translated recipes, ingredient lines, distinct named ingredients and known origin countries. | Summary table. |
+| Overview | Recipes in the selection, recorded time and calories, recipes with photos, translated recipes, ingredient lines, distinct named ingredients and known origin countries. | Summary table. |
 | Library composition | Counts by status, category, course and tag. | Ranked bars. |
 | Culinary origins | Counts by country and by region within a country, plus recipe counts for each country and course combination. | Ranked country and region bars and a country-by-course heatmap. |
 | Time, calories and size | Known and missing counts, minimum, median, mean and maximum for total minutes, recorded kcal, servings, ingredient lines and instruction steps. | Statistics table and five distributions with sample sizes. Up to 12 distinct values are shown as exact counts, and wider distributions use histograms. The time-versus-calories scatter plot labels recipes that have both values. |
 | Difficulty | Counts on the five-point scale and by course, with unknown ratings shown when present. | Ordered bars and a difficulty-by-course heatmap. |
 | Dietary declarations | True, false and unknown counts for vegetarian, vegan, gluten-free and dairy-free. | Stacked bars. |
 | Ingredients | Recipes containing each named ingredient, ingredient line counts by unit and recipe counts for pairs among the top ingredients. | Ranked ingredient-name and unit bars and an ingredient-pair heatmap. |
-| Language, source and image metadata | Counts by original language tag, language with translated text, source type, source symbol and image role. | Ranked bars. |
+| Language, source and artwork metadata | Counts by original language tag, language with translated text, source type, attached icon ID and number of photos per recipe. | Ranked bars. |
 | Dates | Recipe creation and latest update counts by UTC month. | Grouped bars. |
 | Data coverage | Present and missing values across recipe metadata and ingredient fields. This includes classification, origins, dietary flags, time, calories, serving and yield information, content, translations, images, dates and provenance. Ingredient coverage includes name, quantity, unit, preparation, group and optional flag. | Two stacked bar charts with recipe and ingredient-line denominators. |
 | Recipe drill-down | Matching recipe UUID, title, status, category, courses, country codes, difficulty, recorded time and calories, ingredient and instruction counts, named ingredients, translation languages and missing fields. | Sortable data in a pandas table with a configurable preview. Set `SHOW_DETAILS = True` for the named ingredients and missing field lists. |
 
 ### Counting rules
 
-- Recipes with multiple courses, tags, origins, translation languages, image roles or source symbols contribute once to each bucket they match. Country counts ignore repeated regions within a single country. Regions use their authored text and the recorded country code. Their counts can overlap across recipes.
-- Empty single-value fields and missing course, tag or country assignments appear in the relevant **Unknown** bucket. Coverage shows availability of regions, translation text, image roles, source symbols and timestamps. Numeric summaries use known values, including zero. Calorie summaries use the saved kcal value as authored.
+- Recipes with multiple courses, tags, origins, translation languages or attached icons contribute once to each bucket they match. Country counts ignore repeated regions within a single country. Regions use their authored text and the recorded country code. Their counts can overlap across recipes.
+- Empty single-value fields and missing course, tag or country assignments appear in the relevant **Unknown** bucket. Coverage shows the presence of regions, translation text, photo and icon references, and timestamps. Numeric summaries use known values, including zero. Calorie summaries use the saved kcal value as authored.
 - Ingredient names are grouped by Unicode normalization, case folding and collapsed spaces. The grouping preserves distinctions between spellings and translations. Repeated names within a recipe count once. Unit and ingredient-field coverage count individual lines. An ingredient pair counts once per recipe, in either order. The pair matrix uses the top 12 names by default, with alphabetical ties.
 - Translation language counts require at least one piece of authored text in the recipe, ingredients or instructions. The print workflow checks whether a selected translation can render. Image counts come from recipe references. Source rights coverage measures the presence of the authored field. [Print workflows](backend.md)
 - Coverage counts a field as present when it has a value. Empty lists and blank text count as missing. Zero, `false` and a quantity range all count as present. Dates use the saved creation and latest update timestamps, one of each per recipe.
@@ -52,11 +52,13 @@ from pathlib import Path
 
 from src.models.analytics import AnalyticsFilters
 from src.models.recipe import RecipeFilters
+from src.repositories.assets import AssetStore
 from src.repositories.contracts import Contracts
 from src.repositories.recipes import JsonRecipeRepository
 from src.services.analytics import analyze_recipes
 
-repo = JsonRecipeRepository(Path("data/recipes"), Contracts(Path("schemas")))
+contracts = Contracts(Path("schemas"), assets=AssetStore(Path("assets")))
+repo = JsonRecipeRepository(Path("data/recipes"), contracts)
 selection = repo.list(filters=RecipeFilters(country="IT"))
 report = analyze_recipes(selection, filters=AnalyticsFilters(course="dessert"), pair_limit=12)
 payload = report.model_dump(mode="json")

@@ -11,27 +11,28 @@ from src.repositories.files import json_bytes, read_json
 def test_manifest_path_hash_and_pixel_checks(workspace, saved, monkeypatch):
     from src.repositories import assets
     store = workspace.assets
-    portrait = store.resolve(saved.primary.asset_id, PORTRAIT)
+    asset_id = saved.images[0].asset_id
+    portrait = store.resolve(asset_id, PORTRAIT)
     good = read_json(store.manifest_path)
     changed = read_json(store.manifest_path)
-    record = next(a for a in changed["assets"] if a["id"] == saved.primary.asset_id)
+    record = next(a for a in changed["assets"] if a["id"] == asset_id)
     record["variants"][PORTRAIT]["path"] = "img/optimized/../../../private.png"
     store.manifest_path.write_bytes(json_bytes(changed))
     with pytest.raises(CookbookError, match="unsafe|escapes"):
-        store.resolve(saved.primary.asset_id, PORTRAIT)
+        store.resolve(asset_id, PORTRAIT)
     store.manifest_path.write_bytes(json_bytes(good))
     monkeypatch.setattr(assets, "MAX_PIXELS", 1)
     with pytest.raises(CookbookError, match="pixels"):
-        store.resolve(saved.primary.asset_id, PORTRAIT)
+        store.resolve(asset_id, PORTRAIT)
     monkeypatch.undo()
     optimized = store.root / portrait.metadata.path
     with optimized.open("ab") as stream:
         stream.write(b"modified")
     with pytest.raises(Conflict, match="changed"):
-        store.resolve(saved.primary.asset_id, PORTRAIT)
+        store.resolve(asset_id, PORTRAIT)
 
 
-def test_dietary_symbols_follow_flags_and_preserve_source_order(workspace):
+def test_card_icons_keep_attachment_order_and_add_true_dietary_icons_once(workspace):
     store = workspace.assets
     directory = store.root / "img/optimized/icons"
     directory.mkdir(parents=True)
@@ -44,19 +45,19 @@ def test_dietary_symbols_follow_flags_and_preserve_source_order(workspace):
     store.manifest_path.write_bytes(json_bytes({"schema_version": 1, "assets": entries}))
     inventory = store.inventory()
 
-    _, icons = store.card_symbols((), ("spicy", "vegan"), inventory=inventory,
+    _, icons = store.card_artwork((), ("spicy", "vegan"), inventory=inventory,
                                   dietary=Dietary(vegetarian=True, vegan=True, gluten_free=True, dairy_free=True))
     assert [icon.label for icon in icons] == ["Spicy", "Vegan", "Vegetarian", "Gluten free", "Dairy free"]
 
-    _, icons = store.card_symbols(
+    _, icons = store.card_artwork(
         (), ("vegetarian", "vegan", "gluten-free", "dairy-free", "spicy"), inventory=inventory,
         dietary=Dietary(vegetarian=None, vegan=False, gluten_free=None, dairy_free=False),
     )
-    assert [icon.label for icon in icons] == ["Vegetarian", "Spicy"]
+    assert [icon.label for icon in icons] == ["Vegetarian", "Gluten free", "Spicy"]
 
 
 def test_unresolved_refs_reported_and_block_review(contracts, workspace, sample):
-    sample["images"] = [{"asset_id": "missing", "role": "primary"}]
+    sample["images"] = [{"asset_id": "missing"}]
     draft = contracts.recipe(sample)
     assert "missing" in workspace.library.asset_issues(draft)[0]
     for status in ("reviewed", "published"):
@@ -65,11 +66,12 @@ def test_unresolved_refs_reported_and_block_review(contracts, workspace, sample)
 
 
 def test_repair_missing_portrait(workspace, saved, photo):
-    original = workspace.assets.resolve(saved.primary.asset_id, PORTRAIT)
+    asset_id = saved.images[0].asset_id
+    original = workspace.assets.resolve(asset_id, PORTRAIT)
     (workspace.assets.root / original.metadata.path).unlink()
     relative = photo.relative_to(workspace.assets.root).as_posix()
-    assert workspace.assets.optimize_photo(relative, "right") == saved.primary.asset_id
-    assert workspace.assets.resolve(saved.primary.asset_id, PORTRAIT).content == original.content
+    assert workspace.assets.optimize_photo(relative, "right") == asset_id
+    assert workspace.assets.resolve(asset_id, PORTRAIT).content == original.content
     portrait_id = (workspace.assets.root / original.metadata.path).stem
     assert workspace.assets.resolve(portrait_id, PORTRAIT) == original
 

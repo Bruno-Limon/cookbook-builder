@@ -1,8 +1,8 @@
-import { ImagePlus, Plus, Search, Upload } from "lucide-react";
+import { ImagePlus, Plus, RefreshCw, Search, Upload } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { api, assetImage, query, request, useDebounced, useResource } from "./api";
-import type { Asset, AssetDetail, AssetKind, Options, Paged } from "./types";
+import type { Asset, AssetDetail, AssetKind, Options, Origin, Paged } from "./types";
 import { Dialog, ErrorBox, PageHeading, Pagination, TabBar, Thumbnail } from "./ui";
 
 const kinds = [["photo", "Photos"], ["icon", "Icons"], ["flag", "Flags"]] as const;
@@ -23,15 +23,15 @@ function useObjectUrl(blob: Blob | undefined) {
   return url;
 }
 
-function AssetImport({ kind, onImported, onClose }: {
-  kind: AssetKind; onImported: (asset: Asset) => void; onClose: () => void;
+export function AssetImport({ kind, initialOrigin, onImported, onClose }: {
+  kind: AssetKind; initialOrigin?: Origin; onImported: (asset: Asset) => void; onClose: () => void;
 }) {
   const [file, setFile] = useState<File>();
   const [name, setName] = useState("");
   const [focus, setFocus] = useState("center");
   const [box, setBox] = useState({ left: "", top: "", right: "", bottom: "" });
-  const [country, setCountry] = useState("");
-  const [region, setRegion] = useState("");
+  const [country, setCountry] = useState(initialOrigin?.country ?? "");
+  const [region, setRegion] = useState(initialOrigin?.region ?? "");
   const [rights, setRights] = useState("");
   const [attribution, setAttribution] = useState("");
   const [cropped, setCropped] = useState<Blob>();
@@ -139,42 +139,51 @@ function AssetImport({ kind, onImported, onClose }: {
   </Dialog>;
 }
 
-function AssetBrowser({ kind, onSelect, selectable = false, primary = false, revision = 0 }: {
-  kind: AssetKind; onSelect: (asset: Asset) => void; selectable?: boolean; primary?: boolean; revision?: number;
+function AssetBrowser({ kind, onSelect, needsPortrait = false, revision = 0 }: {
+  kind: AssetKind; onSelect: (asset: Asset) => void; needsPortrait?: boolean; revision?: number;
 }) {
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(0);
+  const [refresh, setRefresh] = useState(0);
   const q = useDebounced(search, 160);
-  const results = useResource<Paged<Asset>>("/assets" + query({ kind, q, offset: page * pageSize, limit: pageSize, selectable }), revision);
+  const results = useResource<Paged<Asset>>(
+    "/assets" + query({ kind, q, offset: page * pageSize, limit: pageSize }), revision + refresh,
+  );
   return <>
-    <label className="search-field inline-search"><span className="sr-only">Search {kind} assets</span><Search size={17} />
-      <input type="search" placeholder={"Search " + (kind === "photo" ? "photos" : kind + "s")} value={search}
-        onChange={event => { setSearch(event.target.value); setPage(0); }} /></label>
+    <div className="actions asset-search">
+      <label className="search-field"><span className="sr-only">Search {kind} assets</span><Search size={17} />
+        <input type="search" placeholder={"Search " + (kind === "photo" ? "photos" : kind + "s")} value={search}
+          onChange={event => { setSearch(event.target.value); setPage(0); }} /></label>
+      <button type="button" className="button small" onClick={() => {
+        setPage(0);
+        setRefresh(current => current + 1);
+      }}><RefreshCw size={15} />Refresh assets</button>
+    </div>
     <ErrorBox error={results.error} />
     {results.pending && <p className="muted" role="status">Finding assets…</p>}
     {results.data?.total === 0 && <p className="empty small-empty">No assets match this search.</p>}
     {!!results.data?.items.length && <div className="asset-grid">
       {results.data.items.map(asset => <button type="button" className={"asset-tile tile-" + kind}
-        key={asset.id} onClick={() => onSelect(asset)} disabled={primary && !asset.variants[portrait]}>
+        key={asset.id} onClick={() => onSelect(asset)} disabled={needsPortrait && !asset.variants[portrait]}>
         <Thumbnail id={asset.id} />
         <strong>{asset.label}</strong>
-        <span className="muted">{primary && !asset.variants[portrait] ? "Needs a print portrait" : asset.width + " × " + asset.height}</span>
+        <span className="muted">{needsPortrait && !asset.variants[portrait] ? "Needs a print portrait" : asset.width + " × " + asset.height}</span>
       </button>)}
     </div>}
     {results.data && <Pagination page={page} size={pageSize} total={results.data.total} onPage={setPage} />}
   </>;
 }
 
-export function AssetChooser({ kind, primary, onSelect, onClose }: {
-  kind: "photo" | "icon"; primary?: boolean; onSelect: (asset: Asset) => void; onClose: () => void;
+export function AssetChooser({ kind, needsPortrait, onSelect, onClose }: {
+  kind: "photo" | "icon"; needsPortrait?: boolean; onSelect: (asset: Asset) => void; onClose: () => void;
 }) {
   const [importing, setImporting] = useState(false);
   if (importing) return <AssetImport kind={kind} onImported={onSelect} onClose={() => setImporting(false)} />;
-  return <Dialog title={primary ? "Choose primary photo" : "Choose " + kind} onClose={onClose}>
+  return <Dialog title={"Choose " + kind} onClose={onClose}>
     <div className="actions picker-actions">
       <button className="button" type="button" onClick={() => setImporting(true)}><Plus size={16} />Import {kind}</button>
     </div>
-    <AssetBrowser kind={kind} onSelect={onSelect} primary={primary} selectable={kind === "icon"} />
+    <AssetBrowser kind={kind} onSelect={onSelect} needsPortrait={needsPortrait} />
   </Dialog>;
 }
 
@@ -218,7 +227,7 @@ function AssetDetails({ id, onClose, onUpdated }: { id: string; onClose: () => v
         <h3>Recipe references</h3>
         {asset.uses.length ? <ul className="reference-list">{asset.uses.map(use => <li key={use.id}>
           <Link to={"/recipes/" + use.id} onClick={onClose}>{use.name}</Link>
-          <span className="muted">{use.roles.join(", ")}</span></li>)}</ul> : <p className="muted">No recipes reference this asset.</p>}
+          <span className="muted">{use.references.join(", ")}</span></li>)}</ul> : <p className="muted">No recipes reference this asset.</p>}
       </section>
     </div>}
   </Dialog>;

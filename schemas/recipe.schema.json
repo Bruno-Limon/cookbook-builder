@@ -224,13 +224,6 @@
           "minLength": 1,
           "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]*$"
         },
-        "role": {
-          "enum": [
-            "primary",
-            "additional",
-            "step"
-          ]
-        },
         "alt_text": {
           "anyOf": [
             {
@@ -244,8 +237,7 @@
         }
       },
       "required": [
-        "asset_id",
-        "role"
+        "asset_id"
       ]
     },
     "source": {
@@ -263,7 +255,6 @@
             "total": { "enum": [3, 5] }
           }
         },
-        "symbols": { "$ref": "#/$defs/source_symbols" },
         "type": {
           "enum": [
             "presentation",
@@ -387,8 +378,7 @@
         "tags"
       ]
     },
-    "source_symbols": {
-      "description": "Source symbol asset IDs in source order. Registered print icons can be displayed on cards.",
+    "icon_ids": {
       "type": "array",
       "uniqueItems": true,
       "items": { "type": "string", "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]*$" }
@@ -539,47 +529,19 @@
       }
     },
     "images": {
+      "description": "A recipe can have one photo.",
       "type": "array",
+      "maxItems": 1,
       "items": {
         "$ref": "#/$defs/image"
-      },
-      "contains": {
-        "type": "object",
-        "additionalProperties": false,
-        "properties": {
-          "asset_id": {
-            "type": "string",
-            "minLength": 1,
-            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]*$"
-          },
-          "role": {
-            "const": "primary"
-          },
-          "alt_text": {
-            "anyOf": [
-              {
-                "type": "string",
-                "minLength": 1
-              },
-              {
-                "type": "null"
-              }
-            ]
-          }
-        },
-        "required": [
-          "role"
-        ]
-      },
-      "minContains": 0,
-      "maxContains": 1
+      }
     },
     "dietary": {
       "$ref": "#/$defs/dietary"
     },
     "icons": {
-      "description": "Manually attached registered icon asset IDs in display order.",
-      "$ref": "#/$defs/source_symbols"
+      "description": "Recipe icon asset IDs in display order. This can include the positions of badges from dietary declarations.",
+      "$ref": "#/$defs/icon_ids"
     },
     "source": {
       "$ref": "#/$defs/source"

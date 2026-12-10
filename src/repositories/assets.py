@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from functools import lru_cache
 from io import BytesIO
 from pathlib import Path
 import re
@@ -22,13 +23,9 @@ DIETARY_ICON_PATHS = {
     "gluten_free": "img/optimized/icons/gluten-free.png",
     "dairy_free": "img/optimized/icons/dairy-free.png",
 }
+DIETARY_ICON_FIELDS = {path: field for field, path in DIETARY_ICON_PATHS.items()}
 ICONS_DIRECTORY = "img/optimized/icons"
 FLAGS_DIRECTORY = "img/optimized/flags"
-TEMPLATE_ICONS = {
-    f"{ICONS_DIRECTORY}/clock.png",
-    *(f"{ICONS_DIRECTORY}/difficulty-{score}.png" for score in range(6)),
-    *DIETARY_ICON_PATHS.values(),
-}
 type AssetKind = Literal["photo", "icon", "flag"]
 
 
@@ -57,20 +54,47 @@ class Asset(ImageFile):
         return "photo"
 
     @property
+    def dietary_field(self) -> str | None:
+        return DIETARY_ICON_FIELDS.get(self.path)
+
+    @property
+    def flag_place(self) -> tuple[str, str] | None:
+        if self.kind != "flag":
+            return None
+        code, *parts = re.split(r"[-_]", Path(self.path).stem, maxsplit=1)
+        if not pycountry.countries.get(alpha_2=code.upper()):
+            return None
+        region = parts[0] if parts else ""
+        region = re.sub(r"(?<=[a-z])(?=[A-Z])", " ", region)
+        return code.upper(), re.sub(r"[-_]+", " ", region).strip().title()
+
+    @property
     def label(self) -> str:
+        if place := self.flag_place:
+            code, region = place
+            country = pycountry.countries.get(alpha_2=code)
+            return f"{country.name} · {region}" if region else country.name
         stem = Path(self.path).stem.split("--", 1)[0]
-        if self.kind == "flag":
-            parts = re.split(r"[-_]", stem, maxsplit=1)
-            country = pycountry.countries.get(alpha_2=parts[0].upper())
-            if country:
-                region = re.sub(r"[-_]+", " ", parts[1]).title() if len(parts) == 2 else ""
-                return f"{country.name} · {region}" if region else country.name
         return re.sub(r"[-_]+", " ", stem).capitalize()
+
+
+def dietary_badges(inventory: dict[str, Asset]) -> dict[str, Asset]:
+    by_path = {asset.path: asset for asset in inventory.values() if asset.dietary_field}
+    return {field: by_path[path] for field, path in DIETARY_ICON_PATHS.items() if path in by_path}
 
 
 class Manifest(Record):
     schema_version: Literal[1]
     assets: tuple[Asset, ...]
+
+
+@lru_cache(maxsize=8)
+def _read_inventory(path: Path, _version: tuple[int, ...]) -> dict[str, Asset]:
+    manifest = Manifest.model_validate(read_json(path))
+    assets = {asset.id: asset for asset in manifest.assets}
+    if len(assets) != len(manifest.assets):
+        raise CookbookError("duplicate asset IDs in manifest")
+    return assets
 
 
 @dataclass(frozen=True)
@@ -149,13 +173,38 @@ class AssetStore:
         self.root = root
         self.manifest_path = root / "manifest.json"
 
-    def inventory(self) -> dict[str, Asset]:
-        if not self.manifest_path.exists():
+    def registered_inventory(self) -> dict[str, Asset]:
+        try:
+            stat = self.manifest_path.stat()
+        except FileNotFoundError:
             return {}
-        manifest = Manifest.model_validate(read_json(self.manifest_path))
-        assets = {a.id: a for a in manifest.assets}
-        if len(assets) != len(manifest.assets):
-            raise CookbookError("duplicate asset IDs in manifest")
+        version = stat.st_mtime_ns, stat.st_ctime_ns, stat.st_size, stat.st_ino
+        return _read_inventory(self.manifest_path, version).copy()
+
+    def inventory(self) -> dict[str, Asset]:
+        return self._include_local_artwork(self.registered_inventory())
+
+    def _include_local_artwork(self, registered: dict[str, Asset]) -> dict[str, Asset]:
+        assets = registered.copy()
+        registered_paths = {Path(asset.path) for asset in registered.values()}
+        for kind, directory in (("icon", ICONS_DIRECTORY), ("flag", FLAGS_DIRECTORY)):
+            for path in sorted(within(self.root, directory).glob("*")):
+                relative = f"{directory}/{path.name}"
+                if path.suffix.casefold() not in {".png", ".jpg", ".jpeg"} or Path(relative) in registered_paths:
+                    continue
+                try:
+                    image = inspect_image(read_bytes(within(self.root, relative), MAX_IMAGE_BYTES), relative)
+                except (CookbookError, OSError):
+                    # A dropped file can be incomplete while it is being copied.
+                    continue
+                if kind == "flag":
+                    key = f"flag-{flag_key(path.stem)}"
+                else:
+                    # Preserve distinct names even when two dropped icons have identical bytes.
+                    key = f"icon-{digest(relative.encode('utf-8'))[:16]}"
+                asset_id = f"{key}-{image.sha256}"
+                if asset_id not in assets:
+                    assets[asset_id] = Asset(**image.document(), id=asset_id, rights=None, attribution=None, variants={})
         return assets
 
     def optimize_photo(self, relative: str, focus: str = "center",
@@ -197,7 +246,7 @@ class AssetStore:
 
         self.root.mkdir(parents=True, exist_ok=True)
         with FileLock(self.root / ".manifest.lock", timeout=10):
-            inventory = self.inventory()
+            inventory = self.registered_inventory()
             existing = inventory.get(asset_id)
             variants = dict(existing.variants) if existing else {}
             previous_portrait = variants.get(PORTRAIT)
@@ -258,14 +307,18 @@ class AssetStore:
             relative = f"{ICONS_DIRECTORY}/{prefix}--{image.sha256}.{ext}"
         self.root.mkdir(parents=True, exist_ok=True)
         with FileLock(self.root / ".manifest.lock", timeout=10):
-            inventory = self.inventory()
-            for existing in inventory.values():
+            inventory = self.registered_inventory()
+            for existing in self._include_local_artwork(inventory).values():
                 if existing.kind != kind:
                     continue
                 if kind == "flag" and flag_key(Path(existing.path).stem) != target:
                     continue
                 if existing.sha256 == image.sha256:
                     self._write_image(existing.path, image.sha256, data)
+                    if existing.id not in inventory:
+                        existing = existing.model_copy(update={"rights": rights, "attribution": attribution})
+                        inventory[existing.id] = existing
+                        self._write_inventory(inventory)
                     return existing
                 if kind == "flag":
                     place = ", ".join(part for part in (origin.country, origin.region) if part)
@@ -277,20 +330,20 @@ class AssetStore:
             self._write_inventory(inventory)
             return asset
 
-    def resolve_manual_icon(self, asset_id: str, *, inventory: dict[str, Asset] | None = None) -> ResolvedImage:
-        if inventory is None:
-            inventory = self.inventory()
+    def resolve_icon(self, asset_id: str, *, inventory: dict[str, Asset]) -> ResolvedImage:
         asset = inventory.get(asset_id)
-        if not asset or asset.kind != "icon" or asset.path in TEMPLATE_ICONS:
+        if not asset or asset.kind != "icon":
             raise NotFound(f"unavailable recipe icon: {asset_id}")
         return self.resolve(asset_id, inventory=inventory)
 
-    def card_symbols(self, origins: tuple[Origin, ...], symbol_ids: tuple[str, ...],
-                     *, inventory: dict[str, Asset], dietary: Dietary | None = None,
+    def card_artwork(self, origins: tuple[Origin, ...], icon_ids: tuple[str, ...],
+                     *, inventory: dict[str, Asset], dietary: Dietary,
                      region_labels: dict[str, str] | None = None,
-                     manual_ids: tuple[str, ...] = (),
                      ) -> tuple[tuple[LabeledImage, ...], tuple[LabeledImage, ...]]:
-        flag_ids = {flag_key(Path(a.path).stem): a.id for a in inventory.values() if a.kind == "flag"}
+        flag_ids: dict[str, str] = {}
+        for asset in inventory.values():
+            if asset.kind == "flag":
+                flag_ids.setdefault(flag_key(Path(asset.path).stem), asset.id)
 
         def find(asset_id: str | None) -> ResolvedImage | None:
             if asset_id is None:
@@ -310,31 +363,16 @@ class AssetStore:
                 label = (region_labels or {}).get(origin.region, origin.region)
                 flags.append(LabeledImage(label, find(flag_ids.get(key) if key else None)))
 
-        if dietary is not None:
-            registered = {asset.path: asset.id for asset in inventory.values()
-                          if asset.path in DIETARY_ICON_PATHS.values()}
-            for field, path in DIETARY_ICON_PATHS.items():
-                icon_id = registered.get(path)
-                if icon_id is None:
-                    continue
-                status = getattr(dietary, field)
-                if status is True and icon_id not in symbol_ids:
-                    symbol_ids = (*symbol_ids, icon_id)
-                elif status is False or (status is None and field != "vegetarian"):
-                    symbol_ids = tuple(asset_id for asset_id in symbol_ids if asset_id != icon_id)
-
+        automatic_ids = (asset.id for field, asset in dietary_badges(inventory).items() if getattr(dietary, field))
         icons = []
-        for asset_id in symbol_ids:
+        for asset_id in dict.fromkeys((*icon_ids, *automatic_ids)):
             asset = inventory.get(asset_id)
-            if asset is not None and asset.kind == "icon":
-                image = find(asset_id)
-                if image is not None:
-                    name = re.sub(r"[-_]+", " ", Path(asset.path).stem)
-                    icons.append(LabeledImage(name.capitalize(), image))
-        for asset_id in manual_ids:
-            if asset_id not in symbol_ids:
-                image = self.resolve_manual_icon(asset_id, inventory=inventory)
-                icons.append(LabeledImage(inventory[asset_id].label, image))
+            if asset is None or asset.kind != "icon":
+                continue
+            if asset.dietary_field and getattr(dietary, asset.dietary_field) is False:
+                continue
+            if image := find(asset_id):
+                icons.append(LabeledImage(asset.label, image))
         return tuple(flags), tuple(icons)
 
     @staticmethod
