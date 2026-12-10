@@ -5,8 +5,9 @@ import re
 from typing import Literal
 from unicodedata import normalize
 
+import pycountry
 from filelock import FileLock
-from PIL import Image, ImageOps
+from PIL import Image, ImageOps, UnidentifiedImageError
 from pydantic import Field
 
 from src.models.recipe import Conflict, CookbookError, Dietary, NotFound, Origin, Record
@@ -21,6 +22,14 @@ DIETARY_ICON_PATHS = {
     "gluten_free": "img/optimized/icons/gluten-free.png",
     "dairy_free": "img/optimized/icons/dairy-free.png",
 }
+ICONS_DIRECTORY = "img/optimized/icons"
+FLAGS_DIRECTORY = "img/optimized/flags"
+TEMPLATE_ICONS = {
+    f"{ICONS_DIRECTORY}/clock.png",
+    *(f"{ICONS_DIRECTORY}/difficulty-{score}.png" for score in range(6)),
+    *DIETARY_ICON_PATHS.values(),
+}
+type AssetKind = Literal["photo", "icon", "flag"]
 
 
 class ImageFile(Record):
@@ -37,6 +46,26 @@ class Asset(ImageFile):
     rights: str | None
     attribution: str | None
     variants: dict[str, ImageFile]
+
+    @property
+    def kind(self) -> AssetKind:
+        parent = Path(self.path).parent.as_posix()
+        if parent == ICONS_DIRECTORY:
+            return "icon"
+        if parent == FLAGS_DIRECTORY:
+            return "flag"
+        return "photo"
+
+    @property
+    def label(self) -> str:
+        stem = Path(self.path).stem.split("--", 1)[0]
+        if self.kind == "flag":
+            parts = re.split(r"[-_]", stem, maxsplit=1)
+            country = pycountry.countries.get(alpha_2=parts[0].upper())
+            if country:
+                region = re.sub(r"[-_]+", " ", parts[1]).title() if len(parts) == 2 else ""
+                return f"{country.name} · {region}" if region else country.name
+        return re.sub(r"[-_]+", " ", stem).capitalize()
 
 
 class Manifest(Record):
@@ -56,17 +85,22 @@ class LabeledImage:
     image: ResolvedImage | None
 
 
-def _flag_key(value: str) -> str:
+def flag_key(value: str) -> str:
     return re.sub(r"[^a-z0-9]", "", normalize("NFKD", value).casefold())
 
 
 def inspect_image(data: bytes, path: str) -> ImageFile:
-    with Image.open(BytesIO(data)) as im:
-        if im.format not in ("PNG", "JPEG") or im.width * im.height > MAX_PIXELS:
-            raise CookbookError(f"unsupported format or too many pixels: {path}")
-        im.verify()
-        return ImageFile(path=path, sha256=digest(data), media_type=Image.MIME[im.format],
-                         width=im.width, height=im.height, byte_size=len(data))
+    if len(data) > MAX_IMAGE_BYTES:
+        raise CookbookError(f"image exceeds the {MAX_IMAGE_BYTES}-byte limit: {path}")
+    try:
+        with Image.open(BytesIO(data)) as im:
+            if im.format not in ("PNG", "JPEG") or im.width * im.height > MAX_PIXELS:
+                raise CookbookError(f"choose a PNG or JPEG with at most {MAX_PIXELS:,} pixels: {path}")
+            im.verify()
+            return ImageFile(path=path, sha256=digest(data), media_type=Image.MIME[im.format],
+                             width=im.width, height=im.height, byte_size=len(data))
+    except (UnidentifiedImageError, OSError, Image.DecompressionBombError, SyntaxError) as exc:
+        raise CookbookError(f"invalid or unreadable image: {path}") from exc
 
 
 def _portrait(data: bytes, path: str, focus: str,
@@ -132,44 +166,131 @@ class AssetStore:
             raise CookbookError("select an original photo under assets/img")
         data = read_bytes(within(self.root, relative), MAX_IMAGE_BYTES)
         original = inspect_image(data, relative)
+        return self._register_portrait(original, data, focus, crop_box).id
+
+    def preview_photo(self, data: bytes, focus: str, crop_box: tuple[int, int, int, int] | None) -> ResolvedImage:
+        inspect_image(data, "upload")
+        variant, encoded = _portrait(data, "preview.jpg", focus, crop_box)
+        return ResolvedImage(variant, encoded)
+
+    def import_photo(
+        self, data: bytes, label: str, focus: str, crop_box: tuple[int, int, int, int] | None, *,
+        rights: str | None, attribution: str | None,
+    ) -> Asset:
+        original = inspect_image(data, "upload")
+        ext = "jpg" if original.media_type == "image/jpeg" else "png"
+        prefix = filename_slug(label, fallback="photo")[:60]
+        original = original.model_copy(update={"path": f"img/original/{prefix}--{original.sha256}.{ext}"})
+        return self._register_portrait(original, data, focus, crop_box, imported=True,
+                                       rights=rights, attribution=attribution)
+
+    def _register_portrait(
+        self, original: ImageFile, data: bytes, focus: str, crop_box: tuple[int, int, int, int] | None, *,
+        imported: bool = False, rights: str | None = None, attribution: str | None = None,
+    ) -> Asset:
         asset_id = "img-" + original.sha256
-        label = filename_slug(Path(relative).stem, fallback="photo")
+        stem = Path(original.path).stem
+        label = filename_slug(stem.rsplit("--", 1)[0] if imported else stem, fallback="photo")
         legacy_path = f"img/optimized/{asset_id}-{PORTRAIT}-{focus}.jpg"
         portrait_path = f"img/optimized/{label}--{asset_id}-{PORTRAIT}-{focus}.jpg"
         variant, encoded = _portrait(data, portrait_path, focus, crop_box)
 
+        self.root.mkdir(parents=True, exist_ok=True)
         with FileLock(self.root / ".manifest.lock", timeout=10):
             inventory = self.inventory()
             existing = inventory.get(asset_id)
             variants = dict(existing.variants) if existing else {}
             previous_portrait = variants.get(PORTRAIT)
+            if imported and previous_portrait is not None and previous_portrait.sha256 == variant.sha256:
+                variant = previous_portrait
             if (previous_portrait is not None and previous_portrait != variant
                     and not (previous_portrait.path == legacy_path
                              and (crop_box is not None or previous_portrait.sha256 == variant.sha256))):
                 raise Conflict(f"asset already has a different {PORTRAIT} crop")
             variants[PORTRAIT] = variant
             previous = existing.document() if existing else {
-                **original.document(), "id": asset_id, "rights": None, "attribution": None}
+                **original.document(), "id": asset_id, "rights": rights, "attribution": attribution}
             if not within(self.root, previous["path"]).is_file():
-                previous["path"] = relative
-            inventory[asset_id] = Asset.model_validate({**previous, "variants": variants})
+                previous["path"] = original.path
+            if imported:
+                self._write_image(previous["path"], original.sha256, data)
+            self._write_image(variant.path, variant.sha256, encoded)
+            asset = Asset.model_validate({**previous, "variants": variants})
+            inventory[asset_id] = asset
+            self._write_inventory(inventory)
+            return asset
 
-            path = within(self.root, variant.path)
-            if path.exists():
-                if digest(read_bytes(path, MAX_IMAGE_BYTES)) != variant.sha256:
-                    raise Conflict(f"existing asset has different bytes: {path.name}")
-            else:
-                atomic_write(path, encoded)
-            atomic_write(self.manifest_path, json_bytes({
-                "schema_version": 1, "assets": [inventory[k].document() for k in sorted(inventory)]}))
-        return asset_id
+    def _write_image(self, relative: str, sha256: str, data: bytes) -> None:
+        path = within(self.root, relative)
+        if path.exists():
+            if digest(read_bytes(path, MAX_IMAGE_BYTES)) != sha256:
+                raise Conflict(f"existing asset has different bytes: {path.name}")
+        else:
+            atomic_write(path, data, replace=False)
+
+    def _write_inventory(self, inventory: dict[str, Asset]) -> None:
+        atomic_write(self.manifest_path, json_bytes({
+            "schema_version": 1, "assets": [inventory[key].document() for key in sorted(inventory)],
+        }))
+
+    def import_symbol(
+        self, data: bytes, kind: Literal["flag", "icon"], label: str, *,
+        origin: Origin | None, rights: str | None, attribution: str | None,
+    ) -> Asset:
+        image = inspect_image(data, "upload")
+        ext = "jpg" if image.media_type == "image/jpeg" else "png"
+        if kind == "flag":
+            if origin is None or origin.country is None:
+                raise CookbookError("Choose a country for the flag.")
+            if origin.region is not None and not flag_key(origin.region):
+                raise CookbookError("This region cannot be matched to a flag name.")
+            target = flag_key(origin.country + (origin.region or ""))
+            region = flag_key(origin.region or "")
+            readable_region = filename_slug((origin.region or "").casefold(), fallback=region)
+            if flag_key(readable_region) != region:
+                readable_region = region
+            filename = origin.country + (f"_{readable_region}" if readable_region else "")
+            relative = f"{FLAGS_DIRECTORY}/{filename}.{ext}"
+            asset_id = f"flag-{target}-{image.sha256}"
+        else:
+            prefix = filename_slug(label, fallback="icon")[:60]
+            asset_id = f"icon-{image.sha256}"
+            relative = f"{ICONS_DIRECTORY}/{prefix}--{image.sha256}.{ext}"
+        self.root.mkdir(parents=True, exist_ok=True)
+        with FileLock(self.root / ".manifest.lock", timeout=10):
+            inventory = self.inventory()
+            for existing in inventory.values():
+                if existing.kind != kind:
+                    continue
+                if kind == "flag" and flag_key(Path(existing.path).stem) != target:
+                    continue
+                if existing.sha256 == image.sha256:
+                    self._write_image(existing.path, image.sha256, data)
+                    return existing
+                if kind == "flag":
+                    place = ", ".join(part for part in (origin.country, origin.region) if part)
+                    raise Conflict(f"A different flag is registered for {place}.")
+            self._write_image(relative, image.sha256, data)
+            asset = Asset.model_validate({**image.document(), "path": relative, "id": asset_id,
+                                          "rights": rights, "attribution": attribution, "variants": {}})
+            inventory[asset_id] = asset
+            self._write_inventory(inventory)
+            return asset
+
+    def resolve_manual_icon(self, asset_id: str, *, inventory: dict[str, Asset] | None = None) -> ResolvedImage:
+        if inventory is None:
+            inventory = self.inventory()
+        asset = inventory.get(asset_id)
+        if not asset or asset.kind != "icon" or asset.path in TEMPLATE_ICONS:
+            raise NotFound(f"unavailable recipe icon: {asset_id}")
+        return self.resolve(asset_id, inventory=inventory)
 
     def card_symbols(self, origins: tuple[Origin, ...], symbol_ids: tuple[str, ...],
                      *, inventory: dict[str, Asset], dietary: Dietary | None = None,
                      region_labels: dict[str, str] | None = None,
+                     manual_ids: tuple[str, ...] = (),
                      ) -> tuple[tuple[LabeledImage, ...], tuple[LabeledImage, ...]]:
-        flag_ids = {_flag_key(Path(a.path).stem): a.id for a in inventory.values()
-                    if Path(a.path).parent.as_posix() == "img/optimized/flags"}
+        flag_ids = {flag_key(Path(a.path).stem): a.id for a in inventory.values() if a.kind == "flag"}
 
         def find(asset_id: str | None) -> ResolvedImage | None:
             if asset_id is None:
@@ -183,9 +304,9 @@ class AssetStore:
         for origin in origins:
             if origin.country:
                 country = origin.country
-                flags.append(LabeledImage(country, find(flag_ids.get(_flag_key(country)))))
+                flags.append(LabeledImage(country, find(flag_ids.get(flag_key(country)))))
             if origin.region:
-                key = _flag_key(f"{origin.country}_{origin.region}") if origin.country else None
+                key = flag_key(f"{origin.country}_{origin.region}") if origin.country else None
                 label = (region_labels or {}).get(origin.region, origin.region)
                 flags.append(LabeledImage(label, find(flag_ids.get(key) if key else None)))
 
@@ -205,27 +326,34 @@ class AssetStore:
         icons = []
         for asset_id in symbol_ids:
             asset = inventory.get(asset_id)
-            if asset is not None and Path(asset.path).parent.as_posix() == "img/optimized/icons":
+            if asset is not None and asset.kind == "icon":
                 image = find(asset_id)
                 if image is not None:
                     name = re.sub(r"[-_]+", " ", Path(asset.path).stem)
                     icons.append(LabeledImage(name.capitalize(), image))
+        for asset_id in manual_ids:
+            if asset_id not in symbol_ids:
+                image = self.resolve_manual_icon(asset_id, inventory=inventory)
+                icons.append(LabeledImage(inventory[asset_id].label, image))
         return tuple(flags), tuple(icons)
+
+    @staticmethod
+    def find_asset(asset_id: str, inventory: dict[str, Asset]) -> Asset:
+        if asset_id in inventory:
+            return inventory[asset_id]
+        for asset in inventory.values():
+            portrait = asset.variants.get(PORTRAIT)
+            if portrait is not None and Path(portrait.path).stem == asset_id:
+                return asset
+        raise NotFound(f"unresolved asset: {asset_id}")
 
     def resolve(self, asset_id: str, profile: str | None = None,
                 *, inventory: dict[str, Asset] | None = None) -> ResolvedImage:
         if inventory is None:
             inventory = self.inventory()
-        asset = inventory.get(asset_id)
-        if asset is None:
-            for candidate in inventory.values():
-                portrait = candidate.variants.get(PORTRAIT)
-                if portrait is not None and Path(portrait.path).stem == asset_id:
-                    asset = candidate
-                    profile = profile or PORTRAIT
-                    break
-        if asset is None:
-            raise NotFound(f"unresolved asset: {asset_id}")
+        asset = self.find_asset(asset_id, inventory)
+        if asset.id != asset_id:
+            profile = profile or PORTRAIT
         metadata = asset if profile is None else asset.variants.get(profile)
         if not metadata:
             raise NotFound(f"missing {profile} derivative for {asset_id}")
@@ -241,3 +369,14 @@ class AssetStore:
         if any(getattr(actual, k) != getattr(metadata, k) for k in ImageFile.model_fields):
             raise Conflict(f"asset bytes or dimensions changed: {metadata.path}")
         return ResolvedImage(metadata, data)
+
+    def thumbnail(self, asset: Asset, *, inventory: dict[str, Asset]) -> bytes:
+        try:
+            source = self.resolve(asset.id, PORTRAIT if PORTRAIT in asset.variants else None, inventory=inventory)
+        except NotFound:
+            source = self.resolve(asset.id, inventory=inventory)
+        with Image.open(BytesIO(source.content)) as image, BytesIO() as thumbnail:
+            oriented = ImageOps.exif_transpose(image)
+            oriented.thumbnail((320, 320), Image.Resampling.LANCZOS)
+            oriented.convert("RGBA").save(thumbnail, format="PNG")
+            return thumbnail.getvalue()

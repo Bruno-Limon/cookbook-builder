@@ -78,7 +78,8 @@ def test_semantic_and_structural_failures(contracts, sample, change):
 def test_cookbook_validates_each_reference(contracts, sample):
     book = {"title": "Proof", "id": sample["id"], "entries": [sample["id"]] * 3}
     assert contracts.book(book).document() == book
-    for bad in ([], ["slug"], [{"recipe_id": sample["id"]}]):
+    assert contracts.book({**book, "entries": []}).entries == ()
+    for bad in (["slug"], [{"recipe_id": sample["id"]}]):
         with pytest.raises(CookbookError):
             contracts.book({**book, "entries": bad})
 

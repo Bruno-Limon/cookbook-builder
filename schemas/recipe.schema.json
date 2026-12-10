@@ -577,6 +577,10 @@
     "dietary": {
       "$ref": "#/$defs/dietary"
     },
+    "icons": {
+      "description": "Manually attached registered icon asset IDs in display order.",
+      "$ref": "#/$defs/source_symbols"
+    },
     "source": {
       "$ref": "#/$defs/source"
     },

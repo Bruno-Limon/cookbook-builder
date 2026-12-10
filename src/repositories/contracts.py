@@ -2,20 +2,24 @@ from pathlib import Path
 
 from jsonschema import Draft202012Validator, FormatChecker
 
-from src.models.recipe import Book, CookbookError, PrintableRecipe, Recipe, RecipeSummary
+from src.models.collection import Collection
+from src.models.recipe import Book, CookbookError, InvalidField, PrintableRecipe, Recipe, RecipeBrowse, RecipeSummary
 from src.repositories.files import read_json
 
 
 class Contracts:
     def __init__(self, directory: Path):
         self.validators = {}
-        for key, filename in (("recipe", "recipe.schema.json"), ("book", "cookbook.schema.json")):
+        for key, filename in (
+            ("recipe", "recipe.schema.json"), ("book", "cookbook.schema.json"), ("library", "library.schema.json"),
+        ):
             schema = read_json(directory / filename)
             Draft202012Validator.check_schema(schema)
             self.validators[key] = Draft202012Validator(schema, format_checker=FormatChecker())
         recipe = self.validators["recipe"]
         for key, model, content_rules in (
             ("recipe summary", RecipeSummary, {}),
+            ("recipe list", RecipeBrowse, {}),
             ("print recipe", PrintableRecipe, {"allOf": recipe.schema["allOf"]}),
         ):
             properties = {field: recipe.schema["properties"][field] for field in model.model_fields}
@@ -41,7 +45,7 @@ class Contracts:
         if issue:
             description = issue.schema.get("description") if isinstance(issue.schema, dict) else None
             detail = f"{issue.message}. {description}" if description else issue.message
-            raise CookbookError(f"{key} {issue.json_path}: {detail}")
+            raise InvalidField(f"{key} {issue.json_path}: {detail}", tuple(issue.absolute_path))
 
     def recipe(self, data: dict) -> Recipe:
         self.check("recipe", data)
@@ -57,6 +61,9 @@ class Contracts:
 
     def recipe_summary(self, data: dict) -> RecipeSummary:
         return self._recipe_view("recipe summary", RecipeSummary, data)
+
+    def recipe_browse(self, data: dict) -> RecipeBrowse:
+        return self._recipe_view("recipe list", RecipeBrowse, data)
 
     def printable_recipe(self, data: dict, *, language: str | None = None) -> PrintableRecipe:
         if "times" in data:
@@ -89,3 +96,7 @@ class Contracts:
     def book(self, data: dict) -> Book:
         self.check("book", data)
         return Book.model_validate(data)
+
+    def collection(self, data: dict) -> Collection:
+        self.check("library", data)
+        return Collection.model_validate(data)

@@ -15,12 +15,17 @@ class Library:
                 self.assets.resolve(image.asset_id, PORTRAIT if image.role == "primary" else None)
             except (CookbookError, OSError) as exc:
                 issues.append(str(exc))
+        for asset_id in recipe.icons:
+            try:
+                self.assets.resolve_manual_icon(asset_id)
+            except (CookbookError, OSError) as exc:
+                issues.append(str(exc))
         return issues
 
-    def save(self, recipe: Recipe, *, update: bool = False) -> Recipe:
+    def save(self, recipe: Recipe, *, update: bool = False, expected_token: str | None = None) -> Recipe:
         issues = self.asset_issues(recipe)
         if issues and recipe.status in ("reviewed", "published"):
             raise CookbookError("asset review failed: " + ", ".join(issues))
         if update:
-            return self.recipes.update(recipe)
+            return self.recipes.update(recipe, expected_token=expected_token)
         return self.recipes.create(recipe)

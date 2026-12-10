@@ -22,6 +22,12 @@ class NotFound(CookbookError):
     pass
 
 
+class InvalidField(CookbookError):
+    def __init__(self, message: str, path: tuple[str | int, ...]):
+        super().__init__(message)
+        self.path = path
+
+
 class MissingTranslation(CookbookError):
     def __init__(self, language: str, details: list[str]):
         self.language = language
@@ -176,6 +182,17 @@ class RecipeSummary(Record):
     status: RecipeStatus
 
 
+class RecipeBrowse(RecipeSummary):
+    origins: tuple[Origin, ...]
+    classification: PrintClassification = Field(default_factory=PrintClassification)
+    time: int | None = Field(default=None, ge=0)
+    images: tuple[ImageRef, ...]
+
+    @property
+    def primary(self) -> ImageRef | None:
+        return _primary_image(self.images)
+
+
 class RecipeFilters(Record):
     country: str | None = Field(default=None, pattern=r"^[A-Za-z]{2}$")
     region: str | None = Field(default=None, min_length=1)
@@ -228,6 +245,7 @@ class PrintableRecipe(RecipeSummary):
     instructions: tuple[Instruction, ...]
     images: tuple[ImageRef, ...]
     source: SourceSymbols = Field(default_factory=SourceSymbols)
+    icons: tuple[str, ...] = ()
     dietary: Dietary
 
     @model_validator(mode="after")
@@ -304,6 +322,7 @@ class Recipe(Record):
     instructions: tuple[Instruction, ...]
     notes: tuple[str, ...]
     images: tuple[ImageRef, ...]
+    icons: tuple[str, ...] = ()
     dietary: Dietary
     source: Source
     status: RecipeStatus
@@ -339,4 +358,4 @@ class Recipe(Record):
 class Book(Record):
     id: UUID
     title: str
-    entries: tuple[UUID, ...] = Field(min_length=1)
+    entries: tuple[UUID, ...]

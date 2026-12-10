@@ -1,8 +1,10 @@
+from uuid import uuid4
+
 import pytest
 
 from src.models.recipe import Conflict, CookbookError, NotFound
 from src.repositories import files
-from src.repositories.files import json_bytes, within
+from src.repositories.files import atomic_write, json_bytes, within
 
 
 def test_crud_utf8_and_filters(contracts, workspace, sample):
@@ -48,6 +50,20 @@ def test_legacy_and_renamed_files_lookup_and_duplicate_ids(contracts, workspace,
         repo.list_summaries()
 
 
+def test_existing_duplicate_recipe_names_can_be_resolved_in_place(contracts, workspace, sample):
+    repo = workspace.recipes
+    first = repo.create(contracts.recipe(sample))
+    legacy = {**first.document(), "id": str(uuid4())}
+    path = repo.path(legacy["id"])
+    atomic_write(path, json_bytes(legacy))
+
+    edited = repo.update(contracts.recipe({**legacy, "description": "An editorial change"}))
+    assert edited.name == first.name
+    renamed = repo.update(contracts.recipe({**edited.document(), "name": "Distinct recipe"}))
+    assert repo.path(renamed.id) == path
+    assert repo.get(first.id).name == first.name
+
+
 @pytest.mark.parametrize(("title", "label"), [
     ("Veneto appetizers", "veneto-appetizers"),
     ("../Crème: Coffee?", "creme-coffee"),
@@ -87,6 +103,41 @@ def test_cookbook_create_rejects_existing_id(contracts, workspace, sample, filen
     with pytest.raises(Conflict, match="already exists"):
         repo.create(book)
     assert list(repo.directory.glob("*.json")) == [path]
+
+
+@pytest.mark.parametrize("filename", ["{id}.json", "favorites--{id}.json", "legacy-favorites.json"])
+def test_cookbook_delete_by_uuid(contracts, workspace, sample, filename):
+    book = contracts.book({"id": sample["id"], "title": "Favorites", "entries": [sample["id"]]})
+    path = workspace.books.directory / filename.format(id=book.id)
+    atomic_write(path, json_bytes(book.document()))
+
+    workspace.books.delete(str(book.id))
+
+    assert workspace.books.list() == []
+    with pytest.raises(NotFound):
+        workspace.books.get(str(book.id))
+
+
+def test_cookbook_delete_refuses_mismatched_id(contracts, workspace, sample):
+    book = contracts.book({"id": str(uuid4()), "title": "Favorites", "entries": [sample["id"]]})
+    path = workspace.books.directory / f"{sample['id']}.json"
+    data = json_bytes(book.document())
+    atomic_write(path, data)
+
+    with pytest.raises(Conflict, match="ID differs from filename"):
+        workspace.books.delete(sample["id"])
+    assert path.read_bytes() == data
+
+
+def test_cookbook_delete_refuses_duplicate_definitions(contracts, workspace, sample):
+    book = contracts.book({"id": sample["id"], "title": "Favorites", "entries": [sample["id"]]})
+    workspace.books.create(book)
+    duplicate = workspace.books.directory / "duplicate-from-an-older-workspace.json"
+    atomic_write(duplicate, json_bytes(book.document()))
+
+    with pytest.raises(Conflict, match="multiple cookbook files"):
+        workspace.books.delete(str(book.id))
+    assert len(list(workspace.books.directory.glob("*.json"))) == 2
 
 
 def test_failed_atomic_write_preserves_old_record(contracts, workspace, sample, monkeypatch):

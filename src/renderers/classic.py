@@ -1,5 +1,6 @@
 from base64 import b64encode
 from collections.abc import Iterable, Iterator
+from contextlib import closing, contextmanager
 from dataclasses import dataclass, replace
 from io import BytesIO
 from itertools import chain, groupby
@@ -7,12 +8,12 @@ from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 from PIL import Image
-from playwright.sync_api import Browser, Error as BrowserError, sync_playwright
+from playwright.sync_api import Browser, Error as BrowserError, Page, sync_playwright
 from pypdf import PdfReader, PdfWriter
 from pypdf.generic import RectangleObject
 
 from src.course_settings import COURSE_COLORS
-from src.models.recipe import CookbookError, PrintableRecipe, PrintLine, RecipePrintText
+from src.models.recipe import CookbookError, NotFound, PrintableRecipe, PrintLine, RecipePrintText
 from src.repositories.assets import MAX_IMAGE_BYTES, LabeledImage, ResolvedImage, inspect_image
 from src.repositories.files import read_bytes
 
@@ -111,6 +112,16 @@ def _append_checked_pages(writer: PdfWriter, raw: bytes, expected_pages: int, he
         writer.reset_translation(reader)
 
 
+@dataclass(frozen=True)
+class _Layout:
+    page: Page
+    sheets: list[list[dict]]
+    page_offset: int
+    height: int
+    double_cards: set[str]
+    has_more: bool
+
+
 class ClassicRenderer:
     def __init__(
         self, templates: Path, channel: str | None = None, *, max_photo_height: int | None = None,
@@ -127,6 +138,7 @@ class ClassicRenderer:
         self.template = self.env.get_template("books/classic.html")
         self.css = (templates / "cards/classic.css").read_text(encoding="utf-8")
         self.preflight = Path(__file__).with_name("preflight.js").read_text(encoding="utf-8")
+        self.card_preview = Path(__file__).with_name("card_preview.js").read_text(encoding="utf-8")
         self.channel = channel
 
         def png_uri(path: Path) -> str:
@@ -171,6 +183,32 @@ class ClassicRenderer:
             content = data.getvalue()
         return replace(card, portrait=ResolvedImage(inspect_image(content, photo.metadata.path), content))
 
+    def _markup(
+        self, title: str, sheets: list[list[dict]], double_cards: set[str], height: int, page_offset: int,
+        *, preview_script: str = "",
+    ) -> str:
+        return self.template.render(
+            title=title, language=sheets[0][0]["language"] or "und", css=self.css, height_mm=height,
+            sheets=sheets, double_cards=double_cards, page_offset=page_offset, clock_icon=self.clock_icon,
+            difficulty_icons=self.difficulty_icons, accent=ACCENT_COLOR, photo_mask=self.photo_mask,
+            preview_script=preview_script,
+        )
+
+    def preview_card(self, card: PrintCard) -> str:
+        """Return the two card layouts with the same fit check used by Chromium export."""
+        script = self.card_preview + "\npreviewCard(" + self.preflight + ");"
+        return self._markup(card.recipe.name, [[card.view()]], set(), CARD_HEIGHT_MM, 0, preview_script=script)
+
+    def preview_book(self, title: str, cards: Iterable[PrintCard], *, sheet: int) -> tuple[str, bool]:
+        """Lay out only enough batches to determine the selected sheet's exact placement."""
+        with closing(self._layouts(title, cards, single=False)) as layouts:
+            for layout in layouts:
+                index = sheet - layout.page_offset - 1
+                if 0 <= index < len(layout.sheets):
+                    html = self._markup(title, [layout.sheets[index]], layout.double_cards, layout.height, sheet - 1)
+                    return html, index + 1 < len(layout.sheets) or layout.has_more
+        raise NotFound(f"Cookbook sheet {sheet} is outside this selection.")
+
     def render(self, title: str, cards: Iterable[PrintCard], *, single: bool = False) -> bytes:
         source = iter(cards)
         first = next(source, None)
@@ -179,15 +217,54 @@ class ClassicRenderer:
         if single and next(source, None) is not None:
             raise CookbookError("a card export requires exactly one recipe")
         writer = PdfWriter()
+        with closing(self._layouts(title, chain((first,), source), single=single)) as layouts:
+            for layout in layouts:
+                page_count = len(layout.sheets)
+                try:
+                    raw = layout.page.pdf(
+                        prefer_css_page_size=True, print_background=True, display_header_footer=False,
+                        page_ranges=f"1-{page_count}" if layout.has_more else "",
+                    )
+                except BrowserError as exc:
+                    raise CookbookError(f"Chromium could not write the PDF: {exc}") from exc
+                _append_checked_pages(writer, raw, page_count, layout.height)
+
+        writer.add_metadata({"/Title": title, "/Creator": "Cookbook Builder", "/Producer": "Cookbook Builder"})
+        output = BytesIO()
+        writer.write(output)
+        return output.getvalue()
+
+    def _layouts(self, title: str, cards: Iterable[PrintCard], *, single: bool) -> Iterator[_Layout]:
         carry: list[PrintCard] = []
         double_cards: set[str] = set()
+        page_offset = 0
+        with self._browser() as browser:
+            for batch, final in _card_batches(self._prepare_card(card) for card in cards):
+                group = carry + batch
+                context = browser.new_context(offline=True, service_workers="block", locale="en-US", timezone_id="UTC")
+                try:
+                    page = context.new_page()
+                    page.route("**/*", lambda route: route.abort())
+                    page.emulate_media(media="print")
+                    sheets, remaining, height = self._fit(page, title, group, double_cards, page_offset, single)
+                    # The next batch may fill the last sheet. All earlier sheets have final placements.
+                    carry = group[-len(sheets[-1]):] if not final and remaining else []
+                    ready = sheets[:-1] if carry else sheets
+                    if ready:
+                        yield _Layout(page, ready, page_offset, height, double_cards, not final)
+                        page_offset += len(ready)
+                finally:
+                    context.close()
+
+    @contextmanager
+    def _browser(self) -> Iterator[Browser]:
         with sync_playwright() as playwright:
             browser = None
             last_error = None
             channels = [self.channel] if self.channel else [None, "chrome", "msedge"]
             for channel in channels:
                 try:
-                    browser = playwright.chromium.launch(channel=channel, headless=True)
+                    browser = playwright.chromium.launch(channel=channel, headless=True, timeout=10000)
                     break
                 except BrowserError as exc:
                     last_error = exc
@@ -195,68 +272,36 @@ class ClassicRenderer:
                 raise CookbookError(f"cannot start Chromium; install it with playwright install chromium "
                                     f"or select --browser-channel chrome/msedge. {last_error}")
             try:
-                prepared = (self._prepare_card(card) for card in chain((first,), source))
-                for batch, final in _card_batches(prepared):
-                    carry = self._render_batch(browser, writer, title, carry + batch, double_cards,
-                                               single=single, final=final)
+                yield browser
             except BrowserError as exc:
-                raise CookbookError(f"Chromium could not render the PDF: {exc}") from exc
+                raise CookbookError(f"Chromium could not render the cards: {exc}") from exc
             finally:
                 browser.close()
 
-        writer.add_metadata({"/Title": title, "/Creator": "Cookbook Builder", "/Producer": "Cookbook Builder"})
-        output = BytesIO()
-        writer.write(output)
-        return output.getvalue()
-
-    def _render_batch(
-        self, browser: Browser, writer: PdfWriter, title: str, cards: list[PrintCard], double_cards: set[str],
-        *, single: bool, final: bool,
-    ) -> list[PrintCard]:
+    def _fit(
+        self, page: Page, title: str, cards: list[PrintCard], double_cards: set[str], page_offset: int, single: bool,
+    ) -> tuple[list[list[dict]], int, int]:
         views = {}
         for card in cards:
-            if card.recipe.id not in views:
-                views[card.recipe.id] = card.view()
-        ordered = [views[card.recipe.id] for card in cards]
-        page_offset = len(writer.pages)
-        context = browser.new_context(offline=True, service_workers="block", locale="en-US", timezone_id="UTC")
-        try:
-            page = context.new_page()
-            page.route("**/*", lambda route: route.abort())
-            page.emulate_media(media="print")
-            while True:
-                sheets, remaining = _paginate(ordered, double_cards)
-                page_slots = SLOTS_PER_SHEET
-                if single:
-                    page_slots = 2 if double_cards else 1
-                height_mm = CARD_HEIGHT_MM * page_slots
-                page.set_content(self.template.render(
-                    title=title, language=ordered[0]["language"] or "und", css=self.css,
-                    height_mm=height_mm, sheets=sheets, double_cards=double_cards, page_offset=page_offset,
-                    clock_icon=self.clock_icon, difficulty_icons=self.difficulty_icons, accent=ACCENT_COLOR,
-                    photo_mask=self.photo_mask,
-                ))
-                try:
-                    overflows = page.evaluate(self.preflight)
-                except BrowserError as exc:
-                    raise CookbookError(f"print preflight failed: {exc}") from exc
-                if not overflows:
-                    break
-                for overflow in overflows:
-                    if overflow["id"] in double_cards:
-                        areas = ", ".join(overflow["areas"])
-                        raise CookbookError(
-                            f"Print overflow for {overflow['id']} in {areas} on the double card at the 9 pt minimum"
-                        )
-                double_cards.update(overflow["id"] for overflow in overflows)
-
-            # The next batch may fill the last sheet. All earlier sheets have final placements.
-            carry = cards[-len(sheets[-1]):] if not final and remaining else []
-            page_count = len(sheets) - (1 if carry else 0)
-            if page_count:
-                raw = page.pdf(prefer_css_page_size=True, print_background=True, display_header_footer=False,
-                               page_ranges=f"1-{page_count}" if carry else "")
-                _append_checked_pages(writer, raw, page_count, height_mm)
-            return carry
-        finally:
-            context.close()
+            key = str(card.recipe.id)
+            if key not in views:
+                views[key] = card.view()
+        ordered = [views[str(card.recipe.id)] for card in cards]
+        while True:
+            sheets, remaining = _paginate(ordered, double_cards)
+            page_slots = SLOTS_PER_SHEET if not single else (2 if double_cards else 1)
+            height = CARD_HEIGHT_MM * page_slots
+            page.set_content(self._markup(title, sheets, double_cards, height, page_offset))
+            try:
+                overflows = page.evaluate(self.preflight)
+            except BrowserError as exc:
+                raise CookbookError(f"print preflight failed: {exc}") from exc
+            if not overflows:
+                return sheets, remaining, height
+            for overflow in overflows:
+                if overflow["id"] in double_cards:
+                    areas = ", ".join(overflow["areas"])
+                    card = views[overflow["id"]]
+                    name = " ".join(part for part in (card["first"], card["rest"]) if part)
+                    raise CookbookError(f"Print overflow for {overflow['id']} ({name}) in {areas} on the double card")
+            double_cards.update(overflow["id"] for overflow in overflows)

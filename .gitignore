@@ -1,6 +1,7 @@
 # Python and JS build/runtime
 __pycache__/
 *.py[cod]
+.ipynb_checkpoints/
 .venv/
 .pytest_cache/
 .ruff_cache/
@@ -14,8 +15,12 @@ test-results/
 .env.*
 !.env.example
 # Private data and local assets
+/data/recipes/*
+!/data/recipes/.gitkeep
 /data/cookbooks/*
 !/data/cookbooks/.gitkeep
+/data/libraries/*
+/tmp/
 /assets/.manifest.lock
 /assets/img/original/*
 !/assets/img/original/.gitkeep

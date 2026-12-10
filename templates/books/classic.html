@@ -1,19 +1,9 @@
-<!doctype html>
-<html lang="{{ language }}">
-<head>
-  <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src 'self'">
-  <title>{{ title }}</title>
-  <style>@page { size: 210mm {{ height_mm }}mm; margin: 0; }
-:root { --sheet-height: {{ height_mm }}mm; --accent: {{ accent }}; --photo-mask: url("{{ photo_mask }}"); }
-{{ css | safe }}</style>
-</head>
-<body>
+{% macro render_sheets(force_double=False) -%}
 {% for sheet in sheets %}
 {% set page_number = page_offset + loop.index %}
-<main class="sheet{{ ' fore-edge-left' if page_number is even }}" aria-label="Page {{ page_number }}">
+<main class="sheet" aria-label="Page {{ page_number }}">
   {% for card in sheet %}
-  {% set double = card.id in double_cards %}
+  {% set double = force_double or card.id in double_cards %}
   {% set image_right = (page_number + loop.index) is odd %}
   <article class="card{{ ' double' if double }}{{ ' image-right' if image_right }}{{ ' course-color' if card.course_color }}"
            data-recipe="{{ card.id }}" lang="{{ card.language or 'und' }}"{% if card.course_color %} style="--accent: {{ card.course_color }}"{% endif %}>
@@ -64,5 +54,22 @@
   {% endfor %}
 </main>
 {% endfor %}
+{%- endmacro -%}
+<!doctype html>
+<html lang="{{ language }}">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src 'self'{% if preview_script %}; script-src 'unsafe-inline'{% endif %}">
+  <title>{{ title }}</title>
+  <style>@page { size: 210mm {{ height_mm }}mm; margin: 0; }
+:root { --sheet-height: {{ height_mm }}mm; --accent: {{ accent }}; --photo-mask: url("{{ photo_mask }}"); }
+{{ css | safe }}</style>
+</head>
+<body>
+{{ render_sheets() }}
+{% if preview_script %}
+<template id="double-layout">{{ render_sheets(true) }}</template>
+<script>{{ preview_script | safe }}</script>
+{% endif %}
 </body>
 </html>

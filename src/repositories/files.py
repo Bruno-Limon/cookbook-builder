@@ -3,6 +3,7 @@ import hashlib
 import json
 import os
 import re
+from collections.abc import Iterable
 from pathlib import Path, PureWindowsPath
 from tempfile import NamedTemporaryFile
 from unicodedata import normalize
@@ -22,6 +23,21 @@ def filename_slug(value: str, *, fallback: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", text).strip("-")[:100].rstrip("-") or fallback
 
 
+def name_key(value: str) -> str:
+    return normalize("NFC", " ".join(value.split()).casefold())
+
+
+def require_unique_name(name: str, field: str, kind: str, paths: Iterable[Path]) -> None:
+    key = name_key(name)
+    for path in paths:
+        try:
+            existing = read_json(path).get(field)
+        except ValueError as exc:
+            raise CookbookError(f"{path.name}: {exc}") from exc
+        if isinstance(existing, str) and name_key(existing) == key:
+            raise Conflict(f"A {kind} named {existing!r} already exists. Choose a different name.")
+
+
 def json_bytes(data: object) -> bytes:
     return (json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False) + "\n").encode("utf-8")
 
@@ -35,21 +51,24 @@ def read_bytes(path: Path, limit: int) -> bytes:
 
 
 def read_json(path: Path) -> dict:
+    return parse_json(read_bytes(path, MAX_JSON_BYTES), path.name)
+
+
+def parse_json(data: bytes, name: str) -> dict:
     def reject_constant(value):
-        raise CookbookError(f"{path.name}: invalid JSON number {value}")
+        raise CookbookError(f"{name}: invalid JSON number {value}")
 
     def unique(pairs):
         result = {}
         for key, value in pairs:
             if key in result:
-                raise CookbookError(f"{path.name}: duplicate JSON key {key}")
+                raise CookbookError(f"{name}: duplicate JSON key {key}")
             result[key] = value
         return result
 
-    result = json.loads(read_bytes(path, MAX_JSON_BYTES).decode("utf-8-sig"),
-                        object_pairs_hook=unique, parse_constant=reject_constant)
+    result = json.loads(data.decode("utf-8-sig"), object_pairs_hook=unique, parse_constant=reject_constant)
     if not isinstance(result, dict):
-        raise CookbookError(f"{path.name}: expected a JSON object")
+        raise CookbookError(f"{name}: expected a JSON object")
     return result
 
 
@@ -94,6 +113,9 @@ def atomic_write(path: Path, data: bytes, *, replace: bool = True) -> None:
             os.fsync(stream.fileno())
         if replace:
             os.replace(temp, path)
+        elif os.name == "nt":
+            # Windows rename is atomic and refuses an existing destination.
+            os.rename(temp, path)
         else:
             os.link(temp, path)
     finally:

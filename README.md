@@ -3,8 +3,10 @@
 <p align="center"><strong>Turn a recipe collection into printable cards and A4 cookbooks.</strong></p>
 
 <p align="center">
-  <a href="#get-started">Get started</a> ·
-  <a href="#add-your-own-recipe">Add a recipe</a> ·
+  <a href="#open-the-web-app">Open the web app</a> ·
+  <a href="#get-started">Set up the CLI</a> ·
+  <a href="#add-recipes">Add a recipe</a> ·
+  <a href="#explore-recipe-analytics">Explore analytics</a> ·
   <a href="#troubleshooting">Troubleshooting</a>
 </p>
 
@@ -14,12 +16,23 @@
 
 <p align="center"><em>The bundled demo recipe exported as a Classic card</em></p>
 
-Cookbook runs on your computer. You write recipes in **JSON** files, choose a photo, and run a command to make a PDF. After setup, you can work offline.
+Cookbook runs on your computer. Use the **web app** to edit recipes and see their cards, manage libraries and artwork, arrange cookbooks, and explore your collection. The command-line interface works with the same JSON files and print templates. After setup, you can work offline.
 
 | Make | What you get |
 | --- | --- |
 | **One recipe card** | One 210 × 99 mm PDF with a portrait photo and a five-circle difficulty scale. Long recipes automatically use a 210 × 198 mm card. |
 | **An A4 cookbook** | One PDF with three 99 mm slots per portrait page. A double card uses two consecutive slots. Choose the order, reuse a recipe, or repeat an entire selection. |
+| **Recipe library analytics** | Interactive charts and tables for the whole library or a filtered selection in **Visualizations** and the Jupyter notebook. |
+
+# Open the web app
+
+Follow the [web app setup guide](docs/web-app.md#set-up-on-windows) to install the Python packages and build the frontend. Then run this command in PowerShell from the project folder.
+
+~~~powershell
+.\.venv\Scripts\python.exe -m src.web
+~~~
+
+Open [Cookbook](http://127.0.0.1:8765/) while the command is running. The app opens the current workspace and starts in **Recipes**. The guide covers each screen, asset imports, printing, backups, and troubleshooting. [Web app guide](docs/web-app.md)
 
 # Get started
 
@@ -197,7 +210,7 @@ $book = .\.venv\Scripts\python.exe -m src.cli make-book --title 'Veneto appetize
 
 # Course colors and assignments
 
-The classic template uses the first entry in `classification.course` to color the title accent, difficulty circles, bullets, and the 2.4 mm strip at the outside trim edge. The strip runs along the right edge on odd pages and the left edge on even pages. A standalone card uses the right edge. Recipes with an empty list or a course outside the palette use the plain orange style.
+The classic template uses the first entry in `classification.course` to color the title accent, difficulty circles, bullets, and the 2.4 mm strip at the outside trim edge. The strip sits beside the text, on the left for a right-side photo and on the right for a left-side photo. Recipes with an empty list or a course outside the palette use the plain orange style.
 
 Edit [`src/course_settings.py`](src/course_settings.py) from the project folder.
 
@@ -292,6 +305,17 @@ Save the JSON and run these commands from the project folder. When prompted, ent
 
 In your PDF viewer's print dialog, choose **Actual size** or **100%**. For a cookbook on A4 paper, choose **A4** and **Portrait**. A regular card measures **210 × 99 mm** and a double card measures **210 × 198 mm**. The layout reaches the edges of the sheet, so use borderless A4 or print at 100% on larger paper and trim if your printer has margins.
 
+# Explore recipe analytics
+
+Run these commands from the project folder in PowerShell after creating `.venv`. The first installs the optional notebook packages into that environment. The second opens the notebook in JupyterLab.
+
+~~~powershell
+.\.venv\Scripts\python.exe -m pip install -r docs/requirements-notebook.txt
+.\.venv\Scripts\python.exe -m jupyterlab notebooks/recipe_library_analytics.ipynb
+~~~
+
+Select **Run → Run All Cells**. The first table shows the selection size and how many recipes have recorded time, calories, a primary image, or translations. Edit **Selection** and run the notebook again to compare a subset. See the [analytics guide](docs/analytics.md) for all views and the Python API.
+
 # Troubleshooting
 
 | What you see | What to do |
@@ -304,7 +328,7 @@ In your PDF viewer's print dialog, choose **Actual size** or **100%**. For a coo
 | `validate` flags `classification.category` | Use a lowercase key such as `"salad"`, or `null` if unknown. The category is library metadata. You can export the card or cookbook while fixing the category separately. |
 | `missing 'it' translation` | Open the recipe files listed in the error and add the indicated fields. Use [Print in another language](#print-in-another-language) for examples. |
 | A primary photo is missing | Check for a single `primary` entry in `images` and copy the exact ID returned by `optimize`. If the optimized image is missing, rerun `optimize` with the same original and crop settings. |
-| `Print overflow` | The recipe exceeded the double card at 9 pt. The error names the recipe and the sections to review. |
+| `Print overflow` | The recipe exceeded the double card at the fixed text sizes. The error names the recipe and the sections to review. |
 | A Windows file error shows a very long path | Try putting the project in a shallower folder. For tests, use the short scratch folder in [Project checks](#project-checks). |
 
 # Where Cookbook keeps your files
@@ -313,6 +337,8 @@ In your PDF viewer's print dialog, choose **Actual size** or **100%**. For a coo
 | --- | --- |
 | `data/recipes/` | Your saved recipe JSON files, named with their IDs. |
 | `data/cookbooks/` | Saved book titles and ordered lists of recipe IDs. |
+| `data/libraries/` | Named collections of recipe IDs, used in the web app. |
+| `notebooks/recipe_library_analytics.ipynb` | Interactive local report on saved recipes. |
 | `assets/img/original/` | Original photos that you copy into the project. |
 | `assets/img/optimized/` and `assets/manifest.json` | Print-ready portraits and the index connecting photo IDs to files. |
 | `output/` | Your exported PDFs and separate demo folders. |
@@ -340,7 +366,9 @@ To see all Cookbook commands and their options, start with `--help`. Put `--help
 
 | Read | For |
 | --- | --- |
+| [Web app guide](docs/web-app.md) | Setup, screen-by-screen workflows, local API, and recovery. |
 | [Backend guide](docs/backend.md) | The full command reference, asset handling, and print details. |
+| [Analytics guide](docs/analytics.md) | Notebook setup, chart inventory, counting rules, and the Python API. |
 | [Architecture](docs/ARCHITECTURE.md) | How the recipe library, photo storage, and renderer fit together. |
-| [Roadmap](docs/ROADMAP.md) | Project status and plans for a graphical editor, covers, and contents pages. |
+| [Roadmap](docs/ROADMAP.md) | Project status, print review, and plans for covers and contents pages. |
 | [Repository instructions](AGENTS.md) | Development, testing, and data-handling conventions. |

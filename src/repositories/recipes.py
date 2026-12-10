@@ -8,9 +8,14 @@ from uuid import UUID
 
 from filelock import FileLock
 
-from src.models.recipe import Conflict, CookbookError, Dietary, NotFound, PrintableRecipe, Recipe, RecipeFilters, RecipeSummary
+from src.models.recipe import (
+    Conflict, CookbookError, Dietary, InvalidField, NotFound, PrintableRecipe, Recipe, RecipeBrowse, RecipeFilters,
+    RecipeSummary,
+)
 from src.repositories.contracts import Contracts
-from src.repositories.files import atomic_write, json_bytes, read_json, uuid_json_path, uuid_name, within
+from src.repositories.files import (
+    atomic_write, digest, json_bytes, name_key, read_json, require_unique_name, uuid_json_path, uuid_name, within,
+)
 
 
 def _text_matches(value: object, expected: str | None) -> bool:
@@ -63,6 +68,13 @@ class JsonRecipeRepository:
     def get(self, recipe_id: UUID | str) -> Recipe:
         return self._get(recipe_id, self.contracts.recipe)
 
+    def get_for_edit(self, recipe_id: UUID | str) -> tuple[Recipe, str]:
+        path = self.path(recipe_id)
+        if not path.is_file():
+            raise NotFound(f"recipe {recipe_id} not found")
+        recipe, document = self._read(path, self.contracts.recipe, key=uuid_name(recipe_id))
+        return recipe, digest(json_bytes(document))
+
     def get_file(self, path: Path) -> Recipe:
         recipe, _ = self._read(path, self.contracts.recipe)
         return recipe
@@ -87,28 +99,39 @@ class JsonRecipeRepository:
         try:
             document = read_json(path)
             recipe = parse(document)
+        except InvalidField as exc:
+            raise InvalidField(f"{path.name}: {exc}", exc.path) from exc
         except ValueError as exc:
             raise CookbookError(f"{path.name}: {exc}") from exc
         if key is not None and str(recipe.id) != key:
             raise CookbookError(f"record ID differs from filename {path.name}")
         return recipe, document
 
-    def list(self, query: str = "", offset: int = 0, limit: int | None = None) -> list[Recipe]:
-        return self._list(query, offset, limit, self.contracts.recipe)
+    def list(
+        self, query: str = "", offset: int = 0, limit: int | None = None, *, filters: RecipeFilters | None = None,
+        ids: set[UUID] | None = None,
+    ) -> list[Recipe]:
+        return self._list(query, offset, limit, self.contracts.recipe, filters=filters, ids=ids)
 
     def list_summaries(
         self, query: str = "", offset: int = 0, limit: int | None = None, *, filters: RecipeFilters | None = None
     ) -> list[RecipeSummary]:
         return self._list(query, offset, limit, self.contracts.recipe_summary, filters=filters)
 
-    def _list[T: (Recipe, RecipeSummary)](
-        self, query: str, offset: int, limit: int | None, parse: Callable[[dict], T], *, filters: RecipeFilters | None = None
+    def list_browse(self, query: str, *, filters: RecipeFilters, ids: set[UUID] | None) -> list[RecipeBrowse]:
+        return self._list(query, 0, None, self.contracts.recipe_browse, filters=filters, ids=ids)
+
+    def _list[T: Recipe | RecipeSummary](
+        self, query: str, offset: int, limit: int | None, parse: Callable[[dict], T], *,
+        filters: RecipeFilters | None = None, ids: set[UUID] | None = None,
     ) -> list[T]:
         if offset < 0 or (limit is not None and limit < 0):
             raise CookbookError("pagination values must be nonnegative")
         matches = []
         query = query.casefold()
         for path, key in self._recipe_files():
+            if ids is not None and UUID(key) not in ids:
+                continue
             recipe, document = self._read(path, parse, key=key)
             if query in recipe.name.casefold() and (filters is None or _matches_metadata(document, filters)):
                 matches.append(recipe)
@@ -129,7 +152,7 @@ class JsonRecipeRepository:
     def assign_courses(self, mapping: Mapping[str, str], *, dry_run: bool = False) -> dict:
         changes: dict[Path, bytes] = {}
         unmapped: dict[str, int] = {}
-        with self._lock():
+        with self.write_lock():
             for path, key in self._recipe_files():
                 recipe, document = self._read(path, self.contracts.recipe, key=key)
                 category = recipe.classification.category
@@ -147,7 +170,7 @@ class JsonRecipeRepository:
                     atomic_write(path, data)
         return {"would_update" if dry_run else "updated": len(changes), "unmapped": unmapped}
 
-    def _lock(self):
+    def write_lock(self) -> FileLock:
         self.directory.mkdir(parents=True, exist_ok=True)
         return FileLock(self.directory / ".write.lock", timeout=10)
 
@@ -158,23 +181,30 @@ class JsonRecipeRepository:
         return recipe
 
     def create(self, recipe: Recipe) -> Recipe:
-        with self._lock():
+        with self.write_lock():
             if self.path(recipe.id).exists():
                 raise Conflict(f"recipe ID {recipe.id} already exists")
+            require_unique_name(recipe.name, "name", "recipe", (path for path, _ in self._recipe_files()))
             now = datetime.now(timezone.utc).isoformat()
             prefix = f"{recipe.slug[:100]}--" if recipe.slug else ""
             path = within(self.directory, f"{prefix}{recipe.id}.json")
             return self._save(path, {**recipe.document(), "created_at": now, "updated_at": now})
 
-    def update(self, recipe: Recipe) -> Recipe:
-        with self._lock():
-            old = self.get(recipe.id)
+    def update(self, recipe: Recipe, *, expected_token: str | None = None) -> Recipe:
+        with self.write_lock():
+            old, token = self.get_for_edit(recipe.id)
+            if expected_token is not None and expected_token != token:
+                raise Conflict("This recipe changed on disk. Reload it before saving.")
+            if name_key(old.name) != name_key(recipe.name):
+                require_unique_name(recipe.name, "name", "recipe", (
+                    path for path, key in self._recipe_files() if key != str(recipe.id)
+                ))
             return self._save(self.path(recipe.id), {
                 **recipe.document(), "created_at": old.document()["created_at"],
                 "updated_at": datetime.now(timezone.utc).isoformat()
             }, old)
 
     def delete(self, recipe_id: UUID | str) -> None:
-        with self._lock():
+        with self.write_lock():
             self.get(recipe_id)
             self.path(recipe_id).unlink()

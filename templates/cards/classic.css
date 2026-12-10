@@ -18,10 +18,7 @@ body { color: var(--ink); font-family: var(--sans); print-color-adjust: exact }
 .sheet:last-child { break-after: auto }
 .card {
   --photo-width: 60mm;
-  --fit-step: 0;
-  --display: calc(40pt - 4pt * var(--fit-step));
-  --description: calc(11pt - .5pt * var(--fit-step));
-  --body: calc(11pt - .5pt * var(--fit-step));
+  --body: 11pt;
   position: relative;
   display: grid;
   grid-template: minmax(0, 1fr) / var(--photo-width) minmax(0, 1fr);
@@ -30,13 +27,14 @@ body { color: var(--ink); font-family: var(--sans); print-color-adjust: exact }
   height: 99mm;
   padding: 5mm 6mm 5mm 0;
   break-inside: avoid;
+  font: var(--body)/1.17 var(--sans);
 }
 .card.image-right { grid-template-columns: minmax(0, 1fr) var(--photo-width); padding-right: 0; padding-left: 6mm }
 .card.course-color::before {
   content: ""; position: absolute; z-index: 1;
   inset: 0 0 0 auto; width: 2.4mm; background: var(--accent);
 }
-.fore-edge-left .card.course-color::before { inset: 0 auto 0 0 }
+.card.image-right.course-color::before { inset: 0 auto 0 0 }
 .card + .card::after {
   content: ""; position: absolute; z-index: 2; inset: 0 0 auto;
   border-top: .22mm solid var(--keyline);
@@ -55,11 +53,10 @@ body { color: var(--ink); font-family: var(--sans); print-color-adjust: exact }
 .copy {
   display: flex; flex-direction: column; justify-content: flex-start;
   min-width: 0; min-height: 0; padding-block: .2mm;
-  font: var(--body)/1.17 var(--sans);
 }
 .copy > * { flex: none }
 .title {
-  font: 700 var(--display)/1.05 CardDisplay, var(--sans);
+  font: 700 40pt/1.05 CardDisplay, var(--sans);
   letter-spacing: -.012em;
   text-transform: uppercase;
   width: calc(100% / .76); transform: scaleX(.76); transform-origin: left top;
@@ -71,7 +68,7 @@ body { color: var(--ink); font-family: var(--sans); print-color-adjust: exact }
 .metadata {
   display: flex; flex-wrap: wrap; align-items: center;
   column-gap: 2.4mm; row-gap: 1mm; margin-top: 1.8mm;
-  font: 650 calc(9.75pt - .25pt * var(--fit-step))/1.13 var(--sans);
+  font: 650 9.75pt/1.13 var(--sans);
   color: var(--charcoal);
 }
 .metadata > span { display: inline-flex; align-items: center; gap: 1.4mm; min-width: 0 }
@@ -95,7 +92,7 @@ body { color: var(--ink); font-family: var(--sans); print-color-adjust: exact }
 .metadata .cooking-time { gap: .9mm; white-space: nowrap }
 .calories { white-space: nowrap }
 .clock { flex: none; width: 12px; height: 12px }
-.description { font: italic var(--description)/1.2 var(--serif); margin: 2mm 0 0 }
+.description { font: italic 11pt/1.2 var(--serif); margin: 2mm 0 0 }
 .columns {
   display: grid; grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
   margin-top: 2.5mm; border-top: .22mm solid var(--keyline); padding-top: 2mm;
@@ -108,8 +105,6 @@ body { color: var(--ink); font-family: var(--sans); print-color-adjust: exact }
 .columns li::marker { color: var(--accent); content: "\2022\2002" }
 
 .card.double {
-  --description: calc(12pt - .75pt * var(--fit-step));
-  --body: calc(11.5pt - .625pt * var(--fit-step));
   height: 198mm;
   grid-template-rows: calc(var(--photo-width) - 5mm) minmax(0, 1fr);
 }
@@ -119,17 +114,14 @@ body { color: var(--ink); font-family: var(--sans); print-color-adjust: exact }
 }
 .double .columns {
   grid-area: 2 / 1 / 3 / -1;
-  grid-template-columns: minmax(0, 40fr) minmax(0, 60fr);
   margin: 0 0 0 6mm;
-  padding-top: 3.6mm;
-  font: var(--body)/1.22 var(--sans);
 }
 .double.image-right .columns { margin: 0 6mm 0 0 }
 .double .ingredient-column { min-width: 0; padding-right: 5mm }
 .double .group-title {
   font: 700 var(--body)/1.12 var(--sans);
   color: var(--accent);
-  margin: 3.7mm 0 1.15mm;
+  margin: 2mm 0 1mm;
   overflow-wrap: anywhere;
 }
 .double .group-title:first-child { margin-top: 0 }

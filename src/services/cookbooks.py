@@ -19,12 +19,14 @@ class CookbookBuilder:
         self.contracts = contracts
 
     def define(self, title: str, ids: list[str], copies: int) -> Book:
-        recipes = [self.library.recipes.get_summary(recipe_id) for recipe_id in ids]
-        return self._save_definition(title, recipes, copies)
+        with self.library.recipes.write_lock():
+            recipes = [self.library.recipes.get_summary(recipe_id) for recipe_id in ids]
+            return self._save_definition(title, recipes, copies)
 
     def define_matching(self, title: str, query: str, filters: RecipeFilters, copies: int) -> Book:
-        recipes = self.library.recipes.list_summaries(query, filters=filters)
-        return self._save_definition(title, recipes, copies)
+        with self.library.recipes.write_lock():
+            recipes = self.library.recipes.list_summaries(query, filters=filters)
+            return self._save_definition(title, recipes, copies)
 
     def _save_definition(self, title: str, recipes: list[RecipeSummary], copies: int) -> Book:
         if copies < 1:
@@ -38,6 +40,17 @@ class CookbookBuilder:
         book = self.contracts.book({"id": str(uuid4()), "title": title, "entries": entries * copies})
         self.books.create(book)
         return book
+
+    def save(self, book: Book, *, expected_token: str | None = None) -> None:
+        if expected_token is None and not book.entries:
+            raise CookbookError("Choose at least one recipe for the new cookbook.")
+        with self.library.recipes.write_lock():
+            for recipe_id in dict.fromkeys(book.entries):
+                self.library.recipes.get_summary(recipe_id)
+            if expected_token is None:
+                self.books.create(book)
+            else:
+                self.books.update(book, expected_token=expected_token)
 
     def _recipe_for_print(
         self, recipe_id: UUID | str, language: str | None
@@ -64,7 +77,8 @@ class CookbookBuilder:
         elif require_photo:
             raise CookbookError(f"{recipe.name}: select and optimize a primary photo before printing")
         flags, icons = assets.card_symbols(recipe.origins, recipe.source.symbols, inventory=inventory,
-                                           dietary=recipe.dietary, region_labels=text.region_labels)
+                                           dietary=recipe.dietary, region_labels=text.region_labels,
+                                           manual_ids=recipe.icons)
         translated = text.language is not None and text.language.lower() != (recipe.language or "").lower()
         photo_alt = primary.alt_text if primary and not translated else None
         return PrintCard(recipe, portrait, photo_alt, flags, icons, text=text)
@@ -75,24 +89,34 @@ class CookbookBuilder:
         return renderer.render(text.name, [card], single=True)
 
     def build(self, book: Book, renderer: ClassicRenderer, *, language: str | None = None) -> bytes:
+        return renderer.render(book.title, self._ordered_cards(book, language))
+
+    def preview_card(self, recipe: PrintableRecipe, renderer: ClassicRenderer) -> tuple[str, bool]:
+        card = self._print_card(recipe, recipe.print_text(), self.library.assets.inventory(), require_photo=False)
+        return renderer.preview_card(card), card.portrait is not None
+
+    def preview_book(self, book: Book, renderer: ClassicRenderer, *, sheet: int) -> tuple[str, bool]:
+        return renderer.preview_book(book.title, self._ordered_cards(book, None), sheet=sheet)
+
+    def _ordered_cards(self, book: Book, language: str | None) -> Iterator[PrintCard]:
+        if not book.entries:
+            raise CookbookError("Add at least one recipe before previewing or printing this cookbook.")
+        # Capture each distinct printable record before generating the first sheet.
         recipes: dict[UUID, tuple[PrintableRecipe, RecipePrintText]] = {}
-        if language is not None:
-            missing = []
-            for recipe_id in dict.fromkeys(book.entries):
-                try:
-                    recipes[recipe_id] = self._recipe_for_print(recipe_id, language)
-                except MissingTranslation as exc:
-                    missing.extend(exc.details)
-            if missing:
-                raise MissingTranslation(language, missing)
+        missing = []
+        for recipe_id in dict.fromkeys(book.entries):
+            try:
+                recipes[recipe_id] = self._recipe_for_print(recipe_id, language)
+            except MissingTranslation as exc:
+                missing.extend(exc.details)
+        if language is not None and missing:
+            raise MissingTranslation(language, missing)
 
         inventory = self.library.assets.inventory()
 
-        def ordered_cards() -> Iterator[PrintCard]:
+        def ordered() -> Iterator[PrintCard]:
             for recipe_id in book.entries:
-                if recipe_id not in recipes:
-                    recipes[recipe_id] = self._recipe_for_print(recipe_id, language)
                 recipe, text = recipes[recipe_id]
                 yield self._print_card(recipe, text, inventory, require_photo=False)
 
-        return renderer.render(book.title, ordered_cards())
+        return ordered()

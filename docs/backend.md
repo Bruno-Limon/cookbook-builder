@@ -1,6 +1,6 @@
 # Backend and print workflow
 
-The CLI composes a local recipe library, an asset store and a cookbook builder. Write recipes as JSON, save them in the library with the CLI and select their UUIDs to build a print proof. The [README](../README.md) walks through the workflow.
+The CLI composes a local recipe library, an asset store and a cookbook builder. Write recipes as JSON, save them in the library with the CLI and select their UUIDs to build a print proof. The local web app uses the same workspace files and services. [CLI walkthrough](../README.md) · [Web app guide](web-app.md)
 
 ## Commands
 
@@ -42,6 +42,8 @@ With `--all`, both commands select every saved recipe. `list` also does this by 
 
 The cookbook schema and model allow more than 300 recipe placements so that `--all` can include larger libraries. Existing cookbook JSON files still validate under the same format, and the 4 MiB JSON file size limit applies. The CLI tests include a synthetic 301-recipe library.
 
+Analytics use the same search and metadata filters through `JsonRecipeRepository.list`, which loads and validates the full records used by the report. The service builds typed summaries and drill-down rows for either the notebook or a future frontend. See the [analytics guide](analytics.md).
+
 ## Authoring and editing recipes
 
 Start with the [example recipe](../examples/recipe.example.json) and assign a new UUID. Enter the ingredients and instructions in order. Use `source.type: "manual"` for an original recipe and preserve known provenance when transcribing from a source. Normalize ingredient quantities to one serving in grams or milliliters. Keep the scaled household measure in `original_text`, which the card displays. Leave unknown quantities as `null`. Run `validate` to check the file and `create` to save it.
@@ -61,7 +63,8 @@ The [recipe contract](../schemas/recipe.schema.json) uses JSON Schema Draft 2020
 | Location | Contents |
 | --- | --- |
 | `data/recipes/<slug>--<uuid>.json` | One canonical UTF-8 recipe. Books reference its UUID. |
-| `data/cookbooks/` | A JSON file per book with a title, a book UUID, and an ordered list of recipe UUIDs in `entries`. [Cookbook schema](../schemas/cookbook.schema.json) |
+| `data/cookbooks/` | A JSON file per book with a title, a book UUID, and an ordered list of recipe UUIDs in `entries`. Add recipes to an empty saved book before building it. [Cookbook schema](../schemas/cookbook.schema.json) |
+| `data/libraries/` | A JSON file per named library with its UUID, name and member recipe UUIDs. [Library schema](../schemas/library.schema.json) |
 | `assets/manifest.json` | Content-derived IDs, relative original and derivative paths, byte counts, media types, dimensions, checksums and known rights or attribution. |
 | `assets/img/optimized/` | Ready-to-print portrait JPEGs. |
 | `output/` | Card and cookbook PDFs. |
@@ -74,7 +77,7 @@ Edit a cookbook file directly to change the title or the order of its `entries`.
 
 ## Images and print
 
-The regular card layout uses a 60 × 99 mm frame with a centered crop of the optimized 2:3 portrait. Photos on odd-numbered pages alternate left, right, left. On even-numbered pages they alternate right, left, right. The pattern follows the page number in the finished PDF across rendering batches. A double card crops the same portrait to a 60 × 60 mm square beside the title and metadata. The dividing line meets the bottom edge of the photo, with ingredients and steps across the full width below. The pancake demo's torn-paper mask textures the photo edge facing the text. The top and bottom of the photo stay straight. Both layouts use the same bullet style and spacing for ingredients and method steps.
+The regular card layout uses a 60 × 99 mm frame with a centered crop of the optimized 2:3 portrait. Photos on odd-numbered pages alternate left, right, left. On even-numbered pages they alternate right, left, right. The pattern follows the page number in the finished PDF across rendering batches. A double card crops the same portrait to a 60 × 60 mm square beside the title and metadata. The dividing line meets the bottom edge of the photo, with ingredients and steps across the full width below. The pancake demo's torn-paper mask textures the photo edge facing the text. The top and bottom of the photo stay straight. Both layouts use the same column proportions, bullet style and spacing for ingredients and method steps.
 
 Cookbook builds keep this photo area blank when a recipe lacks a primary photo or its optimized portrait is unavailable. The recipe uses the same text layout and card sizes as recipes with photos.
 
@@ -84,9 +87,9 @@ The JPEG filename uses `<photo-name>--img-<SHA-256>-portrait-v1-<focus>.jpg`. Us
 
 For the existing deck photos, the crop comes from the matching PowerPoint picture's saved crop percentages. Include any clipping at the slide boundary and round to source pixels within the original photo. This preserves the deck's framing in the rectangular print image.
 
-The metadata row starts with country and region flags from `origins`, then shows total time with a charcoal clock, calories, five difficulty circles and recipe symbols. Uniform vertical dividers separate these groups. The renderer uses the bundled `clock.png` and `difficulty-0.png` through `difficulty-5.png` under `assets/img/optimized/icons/`. The first entry in `classification.course` supplies the color for the title accent, difficulty circles, bullets and double-card group headings. A 2.4 mm course-colored strip runs at the outside edge of each card, on the right of odd pages and the left of even pages. Orange is the fallback accent for recipes without a recognized course. Flags resolve from the manifest entries under `assets/img/optimized/flags/`. An origin with no available flag appears as text. Source symbols from `assets/img/optimized/icons/` retain their order. A `true` dietary flag adds the corresponding registered icon once. The files are `vegetarian.png`, `vegan.png`, `gluten-free.png` and `dairy-free.png`. A legacy source leaf can still appear when vegetarian status is unknown. Notes and other source information stay in the JSON. [Course color settings](../README.md#course-colors-and-assignments)
+The metadata row starts with country and region flags from `origins`, then shows total time with a charcoal clock, calories, five difficulty circles and recipe symbols. Uniform vertical dividers separate these groups. The renderer uses the bundled `clock.png` and `difficulty-0.png` through `difficulty-5.png` under `assets/img/optimized/icons/`. The first entry in `classification.course` supplies the color for the title accent, difficulty circles, bullets and double-card group headings. A 2.4 mm course-colored strip runs along the card edge on the text side, opposite the photo. Orange is the fallback accent for recipes without a recognized course. Flags resolve from the manifest entries under `assets/img/optimized/flags/`. An origin with no available flag appears as text. Source symbols from `assets/img/optimized/icons/` retain their order. A `true` dietary flag adds the corresponding registered icon once. The files are `vegetarian.png`, `vegan.png`, `gluten-free.png` and `dairy-free.png`. A legacy source leaf can still appear when vegetarian status is unknown. Notes and other source information stay in the JSON. [Course color settings](../README.md#course-colors-and-assignments)
 
-The [sheet template](../templates/books/classic.html), [double-card template](../templates/cards/double.html) and [card styles](../templates/cards/classic.css) define the layout. The mask mirrors on the right-hand side and clears the straight boundary of the photo frame. JPEGs stay rectangular for reuse. User text is escaped. Headless Chromium runs offline, waits for the images and fonts and measures each card. Titles start at 40 pt. The regular body starts at 11 pt and shrinks to 9 pt if needed. If the recipe still overflows, it moves to a double card, which starts at 11.5 pt and can also shrink to 9 pt. A recipe that overflows the double card stops the build and reports the affected sections.
+The [sheet template](../templates/books/classic.html), [double-card template](../templates/cards/double.html) and [card styles](../templates/cards/classic.css) define the layout. The mask mirrors on the right-hand side and clears the straight boundary of the photo frame. JPEGs stay rectangular for reuse. User text is escaped. Headless Chromium runs offline, waits for the images and fonts and measures each card. Both layouts use fixed sizes of 40 pt for titles, 9.75 pt for metadata and 11 pt for the description and body. A recipe that overflows a regular card uses a double card at the same text sizes. A recipe that overflows the double card stops the build and reports the affected sections.
 
 Titles use Georgia and body text uses Segoe UI when available. Both have local fallbacks. PDF text includes Unicode mappings.
 
@@ -127,4 +130,4 @@ python -m src.cli validate examples/recipe.example.json
 
 The tests use synthetic JSON and artwork. They cover schema validation, UTF-8 round-trips, atomic write failures, asset metadata and pixel limits, publication checks, crop size, missing derivatives and overflow. Print tests open the generated PDFs to check physical page boxes, alternating photo placement, circle counts, Unicode and pagination across batch boundaries. Repeated builds with the same inputs are compared byte for byte in the same environment.
 
-The initial release is a local CLI proof. The roadmap tracks an HTTP interface, library editing UI, chapter and contents pages, hosted storage and a full publication archive. Automated source extraction is deferred. Physical print approval and source rights review are still open.
+The [local web app](web-app.md) uses these same services and templates. The roadmap tracks chapter and contents pages, hosted storage and automatic source preparation. Physical print approval and source rights review are still open.

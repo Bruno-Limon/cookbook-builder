@@ -112,7 +112,7 @@ def test_book_prints_with_a_missing_derivative(workspace, saved):
         assert all(image["height"] * 25.4 / 72 < 50 for image in printed.pages[0].images)
 
 
-def test_course_accent_and_strip_follow_the_fore_edge(workspace, contracts, saved, long_recipe, monkeypatch):
+def test_course_accent_and_strip_follow_the_text_side(workspace, contracts, saved, long_recipe, monkeypatch):
     monkeypatch.setattr(classic, "MAX_BATCH_CARDS", 3)
     starter = workspace.recipes.update(contracts.recipe({
         **saved.document(),
@@ -130,7 +130,7 @@ def test_course_accent_and_strip_follow_the_fore_edge(workspace, contracts, save
         **long_recipe.document(),
         "classification": {"category": "side", "course": ["side"], "tags": []},
     }))
-    ids = [str(recipe.id) for recipe in (starter, chowder, legacy, side, starter)]
+    ids = [str(recipe.id) for recipe in (starter, chowder, legacy, side, starter, side)]
     book = workspace.builder.define("Course colors", ids, 1)
     output = workspace.builder.build(book, ClassicRenderer(PROJECT / "templates"))
     assert_trim(PdfReader(BytesIO(output)), 210, 297)
@@ -141,8 +141,9 @@ def test_course_accent_and_strip_follow_the_fore_edge(workspace, contracts, save
     with pdfplumber.open(BytesIO(output)) as proof:
         mm = 25.4 / 72
         expected = (
-            [(207.6, 0, 99, "appetizer"), (207.6, 99, 99, "first-course")],
-            [(0, 0, 198, "side"), (0, 198, 99, "appetizer")],
+            [(207.6, 0, 99, "appetizer"), (0, 99, 99, "first-course")],
+            [(0, 0, 198, "side"), (207.6, 198, 99, "appetizer")],
+            [(207.6, 0, 198, "side")],
         )
         for page, strips in zip(proof.pages, expected, strict=True):
             marks = [r for r in page.rects if 2 < r["width"] * mm < 3 and r["height"] * mm > 95]
@@ -240,6 +241,37 @@ def test_saved_book_uses_current_recipe(workspace, contracts, saved):
     assert "Updated cookbook text." in PdfReader(BytesIO(output)).pages[0].extract_text()
 
 
+def test_overflow_switches_to_double_card_with_fixed_font_sizes(workspace, contracts, saved):
+    record = saved.document()
+    ingredient = record["ingredients"][0]
+    dense = workspace.recipes.create(contracts.recipe({
+        **record, "id": str(uuid4()), "name": "Dense recipe",
+        "ingredients": [{**ingredient, "original_text": f"Dense ingredient {n}"} for n in range(1, 15)],
+    }))
+    book = workspace.builder.define("Fixed print sizes", [str(recipe.id) for recipe in (saved, dense, saved)], 1)
+    output = workspace.builder.build(book, ClassicRenderer(PROJECT / "templates"))
+
+    with pdfplumber.open(BytesIO(output)) as printed:
+        assert len(printed.pages) == 2
+        first = printed.pages[0]
+        card_height = 99 * 72 / 25.4
+        regular = first.crop((0, 0, first.width, card_height))
+        double = first.crop((0, card_height, first.width, first.height))
+        for regular_text, double_text, size in (
+            ("DEMO CAFÉ", "DENSE RECIPE", 40),
+            ("10 min", "10 min", 9.75),
+            ("Synthetic recipe", "Synthetic recipe", 11),
+            ("50 g flour", "Dense ingredient 14", 11),
+        ):
+            regular_char = regular.search(regular_text)[0]["chars"][0]
+            double_char = double.search(double_text)[0]["chars"][0]
+            assert (regular_char["size"], double_char["size"]) == pytest.approx((size, size), abs=.05)
+
+        regular_title = regular.search("DEMO CAFÉ")[0]["chars"][0]
+        double_title = double.search("DENSE RECIPE")[0]["chars"][0]
+        assert double_title["matrix"][5] + card_height == pytest.approx(regular_title["matrix"][5], abs=.5)
+
+
 def test_overflow_uses_a_double_card_with_ordered_groups(workspace, long_recipe):
     output = workspace.builder.build_card(str(long_recipe.id), ClassicRenderer(PROJECT / "templates"))
     pdf = PdfReader(BytesIO(output))
@@ -309,7 +341,7 @@ def test_mixed_sizes_keep_book_order_and_cut_lines(workspace, saved, long_recipe
 def test_unprintable_content_has_no_partial_pdf(workspace, contracts, saved, field, capsys, monkeypatch):
     monkeypatch.setattr(classic, "MAX_BATCH_CARDS", 3)
     record = saved.document()
-    record["id"] = str(uuid4())
+    record.update(id=str(uuid4()), name="Long method")
     record[field] = "Long dish " * 200 if field == "name" else [{"text": "Stir gently. " * 1000, "group": None}]
     unprintable = workspace.recipes.create(contracts.recipe(record))
     # The first batches render successfully before the final recipe fails preflight.

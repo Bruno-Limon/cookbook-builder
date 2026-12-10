@@ -1,0 +1,318 @@
+import { BookCopy, BookOpen, CopyPlus, GripVertical, LibraryBig, Plus, Save, Trash2, X } from "lucide-react";
+import { useMemo, useState } from "react";
+import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
+import { request, saveRecord, useResource } from "./api";
+import { RecipePicker } from "./Catalog";
+import { DeleteRecipesDialog, type RecipeRemoval, type RecipeToDelete } from "./DeleteRecipes";
+import { SheetPreview } from "./Preview";
+import { PrintButton } from "./Print";
+import type { Book, BookRow, Library, LibraryRow, RecipeRow, Saved } from "./types";
+import { Dialog, ErrorBox, MoveButtons, moved, PageHeading, useDirtyGuard } from "./ui";
+
+export function GroupsPage({ kind }: { kind: "cookbooks" | "libraries" }) {
+  const books = kind === "cookbooks";
+  const [revision, setRevision] = useState(0);
+  const [toDelete, setToDelete] = useState<BookRow>();
+  const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState<unknown>();
+  const results = useResource<(BookRow | LibraryRow)[]>("/" + kind, revision);
+
+  async function deleteBook(book: BookRow) {
+    setDeleting(true);
+    setDeleteError(undefined);
+    try {
+      await request("/cookbooks/" + book.id, { method: "DELETE" });
+      setRevision(value => value + 1);
+      setToDelete(undefined);
+    } catch (reason) {
+      setDeleteError(reason);
+    } finally {
+      setDeleting(false);
+    }
+  }
+
+  return <>
+    <PageHeading title={books ? "Cookbooks" : "Libraries"} actions={<Link to={"/" + kind + "/new"} className="button primary">
+      <Plus size={18} />New {books ? "cookbook" : "library"}</Link>} />
+    <ErrorBox error={results.error} />
+    {results.pending && <p className="muted" role="status">Loading {kind}…</p>}
+    <div className="group-list">
+      {!books && <Link className="group-row" to="/recipes"><LibraryBig size={23} /><strong>All recipes</strong>
+        <span className="muted">Workspace catalog</span></Link>}
+      {results.data?.map(record => "title" in record
+        ? <div className="cookbook-list-row" key={record.id}>
+          <Link className="group-row" to={"/cookbooks/" + record.id}>
+            <BookCopy size={23} /><strong>{record.title}</strong>
+            <span className="muted">{record.count} {record.count === 1 ? "card" : "cards"}</span>
+          </Link>
+          <button type="button" className="icon-button remove" aria-label={"Delete " + record.title} title="Delete cookbook"
+            onClick={() => { setDeleteError(undefined); setToDelete(record); }}><Trash2 size={17} /></button>
+        </div>
+        : <Link className="group-row" key={record.id} to={"/libraries/" + record.id}>
+          <LibraryBig size={23} /><strong>{record.name}</strong>
+          <span className="muted">{record.count} {record.count === 1 ? "recipe" : "recipes"}</span>
+        </Link>)}
+    </div>
+    {books && results.data?.length === 0 && <p className="empty">Create a cookbook to arrange recipes for A4 printing.</p>}
+    {toDelete && <Dialog title="Delete cookbook?" onClose={() => { if (!deleting) setToDelete(undefined); }}>
+      <p>Remove the saved cookbook <strong>{toDelete.title}</strong> from this workspace?</p>
+      <ErrorBox error={deleteError} />
+      <footer className="dialog-actions">
+        <button type="button" className="button" disabled={deleting} onClick={() => setToDelete(undefined)}>Cancel</button>
+        <button type="button" className="button danger" disabled={deleting} onClick={() => void deleteBook(toDelete)}>
+          {deleting ? "Deleting…" : "Delete cookbook"}
+        </button>
+      </footer>
+    </Dialog>}
+  </>;
+}
+
+function useSelection(): RecipeRow[] {
+  const location = useLocation();
+  return (location.state as { selection?: RecipeRow[] } | null)?.selection ?? [];
+}
+
+type Placement = { key: string; recipe: string };
+const placement = (recipe: string): Placement => ({ key: crypto.randomUUID(), recipe });
+
+export function BookPage() {
+  const { id = "new" } = useParams();
+  return <LoadBook key={id} id={id} />;
+}
+
+function LoadBook({ id }: { id: string }) {
+  const source = useResource<Saved<Book>>(id === "new" ? null : "/cookbooks/" + id);
+  const selection = useSelection();
+  if (id === "new" || source.data) return <BookEditor saved={source.data} selection={selection} />;
+  return <><PageHeading title="Cookbook" back={{ to: "/cookbooks", label: "Cookbooks" }} />
+    <ErrorBox error={source.error} />{source.pending && <p className="muted" role="status">Loading cookbook…</p>}</>;
+}
+
+function BookEditor({ saved, selection }: { saved?: Saved<Book>; selection: RecipeRow[] }) {
+  const navigate = useNavigate();
+  const [id] = useState(() => saved?.record.id ?? crypto.randomUUID());
+  const [title, setTitle] = useState(saved?.record.title ?? "");
+  const [token, setToken] = useState(saved?.token);
+  const [rows, setRows] = useState(() => [...(saved?.record.entries ?? []), ...selection.map(row => row.id)].map(placement));
+  const [names, setNames] = useState(() => ({ ...saved?.names, ...Object.fromEntries(selection.map(row => [row.id, row.name])) }));
+  const [dirty, setDirty] = useState(selection.length > 0);
+  const [busy, setBusy] = useState(false);
+  const [picker, setPicker] = useState(false);
+  const [error, setError] = useState<unknown>();
+  const [sheet, setSheet] = useState(1);
+  const [dragging, setDragging] = useState<string>();
+  const allowNavigation = useDirtyGuard(dirty);
+  const book: Book = useMemo(() => ({ id, title, entries: rows.map(row => row.recipe) }), [id, title, rows]);
+  const canSave = !!title.trim() && (rows.length > 0 || !!token);
+
+  function change(next: Placement[]) {
+    setRows(next);
+    setDirty(true);
+    setSheet(1);
+    setError(undefined);
+  }
+
+  async function save(): Promise<string | null> {
+    if (!canSave) return null;
+    if (token && !dirty) return id;
+    setBusy(true);
+    setError(undefined);
+    try {
+      const result = await saveRecord("cookbooks", book, token);
+      setToken(result.token);
+      setNames(result.names ?? {});
+      setDirty(false);
+      if (!token || selection.length) {
+        allowNavigation();
+        void navigate("/cookbooks/" + id, { replace: true, state: null });
+      }
+      return id;
+    } catch (reason) {
+      setError(reason);
+      return null;
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return <>
+    <PageHeading title={title || "New cookbook"} context="Cookbook" back={{ to: "/cookbooks", label: "Cookbooks" }}
+      actions={<><PrintButton kind="book" ready={!!title.trim() && !!rows.length && !busy} dirty={dirty || !token} prepare={save} />
+        <button type="button" className="button primary" disabled={!canSave || busy || (!dirty && !!token)}
+          onClick={() => void save()}><Save size={16} />{busy ? "Saving…" : "Save"}</button></>} />
+    <ErrorBox error={error} />
+    <div className="workspace-grid book-grid">
+      <section className="editor-panel" aria-label="Cookbook editor">
+        <fieldset className="editor-body form-stack" disabled={busy}>
+          <label>Cookbook title<input value={title} onChange={event => {
+            setTitle(event.target.value);
+            setDirty(true);
+            setError(undefined);
+          }} /></label>
+          <div className="section-heading"><h3>Print order</h3><button className="button small" type="button"
+            onClick={() => setPicker(true)}><Plus size={16} />Add recipes</button></div>
+          {!rows.length && <p className="empty small-empty">Add your first recipe to the print order.</p>}
+          <ol className="placement-list">{rows.map((entry, index) => {
+            const name = names[entry.recipe] ?? "Missing recipe";
+            return <li key={entry.key} draggable={!busy} className={dragging === entry.key ? "dragging" : ""}
+              onDragStart={event => {
+                event.dataTransfer.setData("text/x-cookbook-placement", entry.key);
+                event.dataTransfer.effectAllowed = "move";
+                setDragging(entry.key);
+              }}
+              onDragEnd={() => setDragging(undefined)}
+              onDragOver={event => { if (dragging) event.preventDefault(); }}
+              onDrop={event => {
+                event.preventDefault();
+                const key = event.dataTransfer.getData("text/x-cookbook-placement");
+                const from = rows.findIndex(row => row.key === key);
+                if (from >= 0 && from !== index) change(moved(rows, from, index));
+                setDragging(undefined);
+              }}>
+              <span className="placement-name"><GripVertical size={16} aria-hidden="true" />
+                {names[entry.recipe] ? <Link to={"/recipes/" + entry.recipe}>{name}</Link> : <span className="field-error" title={entry.recipe}>{name}</span>}
+              </span>
+              <div className="row-actions">
+                <button className="icon-button" type="button" aria-label={"Repeat " + name} onClick={() =>
+                  change([...rows.slice(0, index + 1), placement(entry.recipe), ...rows.slice(index + 1)])}><CopyPlus size={16} /></button>
+                <MoveButtons index={index} total={rows.length} name={name}
+                  onMove={(from, to) => change(moved(rows, from, to))}
+                  onRemove={() => change(rows.filter(row => row.key !== entry.key))} />
+              </div>
+            </li>;
+          })}</ol>
+        </fieldset>
+        <footer className="editor-footer"><span role="status" className="muted">{dirty ? "Unsaved changes" : token ? "Saved" : "New cookbook"}</span>
+          <span className="muted">{rows.length} {rows.length === 1 ? "card" : "cards"}</span></footer>
+      </section>
+      <SheetPreview book={book} sheet={sheet} onSheet={setSheet} />
+    </div>
+    {picker && <RecipePicker onClose={() => setPicker(false)} onAdd={picked => {
+      setNames({ ...names, ...Object.fromEntries(picked.map(row => [row.id, row.name])) });
+      change([...rows, ...picked.map(row => placement(row.id))]);
+      setPicker(false);
+    }} />}
+  </>;
+}
+
+export function LibraryPage() {
+  const { id = "new" } = useParams();
+  return <LoadLibrary key={id} id={id} />;
+}
+
+function LoadLibrary({ id }: { id: string }) {
+  const source = useResource<Saved<Library>>(id === "new" ? null : "/libraries/" + id);
+  const selection = useSelection();
+  if (id === "new" || source.data) return <LibraryEditor saved={source.data} selection={selection} />;
+  return <><PageHeading title="Library" back={{ to: "/libraries", label: "Libraries" }} />
+    <ErrorBox error={source.error} />{source.pending && <p className="muted" role="status">Loading library…</p>}</>;
+}
+
+function LibraryEditor({ saved, selection }: { saved?: Saved<Library>; selection: RecipeRow[] }) {
+  const navigate = useNavigate();
+  const [id] = useState(() => saved?.record.id ?? crypto.randomUUID());
+  const [name, setName] = useState(saved?.record.name ?? "");
+  const [token, setToken] = useState(saved?.token);
+  const [rows, setRows] = useState(() => [...new Set([...(saved?.record.recipe_ids ?? []), ...selection.map(row => row.id)])]);
+  const [names, setNames] = useState(() => ({ ...saved?.names, ...Object.fromEntries(selection.map(row => [row.id, row.name])) }));
+  const [dirty, setDirty] = useState(selection.some(row => !saved?.record.recipe_ids.includes(row.id)));
+  const [busy, setBusy] = useState(false);
+  const [picker, setPicker] = useState(false);
+  const [picked, setPicked] = useState(() => new Set<string>());
+  const [toDelete, setToDelete] = useState<RecipeToDelete[]>();
+  const [error, setError] = useState<unknown>();
+  const allowNavigation = useDirtyGuard(dirty);
+
+  function afterDelete(result: RecipeRemoval) {
+    const deleted = new Set(result.deleted_ids);
+    setRows(current => current.filter(recipeId => !deleted.has(recipeId)));
+    setPicked(current => new Set([...current].filter(recipeId => !deleted.has(recipeId))));
+    const changed = result.libraries.find(library => library.id === id);
+    if (changed) {
+      setToken(current => current === changed.previous_token ? changed.token : current);
+    }
+    setToDelete(undefined);
+  }
+
+  async function save() {
+    setBusy(true);
+    setError(undefined);
+    try {
+      const result = await saveRecord("libraries", { id, name, recipe_ids: rows }, token);
+      setToken(result.token);
+      setNames(result.names ?? {});
+      setDirty(false);
+      if (!token || selection.length) {
+        allowNavigation();
+        void navigate("/libraries/" + id, { replace: true, state: null });
+      }
+    } catch (reason) {
+      setError(reason);
+    } finally {
+      setBusy(false);
+    }
+  }
+  return <>
+    <PageHeading title={name || "New library"} context="Library" back={{ to: "/libraries", label: "Libraries" }}
+      actions={<>{token && <Link to={"/recipes?library=" + id} className="button"><BookOpen size={16} />Browse recipes</Link>}
+        <button className="button primary" type="button" disabled={!name.trim() || busy || (!dirty && !!token)}
+          onClick={() => void save()}><Save size={16} />{busy ? "Saving…" : "Save"}</button></>} />
+    <ErrorBox error={error} />
+    <section className="editor-panel library-editor" aria-label="Library editor">
+      <fieldset className="editor-body form-stack" disabled={busy}>
+        <label>Library name<input value={name} onChange={event => {
+          setName(event.target.value);
+          setDirty(true);
+        }} /></label>
+        <div className="section-heading"><h3>Recipes</h3><div className="actions">
+          {picked.size > 1 && <button className="button small remove" type="button"
+            onClick={() => setToDelete(rows.filter(recipeId => picked.has(recipeId)).map(recipeId =>
+              ({ id: recipeId, name: names[recipeId] ?? "Recipe" })))}>
+            <Trash2 size={16} />Delete selected
+          </button>}
+          <button className="button small" type="button" onClick={() => setPicker(true)}><Plus size={16} />Add recipes</button>
+        </div></div>
+        {!rows.length && <p className="empty small-empty">This library has no recipes yet.</p>}
+        <ul className="reference-list">{rows.map(recipe => <li key={recipe}>
+          <div className="recipe-cell">
+            {names[recipe] ? <>
+              <input type="checkbox" aria-label={"Select " + names[recipe]} checked={picked.has(recipe)} onChange={() => {
+                setPicked(current => {
+                  const next = new Set(current);
+                  if (next.has(recipe)) next.delete(recipe);
+                  else next.add(recipe);
+                  return next;
+                });
+              }} />
+              <Link to={"/recipes/" + recipe}>{names[recipe]}</Link>
+            </> : <span className="field-error" title={recipe}>Missing recipe</span>}
+          </div>
+          <div className="row-actions">
+            <button type="button" className="icon-button remove" aria-label={"Remove " + (names[recipe] ?? "missing recipe") + " from library"}
+              title="Remove from library" onClick={() => {
+                setRows(current => current.filter(id => id !== recipe));
+                setPicked(current => new Set([...current].filter(id => id !== recipe)));
+                setDirty(true);
+              }}><X size={17} /></button>
+            {names[recipe] && <button type="button" className="icon-button remove" aria-label={"Delete " + names[recipe]}
+              title="Delete recipe" onClick={() => setToDelete([{ id: recipe, name: names[recipe] ?? "Recipe" }])}>
+              <Trash2 size={16} />
+            </button>}
+          </div>
+        </li>)}</ul>
+      </fieldset>
+      <footer className="editor-footer"><span role="status" className="muted">{dirty ? "Unsaved changes" : token ? "Saved" : "New library"}</span>
+        <span className="muted">{rows.length} {rows.length === 1 ? "recipe" : "recipes"}</span></footer>
+    </section>
+    {picker && <RecipePicker onClose={() => setPicker(false)} onAdd={picked => {
+      const added = picked.filter(row => !rows.includes(row.id));
+      if (added.length) {
+        setRows([...rows, ...added.map(row => row.id)]);
+        setNames({ ...names, ...Object.fromEntries(added.map(row => [row.id, row.name])) });
+        setDirty(true);
+      }
+      setPicker(false);
+    }} />}
+    {toDelete && <DeleteRecipesDialog recipes={toDelete} onClose={() => setToDelete(undefined)} onDeleted={afterDelete} />}
+  </>;
+}

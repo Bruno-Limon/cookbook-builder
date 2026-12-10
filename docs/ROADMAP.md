@@ -22,13 +22,19 @@ The card and A4 sheet have passed software checks and visual inspection. Physica
 
 Prove a small vertical slice with the sample JSON and a licensed/test image. Recreate reference layout in HTML/CSS; render individual 210 × 99 mm card and three-card A4 portrait sheet, add image fit, font readiness and overflow checks. Acceptance: PDF page sizes checked programmatically (within 0.5 mm); exactly three nominal cards on full-bleed A4; home-printer inset mode clearly labeled if supported; no clipped text; long-title/long-recipe fixtures flagged or rendered in alternate layout; real print test at 100% scale reviewed by user. Source design fidelity and readable font size approved.
 
-## Phase 4 — Recipe management (planned)
+## Phase 4 — Recipe management (complete)
 
-Implement local web API and React/TypeScript UI for browsing, filtering, creating/editing recipes, image management and live card preview. Use service validation. Decide whether JSON is still appropriate or migrate to SQLite if transaction/query needs justify it. Acceptance: user can create, edit and search recipes and generate a card without editing files manually; validation errors actionable; data survives restarts; backup and restore preserve recipes and images; no silent data loss.
+The local React/TypeScript app and FastAPI adapter implement browsing, filtering, recipe editing, named libraries, asset import and live preview over the JSON workspace. Browser and API tests verify creating and editing a recipe, exporting the card, and reopening a backup workspace with its recipes, assets and library membership. [Web app guide](web-app.md)
+
+### Recipe library analytics foundation (complete)
+
+The Python service summarizes validated recipe selections as a typed, JSON-ready report. The notebook and the Visualizations page share the same report, including empty selections, missing values and recipe UUIDs for drill-down. [Analytics guide](analytics.md)
 
 ## Phase 5 — Cookbook builder (in progress)
 
 The book contract stores an ordered list of recipe UUIDs and uses the current recipe for each entry when building. It supports repeated placements and paginates single- and double-height cards across A4 sheets in one PDF. Chapters, covers and contents remain planned.
+
+The web app edits saved titles and ordered placements, previews A4 sheets, and exports PDFs in the background. [Cookbook workflow](web-app.md#build-and-print)
 
 Card and book exports accept `--language` for manually authored translations stored in the recipe file. The export checks coverage before rendering. The Italian proof uses a regular card and a double card on the same A4 sheet.
 
