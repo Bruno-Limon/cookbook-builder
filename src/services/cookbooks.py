@@ -1,22 +1,26 @@
 from collections.abc import Iterator
 from uuid import UUID, uuid4
 
+from src.models.card_design import CardDesign
 from src.models.recipe import (
     Book, CookbookError, MissingTranslation, NotFound, PrintableRecipe, RecipeFilters, RecipePrintText, RecipeSummary,
 )
 from src.renderers.classic import ClassicRenderer, PrintCard
 from src.repositories.assets import PORTRAIT, Asset
 from src.repositories.books import BookRepository
+from src.repositories.card_settings import CardSettingsRepository
 from src.repositories.contracts import Contracts
 from src.repositories.files import MAX_JSON_BYTES
 from src.services.library import Library
 
 
 class CookbookBuilder:
-    def __init__(self, library: Library, books: BookRepository, contracts: Contracts):
+    def __init__(self, library: Library, books: BookRepository, contracts: Contracts,
+                 settings: CardSettingsRepository):
         self.library = library
         self.books = books
         self.contracts = contracts
+        self.settings = settings
 
     def define(self, title: str, ids: list[str], copies: int) -> Book:
         with self.library.recipes.write_lock():
@@ -63,7 +67,8 @@ class CookbookBuilder:
             raise MissingTranslation(exc.language, [f"{filename}: {detail}" for detail in exc.details]) from exc
 
     def _print_card(
-        self, recipe: PrintableRecipe, text: RecipePrintText, inventory: dict[str, Asset], *, require_photo: bool
+        self, recipe: PrintableRecipe, text: RecipePrintText, inventory: dict[str, Asset], *,
+        require_photo: bool, design: CardDesign, palette: dict[str, str],
     ) -> PrintCard:
         photo = recipe.images[0] if recipe.images else None
         assets = self.library.assets
@@ -80,19 +85,26 @@ class CookbookBuilder:
                                            dietary=recipe.dietary, region_labels=text.region_labels)
         translated = text.language is not None and text.language.lower() != (recipe.language or "").lower()
         photo_alt = photo.alt_text if photo and not translated else None
-        return PrintCard(recipe, portrait, photo_alt, flags, icons, text=text)
+        return PrintCard(recipe, portrait, photo_alt, flags, icons, text=text, design=design, course_colors=palette)
 
     def build_card(self, recipe_id: str, renderer: ClassicRenderer, *, language: str | None = None) -> bytes:
         recipe, text = self._recipe_for_print(recipe_id, language)
-        card = self._print_card(recipe, text, self.library.assets.inventory(), require_photo=True)
+        settings = self.settings.read()
+        card = self._print_card(recipe, text, self.library.assets.inventory(), require_photo=True,
+                                design=settings.recipes.get(recipe.id, CardDesign()), palette=settings.palette())
         return renderer.render(text.name, [card], single=True)
 
     def build(self, book: Book, renderer: ClassicRenderer, *, language: str | None = None) -> bytes:
         return renderer.render(book.title, self._ordered_cards(book, language))
 
-    def preview_card(self, recipe: PrintableRecipe, renderer: ClassicRenderer) -> tuple[str, bool]:
-        card = self._print_card(recipe, recipe.print_text(), self.library.assets.inventory(), require_photo=False)
-        return renderer.preview_card(card), card.portrait is not None
+    def preview_card(
+        self, recipe: PrintableRecipe, renderer: ClassicRenderer, *, design: CardDesign | None = None,
+    ) -> tuple[str, bool, int]:
+        settings = self.settings.read()
+        card = self._print_card(recipe, recipe.print_text(), self.library.assets.inventory(), require_photo=False,
+                                design=design or settings.recipes.get(recipe.id, CardDesign()), palette=settings.palette())
+        html, height = renderer.preview_card(card)
+        return html, card.portrait is not None, height
 
     def preview_book(self, book: Book, renderer: ClassicRenderer, *, sheet: int) -> tuple[str, bool]:
         return renderer.preview_book(book.title, self._ordered_cards(book, None), sheet=sheet)
@@ -112,10 +124,13 @@ class CookbookBuilder:
             raise MissingTranslation(language, missing)
 
         inventory = self.library.assets.inventory()
+        settings = self.settings.read()
+        palette = settings.palette()
 
         def ordered() -> Iterator[PrintCard]:
             for recipe_id in book.entries:
                 recipe, text = recipes[recipe_id]
-                yield self._print_card(recipe, text, inventory, require_photo=False)
+                yield self._print_card(recipe, text, inventory, require_photo=False,
+                                       design=settings.recipes.get(recipe_id, CardDesign()), palette=palette)
 
         return ordered()

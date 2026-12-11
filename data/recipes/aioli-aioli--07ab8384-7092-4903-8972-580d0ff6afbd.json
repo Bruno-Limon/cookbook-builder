@@ -1,7 +1,7 @@
 {
   "id": "07ab8384-7092-4903-8972-580d0ff6afbd",
   "slug": "aioli-aioli",
-  "name": "Aioli aioli",
+  "name": "Aioli",
   "alternative_names": [],
   "language": "en",
   "description": "A thick garlic and olive oil emulsion brightened with lemon.",
@@ -20,8 +20,11 @@
       "vegetarian"
     ]
   },
-  "difficulty": 1,
+  "difficulty": 3,
   "servings": 1,
+  "yield": null,
+  "time": null,
+  "calories": null,
   "ingredients": [
     {
       "name": "Garlic",
@@ -82,15 +85,17 @@
   "images": [
     {
       "asset_id": "aioli-aioli--img-416719605f551dd66ebe7807efccc8b42fc1d058b17a4f5ead4165735f257263-portrait-v1-center",
-      "role": "primary",
       "alt_text": "Aioli aioli"
     }
   ],
+  "icons": [
+    "img-b6981ec9687142f46ba522bcb8677de91e11658a2c5f108f3aaca7237cabd994"
+  ],
   "dietary": {
     "vegetarian": true,
-    "vegan": null,
-    "gluten_free": null,
-    "dairy_free": null
+    "vegan": true,
+    "gluten_free": true,
+    "dairy_free": true
   },
   "source": {
     "type": "presentation",
@@ -100,17 +105,9 @@
     "author": null,
     "rights": null,
     "raw_text": "AIOLI\naioli\nLorem ipsum dolor sit amet, consectetur adipiscing elit. Sed lorem augue, faucibus feugiat placerat vel, efficitur\nMixed greens, or let\nSlice baguette and top with goat chees",
-    "sha256": "d814fec40e0aa1b7296cf4045d646a64700f135e10216ee98be4de616c733db2",
-    "symbols": [
-      "img-a31f7f3b7532d52236667d73a2ae7c1a1df03d004c57f3630a1f30bd058d889b",
-      "img-677efa67d97ae78be039288af1843dfa7014aaafc01daa29cd9886c006df9fa2",
-      "img-b6981ec9687142f46ba522bcb8677de91e11658a2c5f108f3aaca7237cabd994"
-    ]
+    "sha256": "d814fec40e0aa1b7296cf4045d646a64700f135e10216ee98be4de616c733db2"
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-12-06T23:53:15Z",
-  "yield": null,
-  "time": null,
-  "calories": null
+  "updated_at": "2026-12-11T14:01:47.584546Z"
 }

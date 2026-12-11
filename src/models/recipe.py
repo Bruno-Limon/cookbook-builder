@@ -112,6 +112,10 @@ class PrintClassification(Record):
     course: tuple[str, ...] = ()
 
 
+class BrowseClassification(PrintClassification):
+    tags: tuple[str, ...] = ()
+
+
 class Dietary(Record):
     vegetarian: StrictBool | None
     vegan: StrictBool | None
@@ -176,8 +180,10 @@ class RecipeSummary(Record):
 
 class RecipeBrowse(RecipeSummary):
     origins: tuple[Origin, ...]
-    classification: PrintClassification = Field(default_factory=PrintClassification)
+    classification: BrowseClassification = Field(default_factory=BrowseClassification)
     time: int | None = Field(default=None, ge=0)
+    calories: int | float | None = Field(default=None, ge=0)
+    difficulty: int | None = Field(default=None, ge=1, le=5)
     images: RecipePhotos
 
 

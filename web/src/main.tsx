@@ -5,27 +5,35 @@ import { createBrowserRouter, Link, Navigate, NavLink, Outlet, RouterProvider, u
 import { AssetsPage } from "./Assets";
 import { RecipesPage } from "./Catalog";
 import { BookPage, GroupsPage, LibraryPage } from "./Groups";
+import { LanguageProvider, useLanguage } from "./i18n";
 import { PrintWorkspace } from "./Print";
 import { RecipePage } from "./Recipe";
+import { SidebarControls } from "./SidebarControls";
+import { ThemeProvider } from "./Theme";
 import { ErrorBox, PageHeading } from "./ui";
+import "./themes.css";
 import "./style.css";
 
 const VisualizationsPage = lazy(() => import("./Analytics"));
 const navigation = [
-  ["/recipes", "Recipes", NotebookPen],
-  ["/cookbooks", "Cookbooks", BookCopy],
-  ["/libraries", "Libraries", LibraryBig],
-  ["/assets", "Assets", Image],
-  ["/visualizations", "Visualizations", ChartNoAxesColumn],
-  ["/nutrition", "Nutrition & diet", Apple],
+  ["/recipes", "recipes", NotebookPen],
+  ["/cookbooks", "cookbooks", BookCopy],
+  ["/libraries", "libraries", LibraryBig],
+  ["/assets", "assets", Image],
+  ["/visualizations", "visualizations", ChartNoAxesColumn],
+  ["/nutrition", "nutrition", Apple],
 ] as const;
 
 function Shell() {
+  const { t } = useLanguage();
   return <div className="app-shell">
     <aside className="sidebar">
-      <Link to="/recipes" className="wordmark"><BookOpen size={23} strokeWidth={1.7} />Cookbook</Link>
-      <nav aria-label="Cookbook sections">{navigation.map(([path, text, Icon]) =>
-        <NavLink key={path} to={path}><Icon size={18} strokeWidth={1.7} aria-hidden="true" />{text}</NavLink>)}</nav>
+      <div className="sidebar-heading">
+        <Link to="/recipes" className="wordmark"><BookOpen size={23} strokeWidth={1.7} />Cookbook</Link>
+      </div>
+      <nav aria-label={t("sections")}>{navigation.map(([path, label, Icon]) =>
+        <NavLink key={path} to={path}><Icon size={18} strokeWidth={1.7} aria-hidden="true" />{t(label)}</NavLink>)}</nav>
+      <SidebarControls />
     </aside>
     <main id="workspace">
       <PrintWorkspace><Outlet /></PrintWorkspace>
@@ -34,12 +42,24 @@ function Shell() {
 }
 
 function MissingPage() {
-  return <><PageHeading title="Page unavailable" /><Link className="button" to="/recipes">Open recipes</Link></>;
+  const { t } = useLanguage();
+  return <><PageHeading title={t("pageUnavailable")} /><Link className="button" to="/recipes">{t("openRecipes")}</Link></>;
 }
 
 function RouteError() {
-  return <main className="standalone-error"><PageHeading title="Cookbook could not load" />
-    <ErrorBox error={useRouteError()} /><Link to="/recipes" className="button">Open recipes</Link></main>;
+  const { t } = useLanguage();
+  return <main className="standalone-error"><PageHeading title={t("appLoadFailed")} />
+    <ErrorBox error={useRouteError()} /><Link to="/recipes" className="button">{t("openRecipes")}</Link></main>;
+}
+
+function VisualizationsRoute() {
+  const { t } = useLanguage();
+  return <Suspense fallback={<p role="status">{t("loadingVisualizations")}</p>}><VisualizationsPage /></Suspense>;
+}
+
+function NutritionPage() {
+  const { t } = useLanguage();
+  return <><PageHeading title={t("nutrition")} /><p className="muted">{t("planned")}</p></>;
 }
 
 const router = createBrowserRouter([{
@@ -53,10 +73,12 @@ const router = createBrowserRouter([{
     { path: "libraries", element: <GroupsPage key="libraries" kind="libraries" /> },
     { path: "libraries/:id", element: <LibraryPage /> },
     { path: "assets", element: <AssetsPage /> },
-    { path: "visualizations", element: <Suspense fallback={<p role="status">Loading visualizations…</p>}><VisualizationsPage /></Suspense> },
-    { path: "nutrition", element: <><PageHeading title="Nutrition & diet" /><p className="muted">Planned</p></> },
+    { path: "visualizations", element: <VisualizationsRoute /> },
+    { path: "nutrition", element: <NutritionPage /> },
     { path: "*", element: <MissingPage /> },
   ],
 }]);
 
-createRoot(document.getElementById("root")!).render(<RouterProvider router={router} />);
+createRoot(document.getElementById("root")!).render(
+  <LanguageProvider><ThemeProvider><RouterProvider router={router} /></ThemeProvider></LanguageProvider>,
+);

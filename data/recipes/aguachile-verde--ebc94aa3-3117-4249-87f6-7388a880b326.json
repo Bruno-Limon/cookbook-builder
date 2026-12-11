@@ -18,11 +18,14 @@
     ],
     "tags": [
       "spicy",
-      "variations"
+      "fish"
     ]
   },
   "difficulty": 2,
   "servings": 1,
+  "yield": null,
+  "time": 60,
+  "calories": null,
   "ingredients": [
     {
       "name": "Shrimp suitable for raw service",
@@ -101,15 +104,18 @@
   "images": [
     {
       "asset_id": "aguachile-verde--img-06b06f1c534616230bff6de3bf62db40eee7fa9648a5b6006ac8c0b58b92aebe-portrait-v1-left",
-      "role": "primary",
       "alt_text": "Aguachile verde"
     }
+  ],
+  "icons": [
+    "img-1516e15ed0dcd61b6dee1b2db39429dda043fe9f585eb3d5675e994760e96996",
+    "img-649937ffb5b2fbac343349390583a0375033c90f89e54183f1de9e9ba45b1e51"
   ],
   "dietary": {
     "vegetarian": false,
     "vegan": false,
-    "gluten_free": null,
-    "dairy_free": null
+    "gluten_free": true,
+    "dairy_free": true
   },
   "source": {
     "type": "presentation",
@@ -119,18 +125,9 @@
     "author": null,
     "rights": null,
     "raw_text": "AGUACHILE\nVERDE\nIngredients:\n2\nRaw shrimp quickly marinated in a vibrant blend of lime juice, green chile, cilantro, and cucumber",
-    "sha256": "5521132d05364809c329e8baaac187997ec3ff3eb6856412331f57d0de12ad7e",
-    "symbols": [
-      "img-1a3cb4a71b2760fc671a173ef6cd7f34ba537628c9bd5ea8fff928b78d98eac6",
-      "img-77e57574c263d7d1813631c0dc6d4bdd5743083d083f403b8861b5834508c669",
-      "img-1516e15ed0dcd61b6dee1b2db39429dda043fe9f585eb3d5675e994760e96996",
-      "img-92f834d51aa5f9df8717ee8718829e822ee737dde49e3286d74e6ff12d74b5eb"
-    ]
+    "sha256": "5521132d05364809c329e8baaac187997ec3ff3eb6856412331f57d0de12ad7e"
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-12-06T23:42:48Z",
-  "yield": null,
-  "time": null,
-  "calories": null
+  "updated_at": "2026-12-11T18:12:53.291747Z"
 }

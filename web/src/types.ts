@@ -53,7 +53,7 @@ export type Recipe = {
   created_at: string | null;
   updated_at: string | null;
 };
-export type RecipeRow = Pick<Recipe, "id" | "name" | "status" | "origins" | "time"> & {
+export type RecipeRow = Pick<Recipe, "id" | "name" | "status" | "origins" | "time" | "calories" | "difficulty"> & {
   courses: string[];
   photo: string | null;
 };
@@ -76,7 +76,20 @@ export type Asset = ImageFile & {
 };
 export type AssetDetail = Asset & { uses: { id: string; name: string; references: string[] }[] };
 export type Options = { countries: { code: string; name: string }[]; courses: string[]; categories: string[] };
+export type RecipeFilterOptions = {
+  countries: Options["countries"];
+  regions: string[];
+  regions_by_country: Record<string, string[]>;
+  tags: string[];
+  categories: string[];
+  difficulties: number[];
+  courses: string[];
+  statuses: Status[];
+  dietary: Record<keyof Dietary, boolean[]>;
+};
 export type ArtworkOptions = { dietary_icons: Partial<Record<keyof Dietary, string>>; regions: Record<string, string[]> };
 export type PrintOptions = { resolution?: string; ppi?: number; jpeg_quality?: number };
 export type Export = { id: string; status: "rendering" | "ready" | "failed"; filename: string; message: string | null };
-export type Preview = { html: string; warnings?: string[]; has_next?: boolean };
+export type CardDesign = { image_side: "auto" | "left" | "right"; layout: "auto" | "single" | "double"; accent_color: string | null };
+export type CourseColors = Saved<Record<string, string>> & { defaults: Record<string, string>; fallback: string };
+export type Preview = { html: string; height_mm?: number; warnings?: string[]; has_next?: boolean };

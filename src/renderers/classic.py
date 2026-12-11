@@ -1,9 +1,10 @@
 from base64 import b64encode
-from collections.abc import Iterable, Iterator
+from collections.abc import Iterable, Iterator, Mapping
 from contextlib import closing, contextmanager
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from io import BytesIO
 from itertools import chain, groupby
+from json import dumps
 from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
@@ -12,14 +13,14 @@ from playwright.sync_api import Browser, Error as BrowserError, Page, sync_playw
 from pypdf import PdfReader, PdfWriter
 from pypdf.generic import RectangleObject
 
-from src.course_settings import COURSE_COLORS
+from src.course_settings import COURSE_COLORS, DEFAULT_CARD_ACCENT
+from src.models.card_design import CardDesign
 from src.models.recipe import CookbookError, NotFound, PrintableRecipe, PrintLine, RecipePrintText
 from src.repositories.assets import MAX_IMAGE_BYTES, LabeledImage, ResolvedImage, inspect_image
 from src.repositories.files import read_bytes
 
 
 CARD_HEIGHT_MM = 99
-ACCENT_COLOR = "#ff9900"
 SLOTS_PER_SHEET = 3
 PHOTO_RESOLUTION_HEIGHTS = {"low": 720, "medium": 960, "high": 1200}
 DEFAULT_EXPORT_JPEG_QUALITY = 88
@@ -53,6 +54,8 @@ class PrintCard:
     flags: tuple[LabeledImage, ...] = ()
     icons: tuple[LabeledImage, ...] = ()
     text: RecipePrintText | None = None
+    design: CardDesign = field(default_factory=CardDesign)
+    course_colors: Mapping[str, str] = field(default_factory=lambda: COURSE_COLORS)
 
     def view(self) -> dict:
         def uri(image: ResolvedImage) -> str:
@@ -68,7 +71,8 @@ class PrintCard:
                 "rest": rest, "photo": uri(self.portrait) if self.portrait else None,
                 "alt": self.photo_alt or text.name,
                 "difficulty": self.recipe.difficulty,
-                "course_color": COURSE_COLORS.get(courses[0]) if courses else None,
+                "card_color": self.design.accent_color or (self.course_colors.get(courses[0]) if courses else None),
+                "image_side": self.design.image_side, "layout": self.design.layout,
                 "time": self.recipe.time, "calories": self.recipe.calories,
                 "flags": [labeled(flag) for flag in self.flags], "icons": [labeled(icon) for icon in self.icons],
                 "description": text.description, "ingredients": text.ingredients, "instructions": text.instructions,
@@ -148,17 +152,19 @@ class ClassicRenderer:
         self.photo_mask = png_uri(images / "effects/torn-paper.png")
         icons = images / "optimized/icons"
         self.clock_icon = png_uri(icons / "clock.png")
-        difficulty_icons: dict[str, list[str]] = {color: [] for color in (ACCENT_COLOR, *COURSE_COLORS.values())}
+        masks = []
         for score in range(6):
             source = read_bytes(icons / f"difficulty-{score}.png", MAX_IMAGE_BYTES)
             with Image.open(BytesIO(source)) as icon:
-                alpha = icon.convert("RGBA").getchannel("A")
-            for color, variants in difficulty_icons.items():
-                with Image.new("RGBA", alpha.size, color) as colored, BytesIO() as data:
-                    colored.putalpha(alpha)
-                    colored.save(data, format="PNG")
-                    variants.append("data:image/png;base64," + b64encode(data.getvalue()).decode("ascii"))
-        self.difficulty_icons = difficulty_icons
+                masks.append(icon.convert("RGBA").getchannel("A"))
+        self.difficulty_masks = tuple(masks)
+
+    def _difficulty_icon(self, color: str, score: int) -> str:
+        alpha = self.difficulty_masks[score]
+        with Image.new("RGBA", alpha.size, color) as colored, BytesIO() as data:
+            colored.putalpha(alpha)
+            colored.save(data, format="PNG")
+            return "data:image/png;base64," + b64encode(data.getvalue()).decode("ascii")
 
     def _prepare_card(self, card: PrintCard) -> PrintCard:
         photo = card.portrait
@@ -185,19 +191,27 @@ class ClassicRenderer:
 
     def _markup(
         self, title: str, sheets: list[list[dict]], double_cards: set[str], height: int, page_offset: int,
-        *, preview_script: str = "",
+        *, preview_script: str = "", auto_preview: bool = False,
     ) -> str:
+        ratings = {(card["card_color"] or DEFAULT_CARD_ACCENT, card["difficulty"] or 0)
+                   for sheet in sheets for card in sheet}
         return self.template.render(
             title=title, language=sheets[0][0]["language"] or "und", css=self.css, height_mm=height,
             sheets=sheets, double_cards=double_cards, page_offset=page_offset, clock_icon=self.clock_icon,
-            difficulty_icons=self.difficulty_icons, accent=ACCENT_COLOR, photo_mask=self.photo_mask,
-            preview_script=preview_script,
+            difficulty_icons={rating: self._difficulty_icon(*rating) for rating in ratings},
+            accent=DEFAULT_CARD_ACCENT, photo_mask=self.photo_mask,
+            preview_script=preview_script, auto_preview=auto_preview,
         )
 
-    def preview_card(self, card: PrintCard) -> str:
-        """Return the two card layouts with the same fit check used by Chromium export."""
-        script = self.card_preview + "\npreviewCard(" + self.preflight + ");"
-        return self._markup(card.recipe.name, [[card.view()]], set(), CARD_HEIGHT_MM, 0, preview_script=script)
+    def preview_card(self, card: PrintCard) -> tuple[str, int]:
+        """Check the selected layout and supply a double fallback for automatic fit."""
+        layout = card.design.layout
+        double_cards = {str(card.recipe.id)} if layout == "double" else set()
+        height = CARD_HEIGHT_MM * (2 if double_cards else 1)
+        script = self.card_preview + "\npreviewCard(" + self.preflight + ", " + dumps(layout) + ");"
+        html = self._markup(card.recipe.name, [[card.view()]], double_cards, height, 0,
+                            preview_script=script, auto_preview=layout == "auto")
+        return html, height
 
     def preview_book(self, title: str, cards: Iterable[PrintCard], *, sheet: int) -> tuple[str, bool]:
         """Lay out only enough batches to determine the selected sheet's exact placement."""
@@ -287,6 +301,7 @@ class ClassicRenderer:
             if key not in views:
                 views[key] = card.view()
         ordered = [views[str(card.recipe.id)] for card in cards]
+        double_cards.update(key for key, view in views.items() if view["layout"] == "double")
         while True:
             sheets, remaining = _paginate(ordered, double_cards)
             page_slots = SLOTS_PER_SHEET if not single else (2 if double_cards else 1)
@@ -299,9 +314,10 @@ class ClassicRenderer:
             if not overflows:
                 return sheets, remaining, height
             for overflow in overflows:
-                if overflow["id"] in double_cards:
+                card = views[overflow["id"]]
+                if overflow["id"] in double_cards or card["layout"] == "single":
                     areas = ", ".join(overflow["areas"])
-                    card = views[overflow["id"]]
                     name = " ".join(part for part in (card["first"], card["rest"]) if part)
-                    raise CookbookError(f"Print overflow for {overflow['id']} ({name}) in {areas} on the double card")
+                    size = "double" if overflow["id"] in double_cards else "single"
+                    raise CookbookError(f"Print overflow for {overflow['id']} ({name}) in {areas} on the {size} card")
             double_cards.update(overflow["id"] for overflow in overflows)

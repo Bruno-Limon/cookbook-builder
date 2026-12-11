@@ -4,12 +4,15 @@ import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { request, saveRecord, useResource } from "./api";
 import { RecipePicker } from "./Catalog";
 import { DeleteRecipesDialog, type RecipeRemoval, type RecipeToDelete } from "./DeleteRecipes";
+import { cardCount, recipeCount } from "./display";
+import { useLanguage } from "./i18n";
 import { SheetPreview } from "./Preview";
 import { PrintButton } from "./Print";
 import type { Book, BookRow, Library, LibraryRow, RecipeRow, Saved } from "./types";
 import { Dialog, ErrorBox, MoveButtons, moved, PageHeading, SelectRecipePage, useDirtyGuard } from "./ui";
 
 export function GroupsPage({ kind }: { kind: "cookbooks" | "libraries" }) {
+  const { t } = useLanguage();
   const books = kind === "cookbooks";
   const [revision, setRevision] = useState(0);
   const [toDelete, setToDelete] = useState<BookRow>();
@@ -32,35 +35,35 @@ export function GroupsPage({ kind }: { kind: "cookbooks" | "libraries" }) {
   }
 
   return <>
-    <PageHeading title={books ? "Cookbooks" : "Libraries"} actions={<Link to={"/" + kind + "/new"} className="button primary">
-      <Plus size={18} />New {books ? "cookbook" : "library"}</Link>} />
+    <PageHeading title={t(kind)} actions={<Link to={"/" + kind + "/new"} className="button primary">
+      <Plus size={18} />{t(books ? "newCookbook" : "newLibrary")}</Link>} />
     <ErrorBox error={results.error} />
-    {results.pending && <p className="muted" role="status">Loading {kind}…</p>}
+    {results.pending && <p className="muted" role="status">{t(books ? "loadingCookbooks" : "loadingLibraries")}</p>}
     <div className="group-list">
-      {!books && <Link className="group-row" to="/recipes"><LibraryBig size={23} /><strong>All recipes</strong>
-        <span className="muted">Workspace catalog</span></Link>}
+      {!books && <Link className="group-row" to="/recipes"><LibraryBig size={23} /><strong>{t("allRecipes")}</strong>
+        <span className="muted">{t("workspaceCatalog")}</span></Link>}
       {results.data?.map(record => "title" in record
         ? <div className="cookbook-list-row" key={record.id}>
           <Link className="group-row" to={"/cookbooks/" + record.id}>
             <BookCopy size={23} /><strong>{record.title}</strong>
-            <span className="muted">{record.count} {record.count === 1 ? "card" : "cards"}</span>
+            <span className="muted">{cardCount(t, record.count)}</span>
           </Link>
-          <button type="button" className="icon-button remove" aria-label={"Delete " + record.title} title="Delete cookbook"
+          <button type="button" className="icon-button remove" aria-label={t("deleteNamed", { name: record.title })} title={t("deleteCookbook")}
             onClick={() => { setDeleteError(undefined); setToDelete(record); }}><Trash2 size={17} /></button>
         </div>
         : <Link className="group-row" key={record.id} to={"/libraries/" + record.id}>
           <LibraryBig size={23} /><strong>{record.name}</strong>
-          <span className="muted">{record.count} {record.count === 1 ? "recipe" : "recipes"}</span>
+          <span className="muted">{recipeCount(t, record.count)}</span>
         </Link>)}
     </div>
-    {books && results.data?.length === 0 && <p className="empty">Create a cookbook to arrange recipes for A4 printing.</p>}
-    {toDelete && <Dialog title="Delete cookbook?" onClose={() => { if (!deleting) setToDelete(undefined); }}>
-      <p>Remove the saved cookbook <strong>{toDelete.title}</strong> from this workspace?</p>
+    {books && results.data?.length === 0 && <p className="empty">{t("cookbooksEmpty")}</p>}
+    {toDelete && <Dialog title={t("deleteCookbookTitle")} onClose={() => { if (!deleting) setToDelete(undefined); }}>
+      <p>{t("deleteCookbookConfirm", { name: toDelete.title })}</p>
       <ErrorBox error={deleteError} />
       <footer className="dialog-actions">
-        <button type="button" className="button" disabled={deleting} onClick={() => setToDelete(undefined)}>Cancel</button>
+        <button type="button" className="button" disabled={deleting} onClick={() => setToDelete(undefined)}>{t("cancel")}</button>
         <button type="button" className="button danger" disabled={deleting} onClick={() => void deleteBook(toDelete)}>
-          {deleting ? "Deleting…" : "Delete cookbook"}
+          {t(deleting ? "deleting" : "deleteCookbook")}
         </button>
       </footer>
     </Dialog>}
@@ -81,14 +84,16 @@ export function BookPage() {
 }
 
 function LoadBook({ id }: { id: string }) {
+  const { t } = useLanguage();
   const source = useResource<Saved<Book>>(id === "new" ? null : "/cookbooks/" + id);
   const selection = useSelection();
   if (id === "new" || source.data) return <BookEditor saved={source.data} selection={selection} />;
-  return <><PageHeading title="Cookbook" back={{ to: "/cookbooks", label: "Cookbooks" }} />
-    <ErrorBox error={source.error} />{source.pending && <p className="muted" role="status">Loading cookbook…</p>}</>;
+  return <><PageHeading title={t("cookbook")} back={{ to: "/cookbooks", label: t("cookbooks") }} />
+    <ErrorBox error={source.error} />{source.pending && <p className="muted" role="status">{t("loadingCookbook")}</p>}</>;
 }
 
 function BookEditor({ saved, selection }: { saved?: Saved<Book>; selection: RecipeRow[] }) {
+  const { t } = useLanguage();
   const navigate = useNavigate();
   const [id] = useState(() => saved?.record.id ?? crypto.randomUUID());
   const [title, setTitle] = useState(saved?.record.title ?? "");
@@ -135,25 +140,25 @@ function BookEditor({ saved, selection }: { saved?: Saved<Book>; selection: Reci
     }
   }
 
-  return <>
-    <PageHeading title={title || "New cookbook"} context="Cookbook" back={{ to: "/cookbooks", label: "Cookbooks" }}
+  return <div className="book-editor">
+    <PageHeading title={title || t("newCookbook")} context={t("cookbook")} back={{ to: "/cookbooks", label: t("cookbooks") }}
       actions={<><PrintButton kind="book" ready={!!title.trim() && !!rows.length && !busy} dirty={dirty || !token} prepare={save} />
         <button type="button" className="button primary" disabled={!canSave || busy || (!dirty && !!token)}
-          onClick={() => void save()}><Save size={16} />{busy ? "Saving…" : "Save"}</button></>} />
+          onClick={() => void save()}><Save size={16} />{t(busy ? "saving" : "save")}</button></>} />
     <ErrorBox error={error} />
     <div className="workspace-grid book-grid">
-      <section className="editor-panel" aria-label="Cookbook editor">
+      <section className="editor-panel" aria-label={t("cookbookEditor")}>
         <fieldset className="editor-body form-stack" disabled={busy}>
-          <label>Cookbook title<input value={title} onChange={event => {
+          <label>{t("cookbookTitle")}<input value={title} onChange={event => {
             setTitle(event.target.value);
             setDirty(true);
             setError(undefined);
           }} /></label>
-          <div className="section-heading"><h3>Print order</h3><button className="button small" type="button"
-            onClick={() => setPicker(true)}><Plus size={16} />Add recipes</button></div>
-          {!rows.length && <p className="empty small-empty">Add your first recipe to the print order.</p>}
+          <div className="section-heading"><h3>{t("printOrder")}</h3><button className="button small" type="button"
+            onClick={() => setPicker(true)}><Plus size={16} />{t("addRecipes")}</button></div>
+          {!rows.length && <p className="empty small-empty">{t("printOrderEmpty")}</p>}
           <ol className="placement-list">{rows.map((entry, index) => {
-            const name = names[entry.recipe] ?? "Missing recipe";
+            const name = names[entry.recipe] ?? t("missingRecipe");
             return <li key={entry.key} draggable={!busy} className={dragging === entry.key ? "dragging" : ""}
               onDragStart={event => {
                 event.dataTransfer.setData("text/x-cookbook-placement", entry.key);
@@ -173,7 +178,7 @@ function BookEditor({ saved, selection }: { saved?: Saved<Book>; selection: Reci
                 {names[entry.recipe] ? <Link to={"/recipes/" + entry.recipe}>{name}</Link> : <span className="field-error" title={entry.recipe}>{name}</span>}
               </span>
               <div className="row-actions">
-                <button className="icon-button" type="button" aria-label={"Repeat " + name} onClick={() =>
+                <button className="icon-button" type="button" aria-label={t("repeatRecipe", { name })} onClick={() =>
                   change([...rows.slice(0, index + 1), placement(entry.recipe), ...rows.slice(index + 1)])}><CopyPlus size={16} /></button>
                 <MoveButtons index={index} total={rows.length} name={name}
                   onMove={(from, to) => change(moved(rows, from, to))}
@@ -182,8 +187,8 @@ function BookEditor({ saved, selection }: { saved?: Saved<Book>; selection: Reci
             </li>;
           })}</ol>
         </fieldset>
-        <footer className="editor-footer"><span role="status" className="muted">{dirty ? "Unsaved changes" : token ? "Saved" : "New cookbook"}</span>
-          <span className="muted">{rows.length} {rows.length === 1 ? "card" : "cards"}</span></footer>
+        <footer className="editor-footer"><span role="status" className="muted">{t(dirty ? "unsaved" : token ? "saved" : "newCookbook")}</span>
+          <span className="muted">{cardCount(t, rows.length)}</span></footer>
       </section>
       <SheetPreview book={book} sheet={sheet} onSheet={setSheet} />
     </div>
@@ -192,7 +197,7 @@ function BookEditor({ saved, selection }: { saved?: Saved<Book>; selection: Reci
       change([...rows, ...picked.map(row => placement(row.id))]);
       setPicker(false);
     }} />}
-  </>;
+  </div>;
 }
 
 export function LibraryPage() {
@@ -201,14 +206,16 @@ export function LibraryPage() {
 }
 
 function LoadLibrary({ id }: { id: string }) {
+  const { t } = useLanguage();
   const source = useResource<Saved<Library>>(id === "new" ? null : "/libraries/" + id);
   const selection = useSelection();
   if (id === "new" || source.data) return <LibraryEditor saved={source.data} selection={selection} />;
-  return <><PageHeading title="Library" back={{ to: "/libraries", label: "Libraries" }} />
-    <ErrorBox error={source.error} />{source.pending && <p className="muted" role="status">Loading library…</p>}</>;
+  return <><PageHeading title={t("library")} back={{ to: "/libraries", label: t("libraries") }} />
+    <ErrorBox error={source.error} />{source.pending && <p className="muted" role="status">{t("loadingLibrary")}</p>}</>;
 }
 
 function LibraryEditor({ saved, selection }: { saved?: Saved<Library>; selection: RecipeRow[] }) {
+  const { t } = useLanguage();
   const navigate = useNavigate();
   const [id] = useState(() => saved?.record.id ?? crypto.randomUUID());
   const [name, setName] = useState(saved?.record.name ?? "");
@@ -255,14 +262,14 @@ function LibraryEditor({ saved, selection }: { saved?: Saved<Library>; selection
     }
   }
   return <>
-    <PageHeading title={name || "New library"} context="Library" back={{ to: "/libraries", label: "Libraries" }}
-      actions={<>{token && <Link to={"/recipes?library=" + id} className="button"><BookOpen size={16} />Browse recipes</Link>}
+    <PageHeading title={name || t("newLibrary")} context={t("library")} back={{ to: "/libraries", label: t("libraries") }}
+      actions={<>{token && <Link to={"/recipes?library=" + id} className="button"><BookOpen size={16} />{t("browseRecipes")}</Link>}
         <button className="button primary" type="button" disabled={!name.trim() || busy || (!dirty && !!token)}
-          onClick={() => void save()}><Save size={16} />{busy ? "Saving…" : "Save"}</button></>} />
+          onClick={() => void save()}><Save size={16} />{t(busy ? "saving" : "save")}</button></>} />
     <ErrorBox error={error} />
-    <section className="editor-panel library-editor" aria-label="Library editor">
+    <section className="editor-panel library-editor" aria-label={t("libraryEditor")}>
       <fieldset className="editor-body form-stack" disabled={busy}>
-        <label>Library name<input value={name} onChange={event => {
+        <label>{t("libraryName")}<input value={name} onChange={event => {
           setName(event.target.value);
           setDirty(true);
         }} /></label>
@@ -270,21 +277,21 @@ function LibraryEditor({ saved, selection }: { saved?: Saved<Library>; selection
           {!!selectable.length && <SelectRecipePage total={selectable.length}
             selected={selectable.filter(recipeId => picked.has(recipeId)).length}
             onChange={selected => setPicked(new Set(selected ? selectable : []))} />}
-          <h3>Recipes</h3>
+          <h3>{t("recipes")}</h3>
         </div><div className="actions">
           {picked.size >= 2 && <button className="button small remove" type="button"
             onClick={() => setToDelete(rows.filter(recipeId => picked.has(recipeId)).map(recipeId =>
-              ({ id: recipeId, name: names[recipeId] ?? "Recipe" })))}>
-            <Trash2 size={16} />Delete selected
+              ({ id: recipeId, name: names[recipeId] ?? t("recipe") })))}>
+            <Trash2 size={16} />{t("deleteSelected")}
           </button>}
-          <button className="button small" type="button" onClick={() => setPicker(true)}><Plus size={16} />Add recipes</button>
+          <button className="button small" type="button" onClick={() => setPicker(true)}><Plus size={16} />{t("addRecipes")}</button>
         </div></div>
-        <p className="muted">Saving moves added recipes into this folder. Removed recipes return to All recipes.</p>
-        {!rows.length && <p className="empty small-empty">This library has no recipes yet.</p>}
+        <p className="muted">{t("librarySaveHelp")}</p>
+        {!rows.length && <p className="empty small-empty">{t("libraryEmpty")}</p>}
         <ul className="reference-list">{rows.map(recipe => <li key={recipe}>
           <div className="recipe-cell">
             {names[recipe] ? <>
-              <input type="checkbox" aria-label={"Select " + names[recipe]} checked={picked.has(recipe)} onChange={() => {
+              <input type="checkbox" aria-label={t("selectNamed", { name: names[recipe]! })} checked={picked.has(recipe)} onChange={() => {
                 setPicked(current => {
                   const next = new Set(current);
                   if (next.has(recipe)) next.delete(recipe);
@@ -293,24 +300,24 @@ function LibraryEditor({ saved, selection }: { saved?: Saved<Library>; selection
                 });
               }} />
               <Link to={"/recipes/" + recipe}>{names[recipe]}</Link>
-            </> : <span className="field-error" title={recipe}>Missing recipe</span>}
+            </> : <span className="field-error" title={recipe}>{t("missingRecipe")}</span>}
           </div>
           <div className="row-actions">
-            <button type="button" className="icon-button remove" aria-label={"Remove " + (names[recipe] ?? "missing recipe") + " from library"}
-              title="Remove from library" onClick={() => {
+            <button type="button" className="icon-button remove" aria-label={t("removeNamedFromLibrary", { name: names[recipe] ?? t("missingRecipe") })}
+              title={t("removeFromLibrary")} onClick={() => {
                 setRows(current => current.filter(id => id !== recipe));
                 setPicked(current => new Set([...current].filter(id => id !== recipe)));
                 setDirty(true);
               }}><X size={17} /></button>
-            {names[recipe] && <button type="button" className="icon-button remove" aria-label={"Delete " + names[recipe]}
-              title="Delete recipe" onClick={() => setToDelete([{ id: recipe, name: names[recipe] ?? "Recipe" }])}>
+            {names[recipe] && <button type="button" className="icon-button remove" aria-label={t("deleteNamed", { name: names[recipe]! })}
+              title={t("deleteRecipe")} onClick={() => setToDelete([{ id: recipe, name: names[recipe] ?? t("recipe") }])}>
               <Trash2 size={16} />
             </button>}
           </div>
         </li>)}</ul>
       </fieldset>
-      <footer className="editor-footer"><span role="status" className="muted">{dirty ? "Unsaved changes" : token ? "Saved" : "New library"}</span>
-        <span className="muted">{rows.length} {rows.length === 1 ? "recipe" : "recipes"}</span></footer>
+      <footer className="editor-footer"><span role="status" className="muted">{t(dirty ? "unsaved" : token ? "saved" : "newLibrary")}</span>
+        <span className="muted">{recipeCount(t, rows.length)}</span></footer>
     </section>
     {picker && <RecipePicker onClose={() => setPicker(false)} onAdd={picked => {
       const added = picked.filter(row => !rows.includes(row.id));

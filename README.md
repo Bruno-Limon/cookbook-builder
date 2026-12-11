@@ -20,7 +20,7 @@ Cookbook runs on your computer. Use the **web app** to edit recipes and see thei
 
 | Make | What you get |
 | --- | --- |
-| **One recipe card** | One 210 × 99 mm PDF with a portrait photo and a five-circle difficulty scale. Long recipes automatically use a 210 × 198 mm card. |
+| **One recipe card** | One 210 × 99 mm or 210 × 198 mm PDF with a portrait photo and a five-circle difficulty scale. Automatic sizing uses the larger card when the recipe needs it. |
 | **An A4 cookbook** | One PDF with three 99 mm slots per portrait page. A double card uses two consecutive slots. Choose the order, reuse a recipe, or repeat an entire selection. |
 | **Recipe library analytics** | Interactive charts and tables for the whole library or a filtered selection in **Visualizations** and the Jupyter notebook. |
 
@@ -223,12 +223,11 @@ $book = .\.venv\Scripts\python.exe -m src.cli make-book --title 'Veneto appetize
 
 # Course colors and assignments
 
-The classic template uses the first entry in `classification.course` to color the title accent, difficulty circles, bullets, and the 2.4 mm strip at the outside trim edge. The strip sits beside the text, on the left for a right-side photo and on the right for a left-side photo. Recipes with an empty list or a course outside the palette use the plain orange style.
+By default, the classic template uses the first entry in `classification.course` to color the title accent, difficulty circles, bullets, and the 2.4 mm strip at the outside trim edge. The strip sits beside the text, on the left for a right-side photo and on the right for a left-side photo. Recipes with an empty list or a course outside the palette use orange by default.
 
-Edit [`src/course_settings.py`](src/course_settings.py) from the project folder.
+In the recipe editor, choose **Custom color** to set one card's accent, or **Edit course colors** to change the workspace palette. Web and CLI PDFs use the saved colors. [Card design workflow](docs/web-app.md#design-a-recipe-card)
 
-- **Change a color.** In `COURSE_COLORS`, change the six-digit hex value for the course. For example, edit `"main": "#814057"` to change the color of main courses. Export the card or cookbook again to see the new color.
-- **Change the default mapping.** In `COURSE_BY_CATEGORY`, edit the course on the right of a category entry. For example, change `"soup": "first-course"` to `"soup": "appetizer"` to assign soups to the appetizer course. Use a course key from `COURSE_COLORS`.
+To change automatic course assignments, edit `COURSE_BY_CATEGORY` in [`src/course_settings.py`](src/course_settings.py). For example, change `"soup": "first-course"` to `"soup": "appetizer"` to assign soups to the appetizer course. Use a course key from `COURSE_COLORS`.
 
 Run the first command to see how many saved recipes would change. Run the second to write the assignments.
 

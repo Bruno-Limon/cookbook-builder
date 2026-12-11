@@ -9,6 +9,7 @@ from pypdf import PdfReader
 
 from src.cli import PROJECT, main
 from src.course_settings import COURSE_COLORS
+from src.models.card_design import CardDesign
 from src.models.recipe import CookbookError
 from src.renderers import classic
 from src.renderers.classic import ClassicRenderer, PrintCard
@@ -155,6 +156,44 @@ def test_course_accent_and_strip_follow_the_text_side(workspace, contracts, save
 
         title = proof.pages[0].search("CHOWDER")[0]
         assert {color_of(char) for char in title["chars"]} == {ImageColor.getrgb(COURSE_COLORS["first-course"])}
+
+
+def test_saved_card_designs_control_print_size_side_and_accent(workspace, contracts, saved, long_recipe):
+    mapped = workspace.recipes.create(contracts.recipe({
+        **saved.document(), "id": str(uuid4()), "name": "Mapped appetizer",
+        "classification": {"category": "appetizer", "course": ["appetizer"], "tags": []},
+    }))
+    _, colors_token = workspace.settings.colors()
+    workspace.settings.set_colors({"appetizer": "#207160"}, token=colors_token)
+    workspace.settings.set_design(saved.id, CardDesign(image_side="right", layout="double", accent_color="#694082"), token=None)
+    renderer = ClassicRenderer(PROJECT / "templates")
+
+    standalone = workspace.builder.build_card(str(saved.id), renderer)
+    assert_trim(PdfReader(BytesIO(standalone)), 210, 198)
+    book = workspace.builder.define("Configured print", [str(saved.id), str(mapped.id)], 1)
+    output = workspace.builder.build(book, renderer)
+    assert_trim(PdfReader(BytesIO(output)), 210, 297)
+
+    mm = 25.4 / 72
+    with pdfplumber.open(BytesIO(standalone)) as card_pdf, pdfplumber.open(BytesIO(output)) as book_pdf:
+        assert len(book_pdf.pages) == len(card_pdf.pages) == 1
+        for document, expected in (
+            (card_pdf, [(0, 0, 198, "#694082")]),
+            (book_pdf, [(0, 0, 198, "#694082"), (0, 198, 99, "#207160")]),
+        ):
+            page = document.pages[0]
+            portrait = next(image for image in page.images if image["width"] * mm > 50)
+            assert portrait["x0"] * mm == pytest.approx(150, abs=.5)
+            marks = [r for r in page.rects if 2 < r["width"] * mm < 3 and r["height"] * mm > 95]
+            for mark, (left, top, height, color) in zip(marks, expected, strict=True):
+                assert (mark["x0"] * mm, mark["top"] * mm, mark["height"] * mm) == pytest.approx(
+                    (left, top, height), abs=.5,
+                )
+                assert tuple(round(component * 255) for component in mark["non_stroking_color"]) == ImageColor.getrgb(color)
+
+    workspace.settings.set_design(long_recipe.id, CardDesign(layout="single"), token=None)
+    with pytest.raises(CookbookError, match="on the single card"):
+        workspace.builder.build_card(str(long_recipe.id), renderer)
 
 
 def test_book_keeps_available_photos_and_prints_regular_and_double_cards_without_them(

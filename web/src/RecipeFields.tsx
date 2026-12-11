@@ -3,12 +3,14 @@ import { useId, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { useResource } from "./api";
 import { AssetChooser, AssetImport } from "./Assets";
+import { classificationLabel, dietaryFields, sourceTypes, statuses } from "./display";
+import { useLanguage } from "./i18n";
+import type { MessageKey } from "./messages";
 import type { ArtworkOptions, Asset, Dietary, Ingredient, Instruction, Options, Origin, Recipe, Source } from "./types";
-import { dietaryLabels, FieldError, label, MoveButtons, moved, numeric, optional, statuses, Thumbnail, truth } from "./ui";
+import { FieldError, MoveButtons, moved, numeric, optional, Thumbnail, truth } from "./ui";
 
 type RecipeFieldsProps = { recipe: Recipe; update: (next: Recipe) => void; error: unknown };
 type ArtworkFieldsProps = RecipeFieldsProps & { artwork?: ArtworkOptions };
-const dietaryFields = Object.keys(dietaryLabels) as (keyof Dietary)[];
 
 function withDietary(recipe: Recipe, field: keyof Dietary, value: Dietary[keyof Dietary], icon?: string): Recipe {
   return {
@@ -31,114 +33,134 @@ function ListText({ title, values, onChange, multiline = false }: {
 }
 
 export function RecipeDetails({ recipe, update, error, artwork }: ArtworkFieldsProps) {
+  const { t, country } = useLanguage();
   const { data: options } = useResource<Options>("/options");
-  const listId = useId();
+  const [enteringCategory, setEnteringCategory] = useState(false);
   const regionListId = useId();
+  const category = recipe.classification.category;
+  const customCategoryOption = ":custom";
+  const customCategory = enteringCategory || Boolean(category && !options?.categories.includes(category));
   const [course = "", ...otherCourses] = recipe.classification.course;
   const [origin = { country: null, region: null }, ...otherOrigins] = recipe.origins;
   const source = (edit: Partial<Source>) => update({ ...recipe, source: { ...recipe.source, ...edit } });
+  const setCategory = (value: string) =>
+    update({ ...recipe, classification: { ...recipe.classification, category: optional(value) } });
   function changeOrigin(edit: Partial<Origin>) {
     const next = { ...origin, ...edit };
     update({ ...recipe, origins: next.country || next.region || otherOrigins.length ? [next, ...otherOrigins] : [] });
   }
   return <div className="form-stack">
-    <label>Recipe name<input value={recipe.name} onChange={event => update({ ...recipe, name: event.target.value })} />
+    <label>{t("recipeName")}<input value={recipe.name} onChange={event => update({ ...recipe, name: event.target.value })} />
       <FieldError error={error} path={["name"]} /></label>
-    <label>Description<textarea rows={3} value={recipe.description ?? ""}
+    <label>{t("description")}<textarea aria-label={t("description")} rows={3} value={recipe.description ?? ""}
       onChange={event => update({ ...recipe, description: optional(event.target.value) })} /></label>
     <div className="form-grid">
-      <label>Category<input list={listId} value={recipe.classification.category ?? ""} placeholder="e.g. salad"
-        onChange={event => update({ ...recipe, classification: { ...recipe.classification, category: optional(event.target.value) } })} />
+      <label>{t("category")}<select aria-label={t("category")} value={customCategory ? customCategoryOption : (category ?? "")}
+        onChange={event => {
+          const value = event.target.value;
+          const custom = value === customCategoryOption;
+          setEnteringCategory(custom);
+          setCategory(custom ? "" : value);
+        }}>
+        <option value="">{t("unspecified")}</option>
+        {options?.categories.map(value => <option value={value} key={value}>{classificationLabel(t, value)}</option>)}
+        <option value={customCategoryOption}>{t("otherCategory")}</option>
+      </select>
         <FieldError error={error} path={["classification", "category"]} />
       </label>
-      <datalist id={listId}>{options?.categories.map(category => <option value={category} key={category} />)}</datalist>
-      <label>Course<select aria-label="Course" value={course} onChange={event => {
+      <label>{t("course")}<select aria-label={t("course")} value={course} onChange={event => {
         const selected = event.target.value;
         const next = selected ? [selected, ...otherCourses.filter(value => value !== selected)] : otherCourses;
         update({ ...recipe, classification: { ...recipe.classification, course: next } });
       }}>
-        <option value="">Unspecified</option>
-        {course && !options?.courses.includes(course) && <option value={course} disabled>{label(course)} (saved)</option>}
-        {options?.courses.map(value => <option value={value} key={value}>{label(value)}</option>)}
+        <option value="">{t("unspecified")}</option>
+        {course && !options?.courses.includes(course) && <option value={course} disabled>
+          {t("savedOption", { name: classificationLabel(t, course) })}
+        </option>}
+        {options?.courses.map(value => <option value={value} key={value}>{classificationLabel(t, value)}</option>)}
       </select></label>
-      <ListText title="Tags, comma separated" values={recipe.classification.tags}
+      {customCategory && <label>{t("customCategory")}<input value={category ?? ""} placeholder={t("customCategoryExample")}
+        onChange={event => setCategory(event.target.value)} /></label>}
+      <ListText title={t("tagsComma")} values={recipe.classification.tags}
         onChange={tags => update({ ...recipe, classification: { ...recipe.classification, tags } })} />
-      <label>Editorial status<select value={recipe.status} onChange={event =>
+      <label>{t("editorialStatus")}<select value={recipe.status} onChange={event =>
         update({ ...recipe, status: event.target.value as Recipe["status"] })}>
-        {statuses.map(status => <option value={status} key={status}>{label(status)}</option>)}
+        {statuses.map(status => <option value={status} key={status}>{t(status)}</option>)}
       </select></label>
     </div>
     <div className="form-grid">
-      <label>Total time (min)<input type="number" min="0" step="1" value={recipe.time ?? ""}
+      <label>{t("totalTimeMinutes")}<input type="number" min="0" step="1" value={recipe.time ?? ""}
         onChange={event => update({ ...recipe, time: numeric(event.target.value) })} />
         <FieldError error={error} path={["time"]} /></label>
-      <label>Calories (kcal)<input type="number" min="0" step="any" value={recipe.calories ?? ""}
+      <label>{t("caloriesKcal")}<input type="number" min="0" step="any" value={recipe.calories ?? ""}
         onChange={event => update({ ...recipe, calories: numeric(event.target.value) })} />
         <FieldError error={error} path={["calories"]} /></label>
-      <label>Servings<input type="number" min="0.01" step="any" value={recipe.servings ?? ""}
+      <label>{t("servings")}<input type="number" min="0.01" step="any" value={recipe.servings ?? ""}
         onChange={event => update({ ...recipe, servings: numeric(event.target.value) })} /></label>
-      <label>Difficulty<select value={recipe.difficulty ?? ""} onChange={event => update({ ...recipe, difficulty: numeric(event.target.value) })}>
-        <option value="">Unknown</option>{[1, 2, 3, 4, 5].map(level => <option value={level} key={level}>{level} of 5</option>)}
+      <label>{t("difficulty")}<select value={recipe.difficulty ?? ""} onChange={event => update({ ...recipe, difficulty: numeric(event.target.value) })}>
+        <option value="">{t("unknown")}</option>
+        {[1, 2, 3, 4, 5].map(level => <option value={level} key={level}>{t("ratingOption", { value: level })}</option>)}
       </select></label>
     </div>
     <section className="field-section">
-      <h3>Origin</h3>
+      <h3>{t("origin")}</h3>
       <div className="form-grid">
-        <label>Country<select aria-label="Country" value={origin.country ?? ""}
+        <label>{t("country")}<select aria-label={t("country")} value={origin.country ?? ""}
           onChange={event => changeOrigin({ country: optional(event.target.value) })}>
-          <option value="">Unknown</option>
-          {origin.country && !options?.countries.some(country => country.code === origin.country) && <option value={origin.country}>{origin.country}</option>}
-          {options?.countries.map(country => <option value={country.code} key={country.code}>{country.name}</option>)}
+          <option value="">{t("unknown")}</option>
+          {origin.country && !options?.countries.some(option => option.code === origin.country) &&
+            <option value={origin.country}>{country(origin.country)}</option>}
+          {options?.countries.map(option => <option value={option.code} key={option.code}>{country(option.code, option.name)}</option>)}
         </select></label>
-        <label>Region<input list={regionListId} value={origin.region ?? ""} placeholder="Choose or enter a region"
+        <label>{t("region")}<input list={regionListId} value={origin.region ?? ""} placeholder={t("chooseRegion")}
           onChange={event => changeOrigin({ region: optional(event.target.value) })} /></label>
         <datalist id={regionListId}>
           {origin.country && artwork?.regions[origin.country]?.map(region => <option value={region} key={region} />)}
         </datalist>
       </div>
-      {otherOrigins.length > 0 && <p className="muted">Also recorded: {otherOrigins.map(item =>
-        [item.region, options?.countries.find(country => country.code === item.country)?.name ?? item.country]
-          .filter(Boolean).join(", ") || "Unknown").join(" · ")}</p>}
+      {otherOrigins.length > 0 && <p className="muted">{t("alsoRecorded", { origins: otherOrigins.map(item =>
+        [item.region, item.country && country(item.country, options?.countries.find(option => option.code === item.country)?.name)]
+          .filter(Boolean).join(", ") || t("unknown")).join(" · ") })}</p>}
       <FieldError error={error} path={["origins"]} />
     </section>
     <section className="field-section">
-      <h3>Dietary declarations</h3>
+      <h3>{t("dietaryDeclarations")}</h3>
       <div className="form-grid">
-        {dietaryFields.map(field => <label key={field}>{dietaryLabels[field]}
-          <select aria-label={dietaryLabels[field]} value={recipe.dietary[field] === null ? "" : String(recipe.dietary[field])}
+        {dietaryFields.map(field => <label key={field}>{t(field)}
+          <select aria-label={t(field)} value={recipe.dietary[field] === null ? "" : String(recipe.dietary[field])}
             onChange={event => update(withDietary(recipe, field, truth(event.target.value), artwork?.dietary_icons[field]))}>
-            <option value="">Unknown</option><option value="true">Yes</option><option value="false">No</option>
+            <option value="">{t("unknown")}</option><option value="true">{t("yes")}</option><option value="false">{t("no")}</option>
           </select>
         </label>)}
       </div>
     </section>
     <details className="more-fields">
-      <summary>Source, notes, and additional details</summary>
+      <summary>{t("additionalDetails")}</summary>
       <div className="form-stack">
         <div className="form-grid">
-          <label>Recipe language<input value={recipe.language ?? ""} placeholder="en"
+          <label>{t("recipeLanguage")}<input value={recipe.language ?? ""} placeholder="en"
             onChange={event => update({ ...recipe, language: optional(event.target.value) })} /></label>
-          <label>Filename slug<input value={recipe.slug ?? ""} placeholder="Generated from the name for new recipes"
+          <label>{t("filenameSlug")}<input value={recipe.slug ?? ""} placeholder={t("generatedSlug")}
             onChange={event => update({ ...recipe, slug: optional(event.target.value) })} /></label>
-          <label>Yield<input value={recipe.yield ?? ""} onChange={event => update({ ...recipe, yield: optional(event.target.value) })} /></label>
-          <label>Source type<select value={recipe.source.type} onChange={event => source({ type: event.target.value as Source["type"] })}>
-            {["manual", "website", "book", "presentation", "file", "other"].map(type => <option value={type} key={type}>{label(type)}</option>)}
+          <label>{t("yield")}<input value={recipe.yield ?? ""} onChange={event => update({ ...recipe, yield: optional(event.target.value) })} /></label>
+          <label>{t("sourceType")}<select value={recipe.source.type} onChange={event => source({ type: event.target.value as Source["type"] })}>
+            {sourceTypes.map(type => <option value={type} key={type}>{t(type)}</option>)}
           </select></label>
-          <label>Source author<input value={recipe.source.author ?? ""} onChange={event => source({ author: optional(event.target.value) })} /></label>
-          <label>Source URL<input type="url" value={recipe.source.url ?? ""} onChange={event => source({ url: optional(event.target.value) })} /></label>
-          <label>Source filename<input value={recipe.source.file ?? ""} onChange={event => source({ file: optional(event.target.value) })} /></label>
-          <label>Source rights<input value={recipe.source.rights ?? ""} onChange={event => source({ rights: optional(event.target.value) })} /></label>
-          <label>Slide<input type="number" min="1" step="1" value={recipe.source.slide ?? ""}
+          <label>{t("sourceAuthor")}<input value={recipe.source.author ?? ""} onChange={event => source({ author: optional(event.target.value) })} /></label>
+          <label>{t("sourceUrl")}<input type="url" value={recipe.source.url ?? ""} onChange={event => source({ url: optional(event.target.value) })} /></label>
+          <label>{t("sourceFilename")}<input value={recipe.source.file ?? ""} onChange={event => source({ file: optional(event.target.value) })} /></label>
+          <label>{t("sourceRights")}<input value={recipe.source.rights ?? ""} onChange={event => source({ rights: optional(event.target.value) })} /></label>
+          <label>{t("slide")}<input type="number" min="1" step="1" value={recipe.source.slide ?? ""}
             onChange={event => source({ slide: numeric(event.target.value) })} /></label>
-          <label>Page<input type="number" min="1" step="1" value={recipe.source.page ?? ""}
+          <label>{t("page")}<input type="number" min="1" step="1" value={recipe.source.page ?? ""}
             onChange={event => source({ page: numeric(event.target.value) ?? undefined })} /></label>
-          <label>Card on page<input type="number" min="1" max="3" step="1" value={recipe.source.card ?? ""}
+          <label>{t("cardOnPage")}<input type="number" min="1" max="3" step="1" value={recipe.source.card ?? ""}
             onChange={event => source({ card: numeric(event.target.value) ?? undefined })} /></label>
         </div>
-        <ListText title="Alternative names, one per line" multiline values={recipe.alternative_names}
+        <ListText title={t("alternativeNamesLines")} multiline values={recipe.alternative_names}
           onChange={alternative_names => update({ ...recipe, alternative_names })} />
-        <ListText title="Notes, one per line" multiline values={recipe.notes} onChange={notes => update({ ...recipe, notes })} />
-        <label>Original source text<textarea rows={3} value={recipe.source.raw_text ?? ""}
+        <ListText title={t("notesLines")} multiline values={recipe.notes} onChange={notes => update({ ...recipe, notes })} />
+        <label>{t("originalSourceText")}<textarea rows={3} value={recipe.source.raw_text ?? ""}
           onChange={event => source({ raw_text: optional(event.target.value) })} /></label>
       </div>
     </details>
@@ -148,11 +170,12 @@ export function RecipeDetails({ recipe, update, error, artwork }: ArtworkFieldsP
 const blankIngredient: Ingredient = { name: null, quantity: null, unit: null, original_text: "", preparation: null, group: null, optional: null };
 const blankInstruction: Instruction = { text: "", group: null };
 
-function RecipeRows<Row>({ title, rowLabel, field, rows, blank, printedText, onChange, error, children }: {
-  title: string; rowLabel: string; field: "ingredients" | "instructions"; rows: Row[]; blank: Row;
+function RecipeRows<Row>({ title, addLabel, rowLabel, field, rows, blank, printedText, onChange, error, children }: {
+  title: MessageKey; addLabel: MessageKey; rowLabel: MessageKey; field: "ingredients" | "instructions"; rows: Row[]; blank: Row;
   printedText: (row: Row) => string; onChange: (rows: Row[]) => void; error: unknown;
   children: (row: Row, change: (patch: Partial<Row>) => void, autoFocus: boolean) => ReactNode;
 }) {
+  const { t, language } = useLanguage();
   const groupId = useId();
   const [expanded, setExpanded] = useState<number>();
   const [focusNew, setFocusNew] = useState(false);
@@ -164,26 +187,26 @@ function RecipeRows<Row>({ title, rowLabel, field, rows, blank, printedText, onC
 
   return <div className="recipe-row-list">
     <div className="section-heading recipe-row-toolbar">
-      <h3>{title}</h3>
+      <h3>{t(title)}</h3>
       <button type="button" className="button small" onClick={() => {
         onChange([...rows, blank]);
         show(rows.length, true);
-      }}><Plus size={15} />Add {rowLabel}</button>
+      }}><Plus size={15} />{t(addLabel)}</button>
     </div>
     {rows.map((row, index) => {
       const open = expanded === index;
-      const name = rowLabel + " " + (index + 1);
+      const name = t(rowLabel, { index: index + 1 });
       const panel = groupId + "-" + index;
       const change = (patch: Partial<Row>) => onChange(rows.map((item, position) => position === index ? { ...item, ...patch } : item));
       return <div className="recipe-edit-row" key={index}>
         <button type="button" className="recipe-row-summary" aria-expanded={open} aria-controls={panel}
           onClick={() => show(open ? undefined : index)}>
           <ChevronRight size={16} aria-hidden="true" />
-          <span>{printedText(row) || label(name)}</span>
+          <span>{printedText(row) || name}</span>
         </button>
         <div id={panel} className="recipe-row-fields" hidden={!open}>
           {open && <>
-            <MoveButtons index={index} total={rows.length} name={name}
+            <MoveButtons index={index} total={rows.length} name={name.toLocaleLowerCase(language)}
               onMove={(from, to) => {
                 onChange(moved(rows, from, to));
                 show(to);
@@ -202,35 +225,36 @@ function RecipeRows<Row>({ title, rowLabel, field, rows, blank, printedText, onC
 }
 
 export function RecipeIngredients({ recipe, update, error }: RecipeFieldsProps) {
+  const { t } = useLanguage();
   const unitId = useId();
   return <>
     <datalist id={unitId}><option value="g" /><option value="ml" /></datalist>
-    <RecipeRows title="Ingredients" rowLabel="ingredient" field="ingredients" rows={recipe.ingredients} blank={blankIngredient}
+    <RecipeRows title="ingredients" addLabel="addIngredient" rowLabel="ingredientNumber" field="ingredients" rows={recipe.ingredients} blank={blankIngredient}
       printedText={row => row.original_text} onChange={ingredients => update({ ...recipe, ingredients })} error={error}>
       {(row, change, autoFocus) => {
         const range = typeof row.quantity === "object" ? row.quantity : null;
         return <>
-          <label>Line that prints<textarea aria-label="Line that prints" rows={2} autoFocus={autoFocus} value={row.original_text}
+          <label>{t("lineThatPrints")}<textarea aria-label={t("lineThatPrints")} rows={2} autoFocus={autoFocus} value={row.original_text}
             onChange={event => change({ original_text: event.target.value })} /></label>
           <div className="form-grid">
-            <label>Ingredient name<input value={row.name ?? ""} onChange={event => change({ name: optional(event.target.value) })} /></label>
-            <label>Unit<input list={unitId} value={row.unit ?? ""} onChange={event => change({ unit: optional(event.target.value) })} /></label>
+            <label>{t("ingredientName")}<input value={row.name ?? ""} onChange={event => change({ name: optional(event.target.value) })} /></label>
+            <label>{t("unit")}<input list={unitId} value={row.unit ?? ""} onChange={event => change({ unit: optional(event.target.value) })} /></label>
             {range ? <>
-              <label>Minimum amount<input type="number" step="any" min="0" value={range.min ?? ""}
+              <label>{t("minimumAmount")}<input type="number" step="any" min="0" value={range.min ?? ""}
                 onChange={event => change({ quantity: { ...range, min: numeric(event.target.value) } })} /></label>
-              <label>Maximum amount<input type="number" step="any" min="0" value={range.max ?? ""}
+              <label>{t("maximumAmount")}<input type="number" step="any" min="0" value={range.max ?? ""}
                 onChange={event => change({ quantity: { ...range, max: numeric(event.target.value) } })} /></label>
-            </> : <label>Amount<input type="number" min="0" step="any" value={typeof row.quantity === "number" ? row.quantity : ""}
+            </> : <label>{t("amount")}<input type="number" min="0" step="any" value={typeof row.quantity === "number" ? row.quantity : ""}
               onChange={event => change({ quantity: numeric(event.target.value) })} /></label>}
-            <label>Quantity format<select value={range ? "range" : "amount"} onChange={event =>
+            <label>{t("quantityFormat")}<select value={range ? "range" : "amount"} onChange={event =>
               change({ quantity: event.target.value === "range" ? { min: null, max: null } : null })}>
-              <option value="amount">Single amount</option><option value="range">Range</option>
+              <option value="amount">{t("singleAmount")}</option><option value="range">{t("range")}</option>
             </select></label>
-            <label>Group<input value={row.group ?? ""} onChange={event => change({ group: optional(event.target.value) })} /></label>
-            <label>Preparation<input value={row.preparation ?? ""} onChange={event => change({ preparation: optional(event.target.value) })} /></label>
-            <label>Optional<select value={row.optional === null ? "" : String(row.optional)}
+            <label>{t("group")}<input value={row.group ?? ""} onChange={event => change({ group: optional(event.target.value) })} /></label>
+            <label>{t("preparation")}<input value={row.preparation ?? ""} onChange={event => change({ preparation: optional(event.target.value) })} /></label>
+            <label>{t("optional")}<select value={row.optional === null ? "" : String(row.optional)}
               onChange={event => change({ optional: truth(event.target.value) })}>
-              <option value="">Unknown</option><option value="true">Yes</option><option value="false">No</option>
+              <option value="">{t("unknown")}</option><option value="true">{t("yes")}</option><option value="false">{t("no")}</option>
             </select></label>
           </div>
         </>;
@@ -240,17 +264,19 @@ export function RecipeIngredients({ recipe, update, error }: RecipeFieldsProps) 
 }
 
 export function RecipeMethod({ recipe, update, error }: RecipeFieldsProps) {
-  return <RecipeRows title="Method" rowLabel="step" field="instructions" rows={recipe.instructions} blank={blankInstruction}
+  const { t } = useLanguage();
+  return <RecipeRows title="method" addLabel="addStep" rowLabel="stepNumber" field="instructions" rows={recipe.instructions} blank={blankInstruction}
     printedText={row => row.text} onChange={instructions => update({ ...recipe, instructions })} error={error}>
     {(row, change, autoFocus) => <>
-      <label>Instruction<textarea aria-label="Instruction" rows={3} autoFocus={autoFocus} value={row.text}
+      <label>{t("instruction")}<textarea aria-label={t("instruction")} rows={3} autoFocus={autoFocus} value={row.text}
         onChange={event => change({ text: event.target.value })} /></label>
-      <label>Group<input value={row.group ?? ""} onChange={event => change({ group: optional(event.target.value) })} /></label>
+      <label>{t("group")}<input value={row.group ?? ""} onChange={event => change({ group: optional(event.target.value) })} /></label>
     </>}
   </RecipeRows>;
 }
 
 export function RecipeArtwork({ recipe, update, artwork, onAssetsChanged }: ArtworkFieldsProps & { onAssetsChanged: () => void }) {
+  const { t, language } = useLanguage();
   const [chooser, setChooser] = useState<"photo" | "icon">();
   const [addingFlag, setAddingFlag] = useState(false);
   const photo = recipe.images[0];
@@ -278,25 +304,25 @@ export function RecipeArtwork({ recipe, update, artwork, onAssetsChanged }: Artw
     setChooser(undefined);
   }
   return <div className="form-stack repeat-list">
-    <div className="section-heading"><h3>Photo</h3>
+    <div className="section-heading"><h3>{t("photo")}</h3>
       <button type="button" className="button small" onClick={() => setChooser("photo")}>
-        {photo ? "Change photo" : <><Plus size={15} />Add photo</>}
+        {photo ? t("changePhoto") : <><Plus size={15} />{t("addPhoto")}</>}
       </button>
     </div>
     {photo && <div className="repeat-row">
       <div className="section-heading"><Thumbnail id={photo.asset_id} />
-        <button type="button" className="icon-button remove" aria-label="Remove photo"
+        <button type="button" className="icon-button remove" aria-label={t("removePhoto")}
           onClick={() => update({ ...recipe, images: [] })}><X size={16} /></button></div>
-      <label>Alternative text<input value={photo.alt_text ?? ""} onChange={event => update({ ...recipe,
+      <label>{t("altText")}<input value={photo.alt_text ?? ""} onChange={event => update({ ...recipe,
         images: [{ ...photo, alt_text: optional(event.target.value) }],
       })} /></label>
     </div>}
-    <div className="section-heading"><h3>Attached icons</h3><button className="button small" type="button"
-      onClick={() => setChooser("icon")}><Plus size={15} />Add icon</button></div>
-    <p className="muted">Adding a dietary badge sets its declaration to Yes. Removing it sets a Yes declaration to Unknown.</p>
+    <div className="section-heading"><h3>{t("attachedIcons")}</h3><button className="button small" type="button"
+      onClick={() => setChooser("icon")}><Plus size={15} />{t("addIcon")}</button></div>
+    <p className="muted">{t("dietaryBadgeHelp")}</p>
     {displayOrder.map((icon, index) => {
       const field = dietaryFields.find(key => artwork?.dietary_icons[key] === icon);
-      const name = field ? dietaryLabels[field] : "Icon " + (index + 1);
+      const name = field ? t(field) : t("iconNumber", { index: index + 1 });
       function remove() {
         if (field && recipe.dietary[field] === true) update(withDietary(recipe, field, null, icon));
         else update({ ...recipe, icons: icons.filter(id => id !== icon) });
@@ -304,15 +330,15 @@ export function RecipeArtwork({ recipe, update, artwork, onAssetsChanged }: Artw
       return <div className="artwork-line" key={icon}>
         <Thumbnail id={icon} />
         <Link to={"/assets?kind=icon&asset=" + encodeURIComponent(icon)}>{name}</Link>
-        {field && recipe.dietary[field] === false && <span className="muted">Hidden on card</span>}
-        <MoveButtons index={index} total={displayOrder.length} name={field ? name : name.toLowerCase()}
+        {field && recipe.dietary[field] === false && <span className="muted">{t("hiddenOnCard")}</span>}
+        <MoveButtons index={index} total={displayOrder.length} name={field ? name : name.toLocaleLowerCase(language)}
           onMove={(from, to) => update({ ...recipe, icons: moved(displayOrder, from, to) })} onRemove={remove} />
       </div>;
     })}
     <section className="field-section flag-assets">
-      <h3>Flag assets</h3>
-      <p className="muted">Uploads add shared flags to Assets. The recipe uses flags for the country and region selected in Details.</p>
-      <button className="button small" type="button" onClick={() => setAddingFlag(true)}><Plus size={15} />Add flag to Assets</button>
+      <h3>{t("flagAssets")}</h3>
+      <p className="muted">{t("flagAssetsHelp")}</p>
+      <button className="button small" type="button" onClick={() => setAddingFlag(true)}><Plus size={15} />{t("addFlagToAssets")}</button>
     </section>
     {chooser && <AssetChooser kind={chooser} needsPortrait={chooser === "photo"}
       onSelect={select} onClose={() => setChooser(undefined)} />}

@@ -4,7 +4,7 @@ import type { Saved } from "./types";
 export class ApiError extends Error {
   readonly issues: { path: (string | number)[]; message: string }[];
 
-  constructor(message: string, issues: ApiError["issues"] = []) {
+  constructor(message: string, issues: ApiError["issues"] = [], readonly status?: number) {
     super(message);
     this.issues = issues;
   }
@@ -14,7 +14,7 @@ export async function request(path: string, init?: RequestInit): Promise<Respons
   const response = await fetch("/api" + path, init);
   if (!response.ok) {
     const body = await response.json().catch(() => null);
-    throw new ApiError(body?.message ?? "The request failed (" + response.status + ").", body?.issues);
+    throw new ApiError(body?.message ?? "The request failed (" + response.status + ").", body?.issues, response.status);
   }
   return response;
 }
@@ -69,5 +69,5 @@ export function query(values: Record<string, string | number | boolean | null | 
   return params.size ? "?" + params.toString() : "";
 }
 
-export const assetImage = (id: string, variant = "thumbnail") =>
-  "/api/assets/" + encodeURIComponent(id) + "/image?variant=" + variant;
+export const assetImage = (id: string, variant = "thumbnail", version?: string, size?: number) =>
+  "/api/assets/" + encodeURIComponent(id) + "/image" + query({ variant, v: version, size });

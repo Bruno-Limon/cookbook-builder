@@ -1,0 +1,100 @@
+:root {
+  color-scheme: dark;
+  --background: #202334;
+  --sidebar: #171a28;
+  --surface: #292f44;
+  --surface-raised: #2e3950;
+  --field: #1b2030;
+  --proof: #181c2b;
+  --ink: #fff4e1;
+  --muted: #e1d3b6;
+  --line: #414d67;
+  --control-line: #75839d;
+  --selection: #303e58;
+  --selection-edge: #3d5f82;
+  --primary: #f6c46d;
+  --on-primary: var(--background);
+  --accent-ink: var(--primary);
+  --link: #a9c9e8;
+  --focus: var(--primary);
+  --danger: #ffab9c;
+  --danger-bg: #4a2d37;
+  --chart-primary: var(--link);
+  --chart-secondary: var(--primary);
+  --chart-unknown: #a6a0ad;
+  --shadow: 0 6px 20px rgb(0 0 0 / 30%);
+  --scrim: rgb(0 0 0 / 60%);
+}
+
+:root[data-theme="burnt-honey"] {
+  --background: #231d20;
+  --sidebar: #19161c;
+  --surface: #30262c;
+  --surface-raised: #3a2d35;
+  --field: #20191e;
+  --proof: #20191e;
+  --ink: #fff0da;
+  --muted: #dfcab8;
+  --line: #574551;
+  --control-line: #927986;
+  --selection: #4b332e;
+  --selection-edge: #c67e10;
+  --primary: #f1a54e;
+  --link: #ffcb83;
+  --danger: #ffab9c;
+  --danger-bg: #4d3033;
+  --chart-primary: var(--primary);
+  --chart-secondary: #d0a7d3;
+  --chart-unknown: #ada39e;
+}
+
+:root[data-theme="passionfruit-tart"] {
+  --background: #21262b;
+  --sidebar: #171b20;
+  --surface: #2a3239;
+  --surface-raised: #353f46;
+  --field: #1b2126;
+  --proof: #191e23;
+  --ink: #f4eace;
+  --muted: #dde2e6;
+  --line: #45535c;
+  --control-line: #7a8b92;
+  --selection: #343f35;
+  --selection-edge: #8bab6a;
+  --primary: #f19a34;
+  --link: #bdd59f;
+  --focus: #f9d68a;
+  --danger: #ffada5;
+  --danger-bg: #4d3235;
+  --chart-primary: var(--primary);
+  --chart-secondary: #8bab6a;
+  --chart-unknown: #a4b3be;
+}
+
+:root[data-theme="light-passionfruit"] {
+  color-scheme: light;
+  --background: #f4eace;
+  --sidebar: #f8edcf;
+  --surface: #fffaf0;
+  --surface-raised: #f3e2b9;
+  --field: #fffdf7;
+  --proof: #dde2e6;
+  --ink: #36281c;
+  --muted: #675941;
+  --line: #d7c8a9;
+  --control-line: #817159;
+  --selection: #e6eedb;
+  --selection-edge: #8bab6a;
+  --primary: #f19a34;
+  --on-primary: var(--ink);
+  --accent-ink: #884713;
+  --link: #3e5932;
+  --focus: var(--accent-ink);
+  --danger: #982f30;
+  --danger-bg: #fae3dc;
+  --chart-primary: #9e5015;
+  --chart-secondary: #5d7845;
+  --chart-unknown: #737d83;
+  --shadow: 0 6px 20px rgb(68 45 16 / 16%);
+  --scrim: rgb(37 28 16 / 46%);
+}

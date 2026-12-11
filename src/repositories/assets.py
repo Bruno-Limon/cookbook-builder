@@ -1,3 +1,4 @@
+from collections import defaultdict
 from dataclasses import dataclass
 from functools import lru_cache
 from io import BytesIO
@@ -5,6 +6,7 @@ from pathlib import Path
 import re
 from typing import Literal
 from unicodedata import normalize
+from uuid import uuid4
 
 import pycountry
 from filelock import FileLock
@@ -88,6 +90,11 @@ class Manifest(Record):
     assets: tuple[Asset, ...]
 
 
+def _file_version(path: Path) -> tuple[int, ...]:
+    stat = path.stat()
+    return stat.st_mtime_ns, stat.st_ctime_ns, stat.st_size, stat.st_ino
+
+
 @lru_cache(maxsize=8)
 def _read_inventory(path: Path, _version: tuple[int, ...]) -> dict[str, Asset]:
     manifest = Manifest.model_validate(read_json(path))
@@ -125,6 +132,11 @@ def inspect_image(data: bytes, path: str) -> ImageFile:
                              width=im.width, height=im.height, byte_size=len(data))
     except (UnidentifiedImageError, OSError, Image.DecompressionBombError, SyntaxError) as exc:
         raise CookbookError(f"invalid or unreadable image: {path}") from exc
+
+
+@lru_cache(maxsize=512)
+def _read_local_image(path: Path, relative: str, _version: tuple[int, ...]) -> ImageFile:
+    return inspect_image(read_bytes(path, MAX_IMAGE_BYTES), relative)
 
 
 def _portrait(data: bytes, path: str, focus: str,
@@ -172,30 +184,70 @@ class AssetStore:
     def __init__(self, root: Path):
         self.root = root
         self.manifest_path = root / "manifest.json"
+        self._write_lock = FileLock(root / ".manifest.lock", timeout=10)
+
+    def write_lock(self) -> FileLock:
+        return self._write_lock
 
     def registered_inventory(self) -> dict[str, Asset]:
         try:
-            stat = self.manifest_path.stat()
+            version = _file_version(self.manifest_path)
         except FileNotFoundError:
             return {}
-        version = stat.st_mtime_ns, stat.st_ctime_ns, stat.st_size, stat.st_ino
         return _read_inventory(self.manifest_path, version).copy()
 
     def inventory(self) -> dict[str, Asset]:
         return self._include_local_artwork(self.registered_inventory())
 
+    def get(self, asset_id: str) -> Asset:
+        registered = self.registered_inventory()
+        if asset := registered.get(asset_id):
+            if asset.kind == "photo":
+                return asset
+            try:
+                if self._local_image(asset.path).sha256 == asset.sha256:
+                    return asset
+            except (CookbookError, OSError):
+                pass
+        # Folder-added artwork and older portrait IDs also resolve through the live inventory.
+        return self.find_asset(asset_id, self._include_local_artwork(registered))
+
+    def has_photo_file(self, photo: Asset) -> bool:
+        for image in (photo, photo.variants.get(PORTRAIT)):
+            if image is None:
+                continue
+            try:
+                if within(self.root, image.path).is_file():
+                    return True
+            except (CookbookError, OSError):
+                continue
+        return False
+
+    def _local_image(self, relative: str) -> ImageFile:
+        path = within(self.root, relative)
+        return _read_local_image(path, relative, _file_version(path))
+
     def _include_local_artwork(self, registered: dict[str, Asset]) -> dict[str, Asset]:
-        assets = registered.copy()
-        registered_paths = {Path(asset.path) for asset in registered.values()}
+        assets = {}
+        registered_artwork: dict[tuple[Path, str], list[Asset]] = defaultdict(list)
+        for asset in registered.values():
+            if asset.kind == "photo":
+                assets[asset.id] = asset
+            else:
+                registered_artwork[Path(asset.path), asset.sha256].append(asset)
+
         for kind, directory in (("icon", ICONS_DIRECTORY), ("flag", FLAGS_DIRECTORY)):
             for path in sorted(within(self.root, directory).glob("*")):
-                relative = f"{directory}/{path.name}"
-                if path.suffix.casefold() not in {".png", ".jpg", ".jpeg"} or Path(relative) in registered_paths:
+                if path.suffix.casefold() not in {".png", ".jpg", ".jpeg"}:
                     continue
+                relative = f"{directory}/{path.name}"
                 try:
-                    image = inspect_image(read_bytes(within(self.root, relative), MAX_IMAGE_BYTES), relative)
+                    image = self._local_image(relative)
                 except (CookbookError, OSError):
                     # A dropped file can be incomplete while it is being copied.
+                    continue
+                if entries := registered_artwork.get((Path(relative), image.sha256)):
+                    assets.update((entry.id, entry) for entry in entries)
                     continue
                 if kind == "flag":
                     key = f"flag-{flag_key(path.stem)}"
@@ -245,7 +297,7 @@ class AssetStore:
         variant, encoded = _portrait(data, portrait_path, focus, crop_box)
 
         self.root.mkdir(parents=True, exist_ok=True)
-        with FileLock(self.root / ".manifest.lock", timeout=10):
+        with self.write_lock():
             inventory = self.registered_inventory()
             existing = inventory.get(asset_id)
             variants = dict(existing.variants) if existing else {}
@@ -306,29 +358,168 @@ class AssetStore:
             asset_id = f"icon-{image.sha256}"
             relative = f"{ICONS_DIRECTORY}/{prefix}--{image.sha256}.{ext}"
         self.root.mkdir(parents=True, exist_ok=True)
-        with FileLock(self.root / ".manifest.lock", timeout=10):
+        with self.write_lock():
             inventory = self.registered_inventory()
-            for existing in self._include_local_artwork(inventory).values():
+            active = self._include_local_artwork(inventory)
+            existing_assets = list(active.values())
+            existing_assets.extend(asset for asset in inventory.values() if asset.id not in active)
+            for existing in existing_assets:
                 if existing.kind != kind:
                     continue
                 if kind == "flag" and flag_key(Path(existing.path).stem) != target:
                     continue
                 if existing.sha256 == image.sha256:
+                    if existing.id not in active and within(self.root, existing.path).exists():
+                        continue
                     self._write_image(existing.path, image.sha256, data)
                     if existing.id not in inventory:
                         existing = existing.model_copy(update={"rights": rights, "attribution": attribution})
                         inventory[existing.id] = existing
                         self._write_inventory(inventory)
                     return existing
-                if kind == "flag":
+                if kind == "flag" and existing.id in active:
                     place = ", ".join(part for part in (origin.country, origin.region) if part)
                     raise Conflict(f"A different flag is registered for {place}.")
+            if kind == "icon" and (
+                asset_id in inventory or any(Path(asset.path) == Path(relative) for asset in active.values())
+            ):
+                suffix = uuid4().hex
+                asset_id = f"{asset_id}-{suffix}"
+                relative = f"{ICONS_DIRECTORY}/{prefix}--{image.sha256}-{suffix}.{ext}"
             self._write_image(relative, image.sha256, data)
             asset = Asset.model_validate({**image.document(), "path": relative, "id": asset_id,
                                           "rights": rights, "attribution": attribution, "variants": {}})
             inventory[asset_id] = asset
             self._write_inventory(inventory)
             return asset
+
+    def replace_icon(
+        self, asset_id: str, data: bytes, *, expected_sha256: str, rights: str | None, attribution: str | None,
+    ) -> Asset:
+        image = inspect_image(data, "upload")
+        with self.write_lock():
+            inventory = self.registered_inventory()
+            active = self._include_local_artwork(inventory)
+            asset = self.find_asset(asset_id, active)
+            if asset.kind != "icon":
+                raise CookbookError("Choose an icon to replace.")
+            old_name = Path(asset.path)
+            if old_name.suffix.casefold() == ".png" and image.media_type == "image/jpeg":
+                # Keep the existing PNG filename usable by the print template.
+                try:
+                    with Image.open(BytesIO(data)) as source, BytesIO() as output:
+                        ImageOps.exif_transpose(source).save(output, format="PNG")
+                        data = output.getvalue()
+                except OSError as exc:
+                    raise CookbookError("Could not read the replacement JPEG.") from exc
+                image = inspect_image(data, "upload")
+            credits = {
+                "rights": asset.rights if rights is None else rights or None,
+                "attribution": asset.attribution if attribution is None else attribution or None,
+            }
+            same_image = asset.sha256 == image.sha256
+            if asset.sha256 != expected_sha256:
+                if same_image and all(getattr(asset, field) == value for field, value in credits.items()):
+                    return asset
+                raise Conflict("This icon changed. Reopen it before replacing it.")
+            if same_image:
+                updated = asset.model_copy(update=credits)
+                if inventory.get(asset.id) != updated:
+                    inventory[asset.id] = updated
+                    self._write_inventory(inventory)
+                return updated
+
+            suffix = old_name.suffix if image.media_type == asset.media_type else (
+                ".png" if image.media_type == "image/png" else ".jpg"
+            )
+            new_name = old_name.with_suffix(suffix)
+            shared = any(other.id != asset.id and Path(other.path) == old_name for other in active.values())
+            occupied = new_name != old_name and within(self.root, new_name.as_posix()).exists()
+            if (shared and new_name == old_name) or occupied:
+                if asset.dietary_field:
+                    raise Conflict(f"Another icon uses {new_name.name}. Free that filename before replacing this badge.")
+                stem = old_name.stem.split("--", 1)[0]
+                new_name = old_name.with_name(f"{stem}--{uuid4().hex}{suffix}")
+
+            # Keep the asset ID while updating the file metadata and checksum.
+            updated = asset.model_copy(update={
+                **image.document(), **credits, "path": new_name.as_posix(), "variants": {},
+            })
+            old_path = self.root / old_name
+            new_path = self.root / new_name
+            within(self.root, asset.path)
+            version = _file_version(old_path)
+            original = read_bytes(old_path, MAX_IMAGE_BYTES)
+            if digest(original) != asset.sha256 or _file_version(old_path) != version:
+                raise Conflict("This icon changed. Reopen it before replacing it.")
+            within(self.root, updated.path)
+            in_place = old_name == new_name
+            atomic_write(new_path, data, replace=in_place)
+            removed_old = False
+            try:
+                if not in_place and not shared:
+                    if _file_version(old_path) != version:
+                        raise Conflict("This icon changed. Reopen it before replacing it.")
+                    old_path.unlink()
+                    removed_old = True
+                inventory[asset.id] = updated
+                self._write_inventory(inventory)
+            except Exception:
+                if in_place or removed_old:
+                    atomic_write(old_path, original, replace=in_place)
+                if not in_place:
+                    new_path.unlink()
+                raise
+            return updated
+
+    def delete(self, asset_id: str) -> None:
+        if not self.root.is_dir():
+            raise NotFound(f"unresolved asset: {asset_id}")
+        with self.write_lock():
+            registered = self.registered_inventory()
+            active = self._include_local_artwork(registered)
+            asset = self.find_asset(asset_id, {**registered, **active})
+            remaining = {key: entry for key, entry in registered.items() if key != asset.id}
+            shared = {
+                (Path(image.path), image.sha256)
+                for entry in remaining.values()
+                for image in (entry, *entry.variants.values())
+            }
+            files: dict[Path, tuple[bytes, tuple[int, ...]]] = {}
+            for image in (asset, *asset.variants.values()):
+                if (Path(image.path), image.sha256) in shared:
+                    continue
+                within(self.root, image.path)
+                path = self.root / image.path
+                if not path.is_file():
+                    continue
+                try:
+                    version = _file_version(path)
+                    original = read_bytes(path, MAX_IMAGE_BYTES)
+                except FileNotFoundError:
+                    continue
+                if digest(original) == image.sha256:
+                    files[path] = original, version
+
+            deleted: list[tuple[Path, bytes]] = []
+            try:
+                for path, (original, version) in files.items():
+                    if _file_version(path) != version:
+                        raise Conflict(f"Asset changed before deletion: {path.name}. Refresh assets and try again.")
+                    path.unlink()
+                    deleted.append((path, original))
+                if asset.id in registered:
+                    self._write_inventory(remaining)
+            except Exception as failure:
+                unrestored = []
+                for path, original in reversed(deleted):
+                    try:
+                        atomic_write(path, original, replace=False)
+                    except OSError:
+                        unrestored.append(path.name)
+                if unrestored:
+                    raise CookbookError(f"Asset deletion failed. Could not restore: {', '.join(unrestored)}") from failure
+                raise
 
     def resolve_icon(self, asset_id: str, *, inventory: dict[str, Asset]) -> ResolvedImage:
         asset = inventory.get(asset_id)
@@ -387,9 +578,7 @@ class AssetStore:
 
     def resolve(self, asset_id: str, profile: str | None = None,
                 *, inventory: dict[str, Asset] | None = None) -> ResolvedImage:
-        if inventory is None:
-            inventory = self.inventory()
-        asset = self.find_asset(asset_id, inventory)
+        asset = self.get(asset_id) if inventory is None else self.find_asset(asset_id, inventory)
         if asset.id != asset_id:
             profile = profile or PORTRAIT
         metadata = asset if profile is None else asset.variants.get(profile)
@@ -408,13 +597,14 @@ class AssetStore:
             raise Conflict(f"asset bytes or dimensions changed: {metadata.path}")
         return ResolvedImage(metadata, data)
 
-    def thumbnail(self, asset: Asset, *, inventory: dict[str, Asset]) -> bytes:
+    def thumbnail(self, asset: Asset, *, inventory: dict[str, Asset], size: int = 320) -> bytes:
         try:
             source = self.resolve(asset.id, PORTRAIT if PORTRAIT in asset.variants else None, inventory=inventory)
         except NotFound:
             source = self.resolve(asset.id, inventory=inventory)
         with Image.open(BytesIO(source.content)) as image, BytesIO() as thumbnail:
+            image.draft("RGB", (size, size))
             oriented = ImageOps.exif_transpose(image)
-            oriented.thumbnail((320, 320), Image.Resampling.LANCZOS)
+            oriented.thumbnail((size, size), Image.Resampling.LANCZOS)
             oriented.convert("RGBA").save(thumbnail, format="PNG")
             return thumbnail.getvalue()

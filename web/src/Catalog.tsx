@@ -1,24 +1,34 @@
 import { BookPlus, FolderPlus, Plus, Search, Trash2, Upload } from "lucide-react";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { api, query, useDebounced, useResource } from "./api";
 import { DeleteRecipesDialog, type RecipeRemoval, type RecipeToDelete } from "./DeleteRecipes";
-import type { BookRow, LibraryRow, Options, Paged, Recipe, RecipeRow, Saved } from "./types";
-import { Dialog, dietaryLabels, ErrorBox, label, PageHeading, Pagination, SelectRecipePage, statuses, Thumbnail } from "./ui";
+import { classificationLabel, dietaryFields, recipeCount, statuses } from "./display";
+import { useLanguage } from "./i18n";
+import type { BookRow, LibraryRow, Paged, Recipe, RecipeFilterOptions, RecipeRow, Saved } from "./types";
+import {
+  defaultPageSize, Dialog, ErrorBox, PageHeading, PageSizeSelect, Pagination, readPageSize,
+  SelectRecipePage, SortableHeader, Thumbnail,
+} from "./ui";
 
 export type Filters = Record<string, string>;
-const pageSize = 24;
 const filterKeys = ["q", "library", "status", "course", "country", "region", "category", "difficulty",
-  ...Object.keys(dietaryLabels), "time_gt", "time_lt", "calories_gt", "calories_lt", "tag", "language", "ingredient"];
+  ...dietaryFields, "time_gt", "time_lt", "calories_gt", "calories_lt", "tag", "language", "ingredient"];
+const recipeColumns = [["name", "recipe"], ["course", "course"], ["origin", "origin"], ["time", "time"],
+  ["calories", "calories"], ["difficulty", "difficulty"], ["status", "status"]] as const;
+type RecipeSortField = typeof recipeColumns[number][0];
+type RecipeSortDirection = "asc" | "desc";
 
 export function useFilters() {
   const [params, setParams] = useSearchParams();
   const filters = Object.fromEntries([...params].filter(([key]) => filterKeys.includes(key)));
-  const set = (key: string, value: string) => {
+  const set = (filters: Filters) => {
     setParams(previous => {
       const next = new URLSearchParams(previous);
-      if (value) next.set(key, value);
-      else next.delete(key);
+      for (const key of filterKeys) {
+        if (filters[key]) next.set(key, filters[key]);
+        else next.delete(key);
+      }
       next.delete("page");
       return next;
     }, { replace: true });
@@ -26,91 +36,161 @@ export function useFilters() {
   return { filters, set, params, setParams };
 }
 
-export function FilterBar({ filters, onChange, onClear, analytics = false }: {
-  filters: Filters; onChange: (field: string, value: string) => void; onClear: () => void; analytics?: boolean;
+function filterValues(options: RecipeFilterOptions): Record<string, string[]> {
+  return {
+    country: options.countries.map(country => country.code),
+    region: options.regions,
+    tag: options.tags,
+    category: options.categories,
+    difficulty: options.difficulties.map(String),
+    course: options.courses,
+    status: statuses.filter(status => options.statuses.includes(status)),
+    ...Object.fromEntries(Object.entries(options.dietary).map(([field, values]) => [field, values.map(String)])),
+  };
+}
+
+function findChoice(field: string, value: string, choices?: string[]) {
+  if (field === "country" || field === "region" || field === "category") {
+    return choices?.find(choice => choice.toLowerCase() === value.toLowerCase());
+  }
+  return choices?.find(choice => choice === value);
+}
+
+function availableFilters(filters: Filters, options: RecipeFilterOptions): Filters {
+  const choices = filterValues(options);
+  const country = findChoice("country", filters.country ?? "", choices.country);
+  if (country) choices.region = options.regions_by_country[country] ?? [];
+  const next = { ...filters };
+  for (const [field, values] of Object.entries(choices)) {
+    if (!filters[field]) continue;
+    const value = findChoice(field, filters[field], values);
+    if (value) next[field] = value;
+    else delete next[field];
+  }
+  return Object.keys(choices).every(field => next[field] === filters[field]) ? filters : next;
+}
+
+export function FilterBar({ filters, onChange, onClear, analytics = false, revision = 0 }: {
+  filters: Filters; onChange: (filters: Filters) => void; onClear: () => void; analytics?: boolean; revision?: number;
 }) {
+  const { t, country } = useLanguage();
   const { data: libraries } = useResource<LibraryRow[]>("/libraries");
-  const { data: choices } = useResource<Options>("/options");
-  const courseList = useId();
   const [expanded, setExpanded] = useState(false);
+  const scopeQuery = query({ library: filters.library });
+  const scope = useResource<RecipeFilterOptions>("/options/recipes" + scopeQuery, revision);
+  const current = scope.data ? availableFilters(filters, scope.data) : filters;
+  const choiceQuery = query(current);
+  const settledQuery = useDebounced(choiceQuery, 150);
+  const recipeChoices = useResource<RecipeFilterOptions>(
+    scope.data && choiceQuery !== scopeQuery && choiceQuery === settledQuery ? "/options/recipes" + choiceQuery : null,
+    revision,
+  );
+  const options = choiceQuery === scopeQuery ? scope.data : recipeChoices.data;
+  const choices = options ? filterValues(options) : undefined;
   const visible = new Set(["q", "library", "status", "course"]);
   const extra = Object.keys(filters).filter(key => !visible.has(key)).length;
+  useEffect(() => {
+    if (current !== filters) onChange(current);
+  }, [current, filters, onChange]);
+
+  function change(field: string, value: string) {
+    const next = { ...current };
+    if (value) next[field] = value;
+    else delete next[field];
+    onChange(next);
+  }
+
+  function dropdown(field: string, title: string, any: string, display = (value: string) => value, className?: string) {
+    const values = choices?.[field];
+    const active = current[field] ?? "";
+    const selected = findChoice(field, active, values);
+    return <label className={className} key={field}>{title}
+      <select aria-label={title} value={selected ?? active} disabled={!choices}
+        onChange={event => change(field, event.target.value)}>
+        <option value="">{any}</option>
+        {active && !selected && <option value={active} disabled>{display(active)}</option>}
+        {values?.map(value => <option value={value} key={value}>{display(value)}</option>)}
+      </select>
+    </label>;
+  }
+
   const text = (field: string, title: string) => <label key={field}>{title}
-    <input value={filters[field] ?? ""} onChange={event => onChange(field, event.target.value)} />
+    <input value={filters[field] ?? ""} onChange={event => change(field, event.target.value)} />
   </label>;
   const number = (field: string, title: string) => <label key={field}>{title}
     <input type="number" min="0" step={field.startsWith("time") ? 1 : "any"} value={filters[field] ?? ""}
-      onChange={event => onChange(field, event.target.value)} />
+      onChange={event => change(field, event.target.value)} />
   </label>;
+  const classification = (value: string) => classificationLabel(t, value);
   return <div className="filters">
     <div className="filter-toolbar">
-      <label className="search-field"><span className="sr-only">Search recipes</span><Search size={17} />
-        <input type="search" placeholder="Search recipe titles" value={filters.q ?? ""}
-          onChange={event => onChange("q", event.target.value)} /></label>
-      <label className="compact-label">Library
-        <select aria-label="Library" value={filters.library ?? ""} onChange={event => onChange("library", event.target.value)}>
-          <option value="">All recipes</option>
+      <label className="search-field"><span className="sr-only">{t("searchRecipes")}</span><Search size={17} />
+        <input type="search" placeholder={t("searchRecipeTitles")} value={filters.q ?? ""}
+          onChange={event => change("q", event.target.value)} /></label>
+      <label className="compact-label">{t("library")}
+        <select aria-label={t("library")} value={filters.library ?? ""} onChange={event => change("library", event.target.value)}>
+          <option value="">{t("allRecipes")}</option>
           {libraries?.map(group => <option value={group.id} key={group.id}>{group.name}</option>)}
         </select>
       </label>
-      <label className="compact-label">Course<input list={courseList} placeholder="All courses"
-        value={filters.course ?? ""} onChange={event => onChange("course", event.target.value)} /></label>
-      <datalist id={courseList}>{choices?.courses.map(course => <option value={course} key={course} />)}</datalist>
-      <label className="compact-label">Status<select value={filters.status ?? ""} onChange={event => onChange("status", event.target.value)}>
-        <option value="">All statuses</option>
-        {statuses.map(status => <option value={status} key={status}>{label(status)}</option>)}
-      </select></label>
-      <button type="button" className="button" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>Filters{extra ? " (" + extra + ")" : ""}</button>
-      {!!Object.keys(filters).length && <button type="button" className="button plain" onClick={onClear}>Clear</button>}
+      {dropdown("course", t("course"), t("allCourses"), classification, "compact-label")}
+      {dropdown("status", t("status"), t("allStatuses"), value => t(statuses.find(status => status === value) ?? "unknown"), "compact-label")}
+      <button type="button" className="button" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
+        {extra ? t("activeFilters", { count: extra }) : t("filters")}
+      </button>
+      {!!Object.keys(filters).length && <button type="button" className="button plain" onClick={onClear}>{t("clear")}</button>}
     </div>
+    <ErrorBox error={scope.error ?? recipeChoices.error} />
     {expanded && <div className="filter-grid">
-      <label>Country<select value={filters.country ?? ""} onChange={event => onChange("country", event.target.value)}>
-        <option value="">Any country</option>
-        {choices?.countries.map(country => <option value={country.code} key={country.code}>{country.name}</option>)}
-      </select></label>
-      {text("region", "Region")}
-      {text("category", "Category")}
-      <label>Difficulty<select value={filters.difficulty ?? ""} onChange={event => onChange("difficulty", event.target.value)}>
-        <option value="">Any rating</option>
-        {[1, 2, 3, 4, 5].map(level => <option value={level} key={level}>{level}</option>)}
-      </select></label>
-      {number("time_gt", "Over (minutes)")}
-      {number("time_lt", "Under (minutes)")}
-      {number("calories_gt", "Over (kcal)")}
-      {number("calories_lt", "Under (kcal)")}
-      {Object.entries(dietaryLabels).map(([field, title]) => <label key={field}>{title}
-        <select value={filters[field] ?? ""} onChange={event => onChange(field, event.target.value)}>
-          <option value="">Any</option><option value="true">Yes</option><option value="false">No</option>
-        </select></label>)}
-      {analytics && <>{text("tag", "Tag")}{text("language", "Original language")}{text("ingredient", "Ingredient name")}</>}
+      {dropdown("country", t("country"), t("anyCountry"), code =>
+        country(code, scope.data?.countries.find(option => option.code === code)?.name))}
+      {dropdown("region", t("region"), t("anyRegion"))}
+      {dropdown("tag", t("tag"), t("anyTag"))}
+      {dropdown("category", t("category"), t("anyCategory"), classification)}
+      {dropdown("difficulty", t("difficulty"), t("anyRating"))}
+      {number("time_gt", t("overMinutes"))}
+      {number("time_lt", t("underMinutes"))}
+      {number("calories_gt", t("overCalories"))}
+      {number("calories_lt", t("underCalories"))}
+      {dietaryFields.map(field => dropdown(field, t(field), t("any"), value => t(value === "true" ? "yes" : "no")))}
+      {analytics && <>{text("language", t("originalLanguage"))}{text("ingredient", t("ingredientName"))}</>}
     </div>}
   </div>;
 }
 
-function RecipeTable({ rows, picked, onPick, onPickPage, picker, onDelete }: {
+function RecipeTable({ rows, picked, onPick, onPickPage, picker, onDelete, sortField, direction, onSort }: {
   rows: RecipeRow[]; picked: Map<string, RecipeRow>; onPick: (row: RecipeRow) => void; picker?: boolean;
   onPickPage: (rows: RecipeRow[], selected: boolean) => void;
   onDelete?: (row: RecipeRow) => void;
+  sortField?: RecipeSortField;
+  direction?: RecipeSortDirection;
+  onSort?: (field: RecipeSortField) => void;
 }) {
+  const { t, country, quantity } = useLanguage();
   return <div className="table-scroll">
     <table className="recipe-table">
       <thead><tr><th scope="col"><SelectRecipePage total={rows.length}
         selected={rows.filter(row => picked.has(row.id)).length}
-        onChange={selected => onPickPage(rows, selected)} /></th><th scope="col">Recipe</th>
-        <th scope="col">Course</th><th scope="col">Origin</th><th scope="col">Time</th><th scope="col">Status</th>
-        {onDelete && <th scope="col" className="recipe-table-actions"><span className="sr-only">Actions</span></th>}
+        onChange={selected => onPickPage(rows, selected)} /></th>
+        {recipeColumns.map(([field, title]) => <SortableHeader key={field} title={t(title)}
+          order={sortField === field ? (direction === "desc" ? "descending" : "ascending") : undefined}
+          onSort={onSort && (() => onSort(field))} />)}
+        {onDelete && <th scope="col" className="recipe-table-actions"><span className="sr-only">{t("actions")}</span></th>}
       </tr></thead>
       <tbody>{rows.map(row => <tr key={row.id} className={picked.has(row.id) ? "selected-row" : ""}>
-        <td><input aria-label={"Select " + row.name} type="checkbox" checked={picked.has(row.id)} onChange={() => onPick(row)} /></td>
+        <td><input aria-label={t("selectNamed", { name: row.name })} type="checkbox" checked={picked.has(row.id)} onChange={() => onPick(row)} /></td>
         <td><div className="recipe-cell"><Thumbnail id={row.photo} />
           {picker ? <button className="text-button" type="button" onClick={() => onPick(row)}>{row.name}</button>
             : <Link to={"/recipes/" + row.id}>{row.name}</Link>}</div></td>
-        <td>{row.courses.map(label).join(", ") || "—"}</td>
-        <td>{row.origins.map(origin => [origin.region, origin.country].filter(Boolean).join(", ")).filter(Boolean).join(" · ") || "—"}</td>
-        <td className="nowrap">{row.time == null ? "—" : row.time + " min"}</td>
-        <td><span className={"status status-" + row.status}>{label(row.status)}</span></td>
+        <td>{row.courses.map(value => classificationLabel(t, value)).join(", ") || "—"}</td>
+        <td>{row.origins.map(origin => [origin.region, origin.country && country(origin.country)]
+          .filter(Boolean).join(", ")).filter(Boolean).join(" · ") || "—"}</td>
+        <td className="nowrap">{row.time == null ? "—" : t("minutesValue", { value: quantity(row.time) })}</td>
+        <td className="nowrap">{row.calories == null ? "—" : t("caloriesValue", { value: quantity(row.calories) })}</td>
+        <td className="nowrap">{row.difficulty == null ? "—" : row.difficulty + " / 5"}</td>
+        <td><span className={"status status-" + row.status}>{t(row.status)}</span></td>
         {onDelete && <td className="recipe-table-actions">
-          <button type="button" className="icon-button remove" aria-label={"Delete " + row.name} title="Delete recipe"
+          <button type="button" className="icon-button remove" aria-label={t("deleteNamed", { name: row.name })} title={t("deleteRecipe")}
             onClick={() => onDelete(row)}><Trash2 size={16} /></button>
         </td>}
       </tr>)}</tbody>
@@ -127,11 +207,13 @@ function selectRows(current: Map<string, RecipeRow>, rows: RecipeRow[], selected
   return result;
 }
 
-export function RecipePicker({ onClose, onAdd, initialLibrary, buttonText = "Add selected recipes" }: {
-  onClose: () => void; onAdd: (rows: RecipeRow[]) => void; initialLibrary?: string; buttonText?: string;
+export function RecipePicker({ onClose, onAdd, initialLibrary }: {
+  onClose: () => void; onAdd: (rows: RecipeRow[]) => void; initialLibrary?: string;
 }) {
+  const { t } = useLanguage();
   const [filters, setFilters] = useState<Filters>(initialLibrary ? { library: initialLibrary } : {});
   const [page, setPage] = useState(0);
+  const [pageSize, setPageSize] = useState(defaultPageSize);
   const [picked, setPicked] = useState(() => new Map<string, RecipeRow>());
   const [error, setError] = useState<unknown>();
   const [adding, setAdding] = useState(false);
@@ -151,22 +233,22 @@ export function RecipePicker({ onClose, onAdd, initialLibrary, buttonText = "Add
       setAdding(false);
     }
   }
-  return <Dialog title="Choose recipes" onClose={onClose} actions={<>
+  return <Dialog title={t("chooseRecipes")} onClose={onClose} actions={<>
     <button className="button" type="button" disabled={adding || results.pending || !results.data?.total}
-      onClick={() => void allMatches()}>Add all matches</button>
+      onClick={() => void allMatches()}>{t("addAllMatches")}</button>
     <button className="button primary" type="button" disabled={adding || !picked.size}
-      onClick={() => onAdd([...picked.values()])}>{buttonText} ({picked.size})</button>
+      onClick={() => onAdd([...picked.values()])}>{t("addSelectedRecipes", { count: picked.size })}</button>
   </>}>
-    <FilterBar filters={filters} onChange={(key, value) => {
-      const next = { ...filters };
-      if (value) next[key] = value;
-      else delete next[key];
+    <FilterBar filters={filters} onChange={next => {
       setFilters(next);
       setPage(0);
     }} onClear={() => { setFilters({}); setPage(0); }} />
     <ErrorBox error={results.error ?? error} />
-    {results.pending && <p role="status" className="muted">Finding recipes…</p>}
-    {results.data?.total === 0 && <p className="empty small-empty">No recipes match these filters.</p>}
+    <div className="list-heading">
+      <p className="muted" role="status">{results.pending ? t("findingRecipes") : results.data ? recipeCount(t, results.data.total) : ""}</p>
+      <PageSizeSelect size={pageSize} onChange={size => { setPageSize(size); setPage(0); }} />
+    </div>
+    {results.data?.total === 0 && <p className="empty small-empty">{t("noMatchingFilters")}</p>}
     {!!results.data?.items.length && <RecipeTable picker rows={results.data.items} picked={picked}
       onPick={row => setPicked(current => selectRows(current, [row], !current.has(row.id)))}
       onPickPage={(rows, selected) => setPicked(current => selectRows(current, rows, selected))} />}
@@ -175,29 +257,34 @@ export function RecipePicker({ onClose, onAdd, initialLibrary, buttonText = "Add
 }
 
 function AddTo({ kind, rows, close }: { kind: "libraries" | "cookbooks"; rows: RecipeRow[]; close: () => void }) {
+  const { t } = useLanguage();
   const results = useResource<(LibraryRow | BookRow)[]>("/" + kind);
   const [target, setTarget] = useState("new");
   const navigate = useNavigate();
-  const type = kind === "libraries" ? "library" : "cookbook";
-  return <Dialog title={kind === "libraries" ? "Move to library" : "Add to cookbook"} onClose={close}>
+  const library = kind === "libraries";
+  return <Dialog title={t(library ? "moveToLibrary" : "addToCookbook")} onClose={close}>
     <ErrorBox error={results.error} />
-    <label>{label(type)}
+    <label>{t(library ? "library" : "cookbook")}
       <select value={target} onChange={event => setTarget(event.target.value)}>
-        <option value="new">New {type}</option>
+        <option value="new">{t(library ? "newLibrary" : "newCookbook")}</option>
         {results.data?.map(item => <option key={item.id} value={item.id}>{"name" in item ? item.name : item.title}</option>)}
       </select>
     </label>
     <footer className="dialog-actions">
       <button className="button primary" type="button" onClick={() =>
-        void navigate("/" + kind + "/" + target, { state: { selection: rows } })}>Continue with {rows.length} selected</button>
+        void navigate("/" + kind + "/" + target, { state: { selection: rows } })}>{t("continueSelected", { count: rows.length })}</button>
     </footer>
   </Dialog>;
 }
 
 export function RecipesPage() {
+  const { t } = useLanguage();
   const navigate = useNavigate();
   const { filters, set, params, setParams } = useFilters();
   const page = Math.max(0, Math.floor(Number(params.get("page")) || 0));
+  const pageSize = readPageSize(params.get("size"));
+  const sortField = recipeColumns.find(([field]) => field === params.get("sort"))?.[0];
+  const direction = params.get("direction") === "desc" ? "desc" : "asc";
   const search = useDebounced(query(filters), 180);
   const [picked, setPicked] = useState(() => new Map<string, RecipeRow>());
   const [destination, setDestination] = useState<"libraries" | "cookbooks">();
@@ -207,7 +294,7 @@ export function RecipesPage() {
   const [runCourses, setRunCourses] = useState(false);
   const [revision, setRevision] = useState(0);
   const results = useResource<Paged<RecipeRow>>("/recipes" + query({ ...Object.fromEntries(new URLSearchParams(search)),
-    limit: pageSize, offset: page * pageSize }), revision);
+    sort: sortField, direction: sortField ? direction : undefined, limit: pageSize, offset: page * pageSize }), revision);
   const lastPage = results.data ? Math.max(0, Math.ceil(results.data.total / pageSize) - 1) : page;
   useEffect(() => {
     if (page <= lastPage) return;
@@ -218,6 +305,16 @@ export function RecipesPage() {
       return next;
     }, { replace: true });
   }, [page, lastPage, setParams]);
+
+  function sortBy(field: RecipeSortField) {
+    setParams(previous => {
+      const next = new URLSearchParams(previous);
+      next.set("sort", field);
+      next.set("direction", field === sortField && direction === "asc" ? "desc" : "asc");
+      next.delete("page");
+      return next;
+    }, { replace: true });
+  }
 
   function afterDelete(result: RecipeRemoval) {
     setPicked(current => {
@@ -242,39 +339,48 @@ export function RecipesPage() {
     }
   }
   return <>
-    <PageHeading title="Recipes" actions={<>
+    <PageHeading title={t("recipes")} actions={<>
       <details className="menu">
-        <summary className="button">More</summary>
+        <summary className="button">{t("more")}</summary>
         <div className="popover actions-menu">
-          <label className="button"><Upload size={15} />{busy ? "Importing…" : "Import recipe JSON"}
+          <label className="button"><Upload size={15} />{t(busy ? "importing" : "importRecipe")}
             <input className="sr-only" type="file" accept=".json,application/json" disabled={busy} onChange={event => {
               const file = event.target.files?.[0];
               if (file) void importRecipe(file);
               event.target.value = "";
             }} /></label>
-          <button type="button" className="button" onClick={() => setRunCourses(true)}>Assign default courses</button>
+          <button type="button" className="button" onClick={() => setRunCourses(true)}>{t("assignCourses")}</button>
         </div>
       </details>
-      <Link to="/recipes/new" className="button primary"><Plus size={18} />New recipe</Link>
+      <Link to="/recipes/new" className="button primary"><Plus size={18} />{t("newRecipe")}</Link>
     </>} />
-    <FilterBar filters={filters} onChange={set} onClear={() => setParams({}, { replace: true })} />
+    <FilterBar filters={filters} onChange={set} onClear={() => set({})} revision={revision} />
     <ErrorBox error={error ?? results.error} />
     <div className="list-heading">
-      <p className="muted" role="status">{results.pending ? "Finding recipes…" : results.data ? results.data.total + " recipes" : ""}</p>
-      {!!picked.size && <div className="actions">
-        <span>{picked.size} selected</span>
-        <button type="button" className="button small" onClick={() => setDestination("libraries")}><FolderPlus size={16} />Move to library</button>
-        <button type="button" className="button small" onClick={() => setDestination("cookbooks")}><BookPlus size={16} />Add to cookbook</button>
-        {picked.size >= 2 && <button type="button" className="button small remove"
-          onClick={() => setToDelete([...picked.values()])}><Trash2 size={16} />Delete selected</button>}
-        <button type="button" className="button plain small" onClick={() => setPicked(new Map())}>Clear selection</button>
-      </div>}
+      <p className="muted" role="status">{results.pending ? t("findingRecipes") : results.data ? recipeCount(t, results.data.total) : ""}</p>
+      <div className="actions">
+        {!!picked.size && <>
+          <span>{t("selected", { count: picked.size })}</span>
+          <button type="button" className="button small" onClick={() => setDestination("libraries")}><FolderPlus size={16} />{t("moveToLibrary")}</button>
+          <button type="button" className="button small" onClick={() => setDestination("cookbooks")}><BookPlus size={16} />{t("addToCookbook")}</button>
+          {picked.size >= 2 && <button type="button" className="button small remove"
+            onClick={() => setToDelete([...picked.values()])}><Trash2 size={16} />{t("deleteSelected")}</button>}
+          <button type="button" className="button plain small" onClick={() => setPicked(new Map())}>{t("clearSelection")}</button>
+        </>}
+        <PageSizeSelect size={pageSize} onChange={size => setParams(previous => {
+          const next = new URLSearchParams(previous);
+          if (size === defaultPageSize) next.delete("size");
+          else next.set("size", String(size));
+          next.delete("page");
+          return next;
+        }, { replace: true })} />
+      </div>
     </div>
-    {results.data?.total === 0 && <div className="empty">No recipes match these filters.</div>}
-    {!!results.data?.items.length && <RecipeTable rows={results.data.items} picked={picked}
+    {results.data?.total === 0 && <div className="empty">{t("noMatchingFilters")}</div>}
+    {(results.pending || results.data) && <RecipeTable rows={results.data?.items ?? []} picked={picked}
       onPick={row => setPicked(current => selectRows(current, [row], !current.has(row.id)))}
       onPickPage={(rows, selected) => setPicked(current => selectRows(current, rows, selected))}
-      onDelete={row => setToDelete([row])} />}
+      onDelete={row => setToDelete([row])} sortField={sortField} direction={direction} onSort={sortBy} />}
     {results.data && <Pagination page={page} total={results.data.total} size={pageSize} onPage={next => setParams(previous => {
       const value = new URLSearchParams(previous);
       if (next) value.set("page", String(next));
@@ -288,6 +394,7 @@ export function RecipesPage() {
 }
 
 function AssignCourses({ close, onApply }: { close: () => void; onApply: () => void }) {
+  const { t } = useLanguage();
   const [count, setCount] = useState<number>();
   const [applied, setApplied] = useState(false);
   const [error, setError] = useState<unknown>();
@@ -306,13 +413,15 @@ function AssignCourses({ close, onApply }: { close: () => void; onApply: () => v
       setBusy(false);
     }
   }
-  return <Dialog title="Assign default courses" onClose={close}>
-    <p>Apply the project’s category-to-course mapping to the workspace.</p>
+  return <Dialog title={t("assignCourses")} onClose={close}>
+    <p>{t("assignCoursesHelp")}</p>
     <ErrorBox error={error} />
-    {count !== undefined && <p role="status">{applied ? count + " recipes updated." : count + " recipes would change."}</p>}
+    {count !== undefined && <p role="status">{applied
+      ? t(count === 1 ? "oneRecipeUpdated" : "recipesUpdated", { count })
+      : t(count === 1 ? "oneRecipeWouldChange" : "recipesWouldChange", { count })}</p>}
     <footer className="dialog-actions">
-      <button className="button" type="button" disabled={busy} onClick={() => void run(true)}>Check changes</button>
-      <button className="button primary" type="button" disabled={busy || !count || applied} onClick={() => void run(false)}>Apply mapping</button>
+      <button className="button" type="button" disabled={busy} onClick={() => void run(true)}>{t("checkChanges")}</button>
+      <button className="button primary" type="button" disabled={busy || !count || applied} onClick={() => void run(false)}>{t("applyMapping")}</button>
     </footer>
   </Dialog>;
 }

@@ -20,6 +20,9 @@
   },
   "difficulty": 2,
   "servings": 1,
+  "yield": null,
+  "time": 20,
+  "calories": null,
   "ingredients": [
     {
       "name": "Spaghetti",
@@ -103,9 +106,13 @@
   "images": [
     {
       "asset_id": "aglio-olio-e-peperoncino--img-3ad10307359d4c1ab1ad2edbb90e7226b5cc4294faa4cae15254052b1192fc4e-portrait-v1-right",
-      "role": "primary",
       "alt_text": "Aglio olio e peperoncino"
     }
+  ],
+  "icons": [
+    "img-27cd1f7da6b95e3053858bc7fc85d114b0c6d266aeef9849dfa1f23194a17849",
+    "img-b6981ec9687142f46ba522bcb8677de91e11658a2c5f108f3aaca7237cabd994",
+    "img-45e4c907204e2b10ff431c2ce575381cec5d42c4530a3924cd331fda4bf9b18e"
   ],
   "dietary": {
     "vegetarian": true,
@@ -121,15 +128,9 @@
     "author": null,
     "rights": null,
     "raw_text": "aglio olio\ne peperoncino\nIngredients:\n2\nPa",
-    "sha256": "8694d99ab916b0acfa55ce80a5bf3c4e05ed856fab79aedc92f6a36539c39a06",
-    "symbols": [
-      "img-599ee06e02110fa997ab4ceacd49c4fa34941fd23007f6b5b006f622534233a1"
-    ]
+    "sha256": "8694d99ab916b0acfa55ce80a5bf3c4e05ed856fab79aedc92f6a36539c39a06"
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-12-06T23:42:48Z",
-  "yield": null,
-  "time": 20,
-  "calories": null
+  "updated_at": "2026-12-11T17:08:48.611570Z"
 }

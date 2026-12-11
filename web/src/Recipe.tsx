@@ -1,15 +1,19 @@
 import { Download, Save, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { saveRecord, useResource } from "./api";
+import { api, json, saveRecord, useResource } from "./api";
+import { CardDesignControls, CourseColorsPage, defaultCardDesign } from "./CardDesign";
+import { hexColor } from "./ColorPicker";
 import { DeleteRecipesDialog } from "./DeleteRecipes";
+import { recipeStatusLabels } from "./display";
+import { useLanguage } from "./i18n";
 import { CardPreview } from "./Preview";
 import { PrintButton } from "./Print";
 import { RecipeArtwork, RecipeDetails, RecipeIngredients, RecipeMethod } from "./RecipeFields";
-import type { ArtworkOptions, Library, LibraryRow, Recipe, Saved } from "./types";
-import { Dialog, ErrorBox, label, PageHeading, TabBar, useDirtyGuard } from "./ui";
+import type { ArtworkOptions, CardDesign, CourseColors, Library, LibraryRow, Recipe, Saved } from "./types";
+import { DiagnosticMessage, Dialog, ErrorBox, PageHeading, TabBar, useDirtyGuard } from "./ui";
 
-const tabs = [["details", "Details"], ["ingredients", "Ingredients"], ["method", "Method"], ["artwork", "Artwork"]] as const;
+const tabs = [["details", "details"], ["ingredients", "ingredients"], ["method", "method"], ["artwork", "artwork"]] as const;
 type Tab = typeof tabs[number][0];
 
 function blankRecipe(): Recipe {
@@ -29,12 +33,15 @@ export function RecipePage() {
 }
 
 function RecipeWorkspace({ id }: { id: string }) {
+  const { t } = useLanguage();
   const isNew = id === "new";
   const navigate = useNavigate();
   const [revision, setRevision] = useState(0);
   const [previewRevision, setPreviewRevision] = useState(0);
   const artwork = useResource<ArtworkOptions>("/options/artwork", previewRevision);
   const resource = useResource<Saved<Recipe>>(isNew ? null : "/recipes/" + id, revision);
+  const designResource = useResource<Saved<CardDesign>>(isNew ? null : "/recipes/" + id + "/card-design", revision);
+  const paletteResource = useResource<CourseColors>("/course-colors");
   const [recipe, setRecipe] = useState<Recipe | undefined>(() => isNew ? blankRecipe() : undefined);
   const [destination, setDestination] = useState("");
   const [token, setToken] = useState<string>();
@@ -45,7 +52,22 @@ function RecipeWorkspace({ id }: { id: string }) {
   const [error, setError] = useState<unknown>();
   const [expanded, setExpanded] = useState(false);
   const [tab, setTab] = useState<Tab>("details");
-  const allowNavigation = useDirtyGuard(dirty);
+  const [design, setDesign] = useState(defaultCardDesign);
+  const [savedDesign, setSavedDesign] = useState<Saved<CardDesign>>();
+  const [courseColorsOpen, setCourseColorsOpen] = useState(false);
+  const [courseColorsDirty, setCourseColorsDirty] = useState(false);
+  const [updatedPalette, setUpdatedPalette] = useState<CourseColors>();
+  const palette = updatedPalette ?? paletteResource.data;
+  const accentColor = hexColor(design.accent_color ?? "");
+  const invalidColor = design.accent_color !== null && !accentColor;
+  const savedAppearance = savedDesign?.record ?? defaultCardDesign;
+  const nextDesign = {
+    ...design, accent_color: invalidColor ? savedAppearance.accent_color : accentColor ?? null,
+  };
+  const designDirty = invalidColor || nextDesign.image_side !== savedAppearance.image_side ||
+    nextDesign.layout !== savedAppearance.layout || nextDesign.accent_color !== savedAppearance.accent_color;
+  const hasChanges = dirty || designDirty;
+  const allowNavigation = useDirtyGuard(hasChanges || courseColorsDirty);
   const saved = resource.data;
   useEffect(() => {
     if (!saved) return;
@@ -55,6 +77,11 @@ function RecipeWorkspace({ id }: { id: string }) {
     setDirty(false);
     setError(undefined);
   }, [saved]);
+  useEffect(() => {
+    if (!designResource.data) return;
+    setSavedDesign(designResource.data);
+    setDesign(designResource.data.record);
+  }, [designResource.data]);
 
   function update(next: Recipe) {
     setRecipe(next);
@@ -63,25 +90,33 @@ function RecipeWorkspace({ id }: { id: string }) {
   }
 
   async function save(): Promise<string | null> {
-    if (!recipe || !recipe.name.trim()) return null;
-    if (!dirty && token) return recipe.id;
+    if (!recipe || !recipe.name.trim() || invalidColor) return null;
+    if (!hasChanges && token) return recipe.id;
     setBusy(true);
     setError(undefined);
     try {
-      const slug = recipe.name.normalize("NFKD").toLowerCase().replace(/[\u0300-\u036f]/g, "")
-        .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 100).replace(/-$/, "");
-      const record = isNew && !recipe.slug ? { ...recipe, slug: slug || "recipe" } : recipe;
-      const location = isNew && destination ? "libraries/" + destination + "/recipes" : "recipes";
-      const result = await saveRecord(location, record, token);
-      setRecipe(result.record);
-      setToken(result.token);
-      setWarnings(result.warnings ?? []);
-      setDirty(false);
+      if (dirty || !token) {
+        const slug = recipe.name.normalize("NFKD").toLowerCase().replace(/[\u0300-\u036f]/g, "")
+          .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 100).replace(/-$/, "");
+        const record = isNew && !token && !recipe.slug ? { ...recipe, slug: slug || "recipe" } : recipe;
+        const location = isNew && !token && destination ? "libraries/" + destination + "/recipes" : "recipes";
+        const result = await saveRecord(location, record, token);
+        setRecipe(result.record);
+        setToken(result.token);
+        setWarnings(result.warnings ?? []);
+        setDirty(false);
+      }
+      if (designDirty) {
+        const result = await api<Saved<CardDesign>>("/recipes/" + recipe.id + "/card-design",
+          json({ record: nextDesign, token: savedDesign?.token ?? null }, "PUT"));
+        setSavedDesign(result);
+        setDesign(result.record);
+      }
       if (isNew) {
         allowNavigation();
-        void navigate("/recipes/" + result.record.id, { replace: true });
+        void navigate("/recipes/" + recipe.id, { replace: true });
       }
-      return result.record.id;
+      return recipe.id;
     } catch (reason) {
       setError(reason);
       return null;
@@ -90,32 +125,39 @@ function RecipeWorkspace({ id }: { id: string }) {
     }
   }
 
+  if (courseColorsOpen) {
+    return <CourseColorsPage onBack={() => { setCourseColorsOpen(false); setCourseColorsDirty(false); }}
+      onDirty={setCourseColorsDirty} onSaved={setUpdatedPalette} />;
+  }
+  const course = recipe?.classification.course[0] ?? "";
+  const standardColor = palette?.record[course] ?? palette?.fallback ?? "#FF9900";
+
   return <>
-    <PageHeading title={recipe?.name || (isNew ? "New recipe" : "Recipe")}
-      context={recipe ? label(recipe.status) + " recipe" : undefined} back={{ to: "/recipes", label: "Recipes" }}
+    <PageHeading title={recipe?.name || t(isNew ? "newRecipe" : "recipe")}
+      context={recipe ? t(recipeStatusLabels[recipe.status]) : undefined} back={{ to: "/recipes", label: t("recipes") }}
       actions={recipe && <>
-        <PrintButton kind="card" ready={!busy && !!recipe.name.trim() && !!recipe.images.length}
-          dirty={dirty || !token} prepare={save} />
+        <PrintButton kind="card" ready={!busy && !invalidColor && !!recipe.name.trim() && !!recipe.images.length}
+          dirty={hasChanges || !token} prepare={save} />
         {!!token && <button type="button" className="button remove" disabled={busy}
-          onClick={() => setConfirmDelete(true)}><Trash2 size={16} />Delete recipe</button>}
-        <button type="button" className="button primary" disabled={busy || !recipe.name.trim() || (!dirty && !!token)}
-          onClick={() => void save()}><Save size={16} />{busy ? "Saving…" : "Save"}</button>
+          onClick={() => setConfirmDelete(true)}><Trash2 size={16} />{t("deleteRecipe")}</button>}
+        <button type="button" className="button primary" disabled={busy || invalidColor || !recipe.name.trim() || (!hasChanges && !!token)}
+          onClick={() => void save()}><Save size={16} />{t(busy ? "saving" : "save")}</button>
       </>} />
     <ErrorBox error={error ?? resource.error} />
     {artwork.error != null && <p className="notice error" role="alert">
-      Artwork options could not load. If you just updated Cookbook, restart its Python server and reload this tab.
+      {t("artworkLoadFailed")}
     </p>}
-    {error != null && !isNew && <button className="button small" type="button" onClick={() => {
-      if (!dirty || window.confirm("Reload the saved recipe and discard your changes?")) setRevision(current => current + 1);
-    }}>Reload saved recipe</button>}
+    {(error != null || designResource.error != null) && !isNew && <button className="button small" type="button" onClick={() => {
+      if (!hasChanges || window.confirm(t("discardRecipe"))) setRevision(current => current + 1);
+    }}>{t("reloadRecipe")}</button>}
     <div className={"workspace-grid recipe-editor-grid" + (expanded ? " preview-expanded" : "")}>
-      {!expanded && <section className="editor-panel" aria-label="Recipe editor">
-        {resource.pending && !recipe && <p role="status" className="editor-body muted">Loading recipe…</p>}
+      {!expanded && <section className="editor-panel" aria-label={t("recipeEditor")}>
+        {resource.pending && !recipe && <p role="status" className="editor-body muted">{t("loadingRecipe")}</p>}
         {recipe && <>
-          <TabBar name="Recipe fields" selected={tab} tabs={tabs} onSelect={setTab} />
+          <TabBar name="recipeFields" selected={tab} tabs={tabs} onSelect={setTab} />
           <fieldset className="editor-body" disabled={busy} key={revision}>
             {tab === "details" && <>
-              {isNew && <RecipeDestination value={destination} onChange={setDestination} />}
+              {isNew && !token && <RecipeDestination value={destination} onChange={setDestination} />}
               <RecipeDetails recipe={recipe} update={update} error={error} artwork={artwork.data} />
             </>}
             {tab === "ingredients" && <RecipeIngredients recipe={recipe} update={update} error={error} />}
@@ -124,16 +166,25 @@ function RecipeWorkspace({ id }: { id: string }) {
               onAssetsChanged={() => setPreviewRevision(current => current + 1)} />}
           </fieldset>
           <footer className="editor-footer">
-            <span className="muted" role="status">{dirty ? "Unsaved changes" : token ? "Saved" : "New draft"}</span>
-            {!!token && <a className="text-link" href={"/api/recipes/" + recipe.id + "/json"}><Download size={15} />Recipe JSON</a>}
+            <span className="muted" role="status">{t(hasChanges ? "unsaved" : token ? "saved" : "newDraft")}</span>
+            {!!token && <a className="text-link" href={"/api/recipes/" + recipe.id + "/json"}><Download size={15} />{t("recipeJson")}</a>}
           </footer>
         </>}
-        {!!warnings.length && <ul className="workspace-warnings">{warnings.map(warning => <li key={warning}>{warning}</li>)}</ul>}
+        {!!warnings.length && <ul className="workspace-warnings">{warnings.map((warning, index) => <li key={index}>
+          <DiagnosticMessage message={warning} fallback="artworkProblem" />
+        </li>)}</ul>}
       </section>}
       <CardPreview id={isNew ? undefined : id} draft={dirty || isNew ? recipe : undefined}
-        revision={previewRevision} expanded={expanded} onExpand={() => setExpanded(current => !current)} />
+        design={designDirty ? nextDesign : undefined} revision={previewRevision}
+        expanded={expanded} onExpand={() => setExpanded(current => !current)}
+        controls={recipe && <>
+          <ErrorBox error={designResource.error} />
+          <CardDesignControls value={design} standard={standardColor}
+            disabled={busy || (!isNew && (designResource.pending || !savedDesign))}
+            onChange={setDesign} onCourseColors={() => setCourseColorsOpen(true)} />
+        </>} />
     </div>
-    {confirmDelete && recipe && <DeleteRecipesDialog recipes={[{ id: recipe.id, name: recipe.name || "this recipe" }]}
+    {confirmDelete && recipe && <DeleteRecipesDialog recipes={[{ id: recipe.id, name: recipe.name || t("thisRecipe") }]}
       onClose={() => setConfirmDelete(false)} onDeleted={() => {
         allowNavigation();
         void navigate("/recipes", { replace: true });
@@ -142,17 +193,18 @@ function RecipeWorkspace({ id }: { id: string }) {
 }
 
 function RecipeDestination({ value, onChange }: { value: string; onChange: (id: string) => void }) {
+  const { t } = useLanguage();
   const libraries = useResource<LibraryRow[]>("/libraries");
   const [created, setCreated] = useState<Library[]>([]);
   const [creating, setCreating] = useState(false);
   const options = [...(libraries.data ?? []), ...created.filter(item => !libraries.data?.some(row => row.id === item.id))];
   return <div className="recipe-destination">
-    <label>Save in library
-      <select aria-label="Save in library" value={value}
+    <label>{t("saveInLibrary")}
+      <select aria-label={t("saveInLibrary")} value={value}
         onChange={event => event.target.value === "new" ? setCreating(true) : onChange(event.target.value)}>
-        <option value="">All recipes</option>
+        <option value="">{t("allRecipes")}</option>
         {options.map(library => <option value={library.id} key={library.id}>{library.name}</option>)}
-        <option value="new">New library…</option>
+        <option value="new">{t("newLibraryOption")}</option>
       </select>
     </label>
     <ErrorBox error={libraries.error} />
@@ -165,6 +217,7 @@ function RecipeDestination({ value, onChange }: { value: string; onChange: (id: 
 }
 
 function NewLibraryDialog({ onCreated, onClose }: { onCreated: (library: Library) => void; onClose: () => void }) {
+  const { t } = useLanguage();
   const [id] = useState(() => crypto.randomUUID());
   const [name, setName] = useState("");
   const [saving, setSaving] = useState(false);
@@ -183,15 +236,15 @@ function NewLibraryDialog({ onCreated, onClose }: { onCreated: (library: Library
     }
   }
 
-  return <Dialog title="New library" onClose={() => { if (!saving) onClose(); }}>
+  return <Dialog title={t("newLibrary")} onClose={() => { if (!saving) onClose(); }}>
     <form className="form-stack" onSubmit={event => { event.preventDefault(); void create(); }}>
-      <label>Library name<input autoFocus required value={name} disabled={saving}
+      <label>{t("libraryName")}<input autoFocus required value={name} disabled={saving}
         onChange={event => setName(event.target.value)} /></label>
       <ErrorBox error={error} />
       <footer className="dialog-actions">
-        <button type="button" className="button" disabled={saving} onClick={onClose}>Cancel</button>
+        <button type="button" className="button" disabled={saving} onClick={onClose}>{t("cancel")}</button>
         <button type="submit" className="button primary" disabled={saving || !name.trim()}>
-          {saving ? "Creating…" : "Create library"}
+          {t(saving ? "creating" : "createLibrary")}
         </button>
       </footer>
     </form>

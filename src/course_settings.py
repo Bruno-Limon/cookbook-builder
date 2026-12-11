@@ -15,6 +15,8 @@ COURSE_BY_CATEGORY = {
     "soup": "first-course",
 }
 
+DEFAULT_CARD_ACCENT = "#FF9900"
+
 COURSE_COLORS = {
     "appetizer": "#A45B3C",
     "beverage": "#326176",

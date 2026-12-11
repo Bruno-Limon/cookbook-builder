@@ -1,16 +1,19 @@
+from base64 import b64encode
 from copy import deepcopy
+from io import BytesIO
 from pathlib import Path
 from shutil import copytree
 from uuid import uuid4
 
 import pytest
+from PIL import Image
 
 pytest.importorskip("fastapi")
 pytest.importorskip("httpx")
 
 from fastapi.testclient import TestClient
 
-from src.repositories.files import atomic_write, json_bytes
+from src.repositories.files import atomic_write, json_bytes, read_json
 from src.web.app import PROJECT, create_app
 
 
@@ -68,6 +71,47 @@ def test_invalid_fields_and_import_preserve_contract(client, sample):
     assert client.post("/api/recipes", json=sample, headers={"Origin": "https://example.test"}).status_code == 403
 
 
+def test_card_settings_preview_validation_and_persistence(client, workspace, sample):
+    sample["classification"]["course"] = ["main"]
+    assert client.post("/api/recipes", json=sample).status_code == 201
+    recipe_url = f"/api/recipes/{sample['id']}"
+    design_url = recipe_url + "/card-design"
+    original = client.get(recipe_url).json()
+    initial = client.get(design_url).json()
+    assert initial["record"] == {"image_side": "auto", "layout": "auto", "accent_color": None}
+
+    colors_url = "/api/course-colors"
+    palette = client.get(colors_url).json()
+    for invalid in ({"main": "orange"}, {"unconfigured": "#123456"}):
+        assert client.put(colors_url, json={"record": invalid, "token": palette["token"]}).status_code == 422
+    updated = client.put(colors_url, json={"record": {"main": "#1a755d"}, "token": palette["token"]})
+    assert updated.status_code == 200 and updated.json()["record"]["main"] == "#1A755D"
+    assert client.put(colors_url, json={"record": {}, "token": palette["token"]}).status_code == 409
+    assert "--accent: #1A755D" in client.get(recipe_url + "/preview").json()["html"]
+
+    draft = {"image_side": "right", "layout": "double", "accent_color": "#653483"}
+    preview = client.post("/api/previews/card", params=draft, json=sample)
+    assert preview.status_code == 200, preview.text
+    assert preview.json()["height_mm"] == 198
+    assert 'class="card double image-right course-color"' in preview.json()["html"]
+    assert "--accent: #653483" in preview.json()["html"]
+    assert client.get(recipe_url + "/preview", params={"accent_color": "invalid"}).status_code == 422
+    assert client.get(design_url).json() == initial
+
+    changed = client.put(design_url, json={"record": draft, "token": initial["token"]})
+    assert changed.status_code == 200 and changed.json()["record"] == draft
+    assert client.put(design_url, json=initial).status_code == 409
+    assert client.put(design_url, json={"record": {**draft, "layout": "wide"}, "token": changed.json()["token"]}).status_code == 422
+    assert client.get(f"/api/recipes/{uuid4()}/card-design").status_code == 404
+    assert client.get(recipe_url).json() == original
+    assert read_json(workspace.settings.path)["course_colors"] == {"main": "#1A755D"}
+
+    with TestClient(create_app(workspace.root), base_url="http://127.0.0.1") as restarted:
+        assert restarted.get(design_url).json() == changed.json()
+        assert restarted.get(recipe_url + "/preview").json()["height_mm"] == 198
+        assert restarted.get(colors_url).json() == updated.json()
+
+
 def test_named_library_selection_and_cookbook_order(client, workspace, sample):
     another = deepcopy(sample)
     another.update(id=str(uuid4()), name="Second recipe", time=35)
@@ -99,6 +143,148 @@ def test_named_library_selection_and_cookbook_order(client, workspace, sample):
     assert client.put(url, json={"record": reordered, "token": result.json()["token"]}).status_code == 200
     assert client.get(url).json()["record"] == reordered
     assert client.put(url, json={"record": book, "token": result.json()["token"]}).status_code == 409
+
+
+def test_editor_categories_follow_saved_recipes_across_libraries(client, sample):
+    assert client.get("/api/options").json()["categories"] == []
+    library_id = str(uuid4())
+    assert client.post("/api/libraries", json={"id": library_id, "name": "Custom recipes", "recipe_ids": []}).status_code == 201
+    recipe = {**sample, "classification": {**sample["classification"], "category": "test"}}
+    response = client.post(f"/api/libraries/{library_id}/recipes", json=recipe)
+    assert response.status_code == 201, response.text
+    assert client.get("/api/options").json()["categories"] == ["test"]
+
+    second = {**recipe, "id": str(uuid4()), "name": "Second test recipe"}
+    assert client.post("/api/recipes", json=second).status_code == 201
+    assert client.get("/api/options").json()["categories"] == ["test"]
+    saved = response.json()
+    updated = saved["record"]
+    updated["classification"]["category"] = "weeknight"
+    assert client.put(f"/api/recipes/{recipe['id']}", json={"record": updated, "token": saved["token"]}).status_code == 200
+    assert client.get("/api/options").json()["categories"] == ["test", "weeknight"]
+
+
+def test_recipe_list_sorts_numeric_columns_before_paging(client, workspace, sample):
+    for key, calories, difficulty in (("a", 120.5, 4), ("b", None, None), ("c", 0, 5), ("d", 90, 2), ("e", 90, 2)):
+        recipe = {
+            **sample, "id": str(uuid4()), "name": f"Sort recipe {key}", "slug": f"sort-recipe-{key}",
+            "calories": calories, "difficulty": difficulty,
+        }
+        response = client.post("/api/recipes", json=recipe)
+        assert response.status_code == 201, response.text
+        if key == "b":
+            # Earlier files can omit calories or contain an invalid rating.
+            legacy = response.json()["record"]
+            legacy.pop("calories")
+            legacy["difficulty"] = True
+            atomic_write(workspace.recipes.path(recipe["id"]), json_bytes(legacy))
+
+    url = "/api/recipes"
+    ascending = client.get(url, params={"sort": "calories", "limit": 2}).json()
+    assert ascending["total"] == 5
+    assert [(row["name"], row["calories"], row["difficulty"]) for row in ascending["items"]] == [
+        ("Sort recipe c", 0, 5), ("Sort recipe d", 90, 2),
+    ]
+    next_page = client.get(url, params={"sort": "calories", "limit": 2, "offset": 2}).json()
+    assert [row["name"] for row in next_page["items"]] == ["Sort recipe e", "Sort recipe a"]
+    descending = client.get(url, params={"sort": "calories", "direction": "desc"}).json()["items"]
+    assert [row["calories"] for row in descending] == [120.5, 90, 90, 0, None]
+    assert descending[-1]["difficulty"] is None
+    ratings = client.get(url, params={"sort": "difficulty", "direction": "desc", "calories_lt": 100}).json()["items"]
+    assert [row["difficulty"] for row in ratings] == [5, 2, 2]
+    assert client.get(url, params={"sort": "nonexistent"}).status_code == 422
+    assert client.get(url, params={"sort": "difficulty", "direction": "sideways"}).status_code == 422
+
+
+def test_filter_choices_follow_the_library_and_other_filters(client, workspace, sample):
+    a = {**sample, "name": "Pasta proof", "difficulty": 2, "origins": [
+        {"country": "IT", "region": "Piemonte"}, {"country": "FR", "region": "Normandy"},
+    ], "classification": {"category": "first-course", "course": ["first-course"], "tags": ["pasta", "quick"]}}
+    b = {**sample, "id": str(uuid4()), "name": "Salad proof", "difficulty": 3, "time": 30, "origins": [
+        {"country": "IT", "region": "Veneto"}, {"country": None, "region": "West coast"},
+    ], "classification": {"category": "salad", "course": ["appetizer"], "tags": ["pasta-salad", "quick"]}}
+    c = {**sample, "id": str(uuid4()), "name": "Rice proof", "origins": [
+        {"country": "JP", "region": "Kanto"},
+    ], "classification": {**sample["classification"], "tags": ["rice"]}}
+    d = {**sample, "id": str(uuid4()), "name": "Sandwich proof", "origins": [
+        {"country": "AR", "region": "Buenos Aires"},
+    ], "status": "reviewed", "dietary": {**sample["dietary"], "vegetarian": False},
+        "classification": {"category": "sandwich", "course": ["appetizer"], "tags": []}}
+    for recipe in (a, b, c, d):
+        assert client.post("/api/recipes", json=recipe).status_code == 201
+    library_id, empty_id = str(uuid4()), str(uuid4())
+    assert client.post("/api/libraries", json={
+        "id": library_id, "name": "Weeknights", "recipe_ids": [a["id"], b["id"], d["id"]],
+    }).status_code == 201
+    assert client.post("/api/libraries", json={
+        "id": empty_id, "name": "Empty library", "recipe_ids": [],
+    }).status_code == 201
+
+    url = "/api/options/recipes"
+    assert client.get(url, params={"library": library_id}).json() == {
+        "countries": [{"code": "AR", "name": "Argentina"}, {"code": "FR", "name": "France"},
+                      {"code": "IT", "name": "Italy"}],
+        "regions": ["Buenos Aires", "Normandy", "Piemonte", "Veneto", "West coast"],
+        "regions_by_country": {"AR": ["Buenos Aires"], "FR": ["Normandy"], "IT": ["Piemonte", "Veneto"]},
+        "tags": ["pasta", "pasta-salad", "quick"],
+        "categories": ["first-course", "salad", "sandwich"],
+        "difficulties": [1, 2, 3],
+        "courses": ["appetizer", "first-course"],
+        "statuses": ["draft", "reviewed"],
+        "dietary": {"vegetarian": [True, False], "vegan": [False], "gluten_free": [], "dairy_free": [False]},
+    }
+    assert client.get(url, params={"library": empty_id}).json() == {
+        "countries": [], "regions": [], "regions_by_country": {}, "tags": [],
+        "categories": [], "difficulties": [], "courses": [], "statuses": [],
+        "dietary": {"vegetarian": [], "vegan": [], "gluten_free": [], "dairy_free": []},
+    }
+    all_choices = client.get(url).json()
+    assert {country["code"] for country in all_choices["countries"]} == {"AR", "FR", "IT", "JP"}
+    assert all_choices["regions_by_country"]["JP"] == ["Kanto"]
+    assert all_choices["tags"] == ["pasta", "pasta-salad", "quick", "rice"]
+
+    argentine = client.get(url, params={"library": library_id, "country": "AR"}).json()
+    assert argentine["tags"] == []
+    assert argentine["difficulties"] == [1]
+    assert argentine["categories"] == ["sandwich"]
+    assert argentine["courses"] == ["appetizer"] and argentine["statuses"] == ["reviewed"]
+    assert argentine["dietary"]["vegetarian"] == [False]
+    assert argentine["dietary"]["gluten_free"] == []
+
+    choices = client.get(url, params={"library": library_id, "country": "IT", "category": "salad"}).json()
+    assert choices["categories"] == ["first-course", "salad"]
+    assert choices["tags"] == ["pasta-salad", "quick"] and choices["difficulties"] == [3]
+    assert choices["regions"] == ["Veneto"]
+    choices = client.get(url, params={"country": "IT", "region": "normandy", "tag": "pasta"}).json()
+    assert choices["countries"] == [{"code": "FR", "name": "France"}]
+    assert choices["regions"] == ["Piemonte"]
+    assert choices["tags"] == [] and choices["difficulties"] == []
+    choices = client.get(url, params={"q": "proof", "time_gt": 20, "vegetarian": True}).json()
+    assert choices["categories"] == ["salad"] and choices["difficulties"] == [3]
+    choices = client.get(url, params={"ingredient": "  flour  ", "language": c["language"]}).json()
+    assert choices["tags"] == all_choices["tags"]
+    assert client.get(url, params={"ingredient": "missing ingredient"}).json()["categories"] == []
+    assert client.get(url, params={"time_gt": 20, "time_lt": 10}).status_code == 422
+
+    filters = {"library": library_id, "tag": "pasta", "region": "Normandy", "limit": 1}
+    matching = client.get("/api/recipes", params={**filters, "country": "FR"}).json()
+    assert matching["total"] == 1 and matching["items"][0]["id"] == a["id"]
+    assert client.get("/api/recipes", params={**filters, "country": "IT"}).json()["total"] == 0
+    matching = client.get("/api/recipes", params={"library": library_id, "tag": "pasta"}).json()
+    assert {row["id"] for row in matching["items"]} == {a["id"]}
+
+    new_recipe = {**c, "id": str(uuid4()), "name": "New library rice"}
+    assert client.post(f"/api/libraries/{library_id}/recipes", json=new_recipe).status_code == 201
+    updated = client.get(url, params={"library": library_id}).json()
+    assert updated["regions_by_country"]["JP"] == ["Kanto"] and "rice" in updated["tags"]
+
+    legacy_file = workspace.recipes.path(b["id"])
+    legacy = {**b, "classification": {**b["classification"], "category": "Salad"}}
+    atomic_write(legacy_file, json_bytes(legacy))
+    legacy_choices = client.get(url, params={"library": library_id, "country": "IT"}).json()
+    assert legacy_choices["categories"] == ["first-course", "Salad"]
+    assert client.get("/api/recipes", params={"library": library_id, "category": "salad"}).json()["total"] == 1
+    assert "Salad" not in client.get("/api/options").json()["categories"]
 
 
 def test_delete_cookbook_keeps_recipes_and_exported_files(client, workspace, sample):
@@ -235,6 +421,213 @@ def test_asset_import_and_recipe_references(client, workspace, sample, photo):
     assert not preview["warnings"]
     detail = client.get("/api/assets/" + flag["id"]).json()
     assert detail["uses"] == [{"id": sample["id"], "name": sample["name"], "references": ["origin flag"]}]
+
+
+def test_asset_dimension_sorting_precedes_pagination_and_thumbnails_are_sized(client, workspace):
+    directory = workspace.assets.root / "img/optimized/icons"
+    directory.mkdir(parents=True)
+    for label, dimensions in (("tall", (10, 120)), ("square", (70, 70)), ("wide", (480, 240))):
+        Image.new("RGB", dimensions, "#516943").save(directory / f"{label}.png")
+
+    url = "/api/assets"
+    first = client.get(url, params={"kind": "icon", "sort": "width", "limit": 2}).json()
+    assert first["total"] == 3
+    assert [item["width"] for item in first["items"]] == [10, 70]
+    later = client.get(url, params={"kind": "icon", "sort": "width", "offset": 2, "limit": 2}).json()
+    wide = later["items"][0]
+    assert wide["width"] == 480
+    tall_first = client.get(url, params={"kind": "icon", "sort": "height", "direction": "desc"}).json()
+    assert [item["height"] for item in tall_first["items"]] == [240, 120, 70]
+    assert client.get(url, params={"sort": "unknown"}).status_code == 422
+
+    image_url = f"/api/assets/{wide['id']}/image"
+    thumb = client.get(image_url, params={"size": 96})
+    assert thumb.status_code == 200
+    with Image.open(BytesIO(thumb.content)) as image:
+        assert image.size == (96, 48)
+    original = client.get(image_url, params={"variant": "original"})
+    assert original.content == (directory / "wide.png").read_bytes()
+    assert client.get(image_url, params={"size": 321}).status_code == 422
+
+
+def test_replace_icon_keeps_current_and_legacy_recipe_links(client, workspace, sample, photo):
+    original = (PROJECT / "examples/demo-pancakes.jpg").read_bytes()
+    replacement = photo.read_bytes()
+    upload = "/api/assets/import?kind=icon&label=Spicy&attribution=Original"
+    response = client.post(upload, content=original)
+    assert response.status_code == 201
+    icon = response.json()
+    icon_id = icon["id"]
+    sample.update(icons=[icon_id])
+    assert client.post("/api/recipes", json=sample).status_code == 201
+    current_path = workspace.recipes.path(sample["id"])
+    legacy = {**sample, "id": str(uuid4()), "name": "Older recipe using spicy"}
+    legacy_path = workspace.recipes.path(legacy["id"])
+    legacy.pop("icons")
+    legacy["source"] = {**legacy["source"], "symbols": [icon_id]}
+    atomic_write(legacy_path, json_bytes(legacy))
+    snapshots = {path: path.read_bytes() for path in (current_path, legacy_path)}
+
+    url = f"/api/assets/{icon_id}/image"
+    params = {"expected_sha256": icon["sha256"], "attribution": "Revised"}
+    assert client.put(url, params=params, content=b"invalid image").status_code == 422
+    assert client.get(url, params={"variant": "original"}).content == original
+    response = client.put(url, params=params, content=replacement)
+    assert response.status_code == 200, response.text
+    updated = response.json()
+    assert updated["id"] == icon_id and updated["label"] == "Spicy"
+    assert updated["attribution"] == "Revised" and updated["path"].endswith(".png")
+    assert not (workspace.assets.root / icon["path"]).exists()
+    assert client.put(url, params=params, content=replacement).json() == updated
+    assert client.put(url, params=params, content=original).status_code == 409
+    loaded = client.get(url, params={"variant": "original"})
+    assert loaded.content == replacement
+    assert "no-cache" in loaded.headers["Cache-Control"]
+    assert len(client.get(f"/api/assets/{icon_id}").json()["uses"]) == 2
+    assert client.get("/api/assets?kind=icon").json()["items"] == [updated]
+
+    # Importing the old image again creates an independent icon.
+    imported_again = client.post(upload, content=original)
+    assert imported_again.status_code == 201
+    assert imported_again.json()["id"] != icon_id
+    assert client.get(url, params={"variant": "original"}).content == replacement
+    assert all(path.read_bytes() == before for path, before in snapshots.items())
+    for recipe_id in (sample["id"], legacy["id"]):
+        preview = client.get(f"/api/recipes/{recipe_id}/preview").json()
+        assert b64encode(replacement).decode("ascii") in preview["html"]
+
+
+def test_replace_folder_badge_keeps_its_id_and_dietary_association(client, workspace, photo):
+    path = workspace.assets.root / "img/optimized/icons/vegetarian.png"
+    path.parent.mkdir(parents=True)
+    path.write_bytes(photo.read_bytes())
+    icon = client.get("/api/assets?kind=icon").json()["items"][0]
+    assert not workspace.assets.registered_inventory()
+
+    replaced = client.put(
+        f"/api/assets/{icon['id']}/image",
+        params={"expected_sha256": icon["sha256"]},
+        content=(PROJECT / "examples/demo-pancakes.jpg").read_bytes(),
+    )
+    assert replaced.status_code == 200, replaced.text
+    assert replaced.json()["dietary_field"] == "vegetarian"
+    assert replaced.json()["media_type"] == "image/png"
+    assert client.get("/api/options/artwork").json()["dietary_icons"] == {"vegetarian": icon["id"]}
+    assert workspace.assets.registered_inventory()[icon["id"]].path.endswith("vegetarian.png")
+
+
+def test_delete_assets_removes_files_and_registrations(client, workspace, sample, photo):
+    assets = workspace.assets
+    upload = "/api/assets/import"
+    content = photo.read_bytes()
+    imported = []
+    for params in ({"kind": "photo", "label": "Lunch"}, {"kind": "icon", "label": "Variations"},
+                   {"kind": "flag", "country": "IT", "region": "Piemonte"}):
+        response = client.post(upload, params=params, content=content)
+        assert response.status_code == 201, response.text
+        imported.append(response.json())
+    picture, icon, flag = imported
+    assert set(assets.registered_inventory()) == {asset["id"] for asset in imported}
+
+    sample.update(images=[{"asset_id": picture["id"]}], icons=[icon["id"]],
+                  origins=[{"country": "IT", "region": "Piemonte"}])
+    assert client.post("/api/recipes", json=sample).status_code == 201
+    recipe_path = workspace.recipes.path(sample["id"])
+    saved_content = read_json(recipe_path)
+
+    for asset in (picture, icon, flag):
+        url = "/api/assets/" + asset["id"]
+        response = client.delete(url)
+        assert response.status_code == 204, response.text
+        assert asset["id"] not in assets.registered_inventory()
+        for image in (asset, *asset["variants"].values()):
+            assert not (assets.root / image["path"]).exists()
+        assert client.get(url).status_code == 404
+        assert client.get(url + "/image").status_code == 404
+        assert client.get("/api/assets", params={"kind": asset["kind"]}).json()["total"] == 0
+    assert read_json(recipe_path) == {**saved_content, "icons": []}
+    assert client.get("/api/options/artwork").json()["regions"] == {}
+    assert client.get(f"/api/recipes/{sample['id']}").json()["warnings"]
+    assert client.get(f"/api/recipes/{sample['id']}/preview").status_code == 200
+
+    added_again = client.post(upload, params={"kind": "icon", "label": "Variations"}, content=content)
+    assert added_again.status_code == 201
+    assert added_again.json()["id"] == icon["id"]
+    assert icon["id"] in assets.registered_inventory()
+
+
+def test_delete_asset_detaches_legacy_symbols_in_named_libraries(client, workspace, sample, photo):
+    imported = client.post("/api/assets/import?kind=icon&label=Variations", content=photo.read_bytes())
+    assert imported.status_code == 201
+    target = imported.json()["id"]
+    library_id = str(uuid4())
+    library = {"id": library_id, "name": "Older recipes", "recipe_ids": []}
+    assert client.post("/api/libraries", json=library).status_code == 201
+    assert client.post(f"/api/libraries/{library_id}/recipes", json=sample).status_code == 201
+    path = workspace.recipes.path(sample["id"])
+    assert path.parent.name == "Older recipes"
+
+    older = read_json(path)
+    older["icons"] = ["before", target, "after"]
+    older["source"]["symbols"] = ["old-first", target, "old-last"]
+    older["classification"]["category"] = "Salad"
+    atomic_write(path, json_bytes(older).replace(b"\n", b"\r\n"))
+    assert client.delete(f"/api/assets/{target}").status_code == 204
+    expected = {**older, "icons": ["before", "after"],
+                "source": {**older["source"], "symbols": ["old-first", "old-last"]}}
+    assert path.read_bytes() == json_bytes(expected).replace(b"\n", b"\r\n")
+
+
+def test_catalog_refresh_tracks_registered_and_folder_artwork(client, workspace, photo):
+    assets = workspace.assets
+    original = photo.read_bytes()
+    icon = client.post("/api/assets/import", params={"kind": "icon", "label": "Variations"}, content=original).json()
+    flag_query = {"kind": "flag", "country": "IT", "region": "Piemonte"}
+    flag = client.post("/api/assets/import", params=flag_query, content=original).json()
+    manifest = assets.manifest_path.read_bytes()
+    icon_list = "/api/assets?kind=icon"
+    flag_list = "/api/assets?kind=flag"
+    assert client.get(icon_list).json()["items"][0]["id"] == icon["id"]
+    icon_path = assets.root / icon["path"]
+    flag_path = assets.root / flag["path"]
+    icon_path.unlink()
+    flag_path.unlink()
+    assert client.get(icon_list).json()["total"] == 0
+    assert client.get(flag_list).json()["total"] == 0
+    assert client.get("/api/options/artwork").json()["regions"] == {}
+    assert assets.manifest_path.read_bytes() == manifest
+
+    replacement = (PROJECT / "examples/demo-pancakes.jpg").read_bytes()
+    icon_path.write_bytes(replacement)
+    current_icon = client.get(icon_list).json()["items"][0]
+    assert current_icon["id"] != icon["id"]
+    assert client.get(f"/api/assets/{current_icon['id']}/image?variant=original").content == replacement
+    assert client.get(f"/api/assets/{icon['id']}/image").status_code == 404
+    assert assets.manifest_path.read_bytes() == manifest
+    assert client.delete(f"/api/assets/{current_icon['id']}").status_code == 204
+    assert not icon_path.exists()
+    assert assets.manifest_path.read_bytes() == manifest
+
+    icon_path.write_bytes(original)
+    assert client.get(icon_list).json()["items"][0]["id"] == icon["id"]
+    icon_path.write_bytes(replacement)
+    assert client.delete(f"/api/assets/{icon['id']}").status_code == 204
+    assert icon_path.read_bytes() == replacement
+    assert client.get(icon_list).json()["items"][0]["id"] == current_icon["id"]
+    replacement_flag = client.post("/api/assets/import", params=flag_query, content=replacement)
+    assert replacement_flag.status_code == 201, replacement_flag.text
+    assert client.get(flag_list).json()["items"] == [replacement_flag.json()]
+
+
+def test_photo_catalog_requires_an_original_or_portrait_file(client, workspace, photo):
+    imported = client.post("/api/assets/import?kind=photo", content=photo.read_bytes()).json()
+    root = workspace.assets.root
+    (root / imported["path"]).unlink()
+    assert client.get("/api/assets?kind=photo").json()["total"] == 1
+    (root / imported["variants"]["portrait-v1"]["path"]).unlink()
+    assert client.get("/api/assets?kind=photo").json()["total"] == 0
+    assert client.delete(f"/api/assets/{imported['id']}").status_code == 204
+    assert imported["id"] not in workspace.assets.registered_inventory()
 
 
 def test_folder_artwork_is_discovered_without_restarting_or_writing_the_manifest(client, workspace, sample, photo):

@@ -6,6 +6,7 @@ from PIL import Image, ImageDraw
 from src.cli import PROJECT
 from src.repositories.assets import AssetStore
 from src.repositories.books import BookRepository
+from src.repositories.card_settings import CardSettingsRepository
 from src.repositories.contracts import Contracts
 from src.repositories.files import read_json
 from src.repositories.recipes import JsonRecipeRepository
@@ -29,8 +30,9 @@ def workspace(tmp_path, contracts):
     recipes = JsonRecipeRepository(tmp_path / "data/recipes", contracts)
     books = BookRepository(tmp_path / "data/cookbooks", contracts)
     library = Library(recipes, assets)
+    settings = CardSettingsRepository(tmp_path / "data/card-settings.json")
     return SimpleNamespace(root=tmp_path, assets=assets, recipes=recipes, books=books, library=library,
-                           builder=CookbookBuilder(library, books, contracts))
+                           settings=settings, builder=CookbookBuilder(library, books, contracts, settings))
 
 
 @pytest.fixture

@@ -20,6 +20,8 @@ test-results/
 /data/cookbooks/*
 !/data/cookbooks/.gitkeep
 /data/libraries/*
+/data/card-settings.json
+/data/card-settings.lock
 /tmp/
 /assets/.manifest.lock
 /assets/img/original/*

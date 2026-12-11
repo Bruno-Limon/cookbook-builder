@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Callable, Iterator, Mapping
+from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from math import inf
 from pathlib import Path
@@ -22,6 +23,12 @@ def _text_matches(value: object, expected: str | None) -> bool:
     return expected is None or (isinstance(value, str) and value.casefold() == expected.casefold())
 
 
+def _recipe_category(document: dict) -> str | None:
+    classification = document.get("classification")
+    value = classification.get("category") if isinstance(classification, dict) else None
+    return value if isinstance(value, str) else None
+
+
 def _within_bounds(value: object, lower: int | float | None, upper: int | float | None) -> bool:
     if lower is None and upper is None:
         return True
@@ -40,10 +47,8 @@ def _matches_metadata(document: dict, filters: RecipeFilters) -> bool:
             for origin in origins
         ):
             return False
-    if filters.category is not None:
-        classification = document.get("classification")
-        if not isinstance(classification, dict) or not _text_matches(classification.get("category"), filters.category):
-            return False
+    if filters.category is not None and not _text_matches(_recipe_category(document), filters.category):
+        return False
     difficulty = document.get("difficulty")
     if filters.difficulty is not None and (isinstance(difficulty, bool) or difficulty != filters.difficulty):
         return False
@@ -55,6 +60,37 @@ def _matches_metadata(document: dict, filters: RecipeFilters) -> bool:
     return _within_bounds(document.get("time"), filters.time_gt, filters.time_lt) and _within_bounds(
         document.get("calories"), filters.calories_gt, filters.calories_lt
     )
+
+
+@dataclass(frozen=True)
+class RecipeBrowseCandidate:
+    recipe: RecipeBrowse
+    _document: dict = field(repr=False)
+
+    def matches(self, filters: RecipeFilters) -> bool:
+        return _matches_metadata(self._document, filters)
+
+    @property
+    def category(self) -> str | None:
+        value = _recipe_category(self._document)
+        return value if value and value.strip() else None
+
+    def dietary(self, name: str) -> bool | None:
+        dietary = self._document.get("dietary")
+        value = dietary.get(name) if isinstance(dietary, dict) else None
+        return value if isinstance(value, bool) else None
+
+    @property
+    def language(self) -> str | None:
+        value = self._document.get("language")
+        return value if isinstance(value, str) else None
+
+    def ingredient_names(self) -> Iterator[str]:
+        ingredients = self._document.get("ingredients")
+        if isinstance(ingredients, list):
+            for item in ingredients:
+                if isinstance(item, dict) and isinstance(item.get("name"), str):
+                    yield item["name"]
 
 
 class JsonRecipeRepository:
@@ -144,8 +180,18 @@ class JsonRecipeRepository:
     ) -> list[RecipeSummary]:
         return self._list(query, offset, limit, self.contracts.recipe_summary, filters=filters)
 
+    def category_keys(self) -> list[str]:
+        return sorted({
+            category for _, document in self._search("", self.contracts.recipe_summary, None)
+            if (category := _recipe_category(document)) and self.contracts.category_key.is_valid(category)
+        })
+
     def list_browse(self, query: str, *, filters: RecipeFilters, ids: set[UUID] | None) -> list[RecipeBrowse]:
         return self._list(query, 0, None, self.contracts.recipe_browse, filters=filters, ids=ids)
+
+    def browse_candidates(self, query: str, *, ids: set[UUID] | None) -> Iterator[RecipeBrowseCandidate]:
+        for recipe, document in self._search(query, self.contracts.recipe_browse, ids):
+            yield RecipeBrowseCandidate(recipe, document)
 
     def _list[T: Recipe | RecipeSummary](
         self, query: str, offset: int, limit: int | None, parse: Callable[[dict], T], *,
@@ -153,15 +199,20 @@ class JsonRecipeRepository:
     ) -> list[T]:
         if offset < 0 or (limit is not None and limit < 0):
             raise CookbookError("pagination values must be nonnegative")
-        matches = []
+        matches = [recipe for recipe, document in self._search(query, parse, ids)
+                   if filters is None or _matches_metadata(document, filters)]
+        return matches[offset:] if limit is None else matches[offset:offset + limit]
+
+    def _search[T: Recipe | RecipeSummary](
+        self, query: str, parse: Callable[[dict], T], ids: set[UUID] | None,
+    ) -> Iterator[tuple[T, dict]]:
         query = query.casefold()
         for path, key in self._recipe_files():
             if ids is not None and UUID(key) not in ids:
                 continue
             recipe, document = self._read(path, parse, key=key)
-            if query in recipe.name.casefold() and (filters is None or _matches_metadata(document, filters)):
-                matches.append(recipe)
-        return matches[offset:] if limit is None else matches[offset:offset + limit]
+            if query in recipe.name.casefold():
+                yield recipe, document
 
     def _recipe_files(self) -> Iterator[tuple[Path, str]]:
         seen = set()

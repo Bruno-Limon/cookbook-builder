@@ -4,13 +4,13 @@
 <main class="sheet" aria-label="Page {{ page_number }}">
   {% for card in sheet %}
   {% set double = force_double or card.id in double_cards %}
-  {% set image_right = (page_number + loop.index) is odd %}
-  <article class="card{{ ' double' if double }}{{ ' image-right' if image_right }}{{ ' course-color' if card.course_color }}"
-           data-recipe="{{ card.id }}" lang="{{ card.language or 'und' }}"{% if card.course_color %} style="--accent: {{ card.course_color }}"{% endif %}>
+  {% set image_right = card.image_side == 'right' or (card.image_side == 'auto' and (page_number + loop.index) is odd) %}
+  <article class="card{{ ' double' if double }}{{ ' image-right' if image_right }}{{ ' course-color' if card.card_color }}"
+           data-recipe="{{ card.id }}" lang="{{ card.language or 'und' }}"{% if card.card_color %} style="--accent: {{ card.card_color }}"{% endif %}>
     <figure class="photo">{% if card.photo %}<img src="{{ card.photo }}" alt="{{ card.alt }}">{% endif %}</figure>
     <div class="copy">
       <header class="card-header">
-        <h1 class="title{{ ' accent' if card.course_color and not card.rest }}">{{ card.first }}{% if card.rest %} <span class="accent">{{ card.rest }}</span>{% endif %}</h1>
+        <h1 class="title{{ ' accent' if card.card_color and not card.rest }}">{{ card.first }}{% if card.rest %} <span class="accent">{{ card.rest }}</span>{% endif %}</h1>
         <div class="metadata">
           {% if card.flags %}
           <span class="origins" aria-label="Country and region">
@@ -26,7 +26,7 @@
           {% endif %}
           {% if card.calories is not none %}<span class="calories">{{ card.calories }} kcal</span>{% endif %}
           <span class="rating">
-            <img src="{{ difficulty_icons[card.course_color or accent][card.difficulty or 0] }}" alt="{{ 'Difficulty unknown' if card.difficulty is none else 'Difficulty %d of 5' | format(card.difficulty) }}">
+            <img src="{{ difficulty_icons[(card.card_color or accent, card.difficulty or 0)] }}" alt="{{ 'Difficulty unknown' if card.difficulty is none else 'Difficulty %d of 5' | format(card.difficulty) }}">
           </span>
           {% if card.icons %}
           <span class="symbols" aria-label="Recipe symbols">
@@ -68,7 +68,7 @@
 <body>
 {{ render_sheets() }}
 {% if preview_script %}
-<template id="double-layout">{{ render_sheets(true) }}</template>
+{% if auto_preview %}<template id="double-layout">{{ render_sheets(true) }}</template>{% endif %}
 <script>{{ preview_script | safe }}</script>
 {% endif %}
 </body>

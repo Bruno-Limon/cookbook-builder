@@ -1,14 +1,11 @@
-import { ArrowDown, ArrowLeft, ArrowUp, ChevronLeft, ChevronRight, ImageOff, X } from "lucide-react";
+import { ArrowDown, ArrowDownUp, ArrowLeft, ArrowUp, ChevronLeft, ChevronRight, ImageOff, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useBeforeUnload, useBlocker } from "react-router-dom";
 import { assetImage, ApiError } from "./api";
+import { translateDiagnostic } from "./diagnostics";
+import { useLanguage } from "./i18n";
+import type { MessageKey } from "./messages";
 
-export const statuses = ["draft", "reviewed", "published", "archived"] as const;
-export const dietaryLabels = { vegetarian: "Vegetarian", vegan: "Vegan", gluten_free: "Gluten-free", dairy_free: "Dairy-free" };
-export function label(value: string) {
-  const spaced = value.replace(/[-_]/g, " ");
-  return spaced.charAt(0).toUpperCase() + spaced.slice(1);
-}
 export const optional = (value: string) => value === "" ? null : value;
 export const numeric = (value: string) => value === "" ? null : Number(value);
 export const truth = (value: string) => value === "" ? null : value === "true";
@@ -27,61 +24,121 @@ export function PageHeading({ title, back, context, actions }: {
 }
 
 export function ErrorBox({ error }: { error: unknown }) {
+  const { t, language } = useLanguage();
   if (!error) return null;
   const message = error instanceof Error ? error.message : String(error);
   const issues = error instanceof ApiError ? error.issues : [];
+  const status = error instanceof ApiError ? error.status : undefined;
+  const summary = issues.length ? "checkFields" : status === 404 ? "resourceNotFound"
+    : status === 409 ? "staleOrConflict" : status ? "requestFailed" : "unexpectedProblem";
+  const localized = (text: string, fallback: MessageKey) =>
+    language === "en" ? text : translateDiagnostic(t, text) ?? t(fallback, status ? { status: String(status) } : undefined);
   return <div className="notice error" role="alert">
-    {message}
+    {localized(message, summary)}
     {issues.length > 1 && <ul>{issues.map((issue, index) =>
-      <li key={index}>{issue.path.join(".")} · {issue.message}</li>,
+      <li key={index}>{issue.path.join(".")} · {localized(issue.message, "invalidValue")}</li>,
     )}</ul>}
+    {language !== "en" && <TechnicalDetails messages={[...new Set([
+      message, ...issues.map(issue => issue.path.length ? issue.path.join(".") + " · " + issue.message : issue.message),
+    ])]} />}
   </div>;
 }
 
 export function FieldError({ error, path }: { error: unknown; path: (string | number)[] }) {
+  const { t, language } = useLanguage();
   const issue = error instanceof ApiError && error.issues.find(item =>
     path.every((part, index) => item.path[index] === part) && item.path.length >= path.length,
   );
-  return issue ? <span className="field-error">{issue.message}</span> : null;
+  if (!issue) return null;
+  return <span className="field-error">
+    {language === "en" ? issue.message : translateDiagnostic(t, issue.message) ?? t("invalidValue")}
+  </span>;
+}
+
+function TechnicalDetails({ messages }: { messages: string[] }) {
+  const { t } = useLanguage();
+  return <details className="diagnostic-details">
+    <summary>{t("technicalDetails")}</summary>
+    {messages.map(message => <p lang="en" key={message}>{message}</p>)}
+  </details>;
+}
+
+export function DiagnosticMessage({ message, fallback }: { message: string; fallback: MessageKey }) {
+  const { t, language } = useLanguage();
+  const translated = language === "en" ? message : translateDiagnostic(t, message);
+  return translated ?? <>{t(fallback)}<TechnicalDetails messages={[message]} /></>;
 }
 
 export function TabBar<T extends string>({ selected, tabs, onSelect, name }: {
-  selected: T; tabs: readonly (readonly [T, string])[]; onSelect: (tab: T) => void; name: string;
+  selected: T; tabs: readonly (readonly [T, MessageKey])[]; onSelect: (tab: T) => void; name: MessageKey;
 }) {
-  return <div className="tabs" role="group" aria-label={name}>
-    {tabs.map(([tab, text]) => <button key={tab} type="button" aria-pressed={tab === selected}
-      onClick={() => onSelect(tab)}>{text}</button>)}
+  const { t } = useLanguage();
+  return <div className="tabs" role="group" aria-label={t(name)}>
+    {tabs.map(([tab, label]) => <button key={tab} type="button" aria-pressed={tab === selected}
+      onClick={() => onSelect(tab)}>{t(label)}</button>)}
   </div>;
 }
 
 export function Pagination({ page, total, size, onPage }: {
   page: number; total: number; size: number; onPage: (page: number) => void;
 }) {
+  const { t } = useLanguage();
   if (total <= size && page === 0) return null;
   return <div className="pagination">
-    <span className="muted">{page * size + 1}–{Math.min((page + 1) * size, total)} of {total}</span>
-    <button className="icon-button" type="button" aria-label="Previous results" disabled={page === 0} onClick={() => onPage(page - 1)}><ChevronLeft size={18} /></button>
-    <button className="icon-button" type="button" aria-label="Next results" disabled={(page + 1) * size >= total} onClick={() => onPage(page + 1)}><ChevronRight size={18} /></button>
+    <span className="muted">{t("pagination", { first: page * size + 1, last: Math.min((page + 1) * size, total), total })}</span>
+    <button className="icon-button" type="button" aria-label={t("previousResults")} disabled={page === 0} onClick={() => onPage(page - 1)}><ChevronLeft size={18} /></button>
+    <button className="icon-button" type="button" aria-label={t("nextResults")} disabled={(page + 1) * size >= total} onClick={() => onPage(page + 1)}><ChevronRight size={18} /></button>
   </div>;
+}
+
+const pageSizes = [24, 50, 100];
+export const defaultPageSize = 50;
+
+export function readPageSize(value: string | null): number {
+  return pageSizes.find(size => String(size) === value) ?? defaultPageSize;
+}
+
+export function PageSizeSelect({ size, onChange }: { size: number; onChange: (size: number) => void }) {
+  const { t } = useLanguage();
+  return <label className="page-size">{t("perPage")}
+    <select aria-label={t("itemsPerPage")} value={size} onChange={event => onChange(readPageSize(event.target.value))}>
+      {pageSizes.map(option => <option key={option} value={option}>{option}</option>)}
+    </select>
+  </label>;
+}
+
+export function SortableHeader({ title, order, onSort }: {
+  title: string; order?: "ascending" | "descending"; onSort?: () => void;
+}) {
+  const Icon = order === "ascending" ? ArrowUp : order === "descending" ? ArrowDown : ArrowDownUp;
+  return <th scope="col" aria-sort={order} className={onSort ? "sort-header" : undefined}>
+    {onSort ? <button className="sort-button" type="button" onClick={onSort}>
+      {title}<Icon size={13} aria-hidden="true" />
+    </button> : title}
+  </th>;
 }
 
 export function SelectRecipePage({ total, selected, onChange }: {
   total: number; selected: number; onChange: (selected: boolean) => void;
 }) {
+  const { t } = useLanguage();
   const checkbox = useRef<HTMLInputElement>(null);
   useEffect(() => {
     if (checkbox.current) checkbox.current.indeterminate = selected > 0 && selected < total;
   }, [selected, total]);
-  return <input ref={checkbox} type="checkbox" aria-label="Select all recipes on this page"
-    title="Select all recipes on this page" disabled={!total} checked={total > 0 && selected === total}
+  return <input ref={checkbox} type="checkbox" aria-label={t("selectPage")}
+    title={t("selectPage")} disabled={!total} checked={total > 0 && selected === total}
     onChange={event => onChange(event.target.checked)} />;
 }
 
-export function Thumbnail({ id, className = "" }: { id?: string | null; className?: string }) {
+export function Thumbnail({ id, className = "", version, size = 96 }: {
+  id?: string | null; className?: string; version?: string; size?: number;
+}) {
   const [failed, setFailed] = useState<string>();
+  const src = id ? assetImage(id, "thumbnail", version, size) : undefined;
   return <span className={"thumbnail " + className}>
-    {id && id !== failed
-      ? <img src={assetImage(id)} alt="" loading="lazy" decoding="async" onError={() => setFailed(id)} />
+    {src && src !== failed
+      ? <img src={src} alt="" loading="lazy" decoding="async" onError={() => setFailed(src)} />
       : <ImageOff size={17} aria-hidden="true" />}
   </span>;
 }
@@ -89,12 +146,13 @@ export function Thumbnail({ id, className = "" }: { id?: string | null; classNam
 export function MoveButtons({ index, total, name, onMove, onRemove }: {
   index: number; total: number; name: string; onMove: (from: number, to: number) => void; onRemove?: () => void;
 }) {
+  const { t } = useLanguage();
   return <div className="row-actions">
-    <button type="button" className="icon-button" aria-label={"Move " + name + " up"} disabled={!index}
+    <button type="button" className="icon-button" aria-label={t("moveUp", { name })} disabled={!index}
       onClick={() => onMove(index, index - 1)}><ArrowUp size={16} /></button>
-    <button type="button" className="icon-button" aria-label={"Move " + name + " down"} disabled={index + 1 >= total}
+    <button type="button" className="icon-button" aria-label={t("moveDown", { name })} disabled={index + 1 >= total}
       onClick={() => onMove(index, index + 1)}><ArrowDown size={16} /></button>
-    {onRemove && <button type="button" className="icon-button remove" aria-label={"Remove " + name}
+    {onRemove && <button type="button" className="icon-button remove" aria-label={t("removeNamed", { name })}
       onClick={onRemove}><X size={16} /></button>}
   </div>;
 }
@@ -110,6 +168,7 @@ export function moved<T>(rows: T[], from: number, to: number): T[] {
 export function Dialog({ title, onClose, children, actions }: {
   title: string; onClose: () => void; children: ReactNode; actions?: ReactNode;
 }) {
+  const { t } = useLanguage();
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const element = dialog.current;
@@ -118,7 +177,7 @@ export function Dialog({ title, onClose, children, actions }: {
   }, []);
   return <dialog ref={dialog} className={actions ? "dialog-with-actions" : undefined}
     aria-label={title} onCancel={event => { event.preventDefault(); onClose(); }}>
-    <header className="dialog-heading"><h2>{title}</h2><button className="icon-button" type="button" aria-label="Close dialog"
+    <header className="dialog-heading"><h2>{title}</h2><button className="icon-button" type="button" aria-label={t("closeDialog")}
       onClick={onClose}><X size={19} /></button></header>
     <div className="dialog-body">{children}</div>
     {actions && <footer className="dialog-actions">{actions}</footer>}
@@ -126,15 +185,16 @@ export function Dialog({ title, onClose, children, actions }: {
 }
 
 export function useDirtyGuard(dirty: boolean) {
+  const { t } = useLanguage();
   const skip = useRef(false);
   const blocker = useBlocker(() => dirty && !skip.current);
   useEffect(() => { if (!dirty) skip.current = false; }, [dirty]);
   useEffect(() => {
     if (blocker.state === "blocked") {
-      if (window.confirm("Discard your unsaved changes?")) blocker.proceed();
+      if (window.confirm(t("discardChanges"))) blocker.proceed();
       else blocker.reset();
     }
-  }, [blocker]);
+  }, [blocker, t]);
   useBeforeUnload(useCallback(event => { if (dirty && !skip.current) event.preventDefault(); }, [dirty]));
   return () => { skip.current = true; };
 }

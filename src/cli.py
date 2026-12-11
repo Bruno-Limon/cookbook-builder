@@ -14,6 +14,7 @@ from src.models.recipe import PRINT_LANGUAGE_PATTERN, CookbookError, Dietary, Mi
 from src.renderers.classic import CARD_HEIGHT_MM, PHOTO_RESOLUTION_HEIGHTS, ClassicRenderer
 from src.repositories.assets import PORTRAIT, AssetStore
 from src.repositories.books import BookRepository
+from src.repositories.card_settings import CardSettingsRepository
 from src.repositories.collections import CollectionRepository
 from src.repositories.contracts import Contracts
 from src.repositories.files import atomic_write, json_bytes
@@ -107,7 +108,7 @@ def run(args: argparse.Namespace) -> dict | list:
     recipes = JsonRecipeRepository(root / "data/recipes", contracts)
     library = Library(recipes, assets)
     books = BookRepository(root / "data/cookbooks", contracts)
-    builder = CookbookBuilder(library, books, contracts)
+    builder = CookbookBuilder(library, books, contracts, CardSettingsRepository(root / "data/card-settings.json"))
     match args.command:
         case "optimize":
             crop_box = tuple(args.crop_box) if args.crop_box is not None else None

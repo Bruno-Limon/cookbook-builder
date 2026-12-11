@@ -6,6 +6,7 @@ from PIL import Image
 from src.models.recipe import Conflict, CookbookError, Dietary
 from src.repositories.assets import PORTRAIT, inspect_image
 from src.repositories.files import json_bytes, read_json
+from src.repositories.removal import remove_asset
 
 
 def test_manifest_path_hash_and_pixel_checks(workspace, saved, monkeypatch):
@@ -74,6 +75,82 @@ def test_repair_missing_portrait(workspace, saved, photo):
     assert workspace.assets.resolve(asset_id, PORTRAIT).content == original.content
     portrait_id = (workspace.assets.root / original.metadata.path).stem
     assert workspace.assets.resolve(portrait_id, PORTRAIT) == original
+
+
+def test_registered_photo_lookup_skips_scanning_icons_and_flags(workspace, saved, monkeypatch):
+    store = workspace.assets
+    asset_id = saved.images[0].asset_id
+    asset = store.registered_inventory()[asset_id]
+
+    def unexpected_scan(_):
+        pytest.fail("A thumbnail for a registered photo should not scan artwork folders.")
+
+    monkeypatch.setattr(store, "_include_local_artwork", unexpected_scan)
+    assert store.get(asset_id) == asset
+    thumb = store.thumbnail(asset, inventory={asset_id: asset}, size=96)
+    assert thumb
+
+
+def test_asset_delete_restores_files_if_manifest_write_fails(workspace, saved, monkeypatch):
+    store = workspace.assets
+    asset = store.registered_inventory()[saved.images[0].asset_id]
+    paths = [store.root / image.path for image in (asset, *asset.variants.values())]
+    originals = [path.read_bytes() for path in paths]
+    manifest = store.manifest_path.read_bytes()
+
+    def fail_write(_):
+        raise OSError("manifest write failed")
+
+    monkeypatch.setattr(store, "_write_inventory", fail_write)
+    with pytest.raises(OSError, match="manifest write failed"):
+        store.delete(asset.id)
+    assert [path.read_bytes() for path in paths] == originals
+    assert store.manifest_path.read_bytes() == manifest
+
+
+@pytest.mark.parametrize("extension", ["png", "jpg"])
+def test_replace_icon_restores_the_original_if_manifest_write_fails(workspace, photo, monkeypatch, extension):
+    store = workspace.assets
+    original_image = workspace.root / f"original.{extension}"
+    Image.new("RGB", (20, 32), "#2c4a31").save(original_image)
+    original = original_image.read_bytes()
+    icon = store.import_symbol(original, "icon", "Spicy", origin=None, rights=None, attribution=None)
+    manifest = store.manifest_path.read_bytes()
+
+    def fail_write(_):
+        raise OSError("manifest write failed")
+
+    monkeypatch.setattr(store, "_write_inventory", fail_write)
+    with pytest.raises(OSError, match="manifest write failed"):
+        store.replace_icon(
+            icon.id, photo.read_bytes(), expected_sha256=icon.sha256, rights=None, attribution=None,
+        )
+    assert store.manifest_path.read_bytes() == manifest
+    assert store.resolve(icon.id).content == original
+    assert {asset.id for asset in store.inventory().values()} == {icon.id}
+
+
+def test_asset_delete_restores_recipe_symbols_if_manifest_write_fails(workspace, saved, photo, monkeypatch):
+    store = workspace.assets
+    icon = store.import_symbol(photo.read_bytes(), "icon", "Variations", origin=None, rights=None, attribution=None)
+    recipe_path = workspace.recipes.path(saved.id)
+    recipe = {**read_json(recipe_path), "icons": [icon.id]}
+    recipe["source"]["symbols"] = [icon.id]
+    original = json_bytes(recipe)
+    recipe_path.write_bytes(original)
+    manifest = store.manifest_path.read_bytes()
+
+    def fail_write(_):
+        assert read_json(recipe_path)["icons"] == []
+        assert read_json(recipe_path)["source"]["symbols"] == []
+        raise OSError("manifest write failed")
+
+    monkeypatch.setattr(store, "_write_inventory", fail_write)
+    with pytest.raises(OSError, match="manifest write failed"):
+        remove_asset(workspace.recipes, store, icon.id)
+    assert recipe_path.read_bytes() == original
+    assert store.manifest_path.read_bytes() == manifest
+    assert store.resolve(icon.id).content == photo.read_bytes()
 
 
 def test_publication_uses_saved_reviewed_content(workspace, contracts, saved):

@@ -96,6 +96,8 @@ For a separate workspace, pass `--workspace DIRECTORY` before `organize-librarie
 
 ## Images and print
 
+The web editor saves photo side, card size, and accent overrides in `data/card-settings.json`. Web and CLI builds read the same workspace settings. Automatic photo placement keeps the normal sheet pattern. Automatic sizing tries Single and then Double. An explicit Single or Double size must fit at the standard type size before export. A custom accent replaces the course color on that recipe. The workspace palette can override the default color of each configured course. Copy the settings file with the rest of `data/` to retain the print design in a backup. [Card design workflow](web-app.md#design-a-recipe-card)
+
 The regular card layout uses a 60 × 99 mm frame with a centered crop of the optimized 2:3 portrait. Photos on odd-numbered pages alternate left, right, left. On even-numbered pages they alternate right, left, right. The pattern follows the page number in the finished PDF across rendering batches. A double card crops the same portrait to a 60 × 60 mm square beside the title and metadata. The dividing line meets the bottom edge of the photo, with ingredients and steps across the full width below. The pancake demo's torn-paper mask textures the photo edge facing the text. The top and bottom of the photo stay straight. Both layouts use the same column proportions, bullet style and spacing for ingredients and method steps.
 
 Cookbook builds keep this photo area blank when a recipe has no available portrait. The recipe uses the same text layout and card sizes as recipes with photos.

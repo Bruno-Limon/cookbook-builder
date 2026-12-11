@@ -47,18 +47,25 @@ def _ingredient_name(name: str) -> str:
     return normalize("NFC", " ".join(name.casefold().split()))
 
 
+def matches_analytics_text(
+    language: str | None, ingredient_names: Iterable[str | None], filters: AnalyticsFilters,
+) -> bool:
+    if filters.language is not None and (language or "").lower() != filters.language.lower():
+        return False
+    if filters.ingredient is None:
+        return True
+    expected = _ingredient_name(filters.ingredient)
+    return any(name is not None and _ingredient_name(name) == expected for name in ingredient_names)
+
+
 def _matches_analytics_filters(recipe: Recipe, filters: AnalyticsFilters) -> bool:
     if (
         (filters.status is not None and recipe.status != filters.status)
         or (filters.course is not None and filters.course not in recipe.classification.course)
         or (filters.tag is not None and filters.tag not in recipe.classification.tags)
-        or (filters.language is not None and (recipe.language or "").lower() != filters.language.lower())
     ):
         return False
-    if filters.ingredient is None:
-        return True
-    expected = _ingredient_name(filters.ingredient)
-    return any(item.name is not None and _ingredient_name(item.name) == expected for item in recipe.ingredients)
+    return matches_analytics_text(recipe.language, (item.name for item in recipe.ingredients), filters)
 
 
 def _translation_languages(recipe: Recipe) -> tuple[str, ...]:

@@ -1,8 +1,9 @@
 import { Download, ExternalLink, Printer, X } from "lucide-react";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { api, json } from "./api";
+import { useLanguage } from "./i18n";
 import type { Export, PrintOptions } from "./types";
-import { ErrorBox } from "./ui";
+import { DiagnosticMessage, ErrorBox } from "./ui";
 
 type ExportContextValue = {
   busy: boolean;
@@ -11,6 +12,7 @@ type ExportContextValue = {
 const ExportContext = createContext<ExportContextValue | null>(null);
 
 export function PrintWorkspace({ children }: { children: ReactNode }) {
+  const { t } = useLanguage();
   const [job, setJob] = useState<Export>();
   const [error, setError] = useState<unknown>();
   const [starting, setStarting] = useState(false);
@@ -50,14 +52,15 @@ export function PrintWorkspace({ children }: { children: ReactNode }) {
       <ErrorBox error={error} />
       {job && <div className={"notice export-notice " + (job.status === "failed" ? "error" : "")} role="status">
         <div>
-          <strong>{job.status === "ready" ? "PDF ready" : job.status === "failed" ? "Export failed" : "Generating PDF…"}</strong>
-          {job.status !== "rendering" && <p>{job.message ?? job.filename}</p>}
+          <strong>{t(job.status === "ready" ? "pdfReady" : job.status === "failed" ? "exportFailed" : "generatingPdf")}</strong>
+          {job.status === "failed" && job.message && <div><DiagnosticMessage message={job.message} fallback="printProblem" /></div>}
+          {job.status === "ready" && <p>{job.filename}</p>}
         </div>
         {job.status === "ready" && <div className="actions">
-          <a className="button small" target="_blank" rel="noreferrer" href={"/api/exports/" + job.id + "/file"}><ExternalLink size={15} />Open PDF</a>
-          <a className="button small" href={"/api/exports/" + job.id + "/file?download=true"}><Download size={15} />Download</a>
+          <a className="button small" target="_blank" rel="noreferrer" href={"/api/exports/" + job.id + "/file"}><ExternalLink size={15} />{t("openPdf")}</a>
+          <a className="button small" href={"/api/exports/" + job.id + "/file?download=true"}><Download size={15} />{t("download")}</a>
         </div>}
-        {job.status !== "rendering" && <button className="icon-button" type="button" aria-label="Dismiss export status"
+        {job.status !== "rendering" && <button className="icon-button" type="button" aria-label={t("dismissExport")}
           onClick={() => setJob(undefined)}><X size={17} /></button>}
       </div>}
     </div>
@@ -68,6 +71,7 @@ export function PrintWorkspace({ children }: { children: ReactNode }) {
 export function PrintButton({ kind, ready, dirty, prepare }: {
   kind: "card" | "book"; ready: boolean; dirty: boolean; prepare: () => Promise<string | null>;
 }) {
+  const { t } = useLanguage();
   const exports = useContext(ExportContext);
   const [resolution, setResolution] = useState("");
   const [ppi, setPpi] = useState("");
@@ -97,22 +101,23 @@ export function PrintButton({ kind, ready, dirty, prepare }: {
   }
   return <div className="print-control">
     <button className="button" type="button" aria-expanded={open} onClick={() => setOpen(!open)}
-      disabled={!ready || exports?.busy}><Printer size={16} /> Print PDF</button>
+      disabled={!ready || exports?.busy}><Printer size={16} />{t("printPdf")}</button>
     {open && <div className="popover print-options">
-      <h2>{kind === "card" ? "Print card" : "Print cookbook"}</h2>
+      <h2>{t(kind === "card" ? "printCard" : "printCookbook")}</h2>
       <ErrorBox error={error} />
-      <label>Photo resolution
+      <label>{t("photoResolution")}
         <select value={resolution} onChange={event => setResolution(event.target.value)}>
-          <option value="">Registered portrait</option><option value="high">High</option>
-          <option value="medium">Medium</option><option value="low">Low</option><option value="custom">Custom PPI</option>
+          <option value="">{t("registeredPortrait")}</option>
+          {(["high", "medium", "low"] as const).map(setting => <option value={setting} key={setting}>{t(setting)}</option>)}
+          <option value="custom">{t("customPpi")}</option>
         </select>
       </label>
-      {resolution === "custom" && <label>Photo PPI<input type="number" min="1" step="1" value={ppi}
+      {resolution === "custom" && <label>{t("photoPpi")}<input type="number" min="1" step="1" value={ppi}
         onChange={event => setPpi(event.target.value)} /></label>}
-      <label>JPEG quality<input type="number" min="1" max="95" step="1" placeholder="Default" value={quality}
+      <label>{t("jpegQuality")}<input type="number" min="1" max="95" step="1" placeholder={t("default")} value={quality}
         onChange={event => setQuality(event.target.value)} /></label>
       <button className="button primary" type="button" disabled={working || exports?.busy || !ready || (resolution === "custom" && !ppi)}
-        onClick={() => void print()}>{working ? "Preparing…" : dirty ? "Save & print" : "Generate PDF"}</button>
+        onClick={() => void print()}>{t(working ? "preparing" : dirty ? "saveAndPrint" : "generatePdf")}</button>
     </div>}
   </div>;
 }
