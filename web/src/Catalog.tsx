@@ -341,6 +341,13 @@ export function RecipesPage() {
       setBusy(false);
     }
   }
+  const pagination = <Pagination page={page} total={results.lastData?.total} size={pageSize} onPage={next => setParams(previous => {
+    const value = new URLSearchParams(previous);
+    if (next) value.set("page", String(next));
+    else value.delete("page");
+    return value;
+  }, { replace: true })} />;
+
   return <>
     <PageHeading title={t("recipes")} actions={<>
       <details className="menu">
@@ -360,8 +367,15 @@ export function RecipesPage() {
     <FilterBar filters={filters} onChange={set} onClear={() => set({})} revision={revision} />
     <ErrorBox error={error ?? results.error} />
     <div className="list-heading">
-      <p className="muted" role="status">{results.pending ? t("findingRecipes") : results.data ? recipeCount(t, results.data.total) : ""}</p>
       <div className="actions">
+        <p className="muted" role="status">{results.pending ? t("findingRecipes") : results.data ? recipeCount(t, results.data.total) : ""}</p>
+        <PageSizeSelect size={pageSize} onChange={size => setParams(previous => {
+          const next = new URLSearchParams(previous);
+          if (size === defaultPageSize) next.delete("size");
+          else next.set("size", String(size));
+          next.delete("page");
+          return next;
+        }, { replace: true })} />
         {!!picked.size && <>
           <span>{t("selected", { count: picked.size })}</span>
           <button type="button" className="button small" onClick={() => setDestination("libraries")}><FolderPlus size={16} />{t("moveToLibrary")}</button>
@@ -370,26 +384,15 @@ export function RecipesPage() {
             onClick={() => setToDelete([...picked.values()])}><Trash2 size={16} />{t("deleteSelected")}</button>}
           <button type="button" className="button plain small" onClick={() => setPicked(new Map())}>{t("clearSelection")}</button>
         </>}
-        <PageSizeSelect size={pageSize} onChange={size => setParams(previous => {
-          const next = new URLSearchParams(previous);
-          if (size === defaultPageSize) next.delete("size");
-          else next.set("size", String(size));
-          next.delete("page");
-          return next;
-        }, { replace: true })} />
       </div>
+      {pagination}
     </div>
     {results.data?.total === 0 && <div className="empty">{t("noMatchingFilters")}</div>}
     {(results.pending || results.data) && <RecipeTable rows={results.data?.items ?? []} picked={picked}
       onPick={row => setPicked(current => selectRows(current, [row], !current.has(row.id)))}
       onPickPage={(rows, selected) => setPicked(current => selectRows(current, rows, selected))}
       onDelete={row => setToDelete([row])} sortField={sortField} direction={direction} onSort={sortBy} />}
-    <Pagination page={page} total={results.lastData?.total} size={pageSize} onPage={next => setParams(previous => {
-      const value = new URLSearchParams(previous);
-      if (next) value.set("page", String(next));
-      else value.delete("page");
-      return value;
-    }, { replace: true })} />
+    {pagination}
     {destination && <AddTo kind={destination} rows={[...picked.values()]} close={() => setDestination(undefined)} />}
     {toDelete && <DeleteRecipesDialog recipes={toDelete} onClose={() => setToDelete(undefined)} onDeleted={afterDelete} />}
     {runCourses && <AssignCourses close={() => setRunCourses(false)} onApply={() => setRevision(revision + 1)} />}

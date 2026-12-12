@@ -18,7 +18,7 @@ from src.course_settings import COURSE_COLORS, DEFAULT_CARD_ACCENT
 from src.models.card_design import CardDesign
 from src.models.recipe import CookbookError, PrintableRecipe, PrintLine, RecipePrintText
 from src.repositories.assets import (
-    CARD_PORTRAIT_RATIO, MAX_IMAGE_BYTES, LabeledImage, ResolvedImage, inspect_image, is_card_portrait,
+    CARD_PORTRAIT_RATIO, EFFECTS_DIRECTORY, MAX_IMAGE_BYTES, LabeledImage, ResolvedImage, inspect_image, is_card_portrait,
 )
 from src.repositories.files import read_bytes
 
@@ -142,7 +142,7 @@ class _Layout:
 class ClassicRenderer:
     def __init__(
         self, templates: Path, channel: str | None = None, *, max_photo_height: int | None = None,
-        jpeg_quality: int | None = None,
+        jpeg_quality: int | None = None, asset_root: Path | None = None,
     ):
         if max_photo_height is not None and max_photo_height < 3:
             raise CookbookError("photo height must be at least 3 pixels")
@@ -161,13 +161,12 @@ class ClassicRenderer:
         def png_uri(path: Path) -> str:
             return "data:image/png;base64," + b64encode(read_bytes(path, MAX_IMAGE_BYTES)).decode("ascii")
 
-        images = templates.parent / "assets/img"
-        self.photo_mask = png_uri(images / "effects/torn-paper.png")
-        icons = images / "optimized/icons"
-        self.clock_icon = png_uri(icons / "clock.png")
+        effects = (asset_root if asset_root is not None else templates.parent / "assets/shared") / EFFECTS_DIRECTORY
+        self.photo_mask = png_uri(effects / "torn-paper.png")
+        self.clock_icon = png_uri(effects / "clock.png")
         masks = []
         for score in range(6):
-            source = read_bytes(icons / f"difficulty-{score}.png", MAX_IMAGE_BYTES)
+            source = read_bytes(effects / f"difficulty-{score}.png", MAX_IMAGE_BYTES)
             with Image.open(BytesIO(source)) as icon:
                 masks.append(icon.convert("RGBA").getchannel("A"))
         self.difficulty_masks = tuple(masks)

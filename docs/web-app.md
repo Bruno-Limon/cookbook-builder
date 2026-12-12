@@ -137,7 +137,7 @@ Select the color ribbon at the bottom of the sidebar to see the active theme and
 
 Open **User space** using the user icon at the bottom of the sidebar. Enter a name, then select **Create user**. Cookbook assigns a space ID, creates its folders, and opens it at `/spaces/<id>/recipes`. To return to an existing space, choose it under **User** and select **Change user**. Reload a space URL to open that same space again.
 
-Every space can use the base flags and icons. Photos, custom artwork, recipes, and cookbooks belong to the space open in that tab. This local prototype uses the space URL to select a library. Anyone who can reach the local server can open its spaces.
+Every new space starts with its own copies of the country flags, base recipe icons, and print effects. Add regional flags as needed for that space. Changes to the starter pack apply to future spaces. Photos, artwork, recipes, and cookbooks belong to the space open in that tab. Anyone who can reach the local server can open its spaces.
 
 ### Write and edit recipes
 
@@ -181,7 +181,7 @@ Click any data column header in **Recipes** to sort across all matching pages. C
 
 Use **Per page** to show 24, 50, or 100 recipes. The default is 50. Changing the page size returns to the first page and keeps your filters, sort order, and selections.
 
-The page control shows the current page and total. Type a page number and press **Enter** to jump there, or use the arrows. The same control is available in Assets, recipe and asset pickers, and the matching recipes table in Visualizations.
+Recipes and Assets show the current page and total above and below the results. Type a page number and press **Enter** to jump there, or use the arrows. The same control is available in recipe and asset pickers and the matching recipes table in Visualizations.
 
 Use the checkbox above the recipe rows to select or clear all recipes on the displayed page. Selections on other pages stay selected as you page through the results. The same checkbox is available in the catalog, the cookbook and library recipe pickers, and the library editor. In a picker, **Add all matches** uses every recipe that matches the current filters across all pages.
 
@@ -197,7 +197,7 @@ The **Assets** screen opens in a compact **Grid** with names and small thumbnail
 
 - **Photo.** **Import photo** opens a centered portrait with the same drag and resize handles as **Card preview**. The space saves its untouched original in `img/original/` and the selected portrait in `img/optimized/`. You can import from **Assets** or from **Add photo** and **Change photo** in a recipe's **Artwork** tab.
 - **Icon.** Select **Import icon**, or copy a PNG or JPEG into `assets/spaces/<id>/img/optimized/icons/`. **Add icon** in **Artwork** shows both custom and base icons. Selecting a standard dietary badge sets the corresponding declaration in **Details** to **Yes**. Removing that badge sets a **Yes** declaration to **Unknown**. **No** suppresses its badge on the card.
-- **Flag.** **Add flag to Assets** and **Import flag** add artwork to the current space. The recipe dialog starts with the current country and region. Clear **Region** for a country flag, or enter the region for a regional flag. To add files directly, use `assets/spaces/<id>/img/optimized/flags/` and a filename such as `IT.png` or `IT_Piemonte.png`. Cards in that space prefer its custom flag for the same place. The card shows the origin's text when artwork is unavailable.
+- **Flag.** **Add flag to Assets** and **Import flag** add artwork to the current space. The recipe dialog starts with the current country and region. Clear **Region** for a country flag, or enter the region for a regional flag. To replace a country flag through the app, delete that space's copy before importing the replacement. To add files directly, use `assets/spaces/<id>/img/optimized/flags/` and a filename such as `IT.png` or `IT_Piemonte.png`. The card shows the origin's text when artwork is unavailable.
 
 Add attribution and rights when you know them. An import records this information in the manifest. Keep folder-added files at their existing names once a recipe references them. The workspace shares one default print portrait per original. To prepare it from Assets, open the photo's detail view and select **Prepare centered print portrait**. Asset uploads and folder discovery accept JPEG or PNG up to 32 MiB and 24 million pixels.
 
@@ -236,11 +236,11 @@ Counts come from the same Python report used by the notebook. The report retains
 | Location in the workspace | Contents |
 | --- | --- |
 | `data/spaces/<id>/` | Space name, recipes and library folders, cookbooks, and card settings. |
-| `assets/spaces/<id>/` | Original photos, print portraits, custom flags and icons, and the space's asset manifest. |
-| `assets/shared/` | Read-only base flags and icons, with their registered IDs. |
+| `assets/spaces/<id>/` | Original photos, print portraits, flags and icons, print effects, and the space's asset manifest. |
+| `assets/shared/` | Starter artwork copied into new spaces. |
 | `output/spaces/<id>/` | Generated PDFs. |
 
-To back up a space, stop edits and copy its data and asset folders plus `assets/shared/`. Copy its output folder for any PDFs you want to keep. To verify a restore, place the folders at the same relative paths inside a new directory, launch with `--workspace` pointing there, and open the space and one of its recipe photos. The files from before initialization remain at their original paths as a local backup. Edit the copies under the active space for changes you want to see in the app.
+To back up a space, stop edits and copy its data and asset folders. Copy its output folder for any PDFs you want to keep. Back up `assets/shared/` if you want to reuse your customized starter artwork in future spaces. To verify a restore, place the folders at the same relative paths inside a new directory, launch with `--workspace` pointing there, and open the space and one of its recipe photos.
 
 When opening an older backup with libraries in `data/libraries/`, organize them into folders before browsing by library. [Convert older libraries](backend.md#convert-older-libraries)
 

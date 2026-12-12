@@ -191,7 +191,7 @@ def _create_space_app(
     workspace: Path, space: str | None, browser_channel: str | None, ui_directory: Path | None,
 ) -> tuple[FastAPI, ExportQueue]:
     paths = open_workspace(workspace, space)
-    assets = AssetStore(paths.assets, shared_artwork=paths.shared_artwork)
+    assets = AssetStore(paths.assets)
     contracts = Contracts(PROJECT / "schemas", assets=assets)
     recipes = JsonRecipeRepository(paths.data / "recipes", contracts)
     books = BookRepository(paths.data / "cookbooks", contracts)
@@ -202,12 +202,11 @@ def _create_space_app(
     exports = ExportQueue(paths.output)
 
     def asset_document(asset: Asset) -> dict:
-        return {**asset.document(), "kind": asset.kind, "label": asset.label,
-                "dietary_field": asset.dietary_field, "read_only": assets.is_shared(asset.id)}
+        return {**asset.document(), "kind": asset.kind, "label": asset.label, "dietary_field": asset.dietary_field}
 
     def classic(options: PrintOptions = PrintOptions()) -> ClassicRenderer:
         return ClassicRenderer(PROJECT / "templates", browser_channel, max_photo_height=options.height(),
-                               jpeg_quality=options.jpeg_quality)
+                               jpeg_quality=options.jpeg_quality, asset_root=paths.assets if paths.space is not None else None)
 
     # Templates and their artwork are loaded once. Recipe artwork is resolved on each request.
     preview_renderer = classic()

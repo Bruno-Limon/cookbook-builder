@@ -36,7 +36,7 @@ Open [Cookbook](http://127.0.0.1:8765/) while the command is running. The app op
 
 ## Reload the web app
 
-- **New icons or flags.** Copy PNG or JPEG files into `assets/img/optimized/icons/` or `assets/img/optimized/flags/` in the active workspace. Use **Refresh assets** in Assets or the recipe picker. For example, name a national flag `IT.png` and a regional flag `IT_Piemonte.png`. Save your edits and reload the browser tab with **Ctrl+R** to refresh a card preview or see saved JSON edits.
+- **New icons or flags.** Under `assets/spaces/<id>/`, copy a PNG or JPEG into `img/optimized/icons/` or `img/optimized/flags/`. Use `default` for the Default space. Choose **Refresh assets** in Assets or the recipe picker. For example, name a national flag `IT.png` and a regional flag `IT_Piemonte.png`. Save your edits and reload with **Ctrl+R** to refresh an open preview.
 - **Changes under `web/`.** From the project folder run the command below to rebuild the browser interface, then reload the tab. If PowerShell cannot find pnpm, complete the [Node.js and pnpm setup](docs/web-app.md#set-up-on-windows) and reopen your terminal.
 - **Python, schema, or print-template changes.** Press **Ctrl+C** in the same terminal that is running Cookbook. Restart it with `.\.venv\Scripts\python.exe -m src.web` and any startup options you used before. Then reload the tab. If Windows reports **port 8765 is already in use** and you cannot find that terminal, use the [port recovery commands](docs/web-app.md#restart-when-port-8765-is-in-use).
 

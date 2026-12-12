@@ -4,23 +4,24 @@ from contextlib import ExitStack
 from dataclasses import dataclass
 from pathlib import Path, PureWindowsPath
 from re import fullmatch
-from tempfile import TemporaryDirectory
 from uuid import uuid4
 
 from filelock import FileLock
 from pydantic import Field
 
 from src.models.recipe import Conflict, CookbookError, InvalidField, NotFound, Record
-from src.repositories.assets import FLAGS_DIRECTORY, ICONS_DIRECTORY, AssetStore, Manifest
+from src.repositories.assets import EFFECTS_DIRECTORY, FLAGS_DIRECTORY, ICONS_DIRECTORY, PRINT_EFFECTS, AssetStore, Manifest
 from src.repositories.files import atomic_write, json_bytes, read_json, within
 
 DEFAULT_SPACE = "default"
 SPACE_MARKER = ".space.json"
+STARTER_ARTWORK = Path(__file__).resolve().parents[2] / "assets/shared"
 
 
 class Space(Record):
     id: str
     name: str = Field(min_length=1, max_length=80)
+    artwork_seeded: bool = False
 
     def summary(self) -> dict[str, str]:
         return {"id": self.id, "name": self.name, "path": f"/spaces/{self.id}/"}
@@ -31,7 +32,7 @@ class WorkspacePaths:
     data: Path
     assets: Path
     output: Path
-    shared_artwork: Path | None = None
+    space: str | None = None
 
 
 def _unlinked(path: Path) -> Path:
@@ -51,7 +52,7 @@ def _named_paths(root: Path, space: str) -> WorkspacePaths:
         data=_unlinked(root / "data/spaces" / space),
         assets=_unlinked(root / "assets/spaces" / space),
         output=_unlinked(root / "output/spaces" / space),
-        shared_artwork=_unlinked(root / "assets/shared"),
+        space=space,
     )
 
 
@@ -64,6 +65,7 @@ def _directories(paths: WorkspacePaths) -> tuple[Path, ...]:
         _unlinked(paths.assets / "img/original"),
         _unlinked(paths.assets / ICONS_DIRECTORY),
         _unlinked(paths.assets / FLAGS_DIRECTORY),
+        _unlinked(paths.assets / EFFECTS_DIRECTORY),
         paths.output,
     )
 
@@ -94,33 +96,24 @@ def open_workspace(root: Path, space: str | None = None) -> WorkspacePaths:
         return WorkspacePaths(root / "data", root / "assets", root / "output")
     paths = _named_paths(root, space)
     marker = paths.data / SPACE_MARKER
-    if not marker.is_file() or not (root / "assets/shared").is_dir():
+    if not marker.is_file():
         raise NotFound(f"Space {space!r} is missing or incomplete. Run 'python -m src.cli init-space {space}'.")
-    _read_space(marker)
+    if not _read_space(marker).artwork_seeded:
+        return initialize_space(root, space)
     _directories(paths)
     return paths
 
 
-def _seed_artwork(source: AssetStore, destination: Path) -> None:
-    if destination.is_dir():
-        return
-    with TemporaryDirectory(dir=source.root, prefix=".shared-") as temporary:
-        staged = Path(temporary) / "catalog"
-        for directory in (FLAGS_DIRECTORY, ICONS_DIRECTORY):
-            (staged / directory).mkdir(parents=True)
-        inventory = source.inventory()
-        artwork = []
-        for asset in inventory.values():
-            if asset.kind == "photo":
-                continue
-            image = source.resolve(asset.id, inventory=inventory)
-            target = within(staged, asset.path)
-            if not target.is_file():
-                atomic_write(target, image.content, replace=False)
-            artwork.append(asset.model_copy(update={"variants": {}}))
-        manifest = Manifest(schema_version=1, assets=tuple(artwork))
-        atomic_write(staged / "manifest.json", json_bytes(manifest.document()))
-        staged.rename(destination)
+def _seed_artwork(starter: Path, destination: Path) -> None:
+    for filename in PRINT_EFFECTS:
+        target = _unlinked(destination / EFFECTS_DIRECTORY / filename)
+        if target.is_file():
+            continue
+        source = within(starter, f"{EFFECTS_DIRECTORY}/{filename}")
+        if not source.is_file():
+            source = STARTER_ARTWORK / EFFECTS_DIRECTORY / filename
+        _copy_bytes(target, source.read_bytes())
+    AssetStore(destination).install_starter_artwork(AssetStore(starter), STARTER_ARTWORK / "country-flags.zip")
 
 
 def _copy_bytes(target: Path, content: bytes) -> None:
@@ -132,12 +125,12 @@ def _copy_bytes(target: Path, content: bytes) -> None:
         atomic_write(target, content, replace=False)
 
 
-def _copy_tree(source: Path, target: Path, *, exclude: tuple[str, ...] = ()) -> None:
+def _copy_tree(source: Path, target: Path) -> None:
     if not _unlinked(source).is_dir():
         return
     _unlinked(target).mkdir(parents=True, exist_ok=True)
     for path in source.iterdir():
-        if path.name in exclude or path.name == ".write.lock" or path.name.startswith(".writing-"):
+        if path.name == ".write.lock" or path.name.startswith(".writing-"):
             continue
         _unlinked(path)
         destination = target / path.name
@@ -155,17 +148,21 @@ def _import_default(root: Path, paths: WorkspacePaths, source: AssetStore) -> No
         _copy_bytes(paths.data / settings.name, settings.read_bytes())
 
     _copy_tree(source.root / "img/original", paths.assets / "img/original")
-    _copy_tree(source.root / "img/optimized", paths.assets / "img/optimized", exclude=("flags", "icons"))
-    photos = tuple(asset for asset in source.registered_inventory().values() if asset.kind == "photo")
-    for asset in photos:
+    _copy_tree(source.root / "img/optimized", paths.assets / "img/optimized")
+    registered = source.registered_inventory()
+    for asset in registered.values():
         for image in (asset, *asset.variants.values()):
             target = within(paths.assets, image.path)
             if not target.is_file():
                 image_file = within(source.root, image.path)
                 if image_file.is_file():
                     _copy_bytes(target, image_file.read_bytes())
-    manifest = Manifest(schema_version=1, assets=photos)
-    _copy_bytes(paths.assets / "manifest.json", json_bytes(manifest.document()))
+    destination = AssetStore(paths.assets)
+    with destination.write_lock():
+        # A retry may open a manifest already updated by starter installation.
+        inventory = registered | destination.registered_inventory()
+        manifest = Manifest(schema_version=1, assets=tuple(inventory.values()))
+        atomic_write(destination.manifest_path, json_bytes(manifest.document()))
 
 
 def initialize_space(root: Path, space: str, *, name: str | None = None) -> WorkspacePaths:
@@ -175,8 +172,8 @@ def initialize_space(root: Path, space: str, *, name: str | None = None) -> Work
     asset_root = root / "assets"
     asset_root.mkdir(parents=True, exist_ok=True)
     with FileLock(_unlinked(asset_root / ".spaces.lock"), timeout=10), ExitStack() as locks:
-        already_created = marker.is_file()
-        import_existing = space == DEFAULT_SPACE and not already_created
+        profile = _read_space(marker) if marker.is_file() else None
+        import_existing = space == DEFAULT_SPACE and profile is None
         legacy = AssetStore(asset_root)
         if import_existing:
             # Keep the existing recipe → cookbook → asset lock order during the copy.
@@ -184,20 +181,16 @@ def initialize_space(root: Path, space: str, *, name: str | None = None) -> Work
                 locks.enter_context(FileLock(_unlinked(path), timeout=10))
             locks.enter_context(legacy.write_lock())
             locks.enter_context(FileLock(_unlinked(root / "data/card-settings.lock"), timeout=10))
-        shared = _unlinked(asset_root / "shared")
-        if not shared.is_dir():
-            if not import_existing:
-                locks.enter_context(legacy.write_lock())
-            _seed_artwork(legacy, shared)
         for directory in _directories(paths):
             directory.mkdir(parents=True, exist_ok=True)
         if import_existing:
             _import_default(root, paths, legacy)
-        if not already_created:
-            profile = Space(id=space, name=name or ("Default" if space == DEFAULT_SPACE else space))
-            atomic_write(marker, json_bytes(profile.document()), replace=False)
-        else:
-            _read_space(marker)
+        if profile is None or not profile.artwork_seeded:
+            starter = _unlinked(asset_root / "shared")
+            _seed_artwork(starter if starter.is_dir() else STARTER_ARTWORK, paths.assets)
+            initial_name = name or ("Default" if space == DEFAULT_SPACE else space)
+            ready = Space(id=space, name=profile.name if profile else initial_name, artwork_seeded=True)
+            atomic_write(marker, json_bytes(ready.document()), replace=profile is not None)
     return paths
 
 

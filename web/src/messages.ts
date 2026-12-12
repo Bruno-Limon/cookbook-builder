@@ -300,9 +300,9 @@ export const messages = {
   hiddenOnCard: ["Hidden on card", "Nascosta sulla scheda", "Oculto en la ficha"],
   flagAssets: ["Flag assets", "Bandiere", "Banderas"],
   flagAssetsHelp: [
-    "Uploads add shared flags to Assets. The recipe uses flags for the country and region selected in Details.",
-    "Le bandiere caricate sono condivise nella sezione Risorse. La ricetta usa le bandiere del paese e della regione scelti in Dettagli.",
-    "Las banderas que subas se comparten en Recursos. La receta usa las banderas del país y la región elegidos en Detalles.",
+    "Uploaded flags belong to this space. The recipe uses the flags for the country and region selected in Details.",
+    "Le bandiere caricate appartengono a questo spazio. La ricetta usa le bandiere del paese e della regione scelti in Dettagli.",
+    "Las banderas que subas pertenecen a este espacio. La receta usa las banderas del país y la región elegidos en Detalles.",
   ],
   addFlagToAssets: ["Add flag to Assets", "Aggiungi bandiera alle risorse", "Añadir bandera a Recursos"],
 
@@ -337,7 +337,6 @@ export const messages = {
   assetList: ["Assets list", "Elenco delle risorse", "Lista de recursos"],
   assetDetails: ["Asset details", "Dettagli della risorsa", "Detalles del recurso"],
   replaceIcon: ["Replace icon", "Sostituisci icona", "Reemplazar icono"],
-  sharedArtwork: ["Shared artwork · read-only", "Grafica condivisa · sola lettura", "Imágenes compartidas · solo lectura"],
   replaceNamed: ["Replace {name}", "Sostituisci {name}", "Reemplazar {name}"],
   replacing: ["Replacing…", "Sostituzione…", "Reemplazando…"],
   replaceIconHelp: [

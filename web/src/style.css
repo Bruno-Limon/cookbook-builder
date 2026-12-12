@@ -192,6 +192,7 @@ td { overflow-wrap: anywhere }
 .status { display: inline-block; border-radius: 4px; background: var(--surface-raised); padding: .14rem .45rem; color: var(--muted); font-size: .79rem }
 .status-reviewed, .status-published { color: var(--link); background: var(--selection) }
 .pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: .38rem .65rem; padding-top: .65rem }
+.list-heading > .pagination, .asset-search > .pagination { margin-inline-start: auto; padding-top: 0 }
 .page-control { display: inline-flex; align-items: center; gap: .32rem }
 .page-control input { min-width: 2.45rem; min-height: 33px; padding: .18rem .3rem; text-align: center; font-variant-numeric: tabular-nums }
 .page-control .muted { white-space: nowrap; font-variant-numeric: tabular-nums }

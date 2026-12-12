@@ -7,6 +7,7 @@ import re
 from typing import Literal
 from unicodedata import normalize
 from uuid import uuid4
+from zipfile import BadZipFile, ZipFile
 
 import pycountry
 from filelock import FileLock
@@ -30,6 +31,8 @@ DIETARY_ICON_PATHS = {
 DIETARY_ICON_FIELDS = {path: field for field, path in DIETARY_ICON_PATHS.items()}
 ICONS_DIRECTORY = "img/optimized/icons"
 FLAGS_DIRECTORY = "img/optimized/flags"
+EFFECTS_DIRECTORY = "img/effects"
+PRINT_EFFECTS = ("torn-paper.png", "clock.png", *(f"difficulty-{score}.png" for score in range(6)))
 type AssetKind = Literal["photo", "icon", "flag"]
 
 
@@ -207,46 +210,25 @@ def is_card_portrait(image: ImageFile) -> bool:
 
 
 class AssetStore:
-    def __init__(self, root: Path, *, shared_artwork: Path | None = None):
+    def __init__(self, root: Path):
         self.root = root
         self.manifest_path = root / "manifest.json"
         self._write_lock = FileLock(root / ".manifest.lock", timeout=10)
-        self._shared_root = shared_artwork
-        self._shared: dict[str, Asset] = {}
-        if shared_artwork is not None:
-            self._shared = {
-                asset.id: asset.model_copy(update={"variants": {}})
-                for asset in AssetStore(shared_artwork).inventory().values() if asset.kind != "photo"
-            }
 
     def write_lock(self) -> FileLock:
         return self._write_lock
 
-    def registered_inventory(self, *, include_shared: bool = False) -> dict[str, Asset]:
+    def registered_inventory(self) -> dict[str, Asset]:
         try:
             version = _file_version(self.manifest_path)
         except FileNotFoundError:
-            registered = {}
-        else:
-            registered = _read_inventory(self.manifest_path, version).copy()
-        if include_shared:
-            registered.update(self._shared)
-        return registered
+            return {}
+        return _read_inventory(self.manifest_path, version).copy()
 
     def inventory(self) -> dict[str, Asset]:
-        # A custom flag takes precedence in cards for its country or region. Shared IDs are reserved.
-        return self._include_local_artwork(self.registered_inventory()) | self._shared
-
-    def is_shared(self, asset_id: str) -> bool:
-        return asset_id in self._shared
-
-    def require_writable(self, asset_id: str) -> None:
-        if self.is_shared(asset_id):
-            raise Conflict("Shared artwork is read-only. Add a custom flag or icon to your space.")
+        return self._include_local_artwork(self.registered_inventory())
 
     def get(self, asset_id: str) -> Asset:
-        if asset := self._shared.get(asset_id):
-            return asset
         registered = self.registered_inventory()
         if asset := registered.get(asset_id):
             if asset.kind == "photo":
@@ -366,16 +348,18 @@ class AssetStore:
         if imported or asset_id is not None:
             stem = stem.removesuffix("--" + original.sha256)
         asset_id = asset_id or "img-" + original.sha256
-        if self.is_shared(asset_id):
-            asset_id += "-photo"
-            self.require_writable(asset_id)
         label = filename_slug(stem, fallback="photo")
-        legacy_path = f"img/optimized/{asset_id}-{PORTRAIT}-{focus}.jpg"
-        portrait_path = f"img/optimized/{label}--{asset_id}-{PORTRAIT}-{focus}.jpg"
         self.root.mkdir(parents=True, exist_ok=True)
         with self.write_lock():
             inventory = self.registered_inventory()
             existing = inventory.get(asset_id)
+            if existing and existing.kind != "photo":
+                asset_id += "-photo"
+                existing = inventory.get(asset_id)
+                if existing and existing.kind != "photo":
+                    raise Conflict("An artwork registration already uses this photo ID.")
+            legacy_path = f"img/optimized/{asset_id}-{PORTRAIT}-{focus}.jpg"
+            portrait_path = f"img/optimized/{label}--{asset_id}-{PORTRAIT}-{focus}.jpg"
             variants = dict(existing.variants) if existing else {}
             previous_portrait = variants.get(PORTRAIT)
             if framing is None:
@@ -437,6 +421,60 @@ class AssetStore:
             "schema_version": 1, "assets": [inventory[key].document() for key in sorted(inventory)],
         }))
 
+    def install_starter_artwork(self, starter: "AssetStore", country_flags: Path) -> None:
+        """Copy catalog artwork into an independent space, keeping its existing artwork."""
+        source = starter.inventory()
+        with self.write_lock():
+            inventory = self.registered_inventory()
+            active = self._include_local_artwork(inventory)
+            by_path: dict[str, list[Asset]] = defaultdict(list)
+            national = {}
+            for artwork in active.values():
+                by_path[artwork.path].append(artwork)
+                if (place := artwork.flag_place) and not place[1]:
+                    national[place[0]] = artwork
+
+            def add(asset: Asset, content: bytes) -> None:
+                if asset.id in active:
+                    # Preserve the ID and add credits for an unregistered copy left by a retry.
+                    inventory.setdefault(asset.id, asset)
+                    return
+                if place := asset.flag_place:
+                    if local := national.get(place[0]):
+                        if local.sha256 != asset.sha256:
+                            return
+                        asset = asset.model_copy(update={"path": local.path})
+                    national[place[0]] = asset
+                elif any(local.sha256 != asset.sha256 for local in by_path[asset.path]):
+                    path = Path(asset.path)
+                    name = path.with_stem(f"{path.stem}--{asset.sha256}").as_posix()
+                    asset = asset.model_copy(update={"path": name})
+                self._write_image(asset.path, asset.sha256, content)
+                for local in by_path[asset.path]:
+                    inventory.setdefault(local.id, local)
+                inventory[asset.id] = asset
+
+            for asset in source.values():
+                place = asset.flag_place
+                if asset.kind == "icon" or (place and not place[1]):
+                    image = starter.resolve(asset.id, inventory=source)
+                    add(asset.model_copy(update={"variants": {}}), image.content)
+
+            missing = {country.alpha_2 for country in pycountry.countries} - national.keys()
+            if missing:
+                try:
+                    with ZipFile(country_flags) as archive:
+                        for code in sorted(missing):
+                            relative = f"{FLAGS_DIRECTORY}/{code}.png"
+                            data = archive.read(f"{code.lower()}.png")
+                            image = inspect_image(data, relative)
+                            asset = Asset(**image.document(), id=f"flag-{code.lower()}-{image.sha256}",
+                                          variants={}, rights="Public domain (Flagpedia)", attribution="Flagpedia.net")
+                            add(asset, data)
+                except (BadZipFile, KeyError) as exc:
+                    raise CookbookError("The bundled country flags archive is invalid or incomplete.") from exc
+            self._write_inventory(inventory)
+
     def import_symbol(
         self, data: bytes, kind: Literal["flag", "icon"], label: str, *,
         origin: Origin | None, rights: str | None, attribution: str | None,
@@ -467,7 +505,7 @@ class AssetStore:
             existing_assets = list(active.values())
             existing_assets.extend(asset for asset in inventory.values() if asset.id not in active)
             for existing in existing_assets:
-                if existing.kind != kind or self.is_shared(existing.id):
+                if existing.kind != kind:
                     continue
                 if kind == "flag" and flag_key(Path(existing.path).stem) != target:
                     continue
@@ -483,8 +521,8 @@ class AssetStore:
                 if kind == "flag" and existing.id in active:
                     place = ", ".join(part for part in (origin.country, origin.region) if part)
                     raise Conflict(f"A different flag is registered for {place}.")
-            if self.is_shared(asset_id) or (kind == "icon" and (
-                asset_id in inventory or any(Path(asset.path) == Path(relative) for asset in active.values())
+            if asset_id in inventory or (kind == "icon" and any(
+                Path(asset.path) == Path(relative) for asset in active.values()
             )):
                 suffix = uuid4().hex
                 asset_id = f"{asset_id}-{suffix}"
@@ -500,7 +538,6 @@ class AssetStore:
     def replace_icon(
         self, asset_id: str, data: bytes, *, expected_sha256: str, rights: str | None, attribution: str | None,
     ) -> Asset:
-        self.require_writable(asset_id)
         image = inspect_image(data, "upload")
         with self.write_lock():
             inventory = self.registered_inventory()
@@ -578,7 +615,6 @@ class AssetStore:
             return updated
 
     def delete(self, asset_id: str) -> None:
-        self.require_writable(asset_id)
         if not self.root.is_dir():
             raise NotFound(f"unresolved asset: {asset_id}")
         with self.write_lock():
@@ -694,8 +730,7 @@ class AssetStore:
             raise CookbookError(f"{profile} must resolve within img/optimized")
         if profile == PORTRAIT and metadata.width * 3 != metadata.height * 2 and not is_card_portrait(metadata):
             raise CookbookError(f"{asset_id}: portrait must fit the card frame or use the legacy 2:3 ratio")
-        root = self._shared_root if self._shared_root is not None and self.is_shared(asset.id) else self.root
-        path = within(root, metadata.path)
+        path = within(self.root, metadata.path)
         if not path.is_file():
             raise NotFound(f"missing asset file: {metadata.path}")
         data = read_bytes(path, MAX_IMAGE_BYTES)

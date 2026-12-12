@@ -1,3 +1,4 @@
+from base64 import b64encode
 from io import BytesIO
 from time import monotonic, sleep
 from uuid import uuid4
@@ -13,8 +14,8 @@ from fastapi.testclient import TestClient
 from src.cli import main
 from src.models.recipe import CookbookError, NotFound, Origin
 from src.repositories import workspaces
-from src.repositories.assets import PORTRAIT, AssetStore
-from src.repositories.files import read_json
+from src.repositories.assets import EFFECTS_DIRECTORY, PORTRAIT, PRINT_EFFECTS, AssetStore
+from src.repositories.files import atomic_write, json_bytes, read_json
 from src.repositories.workspaces import initialize_space, open_workspace
 from src.services.cookbooks import CookbookBuilder
 from src.web.app import create_app
@@ -36,15 +37,15 @@ def test_default_import_preserves_ids_and_photo_bytes_after_an_interrupted_copy(
     root = workspace.root
     recipe_path = workspace.recipes.path(saved.id)
     recipe_bytes = recipe_path.read_bytes()
-    copy = workspaces._copy_bytes
+    write = workspaces.atomic_write
 
-    def interrupt(target, contents):
+    def interrupt(target, contents, **kwargs):
         if target.name == "manifest.json":
             raise OSError("simulated interruption")
-        copy(target, contents)
+        write(target, contents, **kwargs)
 
     with monkeypatch.context() as changes:
-        changes.setattr(workspaces, "_copy_bytes", interrupt)
+        changes.setattr(workspaces, "atomic_write", interrupt)
         with pytest.raises(OSError, match="simulated interruption"):
             initialize_space(root, "default")
     assert open_workspace(root).data == root / "data"
@@ -60,12 +61,11 @@ def test_default_import_preserves_ids_and_photo_bytes_after_an_interrupted_copy(
     assert paths.data == root / "data/spaces/default"
     assert (paths.data / "recipes" / recipe_path.name).read_bytes() == recipe_bytes == recipe_path.read_bytes()
     assert (paths.data / "cookbooks" / workspace.books.path(str(book.id)).name).is_file()
-    assets = AssetStore(paths.assets, shared_artwork=paths.shared_artwork)
+    assets = AssetStore(paths.assets)
     assert assets.resolve(photo_id) == original
     assert assets.resolve(photo_id, PORTRAIT) == portrait
-    assert assets.registered_inventory().keys() == {photo_id}
     assert assets.get(flag.id) == flag
-    assert not list((paths.assets / "img/optimized/flags").iterdir())
+    assert assets.resolve(flag.id).content == png("green")
     assert initialize_space(root, "default") == paths
 
 
@@ -77,8 +77,13 @@ def test_invalid_space_ids_leave_storage_untouched(workspace, space):
 
 
 def test_created_space_scopes_api_records_assets_settings_and_exports(workspace, saved, sample, monkeypatch):
-    icon = workspace.assets.import_symbol(png("green"), "icon", "Base leaf", origin=None,
-                                          rights=None, attribution=None)
+    starter = AssetStore(workspace.root / "assets/shared")
+    icon = starter.import_symbol(png("green"), "icon", "Base leaf", origin=None, rights=None, attribution=None)
+    # Even a starter with a stray regional flag supplies only national flags to new spaces.
+    starter.import_symbol(png("red"), "flag", "Tuscany", origin=Origin(country="IT", region="Tuscany"),
+                          rights=None, attribution=None)
+    clock = png("purple")
+    atomic_write(starter.root / EFFECTS_DIRECTORY / "clock.png", clock)
     initialize_space(workspace.root, "default")
     monkeypatch.setattr(CookbookBuilder, "build_card", lambda self, *args, **kwargs: b"export test bytes")
     app = create_app(workspace.root)
@@ -94,6 +99,7 @@ def test_created_space_scopes_api_records_assets_settings_and_exports(workspace,
         assert len(profile["id"]) == 32 and profile["path"] == f"/spaces/{profile['id']}/"
         scoped = profile["path"] + "api"
         default = "/spaces/default/api"
+        paths = open_workspace(workspace.root, profile["id"])
         assert client.get(scoped + "/spaces").json()["current"] == profile["id"]
         assert client.get(scoped + "/recipes").json()["total"] == 0
         assert client.get(f"{scoped}/recipes/{saved.id}").status_code == 404
@@ -104,20 +110,27 @@ def test_created_space_scopes_api_records_assets_settings_and_exports(workspace,
         assert client.post(scoped + "/spaces", json={"name": "Blocked"},
                            headers={"Origin": "http://example.test"}).status_code == 403
 
-        shared_url = f"{scoped}/assets/{icon.id}"
-        assert client.get(shared_url).json()["read_only"] is True
-        assert client.get(shared_url + "/image?variant=original").content == png("green")
-        assert client.delete(shared_url).status_code == 409
-        assert client.put(shared_url + "/image", params={"expected_sha256": icon.sha256},
-                          content=png("orange")).status_code == 409
+        codes = {country["code"] for country in client.get(scoped + "/options").json()["countries"]}
+        flags = [asset.flag_place for asset in AssetStore(paths.assets).inventory().values() if asset.kind == "flag"]
+        assert sorted(flags) == [(code, "") for code in sorted(codes)]
+        assert all((paths.assets / EFFECTS_DIRECTORY / name).is_file() for name in PRINT_EFFECTS)
+
+        copied_url = f"{scoped}/assets/{icon.id}"
+        assert client.get(copied_url + "/image?variant=original").content == png("green")
+        replaced = client.put(copied_url + "/image", params={"expected_sha256": icon.sha256}, content=png("red"))
+        assert replaced.status_code == 200 and replaced.json()["id"] == icon.id
+        assert client.get(f"{default}/assets/{icon.id}/image?variant=original").content == png("green")
+        assert starter.resolve(icon.id).content == png("green")
         added = client.post(scoped + "/assets/import?kind=icon&label=Personal", content=png("orange"))
         assert added.status_code == 201, added.text
-        assert added.json()["read_only"] is False
         private_id = added.json()["id"]
         assert client.get(f"{default}/assets/{private_id}/image").status_code == 404
 
-        record = {**sample, "id": str(saved.id), "name": "Private test recipe", "images": [], "icons": [private_id]}
+        record = {**sample, "id": str(saved.id), "name": "Private test recipe", "images": [], "icons": [private_id],
+                  "time": 5}
         assert client.post(scoped + "/recipes", json=record).status_code == 201
+        preview = client.get(f"{scoped}/recipes/{saved.id}/preview")
+        assert preview.status_code == 200 and b64encode(clock).decode() in preview.json()["html"]
         cookbook = {"id": str(uuid4()), "title": "Private book", "entries": [str(saved.id)]}
         assert client.post(scoped + "/cookbooks", json=cookbook).status_code == 201
         assert client.get(f"{default}/cookbooks/{cookbook['id']}").status_code == 404
@@ -139,10 +152,36 @@ def test_created_space_scopes_api_records_assets_settings_and_exports(workspace,
         assert export.status_code == 200 and export.content == b"export test bytes"
         assert client.get(default + job_url + "/file").status_code == 404
 
-    paths = open_workspace(workspace.root, profile["id"])
-    assert read_json(paths.data / ".space.json") == {"id": profile["id"], "name": profile["name"]}
+    assert read_json(paths.data / ".space.json") == {
+        "id": profile["id"], "name": profile["name"], "artwork_seeded": True,
+    }
     assert len(list(paths.output.glob("*.pdf"))) == 1
     assert not list(open_workspace(workspace.root).output.glob("*.pdf"))
+    starter.root.rename(workspace.root / "assets/unused-starter")
     with TestClient(create_app(workspace.root), base_url="http://127.0.0.1") as restarted:
         assert restarted.get(scoped + "/spaces").json()["current"] == profile["id"]
         assert restarted.get(f"{scoped}/recipes/{saved.id}").json()["record"]["name"] == record["name"]
+        assert restarted.get(copied_url + "/image?variant=original").content == png("red")
+
+
+def test_existing_space_gets_starter_once_and_keeps_custom_artwork(workspace):
+    root = workspace.root
+    data = root / "data/spaces/existing"
+    atomic_write(data / ".space.json", json_bytes({"id": "existing", "name": "Existing"}))
+    local = AssetStore(root / "assets/spaces/existing")
+    starter = AssetStore(root / "assets/shared")
+    for store, color in ((local, "red"), (starter, "green")):
+        atomic_write(store.root / "img/optimized/icons/leaf.png", png(color))
+    local_icon, = local.inventory().values()
+    base_icon, = starter.inventory().values()
+    region = local.import_symbol(png("orange"), "flag", "Tuscany", origin=Origin(country="IT", region="Tuscany"),
+                                 rights=None, attribution=None)
+
+    assert open_workspace(root, "existing").assets == local.root
+    assert local.resolve(local_icon.id).content == png("red")
+    assert local.resolve(base_icon.id).content == png("green")
+    assert local.get(region.id) == region
+    local.delete(base_icon.id)
+    initialize_space(root, "existing")
+    with pytest.raises(NotFound):
+        local.get(base_icon.id)

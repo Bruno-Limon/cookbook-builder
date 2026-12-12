@@ -113,7 +113,7 @@ def run(args: argparse.Namespace) -> dict | list:
         return {"id": args.space_id, "data": str(paths.data), "assets": str(paths.assets), "output": str(paths.output)}
 
     paths = open_workspace(args.workspace, args.space)
-    assets = AssetStore(paths.assets, shared_artwork=paths.shared_artwork)
+    assets = AssetStore(paths.assets)
     contracts = Contracts(PROJECT / "schemas", assets=assets)
     recipes = JsonRecipeRepository(paths.data / "recipes", contracts)
     library = Library(recipes, assets)
@@ -175,7 +175,8 @@ def run(args: argparse.Namespace) -> dict | list:
                 # The regular portrait fills the 99 mm height. One inch is 25.4 mm.
                 max_photo_height = args.ppi * CARD_HEIGHT_MM * 10 // 254
             renderer = ClassicRenderer(PROJECT / "templates", args.browser_channel,
-                                       max_photo_height=max_photo_height, jpeg_quality=args.jpeg_quality)
+                                       max_photo_height=max_photo_height, jpeg_quality=args.jpeg_quality,
+                                       asset_root=paths.assets if paths.space is not None else None)
             if args.command == "card":
                 content = builder.build_card(args.id, renderer, language=args.language)
             else:

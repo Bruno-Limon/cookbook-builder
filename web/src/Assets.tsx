@@ -118,8 +118,8 @@ export function AssetImport({ kind, initialOrigin, onImported, onClose }: {
   </Dialog>;
 }
 
-function AssetBrowser({ kind, onSelect, display, onDisplayChange, revision = 0 }: {
-  kind: AssetKind; onSelect: (asset: Asset) => void; revision?: number;
+function AssetBrowser({ kind, onSelect, display, onDisplayChange, revision = 0, showTopPagination }: {
+  kind: AssetKind; onSelect: (asset: Asset) => void; revision?: number; showTopPagination?: boolean;
   display: AssetDisplay; onDisplayChange: (display: AssetDisplay) => void;
 }) {
   const { t } = useLanguage();
@@ -144,6 +144,7 @@ function AssetBrowser({ kind, onSelect, display, onDisplayChange, revision = 0 }
     setPage(0);
   }
   const rows = results.data?.items ?? [];
+  const pagination = <Pagination page={page} size={size} total={results.lastData?.total} onPage={setPage} />;
   return <>
     <div className="actions asset-search">
       <label className="search-field"><span className="sr-only">{t(searchAssetLabels[kind])}</span><Search size={17} />
@@ -160,6 +161,7 @@ function AssetBrowser({ kind, onSelect, display, onDisplayChange, revision = 0 }
           onClick={() => onDisplayChange({ size, view: "list" })}><List size={15} />{t("list")}</button>
       </div>
       <PageSizeSelect size={size} onChange={size => { onDisplayChange({ size, view }); setPage(0); }} />
+      {showTopPagination && pagination}
     </div>
     <ErrorBox error={results.error} />
     {results.pending && <p className="muted" role="status">{t("findingAssets")}</p>}
@@ -186,7 +188,7 @@ function AssetBrowser({ kind, onSelect, display, onDisplayChange, revision = 0 }
         </tr>)}</tbody>
       </table>
     </div>}
-    <Pagination page={page} size={size} total={results.lastData?.total} onPage={setPage} />
+    {pagination}
   </>;
 }
 
@@ -241,7 +243,7 @@ function AssetDetails({ id, onClose, onUpdated, onDeleted }: {
     }} />;
   }
   return <Dialog title={asset?.label ?? t("assetDetails")} onClose={onClose}
-    actions={asset && !asset.read_only && <>
+    actions={asset && <>
       {asset.kind === "icon" && <button className="button" type="button" onClick={() => setAction("replace")}>
         <ImagePlus size={16} />{t("replaceIcon")}
       </button>}
@@ -251,7 +253,6 @@ function AssetDetails({ id, onClose, onUpdated, onDeleted }: {
     <ErrorBox error={details.error ?? error} />
     {details.pending && <p role="status" className="muted">{t("loadingAsset")}</p>}
     {asset && <div className="form-stack">
-      {asset.read_only && <p className="muted">{t("sharedArtwork")}</p>}
       {asset.variants[portrait] && <TabBar name="photoVersion" selected={view}
         tabs={[["original", "original"], ["portrait", "printPortrait"]]} onSelect={setView} />}
       <figure className="asset-detail-image">
@@ -393,7 +394,7 @@ export function AssetsPage() {
       <Plus size={18} />{t(importAssetLabels[kind])}</button>} />
     <TabBar name="assetTypes" selected={kind} tabs={kinds} onSelect={next => selectAsset(next)} />
     <section className="asset-browser">
-      <AssetBrowser key={kind} kind={kind} display={display} onDisplayChange={changeDisplay}
+      <AssetBrowser key={kind} kind={kind} display={display} onDisplayChange={changeDisplay} showTopPagination
         onSelect={asset => selectAsset(kind, asset.id)} revision={revision} />
     </section>
     {importing && <AssetImport kind={kind} onClose={() => setImporting(false)} onImported={asset => {

@@ -71,7 +71,6 @@ export type Asset = ImageFile & {
   id: string;
   label: string;
   kind: AssetKind;
-  read_only: boolean;
   dietary_field: keyof Dietary | null;
   variants: Record<string, ImageFile>;
   rights: string | null;
