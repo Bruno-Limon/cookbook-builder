@@ -15,6 +15,7 @@ from fastapi.testclient import TestClient
 
 from src.models.card_design import CardDesign
 from src.renderers.classic import ClassicRenderer
+from src.repositories.assets import PORTRAIT, AssetStore
 from src.repositories.files import atomic_write, json_bytes, read_json
 from src.web.app import PROJECT, create_app
 
@@ -23,6 +24,20 @@ from src.web.app import PROJECT, create_app
 def client(workspace):
     with TestClient(create_app(workspace.root), base_url="http://127.0.0.1") as session:
         yield session
+
+
+def test_legacy_photo_thumbnails_skip_the_flag_and_icon_catalog(client, workspace, saved, monkeypatch):
+    asset = workspace.assets.get(saved.images[0].asset_id)
+    legacy_id = Path(asset.variants[PORTRAIT].path).stem
+
+    def unexpected_scan(*args, **kwargs):
+        pytest.fail("A legacy photo thumbnail scanned the artwork catalog.")
+
+    monkeypatch.setattr(AssetStore, "_include_local_artwork", unexpected_scan)
+    result = client.get(f"/api/assets/{legacy_id}/image", params={"size": 96})
+    assert result.status_code == 200
+    with Image.open(BytesIO(result.content)) as thumbnail:
+        assert max(thumbnail.size) == 96
 
 
 def test_recipe_editor_round_trips_hidden_fields_and_detects_external_edit(client, workspace, sample):

@@ -1,4 +1,5 @@
 from collections import defaultdict
+from collections.abc import Callable
 from dataclasses import dataclass
 from functools import lru_cache
 from io import BytesIO
@@ -101,12 +102,16 @@ def _file_version(path: Path) -> tuple[int, ...]:
 
 
 @lru_cache(maxsize=8)
-def _read_inventory(path: Path, _version: tuple[int, ...]) -> dict[str, Asset]:
+def _read_inventory(path: Path, _version: tuple[int, ...]) -> tuple[dict[str, Asset], dict[str, Asset]]:
     manifest = Manifest.model_validate(read_json(path))
     assets = {asset.id: asset for asset in manifest.assets}
     if len(assets) != len(manifest.assets):
         raise CookbookError("duplicate asset IDs in manifest")
-    return assets
+    portraits = {}
+    for asset in assets.values():
+        if asset.kind == "photo" and (portrait := asset.variants.get(PORTRAIT)):
+            portraits.setdefault(Path(portrait.path).stem, asset)
+    return assets, portraits
 
 
 @dataclass(frozen=True)
@@ -218,18 +223,28 @@ class AssetStore:
     def write_lock(self) -> FileLock:
         return self._write_lock
 
-    def registered_inventory(self) -> dict[str, Asset]:
+    def _registrations(self) -> tuple[dict[str, Asset], dict[str, Asset]]:
         try:
             version = _file_version(self.manifest_path)
         except FileNotFoundError:
-            return {}
-        return _read_inventory(self.manifest_path, version).copy()
+            return {}, {}
+        return _read_inventory(self.manifest_path, version)
 
-    def inventory(self) -> dict[str, Asset]:
-        return self._include_local_artwork(self.registered_inventory())
+    def registered_inventory(self) -> dict[str, Asset]:
+        registered, _ = self._registrations()
+        return registered.copy()
+
+    def inventory(self, *, flag_filter: Callable[[str], bool] | None = None) -> dict[str, Asset]:
+        registered, _ = self._registrations()
+        return self._include_local_artwork(registered, flag_filter=flag_filter)
+
+    def card_inventory(self, origins: tuple[Origin, ...]) -> dict[str, Asset]:
+        flags = {flag_key(place) for origin in origins if origin.country
+                 for place in (origin.country, origin.country + (origin.region or ""))}
+        return self.inventory(flag_filter=lambda stem: flag_key(stem) in flags)
 
     def get(self, asset_id: str) -> Asset:
-        registered = self.registered_inventory()
+        registered, portraits = self._registrations()
         if asset := registered.get(asset_id):
             if asset.kind == "photo":
                 return asset
@@ -238,6 +253,9 @@ class AssetStore:
                     return asset
             except (CookbookError, OSError):
                 pass
+        elif portrait := portraits.get(asset_id):
+            # Old recipe records use the portrait filename stem as their photo ID.
+            return portrait
         # Folder-added artwork and older portrait IDs also resolve through the live inventory.
         return self.find_asset(asset_id, self._include_local_artwork(registered))
 
@@ -257,7 +275,9 @@ class AssetStore:
         path = within(self.root, relative)
         return _read_local_image(path, relative, _file_version(path))
 
-    def _include_local_artwork(self, registered: dict[str, Asset]) -> dict[str, Asset]:
+    def _include_local_artwork(
+        self, registered: dict[str, Asset], *, flag_filter: Callable[[str], bool] | None = None,
+    ) -> dict[str, Asset]:
         assets = {}
         registered_artwork: dict[tuple[Path, str], list[Asset]] = defaultdict(list)
         for asset in registered.values():
@@ -269,6 +289,8 @@ class AssetStore:
         for kind, directory in (("icon", ICONS_DIRECTORY), ("flag", FLAGS_DIRECTORY)):
             for path in sorted(within(self.root, directory).glob("*")):
                 if path.suffix.casefold() not in {".png", ".jpg", ".jpeg"}:
+                    continue
+                if kind == "flag" and flag_filter is not None and not flag_filter(path.stem):
                     continue
                 relative = f"{directory}/{path.name}"
                 try:
@@ -461,6 +483,14 @@ class AssetStore:
                     add(asset.model_copy(update={"variants": {}}), image.content)
 
             missing = {country.alpha_2 for country in pycountry.countries} - national.keys()
+            if missing and starter.root != country_flags.parent and not country_flags.is_file():
+                defaults = AssetStore(country_flags.parent)
+                available = defaults.inventory(flag_filter=lambda stem: stem.upper() in missing)
+                for asset in available.values():
+                    if asset.kind == "flag":
+                        image = defaults.resolve(asset.id, inventory=available)
+                        add(asset.model_copy(update={"variants": {}}), image.content)
+                missing -= national.keys()
             if missing:
                 try:
                     with ZipFile(country_flags) as archive:

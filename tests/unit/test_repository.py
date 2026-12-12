@@ -1,9 +1,11 @@
+from os import utime
+from types import SimpleNamespace
 from uuid import uuid4
 
 import pytest
 
-from src.models.recipe import Conflict, CookbookError, NotFound
-from src.repositories import files
+from src.models.recipe import Conflict, CookbookError, NotFound, RecipeFilters
+from src.repositories import files, recipes
 from src.repositories import collections as collection_files
 from src.repositories.collections import CollectionRepository
 from src.repositories.files import atomic_write, json_bytes, within
@@ -54,6 +56,40 @@ def test_legacy_and_renamed_files_lookup_and_duplicate_ids(contracts, workspace,
         repo.list()
     with pytest.raises(Conflict, match="multiple recipe files"):
         repo.list_summaries()
+
+
+def test_catalog_reuses_recipe_reads_and_detects_replacements(workspace, sample, monkeypatch):
+    repo = workspace.recipes
+    stored = repo.create(repo.contracts.recipe({**sample, "name": "Cold bake"}))
+    path = repo.path(stored.id)
+    read_json = recipes.read_json
+    reads = []
+
+    def tracked_read(path):
+        reads.append(path)
+        return read_json(path)
+
+    monkeypatch.setattr(recipes, "read_json", tracked_read)
+    assert [row.name for row in repo.list_browse("", filters=RecipeFilters(), ids=None)] == ["Cold bake"]
+    assert [row.recipe.name for row in repo.browse_candidates("cold", ids=None)] == ["Cold bake"]
+    assert repo.list_summaries()[0].name == "Cold bake"
+    assert reads == [path]
+
+    stat = path.stat()
+    atomic_write(path, path.read_bytes().replace(b"Cold bake", b"Warm bake"))
+    utime(path, ns=(stat.st_atime_ns, stat.st_mtime_ns))
+    assert [row.name for row in repo.list_browse("", filters=RecipeFilters(), ids=None)] == ["Warm bake"]
+    assert reads == [path, path]
+
+
+def test_bounded_read_checks_for_growth_after_sizing(tmp_path, monkeypatch):
+    path = tmp_path / "input.json"
+    path.write_bytes(b"12345")
+    with monkeypatch.context() as changes:
+        changes.setattr(files.os, "fstat", lambda _: SimpleNamespace(st_size=2))
+        assert files.read_bytes(path, 5) == b"12345"
+        with pytest.raises(CookbookError, match="4-byte input limit"):
+            files.read_bytes(path, 4)
 
 
 def test_library_move_rolls_back_if_writing_the_folder_marker_fails(contracts, workspace, sample, monkeypatch):

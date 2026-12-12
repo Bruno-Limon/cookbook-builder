@@ -44,7 +44,11 @@ def json_bytes(data: object) -> bytes:
 
 def read_bytes(path: Path, limit: int) -> bytes:
     with path.open("rb") as stream:
-        data = stream.read(limit + 1)
+        # Size the first read to local files instead of allocating the maximum on every open.
+        initial = min(os.fstat(stream.fileno()).st_size + 1, limit + 1)
+        data = stream.read(initial)
+        if len(data) == initial < limit + 1:
+            data += stream.read(limit + 1 - initial)
     if len(data) > limit:
         raise CookbookError(f"{path.name} exceeds the {limit}-byte input limit")
     return data

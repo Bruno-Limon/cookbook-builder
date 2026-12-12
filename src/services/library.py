@@ -13,7 +13,8 @@ class Library:
     def asset_issues(self, recipe: Recipe) -> list[str]:
         if not (recipe.images or recipe.icons):
             return []
-        inventory = self.assets.inventory()
+        inventory = (self.assets.inventory(flag_filter=lambda _: False) if recipe.icons
+                     else self.assets.registered_inventory())
         issues = []
         for image in recipe.images:
             try:

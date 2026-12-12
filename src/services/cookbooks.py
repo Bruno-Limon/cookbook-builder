@@ -129,7 +129,7 @@ class CookbookBuilder:
     def build_card(self, recipe_id: str, renderer: ClassicRenderer, *, language: str | None = None) -> bytes:
         recipe, text = self._recipe_for_print(recipe_id, language)
         settings = self.settings.read()
-        card = self._print_card(recipe, text, self.library.assets.inventory(), require_photo=True,
+        card = self._print_card(recipe, text, self.library.assets.card_inventory(recipe.origins), require_photo=True,
                                 design=settings.recipes.get(recipe.id, CardDesign()), palette=settings.palette())
         return renderer.render(text.name, [card], single=True)
 
@@ -144,7 +144,7 @@ class CookbookBuilder:
     ) -> tuple[str, bool, int, dict | None]:
         settings = self.settings.read()
         assets = self.library.assets
-        inventory = assets.inventory()
+        inventory = assets.card_inventory(recipe.origins)
         design = settings.recipes.get(recipe.id, CardDesign())
         if appearance is not None:
             design = design.model_copy(update=appearance.model_dump())

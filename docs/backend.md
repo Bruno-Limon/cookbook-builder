@@ -35,7 +35,7 @@ Run these commands from the project folder. `init-space default` copies any lega
 .\.venv\Scripts\python.exe -m src.cli --space default list
 ```
 
-Use the space ID from the app's `/spaces/<id>/` URL with `--space`. The files under `data/spaces/<id>/` and `assets/spaces/<id>/` are the active copies. The shared starter folder supplies future spaces. The bundled `assets/shared/country-flags.zip` supplies PNGs for all 249 country and territory entries in the recipe picker, using the original aspect ratios from Flagpedia's 640 px public-domain download. [Create and switch users](web-app.md#create-and-switch-users) · [Flagpedia download and reuse terms](https://flagpedia.net/download/images)
+Use the space ID from the app's `/spaces/<id>/` URL with `--space`. The files under `data/spaces/<id>/` and `assets/spaces/<id>/` are the active copies. The starter country PNGs in `assets/shared/img/optimized/flags/` cover all 249 country and territory entries in the recipe picker. Provisioning can also use `assets/shared/country-flags.zip` to fill gaps in a starter folder. The additional flags use the original aspect ratios from Flagpedia's 640 px public-domain download. [Create and switch users](web-app.md#create-and-switch-users) · [Flagpedia download and reuse terms](https://flagpedia.net/download/images)
 
 ## Recipe selection
 

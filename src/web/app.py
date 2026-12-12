@@ -284,7 +284,7 @@ def _create_space_app(
 
     @app.get("/api/options/artwork")
     def artwork_options():
-        inventory = assets.inventory()
+        inventory = assets.inventory(flag_filter=lambda stem: "_" in stem or "-" in stem)
         return {
             "dietary_icons": {field: asset.id for field, asset in dietary_badges(inventory).items()},
             "regions": flag_regions(inventory.values()),

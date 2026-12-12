@@ -3,8 +3,12 @@ from __future__ import annotations
 from collections.abc import Callable, Iterator, Mapping
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
+from functools import lru_cache
 from math import inf
+from os import scandir, stat_result
 from pathlib import Path
+from stat import FILE_ATTRIBUTE_REPARSE_POINT, S_ISLNK
+from threading import Lock
 from uuid import UUID
 
 from filelock import FileLock
@@ -17,6 +21,13 @@ from src.repositories.contracts import Contracts
 from src.repositories.files import (
     atomic_write, digest, json_bytes, name_key, read_json, require_unique_name, uuid_name, within,
 )
+
+_CATALOG_CACHE_FILE_LIMIT = 64 * 1024
+type FileVersion = tuple[int, int, int, int]
+
+
+def _read_catalog_json(path: Path, _version: FileVersion) -> dict:
+    return read_json(path)
 
 
 def _text_matches(value: object, expected: str | None) -> bool:
@@ -98,11 +109,14 @@ class JsonRecipeRepository:
         self.directory = directory.resolve()
         self.contracts = contracts
         self._write_lock = FileLock(self.directory / ".write.lock", timeout=10)
+        self._catalog_document = lru_cache(maxsize=2048)(_read_catalog_json)
+        self._catalog_record = lru_cache(maxsize=2048)(self._read)
+        self._catalog_lock = Lock()
 
     def path(self, recipe_id: UUID | str) -> Path:
         key = uuid_name(recipe_id)
         name = f"{key}.json"
-        matches = [path for path in self._recipe_paths(f"*{name}")
+        matches = [path for path, _ in self._recipe_paths(name)
                    if path.name.lower() == name or path.name.lower().endswith("--" + name)]
         if len(matches) > 1:
             raise Conflict(f"multiple recipe files for {key}")
@@ -113,18 +127,35 @@ class JsonRecipeRepository:
                       if not folder.name.startswith(".") and not folder.is_symlink()
                       and not folder.is_junction())
 
-    def _recipe_paths(self, pattern: str, *, keys: set[str] | None = None) -> Iterator[Path]:
+    def _recipe_paths(self, suffix: str, *, keys: set[str] | None = None) -> Iterator[tuple[Path, stat_result]]:
         for folder in (self.directory, *self.folders()):
-            for path in folder.glob(pattern, case_sensitive=False):
-                if path.name.startswith(".") or (keys is not None and path.stem.lower().rsplit("--", 1)[-1] not in keys):
-                    continue
-                if path.is_symlink():
-                    raise CookbookError(f"Recipe file {path.name!r} is a link.")
-                yield within(self.directory, path.relative_to(self.directory).as_posix())
+            if folder != self.directory:
+                folder = within(self.directory, folder.name)
+            try:
+                entries = scandir(folder)
+            except (FileNotFoundError, NotADirectoryError):
+                continue
+            with entries:
+                for entry in entries:
+                    name = entry.name.casefold()
+                    if name.startswith(".") or not name.endswith(suffix):
+                        continue
+                    path = folder / entry.name
+                    if keys is not None and path.stem.lower().rsplit("--", 1)[-1] not in keys:
+                        continue
+                    info = entry.stat(follow_symlinks=False)
+                    if S_ISLNK(info.st_mode):
+                        raise CookbookError(f"Recipe file {entry.name!r} is a link.")
+                    if "\\" in entry.name or ":" in entry.name or (
+                        getattr(info, "st_file_attributes", 0) & FILE_ATTRIBUTE_REPARSE_POINT
+                    ):
+                        path = within(self.directory, path.relative_to(self.directory).as_posix())
+                        info = path.stat()
+                    yield path, info
 
     def locations(self, ids: set[UUID] | None = None) -> dict[UUID, Path]:
         keys = {str(recipe_id) for recipe_id in ids} if ids is not None else None
-        return {UUID(key): path for path, key in self._recipe_files(keys=keys)}
+        return {UUID(key): path for path, key, _ in self._recipe_files(keys=keys)}
 
     def _existing_recipe(self, document: dict) -> Recipe:
         return self.contracts.recipe(document, existing=True)
@@ -158,10 +189,10 @@ class JsonRecipeRepository:
         return recipe
 
     def _read[T: Recipe | RecipeSummary](
-        self, path: Path, parse: Callable[[dict], T], *, key: str | None = None
+        self, path: Path, parse: Callable[[dict], T], *, key: str | None = None, version: FileVersion | None = None,
     ) -> tuple[T, dict]:
         try:
-            document = read_json(path)
+            document = read_json(path) if version is None else self._catalog_document(path, version)
             recipe = parse(document)
         except InvalidField as exc:
             raise InvalidField(f"{path.name}: {exc}", exc.path) from exc
@@ -209,16 +240,25 @@ class JsonRecipeRepository:
         self, query: str, parse: Callable[[dict], T], ids: set[UUID] | None,
     ) -> Iterator[tuple[T, dict]]:
         query = query.casefold()
-        for path, key in self._recipe_files():
+        catalog = parse in (self.contracts.recipe_summary, self.contracts.recipe_browse)
+        for path, key, info in self._recipe_files():
             if ids is not None and UUID(key) not in ids:
                 continue
-            recipe, document = self._read(path, parse, key=key)
+            if catalog and info.st_size <= _CATALOG_CACHE_FILE_LIMIT:
+                # Windows directory entries can omit the file ID needed to detect atomic replacements.
+                if not info.st_ino:
+                    info = path.stat()
+                version = info.st_mtime_ns, info.st_ctime_ns, info.st_size, info.st_ino
+                with self._catalog_lock:
+                    recipe, document = self._catalog_record(path, parse, key=key, version=version)
+            else:
+                recipe, document = self._read(path, parse, key=key)
             if query in recipe.name.casefold():
                 yield recipe, document
 
-    def _recipe_files(self, *, keys: set[str] | None = None) -> Iterator[tuple[Path, str]]:
+    def _recipe_files(self, *, keys: set[str] | None = None) -> Iterator[tuple[Path, str, stat_result]]:
         seen = set()
-        for path in sorted(self._recipe_paths("*.json", keys=keys), key=lambda entry: (entry.name.casefold(), entry)):
+        for path, info in sorted(self._recipe_paths(".json", keys=keys), key=lambda entry: (entry[0].name.casefold(), entry[0])):
             suffix = path.stem.rsplit("--", 1)[-1]
             key = uuid_name(suffix)
             if suffix.lower() != key:
@@ -226,13 +266,13 @@ class JsonRecipeRepository:
             if key in seen:
                 raise Conflict(f"multiple recipe files for {key}")
             seen.add(key)
-            yield path, key
+            yield path, key, info
 
     def assign_courses(self, mapping: Mapping[str, str], *, dry_run: bool = False) -> dict:
         changes: dict[Path, bytes] = {}
         unmapped: dict[str, int] = {}
         with self.write_lock():
-            for path, key in self._recipe_files():
+            for path, key, _ in self._recipe_files():
                 recipe, document = self._read(path, self._existing_recipe, key=key)
                 category = recipe.classification.category
                 if category is None or category not in mapping:
@@ -266,7 +306,7 @@ class JsonRecipeRepository:
                 raise NotFound("The destination library folder is unavailable.")
             if self.path(recipe.id).exists():
                 raise Conflict(f"recipe ID {recipe.id} already exists")
-            require_unique_name(recipe.name, "name", "recipe", (path for path, _ in self._recipe_files()))
+            require_unique_name(recipe.name, "name", "recipe", (path for path, _, _ in self._recipe_files()))
             now = datetime.now(timezone.utc).isoformat()
             prefix = f"{recipe.slug[:100]}--" if recipe.slug else ""
             path = within(directory, f"{prefix}{recipe.id}.json")
@@ -279,7 +319,7 @@ class JsonRecipeRepository:
                 raise Conflict("This recipe changed on disk. Reload it before saving.")
             if name_key(old.name) != name_key(recipe.name):
                 require_unique_name(recipe.name, "name", "recipe", (
-                    path for path, key in self._recipe_files() if key != str(recipe.id)
+                    path for path, key, _ in self._recipe_files() if key != str(recipe.id)
                 ))
             return self._save(self.path(recipe.id), {
                 **recipe.document(), "created_at": old.document()["created_at"],
