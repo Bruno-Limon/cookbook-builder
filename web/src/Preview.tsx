@@ -1,10 +1,11 @@
-import { ChevronLeft, ChevronRight, Maximize2, Minimize2 } from "lucide-react";
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { api, json, query } from "./api";
+import { Crop, Maximize2, Minimize2 } from "lucide-react";
+import { useEffect, useRef, useState, type ReactNode, type Ref } from "react";
+import { api, json, query, useDebounced } from "./api";
 import { useLanguage } from "./i18n";
 import type { MessageKey } from "./messages";
-import type { Book, CardDesign, Preview, Recipe } from "./types";
-import { DiagnosticMessage, ErrorBox } from "./ui";
+import { centerCrop, PhotoHandles, squareCrop, usePhotoSource, type LivePhoto, type PhotoBox } from "./PhotoEditor";
+import type { Book, BookPreview, CardDesign, PhotoCrop, PhotoSources, Preview, Recipe } from "./types";
+import { DiagnosticMessage, ErrorBox, PageControl } from "./ui";
 
 const pxPerMm = 96 / 25.4;
 const fitAreas: Readonly<Record<string, MessageKey | undefined>> = {
@@ -13,8 +14,11 @@ const fitAreas: Readonly<Record<string, MessageKey | undefined>> = {
   "group-title": "groupTitle", ingredients: "ingredients", steps: "steps",
 };
 
-export function Paper({ html, height, onFit }: {
-  html: string; height: number; onFit?: (result: { height: number; areas?: string[]; error?: string }) => void;
+type CardFit = { height: number; areas?: string[]; error?: string; photoBox?: PhotoBox | null };
+
+export function Paper({ html, height, onFit, photoReady, livePhoto, overlay }: {
+  html: string; height: number; onFit?: (result: CardFit) => void; photoReady?: boolean; livePhoto?: LivePhoto;
+  overlay?: (scale: number) => ReactNode;
 }) {
   const { t } = useLanguage();
   const viewport = useRef<HTMLDivElement>(null);
@@ -39,22 +43,28 @@ export function Paper({ html, height, onFit }: {
     window.addEventListener("message", measure);
     return () => window.removeEventListener("message", measure);
   }, [onFit]);
+  useEffect(() => {
+    if (photoReady) {
+      frame.current?.contentWindow?.postMessage({ type: "cookbook-card-photo", ...livePhoto }, "*");
+    }
+  }, [html, photoReady, livePhoto]);
   const scale = Math.min(1, available / width);
   return <div className="paper-viewport" ref={viewport}>
     <div className="paper-window" style={{ width: width * scale, height: height * pxPerMm * scale }}>
       <iframe ref={frame} title={t(height === 297 ? "cookbookSheet" : "printableRecipe")} sandbox={onFit ? "allow-scripts" : ""}
         srcDoc={html} style={{ width: Math.ceil(width), height: Math.ceil(height * pxPerMm), transform: "scale(" + scale + ")" }} />
+      {overlay?.(scale)}
     </div>
   </div>;
 }
 
-function useProof(path: string | null, body?: Book | Recipe, debounce = 0, revision = 0) {
-  const [proof, setProof] = useState<Preview>();
+function useProof<T = Preview>(path: string | null, body?: Book | Recipe, debounce = 0, revision = 0) {
+  const [loaded, setLoaded] = useState<{ path: string; body?: Book | Recipe; proof: T }>();
   const [error, setError] = useState<unknown>();
   const [pending, setPending] = useState(false);
   useEffect(() => {
     if (!path) {
-      setProof(undefined);
+      setLoaded(undefined);
       setPending(false);
       setError(undefined);
       return;
@@ -63,9 +73,9 @@ function useProof(path: string | null, body?: Book | Recipe, debounce = 0, revis
     setError(undefined);
     const controller = new AbortController();
     const timer = window.setTimeout(() => {
-      api<Preview>(path, body ? json(body, "POST", controller.signal) : { signal: controller.signal }).then(result => {
+      api<T>(path, body ? json(body, "POST", controller.signal) : { signal: controller.signal }).then(result => {
         if (controller.signal.aborted) return;
-        setProof(result);
+        setLoaded({ path, body, proof: result });
         setPending(false);
       }, reason => {
         if (controller.signal.aborted) return;
@@ -75,22 +85,29 @@ function useProof(path: string | null, body?: Book | Recipe, debounce = 0, revis
     }, debounce);
     return () => { window.clearTimeout(timer); controller.abort(); };
   }, [path, body, debounce, revision]);
-  return { proof, pending, error };
+  return { loaded, proof: loaded?.proof, pending, error };
 }
 
-export function CardPreview({ id, draft, design, revision, expanded, onExpand, controls }: {
+type PhotoEditing = {
+  photoId?: string; crop?: PhotoCrop; disabled: boolean; onChange: (crop: PhotoCrop | undefined) => void;
+};
+
+export function CardPreview({ id, draft, design, revision, expanded, onExpand, controls, photoEditor }: {
   id?: string; draft?: Recipe; design?: CardDesign; revision?: number; expanded: boolean; onExpand: () => void;
-  controls?: ReactNode;
+  controls?: ReactNode; photoEditor: PhotoEditing;
 }) {
   const previewDraft = draft && (id || draft.name.trim());
   const path = previewDraft ? "/previews/card" : id ? "/recipes/" + id + "/preview" : null;
-  const url = path && design ? path + query(design) : path;
+  const url = path && design ? path + query({ image_side: design.image_side, layout: design.layout,
+    accent_color: design.accent_color }) : path;
   const { proof, pending, error } = useProof(url, previewDraft ? draft : undefined, draft || design ? 200 : 0, revision);
+  const sources = proof?.photo_sources?.reference === photoEditor.photoId ? proof?.photo_sources : undefined;
   return <MeasuredCard proof={proof} pending={pending} error={error}
-    expanded={expanded} onExpand={onExpand} empty={path === null} controls={controls} />;
+    expanded={expanded} onExpand={onExpand} empty={path === null} controls={controls} photoEditor={photoEditor}
+    sources={sources} />;
 }
 
-function MeasuredCard({ proof, pending, error, expanded, onExpand, empty, controls }: {
+function MeasuredCard({ proof, pending, error, expanded, onExpand, empty, controls, photoEditor, sources }: {
   proof?: Preview;
   pending: boolean;
   error: unknown;
@@ -98,9 +115,11 @@ function MeasuredCard({ proof, pending, error, expanded, onExpand, empty, contro
   onExpand: () => void;
   empty: boolean;
   controls?: ReactNode;
+  photoEditor: PhotoEditing;
+  sources?: PhotoSources;
 }) {
   const { t } = useLanguage();
-  const [fit, setFit] = useState<{ html?: string; height: number; areas?: string[]; error?: string }>({ height: 99 });
+  const [fit, setFit] = useState<CardFit & { html?: string }>({ height: 99 });
   const currentFit = fit.html === proof?.html ? fit : { height: proof?.height_mm ?? 99 };
   return <aside className="proof-pane" aria-label={t("recipePreview")}>
     <div className="proof-heading">
@@ -119,7 +138,9 @@ function MeasuredCard({ proof, pending, error, expanded, onExpand, empty, contro
     {pending && !proof && <p className="preview-status muted" role="status">{t("renderingCard")}</p>}
     {error != null && proof && <p className="muted">{t("lastValidPreview")}</p>}
     {proof && <>
-      <Paper html={proof.html} height={currentFit.height} onFit={result => setFit({ ...result, html: proof.html })} />
+      <EditablePaper key={photoEditor.photoId} html={proof.html} fit={currentFit} sources={sources}
+        onFit={result => setFit({ ...result, html: proof.html })} crop={photoEditor.crop}
+        onChange={photoEditor.onChange} disabled={photoEditor.disabled} />
       {currentFit.error && <p className="notice error" role="alert">{t("measureCardFailed")}</p>}
       {!!currentFit.areas?.length && <p className="notice error" role="alert">
         {t(currentFit.height === 99 ? "singleCardOverflow" : "doubleCardOverflow", {
@@ -137,23 +158,85 @@ function MeasuredCard({ proof, pending, error, expanded, onExpand, empty, contro
   </aside>;
 }
 
-export function SheetPreview({ book, sheet, onSheet }: { book: Book; sheet: number; onSheet: (sheet: number) => void }) {
+function EditablePaper({ html, fit, onFit, sources, crop, disabled, onChange }: {
+  html: string; fit: CardFit; onFit: (fit: CardFit) => void; sources?: PhotoSources;
+  crop?: PhotoCrop; disabled: boolean; onChange: (crop: PhotoCrop | undefined) => void;
+}) {
   const { t } = useLanguage();
-  const ready = book.title.trim() && book.entries.length > 0;
-  const { proof, pending, error } = useProof(ready ? "/previews/book" + query({ sheet }) : null, book, 420);
-  return <aside className="proof-pane" aria-label={t("cookbookPreview")}>
+  const [session, setSession] = useState<{ before?: PhotoCrop }>();
+  const box = fit.photoBox;
+  const editable = Boolean(sources?.original && box && !disabled);
+  const editing = Boolean(editable && session);
+  const result = usePhotoSource(editing || crop ? sources : undefined);
+  const loaded = result?.photo;
+  const center = loaded ? centerCrop(loaded) : undefined;
+  const livePhoto = box && loaded && crop ? { key: loaded.key, file: loaded.file,
+    crop: fit.height === 198 ? squareCrop(crop) : crop } : undefined;
+
+  useEffect(() => { if (disabled) setSession(undefined); }, [disabled]);
+
+  useEffect(() => {
+    if (editing && center && !crop) onChange(center);
+  }, [editing, center, crop, onChange]);
+
+  return <>
+    {sources?.original && <div className="photo-tools">
+      {editing ? <>
+        <div className="actions">
+          <button className="button small" type="button" disabled={!center}
+            onClick={() => onChange(center)}>{t("centerPhoto")}</button>
+          <button className="button small" type="button" disabled={!crop}
+            onClick={() => setSession(undefined)}>{t("done")}</button>
+          <button className="button small" type="button" onClick={() => {
+            onChange(session?.before);
+            setSession(undefined);
+          }}>{t("cancel")}</button>
+        </div>
+        <p className="muted">{t("framePhotoHelp")}</p>
+        {!result && <p className="muted" role="status">{t("loadingPhoto")}</p>}
+        <ErrorBox error={result?.error} />
+      </> : <div className="actions">
+        <button className="button small" type="button" disabled={!editable} onClick={() => {
+          setSession({ before: crop });
+          onChange(undefined);
+        }}>
+          <Crop size={15} />{t("adjustPhoto")}
+        </button>
+      </div>}
+    </div>}
+    <Paper html={html} height={fit.height} onFit={onFit} photoReady={Boolean(box)} livePhoto={livePhoto}
+      overlay={editing && box && crop && center ? scale => <PhotoHandles box={box} scale={scale}
+        crop={crop} center={center} onChange={onChange} /> : undefined} />
+  </>;
+}
+
+export function useBookPreview(book: Book, sheet: number) {
+  const ready = Boolean(book.title.trim() && book.entries.length);
+  const settled = useDebounced(book, 420);
+  const path = ready && settled === book ? "/previews/book" + query({ sheet, clamp: true }) : null;
+  const { loaded, pending, error } = useProof<BookPreview>(path, book);
+  const layout = loaded?.body === book ? loaded.proof : undefined;
+  const proof = loaded?.path === path && !pending && !error ? layout : undefined;
+  return { ready, layout, proof, error: path ? error : undefined, pending: ready && (!path || pending || (!proof && !error)) };
+}
+
+export function SheetPreview({ preview, sheet, onSheet, paneRef }: {
+  preview: ReturnType<typeof useBookPreview>; sheet: number; onSheet: (sheet: number) => void; paneRef: Ref<HTMLElement>;
+}) {
+  const { t } = useLanguage();
+  const { ready, layout, proof, pending, error } = preview;
+  const current = proof?.sheet ?? Math.min(sheet, layout?.sheet_count ?? sheet);
+  return <aside ref={paneRef} className="proof-pane" aria-label={t("cookbookPreview")}>
     <div className="proof-heading">
-      <div><h2>{t("sheetPreview")}</h2><span className="muted">{t("sheetNumber", { sheet })}</span></div>
-      <div className="row-actions">
-        <button className="icon-button" type="button" aria-label={t("previousSheet")} disabled={sheet <= 1 || pending}
-          onClick={() => onSheet(sheet - 1)}><ChevronLeft size={18} /></button>
-        <button className="icon-button" type="button" aria-label={t("nextSheet")} disabled={!proof?.has_next || pending || !!error}
-          onClick={() => onSheet(sheet + 1)}><ChevronRight size={18} /></button>
+      <div>
+        <h2>{t("sheetPreview")}</h2><span className="muted">A4</span>
+        {layout && <span className="muted proof-updating" role="status">{pending ? t("layingOutSheet", { sheet: current }) : ""}</span>}
       </div>
+      {layout && <PageControl page={current} pages={layout.sheet_count} onPage={onSheet} sheets />}
     </div>
     {!ready && <p className="empty small-empty">{t("sheetNotReady")}</p>}
-    {pending && <p className="muted" role="status">{t("layingOutSheet", { sheet })}</p>}
+    {pending && !layout && <p className="muted" role="status">{t("layingOutBook")}</p>}
     <ErrorBox error={error} />
-    {!pending && !error && proof && ready && <Paper html={proof.html} height={297} />}
+    {!error && layout && <Paper html={layout.html} height={297} />}
   </aside>;
 }

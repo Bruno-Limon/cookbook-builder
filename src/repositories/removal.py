@@ -56,6 +56,7 @@ def remove_recipes(
 
 
 def remove_asset(recipes: JsonRecipeRepository, assets: AssetStore, asset_id: str) -> None:
+    assets.require_writable(asset_id)
     with recipes.write_lock(), assets.write_lock():
         asset = assets.find_asset(asset_id, assets.registered_inventory() | assets.inventory())
         rewrites = _symbol_removals(recipes, {asset.id, asset_id})

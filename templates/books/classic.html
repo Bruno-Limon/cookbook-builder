@@ -59,7 +59,7 @@
 <html lang="{{ language }}">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src 'self'{% if preview_script %}; script-src 'unsafe-inline'{% endif %}">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:{% if preview_script %} blob:{% endif %}; style-src 'unsafe-inline'; font-src 'self'{% if preview_script %}; script-src 'unsafe-inline'{% endif %}">
   <title>{{ title }}</title>
   <style>@page { size: 210mm {{ height_mm }}mm; margin: 0; }
 :root { --sheet-height: {{ height_mm }}mm; --accent: {{ accent }}; --photo-mask: url("{{ photo_mask }}"); }

@@ -1,7 +1,7 @@
 import { Download, Save, Trash2 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { api, json, saveRecord, useResource } from "./api";
+import { api, apiUrl, json, saveRecord, useResource } from "./api";
 import { CardDesignControls, CourseColorsPage, defaultCardDesign } from "./CardDesign";
 import { hexColor } from "./ColorPicker";
 import { DeleteRecipesDialog } from "./DeleteRecipes";
@@ -10,7 +10,7 @@ import { useLanguage } from "./i18n";
 import { CardPreview } from "./Preview";
 import { PrintButton } from "./Print";
 import { RecipeArtwork, RecipeDetails, RecipeIngredients, RecipeMethod } from "./RecipeFields";
-import type { ArtworkOptions, CardDesign, CourseColors, Library, LibraryRow, Recipe, Saved } from "./types";
+import type { ArtworkOptions, CardDesign, CourseColors, Library, LibraryRow, PhotoCrop, Recipe, Saved } from "./types";
 import { DiagnosticMessage, Dialog, ErrorBox, PageHeading, TabBar, useDirtyGuard } from "./ui";
 
 const tabs = [["details", "details"], ["ingredients", "ingredients"], ["method", "method"], ["artwork", "artwork"]] as const;
@@ -37,6 +37,7 @@ function RecipeWorkspace({ id }: { id: string }) {
   const isNew = id === "new";
   const navigate = useNavigate();
   const [revision, setRevision] = useState(0);
+  const [loadedRevision, setLoadedRevision] = useState(0);
   const [previewRevision, setPreviewRevision] = useState(0);
   const artwork = useResource<ArtworkOptions>("/options/artwork", previewRevision);
   const resource = useResource<Saved<Recipe>>(isNew ? null : "/recipes/" + id, revision);
@@ -54,6 +55,7 @@ function RecipeWorkspace({ id }: { id: string }) {
   const [tab, setTab] = useState<Tab>("details");
   const [design, setDesign] = useState(defaultCardDesign);
   const [savedDesign, setSavedDesign] = useState<Saved<CardDesign>>();
+  const [photoEdit, setPhotoEdit] = useState<{ id: string; crop: PhotoCrop }>();
   const [courseColorsOpen, setCourseColorsOpen] = useState(false);
   const [courseColorsDirty, setCourseColorsDirty] = useState(false);
   const [updatedPalette, setUpdatedPalette] = useState<CourseColors>();
@@ -61,41 +63,55 @@ function RecipeWorkspace({ id }: { id: string }) {
   const accentColor = hexColor(design.accent_color ?? "");
   const invalidColor = design.accent_color !== null && !accentColor;
   const savedAppearance = savedDesign?.record ?? defaultCardDesign;
+  const photoId = recipe?.images[0]?.asset_id;
+  const crop = photoEdit?.id === photoId ? photoEdit?.crop : undefined;
   const nextDesign = {
     ...design, accent_color: invalidColor ? savedAppearance.accent_color : accentColor ?? null,
   };
   const designDirty = invalidColor || nextDesign.image_side !== savedAppearance.image_side ||
     nextDesign.layout !== savedAppearance.layout || nextDesign.accent_color !== savedAppearance.accent_color;
-  const hasChanges = dirty || designDirty;
+  const hasChanges = dirty || designDirty || !!crop;
+  const designReady = isNew || (!!savedDesign && !designResource.pending);
+  const designSavePending = !designReady && designDirty;
+  const canSave = hasChanges || !token;
   const allowNavigation = useDirtyGuard(hasChanges || courseColorsDirty);
   const saved = resource.data;
   useEffect(() => {
     if (!saved) return;
     setRecipe(saved.record);
+    setLoadedRevision(revision);
     setToken(saved.token);
     setWarnings(saved.warnings ?? []);
     setDirty(false);
+    setPhotoEdit(undefined);
     setError(undefined);
-  }, [saved]);
+  }, [saved, revision]);
   useEffect(() => {
     if (!designResource.data) return;
     setSavedDesign(designResource.data);
     setDesign(designResource.data.record);
   }, [designResource.data]);
 
+  const editFraming = useCallback((next: PhotoCrop | undefined) => {
+    setPhotoEdit(photoId && next ? { id: photoId, crop: next } : undefined);
+    setError(undefined);
+  }, [photoId]);
+
   function update(next: Recipe) {
+    if (next.images[0]?.asset_id !== photoId) setPhotoEdit(undefined);
     setRecipe(next);
     setDirty(true);
     setError(undefined);
   }
 
   async function save(): Promise<string | null> {
-    if (!recipe || !recipe.name.trim() || invalidColor) return null;
-    if (!hasChanges && token) return recipe.id;
+    if (!recipe || !recipe.name.trim() || invalidColor || designSavePending) return null;
+    if (!canSave) return recipe.id;
     setBusy(true);
     setError(undefined);
     try {
-      if (dirty || !token) {
+      const saveRecipe = dirty || !token;
+      if (saveRecipe) {
         const slug = recipe.name.normalize("NFKD").toLowerCase().replace(/[\u0300-\u036f]/g, "")
           .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 100).replace(/-$/, "");
         const record = isNew && !token && !recipe.slug ? { ...recipe, slug: slug || "recipe" } : recipe;
@@ -112,6 +128,11 @@ function RecipeWorkspace({ id }: { id: string }) {
         setSavedDesign(result);
         setDesign(result.record);
       }
+      if (photoId && crop) {
+        await api("/assets/" + encodeURIComponent(photoId) + "/portrait", json(crop, "PUT"));
+        setPhotoEdit(undefined);
+      }
+      if (designDirty || crop || saveRecipe) setPreviewRevision(current => current + 1);
       if (isNew) {
         allowNavigation();
         void navigate("/recipes/" + recipe.id, { replace: true });
@@ -136,11 +157,11 @@ function RecipeWorkspace({ id }: { id: string }) {
     <PageHeading title={recipe?.name || t(isNew ? "newRecipe" : "recipe")}
       context={recipe ? t(recipeStatusLabels[recipe.status]) : undefined} back={{ to: "/recipes", label: t("recipes") }}
       actions={recipe && <>
-        <PrintButton kind="card" ready={!busy && !invalidColor && !!recipe.name.trim() && !!recipe.images.length}
-          dirty={hasChanges || !token} prepare={save} />
+        <PrintButton kind="card" ready={!busy && !invalidColor && !!recipe.name.trim() && !!recipe.images.length && !designSavePending}
+          dirty={canSave} prepare={save} />
         {!!token && <button type="button" className="button remove" disabled={busy}
           onClick={() => setConfirmDelete(true)}><Trash2 size={16} />{t("deleteRecipe")}</button>}
-        <button type="button" className="button primary" disabled={busy || invalidColor || !recipe.name.trim() || (!hasChanges && !!token)}
+        <button type="button" className="button primary" disabled={busy || invalidColor || !recipe.name.trim() || !canSave || designSavePending}
           onClick={() => void save()}><Save size={16} />{t(busy ? "saving" : "save")}</button>
       </>} />
     <ErrorBox error={error ?? resource.error} />
@@ -155,7 +176,7 @@ function RecipeWorkspace({ id }: { id: string }) {
         {resource.pending && !recipe && <p role="status" className="editor-body muted">{t("loadingRecipe")}</p>}
         {recipe && <>
           <TabBar name="recipeFields" selected={tab} tabs={tabs} onSelect={setTab} />
-          <fieldset className="editor-body" disabled={busy} key={revision}>
+          <fieldset className="editor-body" disabled={busy} key={loadedRevision}>
             {tab === "details" && <>
               {isNew && !token && <RecipeDestination value={destination} onChange={setDestination} />}
               <RecipeDetails recipe={recipe} update={update} error={error} artwork={artwork.data} />
@@ -167,7 +188,7 @@ function RecipeWorkspace({ id }: { id: string }) {
           </fieldset>
           <footer className="editor-footer">
             <span className="muted" role="status">{t(hasChanges ? "unsaved" : token ? "saved" : "newDraft")}</span>
-            {!!token && <a className="text-link" href={"/api/recipes/" + recipe.id + "/json"}><Download size={15} />{t("recipeJson")}</a>}
+            {!!token && <a className="text-link" href={apiUrl("/recipes/" + recipe.id + "/json")}><Download size={15} />{t("recipeJson")}</a>}
           </footer>
         </>}
         {!!warnings.length && <ul className="workspace-warnings">{warnings.map((warning, index) => <li key={index}>
@@ -177,10 +198,11 @@ function RecipeWorkspace({ id }: { id: string }) {
       <CardPreview id={isNew ? undefined : id} draft={dirty || isNew ? recipe : undefined}
         design={designDirty ? nextDesign : undefined} revision={previewRevision}
         expanded={expanded} onExpand={() => setExpanded(current => !current)}
+        photoEditor={{ photoId, crop, disabled: busy, onChange: editFraming }}
         controls={recipe && <>
           <ErrorBox error={designResource.error} />
           <CardDesignControls value={design} standard={standardColor}
-            disabled={busy || (!isNew && (designResource.pending || !savedDesign))}
+            disabled={busy || !designReady}
             onChange={setDesign} onCourseColors={() => setCourseColorsOpen(true)} />
         </>} />
     </div>

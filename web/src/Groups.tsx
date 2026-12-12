@@ -1,12 +1,12 @@
 import { BookCopy, BookOpen, CopyPlus, GripVertical, LibraryBig, Plus, Save, Trash2, X } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState, type CSSProperties } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { request, saveRecord, useResource } from "./api";
 import { RecipePicker } from "./Catalog";
 import { DeleteRecipesDialog, type RecipeRemoval, type RecipeToDelete } from "./DeleteRecipes";
 import { cardCount, recipeCount } from "./display";
 import { useLanguage } from "./i18n";
-import { SheetPreview } from "./Preview";
+import { SheetPreview, useBookPreview } from "./Preview";
 import { PrintButton } from "./Print";
 import type { Book, BookRow, Library, LibraryRow, RecipeRow, Saved } from "./types";
 import { Dialog, ErrorBox, MoveButtons, moved, PageHeading, SelectRecipePage, useDirtyGuard } from "./ui";
@@ -93,7 +93,7 @@ function LoadBook({ id }: { id: string }) {
 }
 
 function BookEditor({ saved, selection }: { saved?: Saved<Book>; selection: RecipeRow[] }) {
-  const { t } = useLanguage();
+  const { t, number } = useLanguage();
   const navigate = useNavigate();
   const [id] = useState(() => saved?.record.id ?? crypto.randomUUID());
   const [title, setTitle] = useState(saved?.record.title ?? "");
@@ -108,7 +108,18 @@ function BookEditor({ saved, selection }: { saved?: Saved<Book>; selection: Reci
   const [dragging, setDragging] = useState<string>();
   const allowNavigation = useDirtyGuard(dirty);
   const book: Book = useMemo(() => ({ id, title, entries: rows.map(row => row.recipe) }), [id, title, rows]);
+  const preview = useBookPreview(book, sheet);
+  const previewPane = useRef<HTMLElement>(null);
   const canSave = !!title.trim() && (rows.length > 0 || !!token);
+
+  function showPlacementSheet(next: number) {
+    setSheet(next);
+    const pane = previewPane.current;
+    const top = pane?.getBoundingClientRect().top;
+    if (top !== undefined && (top < 0 || top + 60 > window.innerHeight)) {
+      pane?.scrollIntoView({ block: "start" });
+    }
+  }
 
   function change(next: Placement[]) {
     setRows(next);
@@ -157,40 +168,50 @@ function BookEditor({ saved, selection }: { saved?: Saved<Book>; selection: Reci
           <div className="section-heading"><h3>{t("printOrder")}</h3><button className="button small" type="button"
             onClick={() => setPicker(true)}><Plus size={16} />{t("addRecipes")}</button></div>
           {!rows.length && <p className="empty small-empty">{t("printOrderEmpty")}</p>}
-          <ol className="placement-list">{rows.map((entry, index) => {
-            const name = names[entry.recipe] ?? t("missingRecipe");
-            return <li key={entry.key} draggable={!busy} className={dragging === entry.key ? "dragging" : ""}
-              onDragStart={event => {
-                event.dataTransfer.setData("text/x-cookbook-placement", entry.key);
-                event.dataTransfer.effectAllowed = "move";
-                setDragging(entry.key);
-              }}
-              onDragEnd={() => setDragging(undefined)}
-              onDragOver={event => { if (dragging) event.preventDefault(); }}
-              onDrop={event => {
-                event.preventDefault();
-                const key = event.dataTransfer.getData("text/x-cookbook-placement");
-                const from = rows.findIndex(row => row.key === key);
-                if (from >= 0 && from !== index) change(moved(rows, from, index));
-                setDragging(undefined);
-              }}>
-              <span className="placement-name"><GripVertical size={16} aria-hidden="true" />
-                {names[entry.recipe] ? <Link to={"/recipes/" + entry.recipe}>{name}</Link> : <span className="field-error" title={entry.recipe}>{name}</span>}
-              </span>
-              <div className="row-actions">
-                <button className="icon-button" type="button" aria-label={t("repeatRecipe", { name })} onClick={() =>
-                  change([...rows.slice(0, index + 1), placement(entry.recipe), ...rows.slice(index + 1)])}><CopyPlus size={16} /></button>
-                <MoveButtons index={index} total={rows.length} name={name}
-                  onMove={(from, to) => change(moved(rows, from, to))}
-                  onRemove={() => change(rows.filter(row => row.key !== entry.key))} />
-              </div>
-            </li>;
-          })}</ol>
+          <ol className="placement-list" role="list"
+            style={{ "--placement-number-width": `${number(rows.length).length + 1}ch` } as CSSProperties}>
+            {rows.map((entry, index) => {
+              const name = names[entry.recipe] ?? t("missingRecipe");
+              const placementSheet = preview.layout?.placement_sheets[index];
+              return <li key={entry.key} draggable={!busy} className={dragging === entry.key ? "dragging" : ""}
+                onDragStart={event => {
+                  event.dataTransfer.setData("text/x-cookbook-placement", entry.key);
+                  event.dataTransfer.effectAllowed = "move";
+                  setDragging(entry.key);
+                }}
+                onDragEnd={() => setDragging(undefined)}
+                onDragOver={event => { if (dragging) event.preventDefault(); }}
+                onDrop={event => {
+                  event.preventDefault();
+                  const key = event.dataTransfer.getData("text/x-cookbook-placement");
+                  const from = rows.findIndex(row => row.key === key);
+                  if (from >= 0 && from !== index) change(moved(rows, from, index));
+                  setDragging(undefined);
+                }}>
+                <span className="placement-number" aria-hidden="true">{number(index + 1)}.</span>
+                <div className="placement-main">
+                  <span className="placement-name"><GripVertical size={16} aria-hidden="true" />
+                    {names[entry.recipe] ? <Link to={"/recipes/" + entry.recipe}>{name}</Link> : <span className="field-error" title={entry.recipe}>{name}</span>}
+                  </span>
+                  <div className="placement-actions">
+                    {placementSheet !== undefined && <button className="button small placement-sheet" type="button"
+                      aria-label={t("jumpToPlacement", { sheet: placementSheet, name })}
+                      onClick={() => showPlacementSheet(placementSheet)}>{t("placementSheet", { sheet: placementSheet })}</button>}
+                    <button className="icon-button" type="button" aria-label={t("repeatRecipe", { name })} onClick={() =>
+                      change([...rows.slice(0, index + 1), placement(entry.recipe), ...rows.slice(index + 1)])}><CopyPlus size={16} /></button>
+                    <MoveButtons index={index} total={rows.length} name={name}
+                      onMove={(from, to) => change(moved(rows, from, to))}
+                      onRemove={() => change(rows.filter(row => row.key !== entry.key))} />
+                  </div>
+                </div>
+              </li>;
+            })}
+          </ol>
         </fieldset>
         <footer className="editor-footer"><span role="status" className="muted">{t(dirty ? "unsaved" : token ? "saved" : "newCookbook")}</span>
           <span className="muted">{cardCount(t, rows.length)}</span></footer>
       </section>
-      <SheetPreview book={book} sheet={sheet} onSheet={setSheet} />
+      <SheetPreview preview={preview} sheet={sheet} onSheet={setSheet} paneRef={previewPane} />
     </div>
     {picker && <RecipePicker onClose={() => setPicker(false)} onAdd={picked => {
       setNames({ ...names, ...Object.fromEntries(picked.map(row => [row.id, row.name])) });

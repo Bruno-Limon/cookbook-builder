@@ -19,6 +19,7 @@ from src.repositories.collections import CollectionRepository
 from src.repositories.contracts import Contracts
 from src.repositories.files import atomic_write, json_bytes
 from src.repositories.recipes import JsonRecipeRepository
+from src.repositories.workspaces import initialize_space, open_workspace
 from src.services.cookbooks import CookbookBuilder
 from src.services.library import Library
 
@@ -60,7 +61,10 @@ def _add_recipe_filters(command: argparse.ArgumentParser) -> None:
 def parser() -> argparse.ArgumentParser:
     cli = argparse.ArgumentParser(description="Local recipe library and print proofs")
     cli.add_argument("--workspace", type=Path, default=PROJECT, help="directory containing data/ and assets/")
+    cli.add_argument("--space", metavar="ID", help="use a named local space created with init-space")
     commands = cli.add_subparsers(dest="command", required=True)
+    init = commands.add_parser("init-space", help="create the folders for a named local space")
+    init.add_argument("space_id", metavar="ID")
     optimize = commands.add_parser("optimize", help="register an original photo and prepare its print portrait")
     optimize.add_argument("photo", help="original photo path relative to assets/, such as img/original/photo.jpg")
     optimize.add_argument("--focus", choices=("left", "center", "right"), default="center")
@@ -102,13 +106,19 @@ def parser() -> argparse.ArgumentParser:
 
 
 def run(args: argparse.Namespace) -> dict | list:
-    root = args.workspace.resolve()
-    assets = AssetStore(root / "assets")
+    if args.command == "init-space":
+        if args.space is not None:
+            raise CookbookError("Pass the space ID after init-space.")
+        paths = initialize_space(args.workspace, args.space_id)
+        return {"id": args.space_id, "data": str(paths.data), "assets": str(paths.assets), "output": str(paths.output)}
+
+    paths = open_workspace(args.workspace, args.space)
+    assets = AssetStore(paths.assets, shared_artwork=paths.shared_artwork)
     contracts = Contracts(PROJECT / "schemas", assets=assets)
-    recipes = JsonRecipeRepository(root / "data/recipes", contracts)
+    recipes = JsonRecipeRepository(paths.data / "recipes", contracts)
     library = Library(recipes, assets)
-    books = BookRepository(root / "data/cookbooks", contracts)
-    builder = CookbookBuilder(library, books, contracts, CardSettingsRepository(root / "data/card-settings.json"))
+    books = BookRepository(paths.data / "cookbooks", contracts)
+    builder = CookbookBuilder(library, books, contracts, CardSettingsRepository(paths.data / "card-settings.json"))
     match args.command:
         case "optimize":
             crop_box = tuple(args.crop_box) if args.crop_box is not None else None
@@ -135,7 +145,7 @@ def run(args: argparse.Namespace) -> dict | list:
                 raise CookbookError(f"add a print color for each mapped course: {', '.join(missing)}")
             return recipes.assign_courses(COURSE_BY_CATEGORY, dry_run=args.dry_run)
         case "organize-libraries":
-            return CollectionRepository(recipes).import_legacy(root / "data/libraries")
+            return CollectionRepository(recipes).import_legacy(paths.data / "libraries")
         case "get":
             document = recipes.get(args.id).document()
             if args.out:

@@ -13,6 +13,8 @@ pytest.importorskip("httpx")
 
 from fastapi.testclient import TestClient
 
+from src.models.card_design import CardDesign
+from src.renderers.classic import ClassicRenderer
 from src.repositories.files import atomic_write, json_bytes, read_json
 from src.web.app import PROJECT, create_app
 
@@ -110,6 +112,87 @@ def test_card_settings_preview_validation_and_persistence(client, workspace, sam
         assert restarted.get(design_url).json() == changed.json()
         assert restarted.get(recipe_url + "/preview").json()["height_mm"] == 198
         assert restarted.get(colors_url).json() == updated.json()
+
+
+def test_photo_import_and_reframing_keep_the_same_two_files(client, workspace, sample, photo):
+    original = photo.read_bytes()
+    left = {"left": 0.02, "top": 0.05, "right": 0.42, "bottom": 0.95}
+    upload = client.post("/api/assets/import", params={"kind": "photo", "framing": json_bytes(left).decode()},
+                         content=original)
+    assert upload.status_code == 201, upload.text
+    asset = upload.json()
+    original_path = workspace.assets.root / asset["path"]
+    portrait = asset["variants"]["portrait-v1"]
+    portrait_path = workspace.assets.root / portrait["path"]
+    before = portrait_path.read_bytes()
+    sample["images"] = [{"asset_id": asset["id"]}]
+    assert client.post("/api/recipes", json=sample).status_code == 201
+
+    url = f"/api/assets/{asset['id']}/portrait"
+    assert client.put(url, json={**left, "right": 0}).status_code == 422
+    assert portrait_path.read_bytes() == before
+    files = set((workspace.assets.root / "img/optimized").rglob("*"))
+    right = {"left": 0.6, "top": 0, "right": 1, "bottom": 1}
+    revised = client.put(url, json=right)
+    assert revised.status_code == 200, revised.text
+    assert revised.json()["id"] == asset["id"]
+    assert revised.json()["variants"]["portrait-v1"]["path"] == portrait["path"]
+    assert original_path.read_bytes() == original
+    assert set((workspace.assets.root / "img/optimized").rglob("*")) == files
+    after = portrait_path.read_bytes()
+    assert after != before
+    with Image.open(BytesIO(after)) as image:
+        assert image.width * 33 == image.height * 20
+        assert image.getpixel((image.width // 2, image.height // 2)) == (202, 64, 48)
+    preview = client.get(f"/api/recipes/{sample['id']}/preview").json()
+    assert b64encode(after).decode() in preview["html"]
+
+
+def test_book_preview_returns_sheet_numbers_and_reuses_the_layout(client, workspace, sample, monkeypatch):
+    a, b, c = [
+        workspace.recipes.create(workspace.recipes.contracts.recipe({
+            **sample, "id": str(uuid4()), "name": name,
+        }))
+        for name in ("Short card", "Double card", "Last card")
+    ]
+    token = workspace.settings.set_design(b.id, CardDesign(layout="double"), token=None)
+    entries = [a.id, a.id, b.id, c.id, a.id, b.id, c.id]
+    book = {"id": str(uuid4()), "title": "Mixed menu", "entries": [str(entry) for entry in entries]}
+    layouts = 0
+    plan = ClassicRenderer.book_layout
+
+    def count_layouts(renderer, title, cards):
+        nonlocal layouts
+        layouts += 1
+        return plan(renderer, title, cards)
+
+    monkeypatch.setattr(ClassicRenderer, "book_layout", count_layouts)
+    url = "/api/previews/book"
+    response = client.post(url, params={"sheet": 4}, json=book)
+    assert response.status_code == 200, response.text
+    preview = response.json()
+    assert preview["sheet_count"] == preview["sheet"] == 4
+    assert preview["placement_sheets"] == [1, 1, 2, 2, 3, 3, 4]
+    assert not preview["has_next"]
+    assert preview["html"].count('data-recipe="') == 1
+    assert f'data-recipe="{c.id}"' in preview["html"]
+
+    first = client.post(url, json=book).json()
+    assert first["sheet"] == 1 and first["has_next"]
+    assert first["html"].count(f'data-recipe="{a.id}"') == 2
+    assert client.post(url, params={"sheet": 5}, json=book).status_code == 404
+    assert layouts == 1
+
+    workspace.settings.set_design(b.id, CardDesign(layout="single"), token=token)
+    changed = client.post(url, params={"sheet": 4, "clamp": True}, json=book).json()
+    assert changed["sheet_count"] == changed["sheet"] == 3
+    assert changed["placement_sheets"] == [1, 1, 1, 2, 2, 2, 3]
+    assert layouts == 2
+
+    workspace.recipes.update(workspace.recipes.contracts.recipe({**c.document(), "name": "Renamed"}))
+    changed_recipe = client.post(url, params={"sheet": 3}, json=book).json()
+    assert "Renamed</h1>" in changed_recipe["html"]
+    assert layouts == 3
 
 
 def test_named_library_selection_and_cookbook_order(client, workspace, sample):

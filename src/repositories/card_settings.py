@@ -6,7 +6,7 @@ from uuid import UUID
 from filelock import FileLock
 
 from src.course_settings import COURSE_COLORS
-from src.models.card_design import CardDesign, CardSettings
+from src.models.card_design import CardAppearance, CardDesign, CardSettings
 from src.models.recipe import Conflict, CookbookError
 from src.repositories.files import MAX_JSON_BYTES, atomic_write, digest, json_bytes, read_json
 
@@ -41,7 +41,7 @@ class CardSettingsRepository:
         design = self.read().recipes.get(recipe_id, CardDesign())
         return design, _token(design.model_dump())
 
-    def set_design(self, recipe_id: UUID, design: CardDesign, *, token: str | None) -> str:
+    def set_design(self, recipe_id: UUID, appearance: CardAppearance, *, token: str | None) -> str:
         default = CardDesign()
         with self._lock():
             settings = self.read()
@@ -49,13 +49,15 @@ class CardSettingsRepository:
             expected = _token(old.model_dump())
             if token != expected and (token is not None or old != default):
                 raise Conflict("The card design changed. Reload the saved recipe before saving the design.")
-            if design != old:
-                updated = settings.recipes.copy()
-                if design == default:
-                    updated.pop(recipe_id, None)
-                else:
-                    updated[recipe_id] = design
-                self._write(CardSettings(recipes=updated, course_colors=settings.course_colors))
+            design = old.model_copy(update=appearance.model_dump(exclude={"photo"}))
+            if design == old:
+                return _token(old.model_dump())
+            updated = settings.recipes.copy()
+            if design == default:
+                updated.pop(recipe_id, None)
+            else:
+                updated[recipe_id] = design
+            self._write(CardSettings(recipes=updated, course_colors=settings.course_colors))
         return _token(design.model_dump())
 
     def colors(self) -> tuple[dict[str, str], str]:

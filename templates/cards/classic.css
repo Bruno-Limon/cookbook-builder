@@ -47,6 +47,13 @@ body { color: var(--ink); font-family: var(--sans); print-color-adjust: exact }
 .photo img {
   display: block; width: 100%; height: 100%; object-fit: cover; object-position: center;
 }
+.photo-editing img { object-fit: fill }
+.photo-editing { position: relative; overflow: hidden }
+.photo-editing img {
+  position: absolute; width: var(--edit-width); height: var(--edit-height);
+  left: var(--edit-left); top: var(--edit-top);
+}
+.image-right .photo-editing img { left: auto; right: var(--edit-left) }
 .image-right .photo { grid-column: 2; grid-row: 1 }
 .image-right .photo, .image-right .photo img { transform: scaleX(-1) }
 .image-right .copy { grid-column: 1; grid-row: 1 }

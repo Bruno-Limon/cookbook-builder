@@ -22,8 +22,13 @@ test-results/
 /data/libraries/*
 /data/card-settings.json
 /data/card-settings.lock
+/data/spaces/
 /tmp/
 /assets/.manifest.lock
+/assets/.spaces.lock
+/assets/.shared-*/
+/assets/spaces/
+/assets/shared/
 /assets/img/original/*
 !/assets/img/original/.gitkeep
 /assets/img/optimized/*

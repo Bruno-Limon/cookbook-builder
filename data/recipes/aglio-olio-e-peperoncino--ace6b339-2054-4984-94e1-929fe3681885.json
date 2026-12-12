@@ -111,11 +111,10 @@
   ],
   "icons": [
     "img-27cd1f7da6b95e3053858bc7fc85d114b0c6d266aeef9849dfa1f23194a17849",
-    "img-b6981ec9687142f46ba522bcb8677de91e11658a2c5f108f3aaca7237cabd994",
     "img-45e4c907204e2b10ff431c2ce575381cec5d42c4530a3924cd331fda4bf9b18e"
   ],
   "dietary": {
-    "vegetarian": true,
+    "vegetarian": null,
     "vegan": true,
     "gluten_free": false,
     "dairy_free": true
@@ -132,5 +131,5 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-12-11T17:08:48.611570Z"
+  "updated_at": "2026-12-12T10:12:23.178144Z"
 }

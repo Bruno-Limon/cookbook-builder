@@ -2,7 +2,8 @@ async () => {
   await document.fonts.ready;
   await Promise.all([...document.images].map(image => image.decode()));
   for (const image of document.querySelectorAll('.photo img')) {
-    if (image.naturalWidth * 3 !== image.naturalHeight * 2) throw Error('Expected a 2:3 optimized portrait');
+    const { naturalWidth: width, naturalHeight: height } = image;
+    if (width * 3 !== height * 2 && width * 33 !== height * 20) throw Error('Expected an optimized portrait');
   }
   const overflows = [];
   for (const card of document.querySelectorAll('.card')) {

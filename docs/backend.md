@@ -4,11 +4,12 @@ The CLI composes a local recipe library, an asset store and a cookbook builder. 
 
 ## Commands
 
-Run `python -m src.cli --help` from the checkout. Put the optional `--workspace DIRECTORY` before the command to use a separate library. Schemas and templates come from the application checkout. Paths in recipes and asset manifests remain portable.
+Run `python -m src.cli --help` from the checkout. Put `--workspace DIRECTORY` before the command to use a different installation folder, or `--space ID` to select a space inside it. Schemas and templates come from the application checkout. Paths in recipes and asset manifests remain portable.
 
 | Command | Behavior |
 | --- | --- |
-| `optimize img/original/photo.jpg [--focus right] [--crop-box LEFT TOP RIGHT BOTTOM]` | Register the original and write a named JPEG. Returns `asset_id` for the recipe's photo and `file` for the JPEG's path. Use a path relative to `assets/` with forward slashes. |
+| `init-space ID` | Create the named space. The first initialization of `default` copies the existing library and keeps the original files. |
+| `optimize img/original/photo.jpg [--focus right] [--crop-box LEFT TOP RIGHT BOTTOM]` | Register the original and write a named JPEG. Returns `asset_id` for the recipe's photo and `file` for the JPEG's path. Use a path relative to the active space's asset folder with forward slashes. |
 | `validate RECIPE_UUID_OR_FILE` | Check the recipe contract and semantic rules for a saved recipe UUID or a JSON file. Drafts can return `asset_issues`. Unresolved references on a reviewed or published record cause an error. |
 | `create FILE` | Store a new recipe with the supplied UUID. The repository assigns UTC timestamps. |
 | `organize-libraries` | Move members of older library definitions into named recipe folders. [Convert older libraries](#convert-older-libraries) |
@@ -24,6 +25,17 @@ Commands return JSON. Each PDF command returns the output path and accepts an in
 The CLI list validates the three fields it displays and checks that each file has a unique, matching recipe ID. Use `validate` to check the complete recipe. `make-book` checks the referenced recipe records' summaries. `card` and `build` validate the recipe content used for print. The `card` command requires a resolved portrait. A category such as `"Salad"` fails full validation because category keys are lowercase. Exports can proceed while that library metadata is being edited. The category schema expresses the same rule with a clearer error and requires no data migration.
 
 Omit `--language` to print the original text. With `--language`, the original text is used when the recipe's language matches the request. Otherwise a complete translation is required. `build` checks each distinct recipe for that language before rendering, and missing translations are reported in the JSON error's `recipes` list.
+
+## Local user spaces
+
+Run these commands from the project folder. `init-space default` copies the existing recipes, library folders, cookbook definitions, card settings, and photos on its first run. The web launcher also does this automatically. After that, CLI commands open `default` by default. A newly created space starts with an empty library and the shared artwork catalog.
+
+```powershell
+.\.venv\Scripts\python.exe -m src.cli init-space default
+.\.venv\Scripts\python.exe -m src.cli --space default list
+```
+
+Use the space ID from the app's `/spaces/<id>/` URL with `--space`. The files under `data/spaces/<id>/` and `assets/spaces/<id>/` are the active copies. Keep `assets/shared/` with a space backup so its flag and icon IDs still resolve. [Create and switch users](web-app.md#create-and-switch-users)
 
 ## Recipe selection
 
@@ -75,7 +87,8 @@ Lookups in the saved recipe library adapt older artwork in memory. The [JSON Sch
 | `data/cookbooks/` | A JSON file per book with a title, a book UUID, and an ordered list of recipe UUIDs in `entries`. Add recipes to an empty saved book before building it. [Cookbook schema](../schemas/cookbook.schema.json) |
 | `data/recipes/<library name>/` | A named library. Its recipe files determine membership. The `.library.json` file holds the library UUID for stable links. |
 | `assets/manifest.json` | Content-derived IDs, relative original and derivative paths, byte counts, media types, dimensions, checksums and known rights or attribution. |
-| `assets/img/optimized/` | Ready-to-print portrait JPEGs. |
+| `assets/img/original/` | Imported JPEG and PNG source bytes. |
+| `assets/img/optimized/` | One current print portrait per original, shared by every recipe using the photo. |
 | `output/` | Card and cookbook PDFs. |
 
 New recipes with a slug use the first 100 characters of that slug as a filename prefix. Files named `<uuid>.json` also work, including recipes with a null slug. The repository finds recipes by the UUID suffix and rejects duplicate files for one UUID. Updates preserve the current filename. You can rename the prefix manually while keeping the same lowercase UUID suffix and one file per recipe. Register photos explicitly with `optimize` before saving a recipe that references them.
@@ -98,13 +111,15 @@ For a separate workspace, pass `--workspace DIRECTORY` before `organize-librarie
 
 The web editor saves photo side, card size, and accent overrides in `data/card-settings.json`. Web and CLI builds read the same workspace settings. Automatic photo placement keeps the normal sheet pattern. Automatic sizing tries Single and then Double. An explicit Single or Double size must fit at the standard type size before export. A custom accent replaces the course color on that recipe. The workspace palette can override the default color of each configured course. Copy the settings file with the rest of `data/` to retain the print design in a backup. [Card design workflow](web-app.md#design-a-recipe-card)
 
-The regular card layout uses a 60 × 99 mm frame with a centered crop of the optimized 2:3 portrait. Photos on odd-numbered pages alternate left, right, left. On even-numbered pages they alternate right, left, right. The pattern follows the page number in the finished PDF across rendering batches. A double card crops the same portrait to a 60 × 60 mm square beside the title and metadata. The dividing line meets the bottom edge of the photo, with ingredients and steps across the full width below. The pancake demo's torn-paper mask textures the photo edge facing the text. The top and bottom of the photo stay straight. Both layouts use the same column proportions, bullet style and spacing for ingredients and method steps.
+The web editor saves portraits in the proportions of the 60 × 99 mm regular card photo frame. A double card displays the center 60 × 60 mm square of the same portrait. Existing 2:3 portraits also use a centered crop. Photos on odd-numbered pages alternate left, right, left. On even-numbered pages they alternate right, left, right. The pattern follows the page number in the finished PDF across rendering batches. The dividing line on a double card meets the bottom edge of the photo, with ingredients and steps across the full width below. The torn-paper mask textures the photo edge facing the text. Both layouts use the same column proportions, bullet style and spacing for ingredients and method steps.
+
+The app samples the chosen rectangle from the oriented original. Each subsequent adjustment replaces the optimized file in place and updates its manifest metadata under the same asset ID. The renderer can apply crop settings from the earlier recipe editor in memory until a new portrait is saved for that photo.
 
 Cookbook builds keep this photo area blank when a recipe has no available portrait. The recipe uses the same text layout and card sizes as recipes with photos.
 
 The optimizer applies EXIF orientation, crops with a declared left, center or right focus, resamples with Lanczos and strips source metadata. The portrait limit is 800 × 1200 px, about 308 ppi at trim size. Small originals produce a smaller exact 2:3 pixel grid. If a JPEG re-encode grows the file at full color resolution, the optimizer tries chroma subsampling and lower quality. The renderer verifies the optimized file's checksum and dimensions before reading it. Restore a missing portrait by rerunning `optimize` with the same original and focus.
 
-The JPEG filename uses `<photo-name>--img-<SHA-256>-portrait-v1-<focus>.jpg`. Use the returned `asset_id` (the filename without `.jpg`) in a recipe. Older references can still use the stable `img-<SHA-256>` ID. For a deck that already defines a crop, `--crop-box` fits the specified pixel bounds of the oriented original into the 2:3 print frame. The Salade périgourdine pilot uses `--focus right --crop-box 878 0 1900 1200`. Include the same pixel bounds when restoring that portrait.
+The JPEG filename uses `<photo-name>--img-<SHA-256>-portrait-v1-<focus>.jpg`. Use the returned stable `img-<SHA-256>` asset ID in the recipe. Saved references to the portrait filename stem still resolve. For a deck that already defines a crop, `--crop-box` fits the specified pixel bounds of the oriented original into the 2:3 print frame. The Salade périgourdine pilot uses `--focus right --crop-box 878 0 1900 1200`. Include the same pixel bounds when restoring that portrait.
 
 For the existing deck photos, the crop comes from the matching PowerPoint picture's saved crop percentages. Include any clipping at the slide boundary and round to source pixels within the original photo. This preserves the deck's framing in the rectangular print image.
 
@@ -130,7 +145,7 @@ Both `card` and `build` accept `--photo-resolution` or `--ppi`. Each is a way to
 
 Use a positive whole number with `--ppi` to set a custom target based on the regular card's 99 mm photo height. For example, `--ppi 200` caps photos at 518 × 777 pixels. Choose either `--ppi` or `--photo-resolution` for an export.
 
-Set `--jpeg-quality` from 1 to 95 independently of either size option. A smaller value compresses detail more aggressively, usually saving bytes and making fine textures softer. The encoder uses 4:2:0 color sampling for re-encoded JPEGs. Resized JPEGs default to quality 88. PNG portraits are resized as PNG so they retain transparency. With the default options, the PDF embeds the stored portraits directly. Export settings prepare pictures in memory from the registered print portraits.
+Set `--jpeg-quality` from 1 to 95 independently of either size option. A smaller value compresses detail more aggressively, usually saving bytes and making fine textures softer. The encoder uses 4:2:0 color sampling for re-encoded JPEGs. Resized JPEGs default to quality 88. PNG crops are resized as PNG so they retain transparency. The PDF embeds the selected crop or shared portrait by default. Export resolution and quality settings resample that image in memory.
 
 Compare two exports at the same resolution by giving them distinct `--out` paths and varying `--jpeg-quality`.
 

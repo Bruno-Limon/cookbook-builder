@@ -1,17 +1,34 @@
-from collections.abc import Iterator
+from collections.abc import Iterable, Iterator
+from dataclasses import dataclass
+from threading import Lock
 from uuid import UUID, uuid4
 
-from src.models.card_design import CardDesign
+from src.models.card_design import CardAppearance, CardDesign, CardSettings
 from src.models.recipe import (
-    Book, CookbookError, MissingTranslation, NotFound, PrintableRecipe, RecipeFilters, RecipePrintText, RecipeSummary,
+    Book, CookbookError, MissingTranslation, NotFound, PrintableRecipe, RecipeFilters, RecipePrintText,
+    RecipeSummary,
 )
-from src.renderers.classic import ClassicRenderer, PrintCard
-from src.repositories.assets import PORTRAIT, Asset
+from src.renderers.classic import BookLayout, ClassicRenderer, PrintCard
+from src.repositories.assets import PORTRAIT, Asset, is_card_portrait
 from src.repositories.books import BookRepository
 from src.repositories.card_settings import CardSettingsRepository
 from src.repositories.contracts import Contracts
-from src.repositories.files import MAX_JSON_BYTES
+from src.repositories.files import MAX_JSON_BYTES, digest, json_bytes
 from src.services.library import Library
+
+
+@dataclass(frozen=True)
+class BookPreview:
+    html: str
+    sheet: int
+    sheet_count: int
+    placement_sheets: tuple[int, ...]
+
+
+@dataclass(frozen=True)
+class _BookPreviewLayout:
+    layout: BookLayout
+    recipes: dict[UUID, tuple[PrintableRecipe, RecipePrintText]]
 
 
 class CookbookBuilder:
@@ -21,6 +38,8 @@ class CookbookBuilder:
         self.books = books
         self.contracts = contracts
         self.settings = settings
+        self._preview_layouts: dict[tuple[ClassicRenderer, str], _BookPreviewLayout] = {}
+        self._preview_lock = Lock()
 
     def define(self, title: str, ids: list[str], copies: int) -> Book:
         with self.library.recipes.write_lock():
@@ -68,17 +87,37 @@ class CookbookBuilder:
 
     def _print_card(
         self, recipe: PrintableRecipe, text: RecipePrintText, inventory: dict[str, Asset], *,
-        require_photo: bool, design: CardDesign, palette: dict[str, str],
+        require_photo: bool, design: CardDesign, palette: dict[str, str], preview: bool = False,
+        include_photo: bool = True,
     ) -> PrintCard:
-        photo = recipe.images[0] if recipe.images else None
+        photo = recipe.images[0] if include_photo and recipe.images else None
         assets = self.library.assets
         portrait = None
         if photo is not None:
+            asset_id = photo.asset_id
             try:
-                portrait = assets.resolve(photo.asset_id, PORTRAIT, inventory=inventory)
+                portrait = assets.resolve(asset_id, PORTRAIT, inventory=inventory)
             except (NotFound, FileNotFoundError):
-                if require_photo:
+                if preview:
+                    try:
+                        asset = assets.find_asset(asset_id, inventory)
+                        source = assets.resolve(asset.id, inventory=inventory)
+                        portrait = assets.preview_photo(source.content, "center", None)
+                    except (NotFound, FileNotFoundError):
+                        pass
+                if require_photo and portrait is None:
                     raise
+            # Read experimental saved framing in memory until a newly edited portrait replaces it.
+            if design.photo and design.photo.asset_id == asset_id and portrait and not is_card_portrait(portrait.metadata):
+                frames = design.photo.frames
+                framing = frames.get("single") or frames.get("double")
+                if framing:
+                    asset = assets.find_asset(asset_id, inventory)
+                    try:
+                        source = portrait if framing.source == "portrait" else assets.resolve(asset.id, inventory=inventory)
+                        portrait = assets.preview_framing(source, framing.crop)
+                    except (NotFound, FileNotFoundError):
+                        pass
         elif require_photo:
             raise CookbookError(f"{recipe.name}: select and optimize a photo before printing")
         flags, icons = assets.card_artwork(recipe.origins, recipe.icons, inventory=inventory,
@@ -95,21 +134,79 @@ class CookbookBuilder:
         return renderer.render(text.name, [card], single=True)
 
     def build(self, book: Book, renderer: ClassicRenderer, *, language: str | None = None) -> bytes:
-        return renderer.render(book.title, self._ordered_cards(book, language))
+        recipes = self._book_recipes(book, language)
+        inventory = self.library.assets.inventory()
+        settings = self.settings.read()
+        return renderer.render(book.title, self._ordered_cards(book.entries, recipes, inventory, settings))
 
     def preview_card(
-        self, recipe: PrintableRecipe, renderer: ClassicRenderer, *, design: CardDesign | None = None,
-    ) -> tuple[str, bool, int]:
+        self, recipe: PrintableRecipe, renderer: ClassicRenderer, *, appearance: CardAppearance | None = None,
+    ) -> tuple[str, bool, int, dict | None]:
         settings = self.settings.read()
-        card = self._print_card(recipe, recipe.print_text(), self.library.assets.inventory(), require_photo=False,
-                                design=design or settings.recipes.get(recipe.id, CardDesign()), palette=settings.palette())
+        assets = self.library.assets
+        inventory = assets.inventory()
+        design = settings.recipes.get(recipe.id, CardDesign())
+        if appearance is not None:
+            design = design.model_copy(update=appearance.model_dump())
+        card = self._print_card(recipe, recipe.print_text(), inventory, require_photo=False,
+                                design=design, palette=settings.palette(), preview=True)
+        photo_sources = None
+        if recipe.images:
+            asset_id = recipe.images[0].asset_id
+            try:
+                asset = assets.find_asset(asset_id, inventory)
+            except NotFound:
+                pass
+            else:
+                if asset.kind == "photo":
+                    photo_sources = {"reference": asset_id, "id": asset.id,
+                                     "original": assets.photo_source_version(asset)}
         html, height = renderer.preview_card(card)
-        return html, card.portrait is not None, height
+        return html, card.portrait is not None, height, photo_sources
 
-    def preview_book(self, book: Book, renderer: ClassicRenderer, *, sheet: int) -> tuple[str, bool]:
-        return renderer.preview_book(book.title, self._ordered_cards(book, None), sheet=sheet)
+    def preview_book(self, book: Book, renderer: ClassicRenderer, *, sheet: int, clamp: bool = False) -> BookPreview:
+        if not book.entries:
+            raise CookbookError("Add at least one recipe before previewing or printing this cookbook.")
+        inventory = self.library.assets.inventory()
+        settings = self.settings.read()
+        key = renderer, self._layout_version(book, inventory, settings)
+        with self._preview_lock:
+            cached = self._preview_layouts.get(key)
+            if cached is None:
+                recipes = self._book_recipes(book, None)
+                # The photo frame has fixed dimensions in both card layouts.
+                cards = self._ordered_cards(book.entries, recipes, inventory, settings, include_photos=False)
+                cached = _BookPreviewLayout(renderer.book_layout(book.title, cards), recipes)
+                if len(self._preview_layouts) >= 4:
+                    del self._preview_layouts[next(iter(self._preview_layouts))]
+                self._preview_layouts[key] = cached
 
-    def _ordered_cards(self, book: Book, language: str | None) -> Iterator[PrintCard]:
+        layout = cached.layout
+        sheet_count = len(layout.sheets)
+        if clamp:
+            sheet = min(sheet, sheet_count)
+        if not 1 <= sheet <= sheet_count:
+            raise NotFound(f"Cookbook sheet {sheet} is outside this selection.")
+        cards = self._ordered_cards(layout.sheets[sheet - 1], cached.recipes, inventory, settings)
+        html = renderer.preview_sheet(book.title, cards, sheet=sheet, double_cards=layout.double_cards)
+        return BookPreview(html, sheet, sheet_count, layout.placement_sheets)
+
+    def _layout_version(self, book: Book, inventory: dict[str, Asset], settings: CardSettings) -> str:
+        locations = self.library.recipes.locations(set(book.entries))
+        versions = []
+        for recipe_id in dict.fromkeys(book.entries):
+            path = locations.get(recipe_id)
+            if path is None:
+                raise NotFound(f"recipe {recipe_id} not found")
+            try:
+                stat = path.stat()
+            except FileNotFoundError as exc:
+                raise NotFound(f"recipe {recipe_id} not found") from exc
+            versions.append((str(path), stat.st_mtime_ns, stat.st_ctime_ns, stat.st_size, stat.st_ino))
+        artwork = [(asset.id, asset.path, asset.sha256) for asset in inventory.values() if asset.kind != "photo"]
+        return digest(json_bytes([list(map(str, book.entries)), versions, settings.model_dump(mode="json"), artwork]))
+
+    def _book_recipes(self, book: Book, language: str | None) -> dict[UUID, tuple[PrintableRecipe, RecipePrintText]]:
         if not book.entries:
             raise CookbookError("Add at least one recipe before previewing or printing this cookbook.")
         # Capture each distinct printable record before generating the first sheet.
@@ -122,15 +219,15 @@ class CookbookBuilder:
                 missing.extend(exc.details)
         if language is not None and missing:
             raise MissingTranslation(language, missing)
+        return recipes
 
-        inventory = self.library.assets.inventory()
-        settings = self.settings.read()
+    def _ordered_cards(
+        self, entries: Iterable[UUID], recipes: dict[UUID, tuple[PrintableRecipe, RecipePrintText]],
+        inventory: dict[str, Asset], settings: CardSettings, *, include_photos: bool = True,
+    ) -> Iterator[PrintCard]:
         palette = settings.palette()
-
-        def ordered() -> Iterator[PrintCard]:
-            for recipe_id in book.entries:
-                recipe, text = recipes[recipe_id]
-                yield self._print_card(recipe, text, inventory, require_photo=False,
-                                       design=settings.recipes.get(recipe_id, CardDesign()), palette=palette)
-
-        return ordered()
+        for recipe_id in entries:
+            recipe, text = recipes[recipe_id]
+            yield self._print_card(recipe, text, inventory, require_photo=False,
+                                   design=settings.recipes.get(recipe_id, CardDesign()), palette=palette,
+                                   include_photo=include_photos)

@@ -1,11 +1,12 @@
 from base64 import b64encode
-from collections.abc import Iterable, Iterator, Mapping
-from contextlib import closing, contextmanager
+from collections.abc import Iterable, Iterator, Mapping, Set
+from contextlib import ExitStack, closing, contextmanager, nullcontext
 from dataclasses import dataclass, field, replace
 from io import BytesIO
 from itertools import chain, groupby
 from json import dumps
 from pathlib import Path
+from uuid import UUID
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 from PIL import Image
@@ -15,8 +16,10 @@ from pypdf.generic import RectangleObject
 
 from src.course_settings import COURSE_COLORS, DEFAULT_CARD_ACCENT
 from src.models.card_design import CardDesign
-from src.models.recipe import CookbookError, NotFound, PrintableRecipe, PrintLine, RecipePrintText
-from src.repositories.assets import MAX_IMAGE_BYTES, LabeledImage, ResolvedImage, inspect_image
+from src.models.recipe import CookbookError, PrintableRecipe, PrintLine, RecipePrintText
+from src.repositories.assets import (
+    CARD_PORTRAIT_RATIO, MAX_IMAGE_BYTES, LabeledImage, ResolvedImage, inspect_image, is_card_portrait,
+)
 from src.repositories.files import read_bytes
 
 
@@ -117,6 +120,16 @@ def _append_checked_pages(writer: PdfWriter, raw: bytes, expected_pages: int, he
 
 
 @dataclass(frozen=True)
+class BookLayout:
+    sheets: tuple[tuple[UUID, ...], ...]
+    double_cards: frozenset[str]
+
+    @property
+    def placement_sheets(self) -> tuple[int, ...]:
+        return tuple(number for number, sheet in enumerate(self.sheets, 1) for _ in sheet)
+
+
+@dataclass(frozen=True)
 class _Layout:
     page: Page
     sheets: list[list[dict]]
@@ -170,11 +183,13 @@ class ClassicRenderer:
         photo = card.portrait
         if photo is None or (self.max_photo_height is None and self.jpeg_quality is None):
             return card
-        original_height = photo.metadata.height
-        unit = min(original_height, self.max_photo_height or original_height) // 3
-        size = (2 * unit, 3 * unit)
+        original_width, original_height = photo.metadata.width, photo.metadata.height
+        height = min(original_height, self.max_photo_height or original_height)
+        across, down = CARD_PORTRAIT_RATIO if is_card_portrait(photo.metadata) else (2, 3)
+        unit = max(1, height // down)
+        size = (across * unit, down * unit)
         jpeg = photo.metadata.media_type == "image/jpeg"
-        if size == (photo.metadata.width, original_height) and (self.jpeg_quality is None or not jpeg):
+        if size == (original_width, original_height) and (self.jpeg_quality is None or not jpeg):
             return card
 
         with Image.open(BytesIO(photo.content)) as source, BytesIO() as data:
@@ -190,7 +205,7 @@ class ClassicRenderer:
         return replace(card, portrait=ResolvedImage(inspect_image(content, photo.metadata.path), content))
 
     def _markup(
-        self, title: str, sheets: list[list[dict]], double_cards: set[str], height: int, page_offset: int,
+        self, title: str, sheets: list[list[dict]], double_cards: Set[str], height: int, page_offset: int,
         *, preview_script: str = "", auto_preview: bool = False,
     ) -> str:
         ratings = {(card["card_color"] or DEFAULT_CARD_ACCENT, card["difficulty"] or 0)
@@ -213,15 +228,21 @@ class ClassicRenderer:
                             preview_script=script, auto_preview=layout == "auto")
         return html, height
 
-    def preview_book(self, title: str, cards: Iterable[PrintCard], *, sheet: int) -> tuple[str, bool]:
-        """Lay out only enough batches to determine the selected sheet's exact placement."""
-        with closing(self._layouts(title, cards, single=False)) as layouts:
+    def book_layout(self, title: str, cards: Iterable[PrintCard]) -> BookLayout:
+        """Record the exact sheet assignments from the print layout."""
+        sheets = []
+        double_cards: set[str] = set()
+        with closing(self._layouts(title, cards, single=False, reuse_page=True)) as layouts:
             for layout in layouts:
-                index = sheet - layout.page_offset - 1
-                if 0 <= index < len(layout.sheets):
-                    html = self._markup(title, [layout.sheets[index]], layout.double_cards, layout.height, sheet - 1)
-                    return html, index + 1 < len(layout.sheets) or layout.has_more
-        raise NotFound(f"Cookbook sheet {sheet} is outside this selection.")
+                sheets.extend(tuple(UUID(card["id"]) for card in sheet) for sheet in layout.sheets)
+                double_cards = layout.double_cards
+        return BookLayout(tuple(sheets), frozenset(double_cards))
+
+    def preview_sheet(
+        self, title: str, cards: Iterable[PrintCard], *, sheet: int, double_cards: Set[str],
+    ) -> str:
+        return self._markup(title, [[card.view() for card in cards]], double_cards,
+                            CARD_HEIGHT_MM * SLOTS_PER_SHEET, sheet - 1)
 
     def render(self, title: str, cards: Iterable[PrintCard], *, single: bool = False) -> bytes:
         source = iter(cards)
@@ -248,18 +269,17 @@ class ClassicRenderer:
         writer.write(output)
         return output.getvalue()
 
-    def _layouts(self, title: str, cards: Iterable[PrintCard], *, single: bool) -> Iterator[_Layout]:
+    def _layouts(
+        self, title: str, cards: Iterable[PrintCard], *, single: bool, reuse_page: bool = False,
+    ) -> Iterator[_Layout]:
         carry: list[PrintCard] = []
         double_cards: set[str] = set()
         page_offset = 0
-        with self._browser() as browser:
+        with self._browser() as browser, ExitStack() as stack:
+            shared = stack.enter_context(self._print_page(browser)) if reuse_page else None
             for batch, final in _card_batches(self._prepare_card(card) for card in cards):
                 group = carry + batch
-                context = browser.new_context(offline=True, service_workers="block", locale="en-US", timezone_id="UTC")
-                try:
-                    page = context.new_page()
-                    page.route("**/*", lambda route: route.abort())
-                    page.emulate_media(media="print")
+                with (nullcontext(shared) if shared is not None else self._print_page(browser)) as page:
                     sheets, remaining, height = self._fit(page, title, group, double_cards, page_offset, single)
                     # The next batch may fill the last sheet. All earlier sheets have final placements.
                     carry = group[-len(sheets[-1]):] if not final and remaining else []
@@ -267,8 +287,17 @@ class ClassicRenderer:
                     if ready:
                         yield _Layout(page, ready, page_offset, height, double_cards, not final)
                         page_offset += len(ready)
-                finally:
-                    context.close()
+
+    @contextmanager
+    def _print_page(self, browser: Browser) -> Iterator[Page]:
+        context = browser.new_context(offline=True, service_workers="block", locale="en-US", timezone_id="UTC")
+        try:
+            page = context.new_page()
+            page.route("**/*", lambda route: route.abort())
+            page.emulate_media(media="print")
+            yield page
+        finally:
+            context.close()
 
     @contextmanager
     def _browser(self) -> Iterator[Browser]:

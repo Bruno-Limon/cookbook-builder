@@ -220,6 +220,8 @@ export function RecipePicker({ onClose, onAdd, initialLibrary }: {
   const selection = useDebounced(query(filters), 180);
   const results = useResource<Paged<RecipeRow>>("/recipes" + query({ ...Object.fromEntries(new URLSearchParams(selection)),
     offset: page * pageSize, limit: pageSize }));
+  const lastPage = results.data ? Math.max(0, Math.ceil(results.data.total / pageSize) - 1) : page;
+  useEffect(() => { if (page > lastPage) setPage(lastPage); }, [page, lastPage]);
 
   async function allMatches() {
     setAdding(true);
@@ -234,6 +236,7 @@ export function RecipePicker({ onClose, onAdd, initialLibrary }: {
     }
   }
   return <Dialog title={t("chooseRecipes")} onClose={onClose} actions={<>
+    <Pagination page={page} size={pageSize} total={results.lastData?.total} onPage={setPage} />
     <button className="button" type="button" disabled={adding || results.pending || !results.data?.total}
       onClick={() => void allMatches()}>{t("addAllMatches")}</button>
     <button className="button primary" type="button" disabled={adding || !picked.size}
@@ -252,7 +255,6 @@ export function RecipePicker({ onClose, onAdd, initialLibrary }: {
     {!!results.data?.items.length && <RecipeTable picker rows={results.data.items} picked={picked}
       onPick={row => setPicked(current => selectRows(current, [row], !current.has(row.id)))}
       onPickPage={(rows, selected) => setPicked(current => selectRows(current, rows, selected))} />}
-    <Pagination page={page} size={pageSize} total={results.data?.total ?? 0} onPage={setPage} />
   </Dialog>;
 }
 
@@ -281,7 +283,8 @@ export function RecipesPage() {
   const { t } = useLanguage();
   const navigate = useNavigate();
   const { filters, set, params, setParams } = useFilters();
-  const page = Math.max(0, Math.floor(Number(params.get("page")) || 0));
+  const requestedPage = Number(params.get("page"));
+  const page = Number.isSafeInteger(requestedPage) && requestedPage > 0 ? requestedPage : 0;
   const pageSize = readPageSize(params.get("size"));
   const sortField = recipeColumns.find(([field]) => field === params.get("sort"))?.[0];
   const direction = params.get("direction") === "desc" ? "desc" : "asc";
@@ -381,12 +384,12 @@ export function RecipesPage() {
       onPick={row => setPicked(current => selectRows(current, [row], !current.has(row.id)))}
       onPickPage={(rows, selected) => setPicked(current => selectRows(current, rows, selected))}
       onDelete={row => setToDelete([row])} sortField={sortField} direction={direction} onSort={sortBy} />}
-    {results.data && <Pagination page={page} total={results.data.total} size={pageSize} onPage={next => setParams(previous => {
+    <Pagination page={page} total={results.lastData?.total} size={pageSize} onPage={next => setParams(previous => {
       const value = new URLSearchParams(previous);
       if (next) value.set("page", String(next));
       else value.delete("page");
       return value;
-    }, { replace: true })} />}
+    }, { replace: true })} />
     {destination && <AddTo kind={destination} rows={[...picked.values()]} close={() => setDestination(undefined)} />}
     {toDelete && <DeleteRecipesDialog recipes={toDelete} onClose={() => setToDelete(undefined)} onDeleted={afterDelete} />}
     {runCourses && <AssignCourses close={() => setRunCourses(false)} onApply={() => setRevision(revision + 1)} />}

@@ -336,13 +336,21 @@ def test_mixed_sizes_keep_book_order_and_cut_lines(workspace, saved, long_recipe
     monkeypatch.setattr(classic, "MAX_BATCH_CARDS", batch_limit)
     short, long = str(saved.id), str(long_recipe.id)
     book = workspace.builder.define("Mixed sizes", [short, short, long, short, short, long, short, long], 1)
-    output = workspace.builder.build(book, ClassicRenderer(PROJECT / "templates"))
+    renderer = ClassicRenderer(PROJECT / "templates")
+    output = workspace.builder.build(book, renderer)
     pdf = PdfReader(BytesIO(output))
     assert_trim(pdf, 210, 297)
     assert [re.findall(r"DEMO CAFÉ|LONG RECIPE", page.extract_text()) for page in pdf.pages] == [
         ["DEMO CAFÉ", "DEMO CAFÉ"], ["LONG RECIPE", "DEMO CAFÉ"], ["DEMO CAFÉ", "LONG RECIPE"],
         ["DEMO CAFÉ", "LONG RECIPE"],
     ]
+    preview = workspace.builder.preview_book(book, renderer, sheet=4)
+    assert preview.sheet_count == len(pdf.pages)
+    assert preview.placement_sheets == (1, 1, 2, 2, 3, 3, 4, 4)
+    assert re.findall(r'data-recipe="([^"]+)"', preview.html) == [short, long]
+    assert 'aria-label="Page 4"' in preview.html
+    assert re.search(fr'class="card double[^"]*"[^>]+data-recipe="{long}"', preview.html)
+    assert 'data:image/jpeg;base64,' in preview.html
     with pdfplumber.open(BytesIO(output)) as proof:
         mm = 25.4 / 72
         for page, expected in zip(proof.pages, ([99], [198], [99], [99]), strict=True):

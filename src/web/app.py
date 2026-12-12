@@ -2,22 +2,24 @@
 
 from contextlib import asynccontextmanager
 from pathlib import Path
+from threading import Lock
 from typing import Annotated, Literal
 from uuid import UUID
 
 import pycountry
 from fastapi import Body, FastAPI, Query, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import FileResponse, JSONResponse, Response
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 from filelock import Timeout
 from pydantic import Field, ValidationError
 from starlette.concurrency import run_in_threadpool
 from starlette.middleware.trustedhost import TrustedHostMiddleware
+from starlette.types import Receive, Scope, Send
 
 from src.course_settings import COURSE_BY_CATEGORY, COURSE_COLORS, DEFAULT_CARD_ACCENT
 from src.models.analytics import AnalyticsFilters
-from src.models.card_design import CardDesign
+from src.models.card_design import CardAppearance, PhotoCrop
 from src.models.recipe import (
     Book, Conflict, CookbookError, Dietary, InvalidField, NotFound, Origin, PrintableRecipe, Recipe, RecipeBrowse,
     RecipeFilters, RecipeStatus, Record,
@@ -31,6 +33,7 @@ from src.repositories.contracts import Contracts
 from src.repositories.files import MAX_JSON_BYTES, digest, filename_slug, json_bytes, parse_json
 from src.repositories.recipes import JsonRecipeRepository
 from src.repositories.removal import RecipeRemoval, remove_asset, remove_recipes
+from src.repositories.workspaces import DEFAULT_SPACE, create_space, default_space, list_spaces, open_workspace
 from src.services.analytics import analyze_recipes, matches_analytics_text
 from src.services.asset_catalog import flag_regions, recipe_asset_usage
 from src.services.cookbooks import CookbookBuilder
@@ -80,8 +83,12 @@ class Change(Record):
     token: str = Field(pattern=r"^[a-f0-9]{64}$")
 
 
+class NewSpace(Record):
+    name: str = Field(max_length=80)
+
+
 class CardDesignChange(Record):
-    record: CardDesign
+    record: CardAppearance
     token: str | None = Field(default=None, pattern=r"^[a-f0-9]{64}$")
 
 
@@ -107,6 +114,7 @@ class Crop(Record):
 
 class Upload(Crop):
     kind: AssetKind
+    framing: str | None = Field(default=None, max_length=200)
     label: str = Field(default="", max_length=140)
     country: str | None = Field(default=None, pattern=r"^[A-Z]{2}$")
     region: str | None = Field(default=None, max_length=80)
@@ -140,10 +148,6 @@ async def _payload(request: Request, limit: int) -> bytes:
             raise CookbookError(f"The file exceeds the {limit:,}-byte limit.")
         data.extend(chunk)
     return bytes(data)
-
-
-def _asset_document(asset: Asset) -> dict:
-    return {**asset.document(), "kind": asset.kind, "label": asset.label, "dietary_field": asset.dietary_field}
 
 
 def _document(record: Record, token: str | None = None, **extra) -> dict:
@@ -183,19 +187,23 @@ def _sort_recipe_rows(rows: list[RecipeBrowse], field: RecipeSortField, *, desce
     return [row for _, row in known] + unknown
 
 
-def create_app(
-    workspace: Path = PROJECT, *, browser_channel: str | None = None, ui_directory: Path | None = None,
-) -> FastAPI:
-    root = workspace.resolve()
-    assets = AssetStore(root / "assets")
+def _create_space_app(
+    workspace: Path, space: str | None, browser_channel: str | None, ui_directory: Path | None,
+) -> tuple[FastAPI, ExportQueue]:
+    paths = open_workspace(workspace, space)
+    assets = AssetStore(paths.assets, shared_artwork=paths.shared_artwork)
     contracts = Contracts(PROJECT / "schemas", assets=assets)
-    recipes = JsonRecipeRepository(root / "data/recipes", contracts)
-    books = BookRepository(root / "data/cookbooks", contracts)
+    recipes = JsonRecipeRepository(paths.data / "recipes", contracts)
+    books = BookRepository(paths.data / "cookbooks", contracts)
     collections = CollectionRepository(recipes)
     library = Library(recipes, assets)
-    card_settings = CardSettingsRepository(root / "data/card-settings.json")
+    card_settings = CardSettingsRepository(paths.data / "card-settings.json")
     builder = CookbookBuilder(library, books, contracts, card_settings)
-    exports = ExportQueue(root / "output")
+    exports = ExportQueue(paths.output)
+
+    def asset_document(asset: Asset) -> dict:
+        return {**asset.document(), "kind": asset.kind, "label": asset.label,
+                "dietary_field": asset.dietary_field, "read_only": assets.is_shared(asset.id)}
 
     def classic(options: PrintOptions = PrintOptions()) -> ClassicRenderer:
         return ClassicRenderer(PROJECT / "templates", browser_channel, max_photo_height=options.height(),
@@ -204,21 +212,15 @@ def create_app(
     # Templates and their artwork are loaded once. Recipe artwork is resolved on each request.
     preview_renderer = classic()
 
-    @asynccontextmanager
-    async def lifespan(_: FastAPI):
-        yield
-        await run_in_threadpool(exports.close)
-
-    app = FastAPI(title="Cookbook", lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url="/api/openapi.json")
-    app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"])
+    app = FastAPI(title="Cookbook", docs_url=None, redoc_url=None, openapi_url="/api/openapi.json")
 
     @app.middleware("http")
     async def local_requests(request: Request, call_next):
+        path = request.scope["path"].removeprefix(request.scope.get("root_path", ""))
         if request.method not in ("GET", "HEAD", "OPTIONS"):
             origin = request.headers.get("origin")
             if origin is not None and origin != f"{request.url.scheme}://{request.headers.get('host')}":
                 return JSONResponse({"message": "Open the local Cookbook app to make changes."}, status_code=403)
-            path = request.url.path
             is_image = path in ("/api/assets/import", "/api/assets/preview") or (
                 request.method == "PUT" and path.startswith("/api/assets/") and path.endswith("/image")
             )
@@ -228,8 +230,11 @@ def create_app(
                 return JSONResponse({"message": f"The request exceeds the {limit:,}-byte limit."}, status_code=413)
         response = await call_next(request)
         response.headers.setdefault("X-Content-Type-Options", "nosniff")
-        if request.url.path.startswith("/api/"):
-            response.headers.setdefault("Cache-Control", "no-store")
+        if path.startswith("/api/"):
+            if space is None:
+                response.headers.setdefault("Cache-Control", "no-store")
+            else:
+                response.headers["Cache-Control"] = "no-store"
         return response
 
     @app.exception_handler(CookbookError)
@@ -257,6 +262,17 @@ def create_app(
 
     def members(library_id: UUID | None) -> set[UUID] | None:
         return set(collections.get(library_id).recipe_ids) if library_id else None
+
+    @app.get("/api/spaces")
+    def spaces():
+        items = [profile.summary() for profile in list_spaces(workspace)]
+        if not any(item["id"] == DEFAULT_SPACE for item in items):
+            items.insert(0, {"id": DEFAULT_SPACE, "name": "Default", "path": "/"})
+        return {"current": space or DEFAULT_SPACE, "items": items}
+
+    @app.post("/api/spaces", status_code=201)
+    def add_space(profile: NewSpace):
+        return create_space(workspace, profile.name).summary()
 
     @app.get("/api/options")
     def options():
@@ -400,7 +416,7 @@ def create_app(
     def open_card_design(recipe_id: UUID):
         recipes.get_summary(recipe_id)
         design, token = card_settings.design(recipe_id)
-        return {"record": design.model_dump(), "token": token}
+        return {"record": design.model_dump(exclude={"photo"}), "token": token}
 
     @app.put("/api/recipes/{recipe_id}/card-design")
     def update_card_design(recipe_id: UUID, change: CardDesignChange):
@@ -409,17 +425,17 @@ def create_app(
             token = card_settings.set_design(recipe_id, change.record, token=change.token)
         return {"record": change.record.model_dump(), "token": token}
 
-    def card_preview(recipe: PrintableRecipe, design: CardDesign | None):
-        html, photo, height = builder.preview_card(recipe, preview_renderer, design=design)
-        return {"html": html, "height_mm": height,
+    def card_preview(recipe: PrintableRecipe, appearance: CardAppearance | None):
+        html, photo, height, sources = builder.preview_card(recipe, preview_renderer, appearance=appearance)
+        return {"html": html, "height_mm": height, "photo_sources": sources,
                 "warnings": [] if photo else ["Add a photo with a print portrait to export a standalone card."]}
 
     @app.get("/api/recipes/{recipe_id}/preview")
-    def open_card(recipe_id: UUID, request: Request, design: Annotated[CardDesign, Query()]):
+    def open_card(recipe_id: UUID, request: Request, design: Annotated[CardAppearance, Query()]):
         return card_preview(recipes.get_for_print(recipe_id), design if request.query_params else None)
 
     @app.post("/api/previews/card")
-    def preview_card(record: Annotated[dict, Body()], request: Request, design: Annotated[CardDesign, Query()]):
+    def preview_card(record: Annotated[dict, Body()], request: Request, design: Annotated[CardAppearance, Query()]):
         return card_preview(contracts.printable_recipe(record), design if request.query_params else None)
 
     def named_entries(ids: tuple[UUID, ...]) -> dict[str, str | None]:
@@ -459,9 +475,10 @@ def create_app(
         return Response(status_code=204)
 
     @app.post("/api/previews/book")
-    def preview_book(record: Annotated[dict, Body()], sheet: Annotated[int, Query(ge=1)] = 1):
-        html, has_next = builder.preview_book(contracts.book(record), preview_renderer, sheet=sheet)
-        return {"html": html, "has_next": has_next}
+    def preview_book(record: Annotated[dict, Body()], sheet: Annotated[int, Query(ge=1)] = 1, clamp: bool = False):
+        preview = builder.preview_book(contracts.book(record), preview_renderer, sheet=sheet, clamp=clamp)
+        return {"html": preview.html, "sheet": preview.sheet, "sheet_count": preview.sheet_count,
+                "placement_sheets": preview.placement_sheets, "has_next": preview.sheet < preview.sheet_count}
 
     @app.get("/api/libraries")
     def library_list():
@@ -512,12 +529,12 @@ def create_app(
             matches.sort(key=lambda asset: asset.label.casefold(), reverse=True)
         elif sort != "name":
             matches.sort(key=lambda asset: getattr(asset, sort), reverse=direction == "desc")
-        return {"total": len(matches), "items": [_asset_document(asset) for asset in matches[offset:offset + limit]]}
+        return {"total": len(matches), "items": [asset_document(asset) for asset in matches[offset:offset + limit]]}
 
     @app.get("/api/assets/{asset_id}")
     def asset_details(asset_id: str):
         asset = assets.get(asset_id)
-        return {**_asset_document(asset), "uses": recipe_asset_usage(asset, recipes)}
+        return {**asset_document(asset), "uses": recipe_asset_usage(asset, recipes)}
 
     @app.delete("/api/assets/{asset_id}", status_code=204)
     def delete_asset(asset_id: str) -> Response:
@@ -531,7 +548,8 @@ def create_app(
     ):
         asset = assets.get(asset_id)
         inventory = {asset.id: asset}
-        headers = {"Cache-Control": "private, no-cache" if asset.kind == "icon" else "private, max-age=300"}
+        mutable = asset.kind == "icon" or (asset.kind == "photo" and variant != "original")
+        headers = {"Cache-Control": "private, no-cache" if mutable else "private, max-age=300"}
         if variant == "thumbnail":
             return Response(assets.thumbnail(asset, inventory=inventory, size=size), media_type="image/png", headers=headers)
         image = assets.resolve(asset.id, PORTRAIT if variant == "portrait" else None, inventory=inventory)
@@ -544,7 +562,7 @@ def create_app(
             assets.replace_icon, asset_id, data, expected_sha256=change.expected_sha256,
             rights=change.rights, attribution=change.attribution,
         )
-        return _asset_document(asset)
+        return asset_document(asset)
 
     @app.post("/api/assets/preview")
     async def preview_upload(request: Request, crop: Annotated[Crop, Query()]):
@@ -557,23 +575,22 @@ def create_app(
         data = await _payload(request, MAX_IMAGE_BYTES)
         rights, attribution = upload.rights or None, upload.attribution or None
         if upload.kind == "photo":
+            framing = PhotoCrop.model_validate_json(upload.framing) if upload.framing else None
             asset = await run_in_threadpool(assets.import_photo, data, upload.label, upload.focus, upload.box(),
-                                            rights=rights, attribution=attribution)
+                                            rights=rights, attribution=attribution, framing=framing)
         else:
             origin = Origin(country=upload.country, region=upload.region) if upload.kind == "flag" else None
             asset = await run_in_threadpool(assets.import_symbol, data, upload.kind, upload.label, origin=origin,
                                             rights=rights, attribution=attribution)
-        return _asset_document(asset)
+        return asset_document(asset)
 
     @app.post("/api/assets/{asset_id}/portrait")
     def prepare_portrait(asset_id: str):
-        asset = assets.find_asset(asset_id, assets.inventory())
-        if asset.kind != "photo":
-            raise CookbookError("Choose a photo to prepare a print portrait.")
-        if PORTRAIT not in asset.variants:
-            asset_id = assets.optimize_photo(asset.path)
-            asset = assets.find_asset(asset_id, assets.inventory())
-        return _asset_document(asset)
+        return asset_document(assets.prepare_photo(asset_id))
+
+    @app.put("/api/assets/{asset_id}/portrait")
+    def replace_portrait(asset_id: str, framing: PhotoCrop):
+        return asset_document(assets.replace_portrait(asset_id, framing))
 
     @app.get("/api/analytics")
     def analytics(selection: Annotated[AnalyticsSelection, Query()]):
@@ -614,4 +631,50 @@ def create_app(
             return Response("Build the UI with 'pnpm build' from web/. See docs/web-app.md.", status_code=503)
         return FileResponse(ui / "index.html", media_type="text/html", headers={"Cache-Control": "no-cache"})
 
+    return app, exports
+
+
+def create_app(
+    workspace: Path = PROJECT, *, space: str | None = None,
+    browser_channel: str | None = None, ui_directory: Path | None = None,
+) -> FastAPI:
+    workspace = workspace.resolve()
+    space = default_space(workspace) if space is None else space
+    home = _create_space_app(workspace, space, browser_channel, ui_directory)
+    instances = {space: home}
+    lock = Lock()
+
+    def get_space(space_id: str) -> tuple[FastAPI, ExportQueue]:
+        with lock:
+            if space_id not in instances:
+                instances[space_id] = _create_space_app(workspace, space_id, browser_channel, ui_directory)
+            return instances[space_id]
+
+    @asynccontextmanager
+    async def lifespan(_: FastAPI):
+        yield
+        for _, queue in instances.values():
+            await run_in_threadpool(queue.close)
+
+    app = FastAPI(title="Cookbook", lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
+    app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"])
+
+    @app.get("/spaces/{space_id}", include_in_schema=False)
+    def space_home(space_id: str):
+        return RedirectResponse(f"/spaces/{space_id}/")
+
+    async def dispatch_space(scope: Scope, receive: Receive, send: Send) -> None:
+        space_id = scope["path_params"]["space_id"]
+        selected = instances.get(space_id)
+        if selected is None:
+            try:
+                selected = await run_in_threadpool(get_space, space_id)
+            except CookbookError as exc:
+                code = 404 if isinstance(exc, NotFound) else 422
+                await JSONResponse({"message": str(exc)}, status_code=code)(scope, receive, send)
+                return
+        await selected[0](scope, receive, send)
+
+    app.mount("/spaces/{space_id}", dispatch_space)
+    app.mount("/", home[0])
     return app

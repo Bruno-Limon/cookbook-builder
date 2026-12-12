@@ -1,7 +1,7 @@
 # Cookbook — Architecture
 
 **Status** — The local CLI and browser app share the JSON workspace, asset pipeline, print templates, and analytics service. [Web app guide](web-app.md) · [Backend guide](backend.md)
-**Scope:** local single-user web application, with a path to a commercial multi-user service.
+**Scope:** local web application with selectable user spaces, with a path to a commercial multi-user service.
 
 ## 1. Product and guiding principles
 
@@ -68,6 +68,8 @@ Creation and update timestamps use UTC ISO 8601 strings and may be null in a new
 
 Start with `JsonRecipeRepository` implementing `get(id)`, `list(filters, pagination)`, `create(recipe)`, `update(recipe)`, `delete(id)`. Repository contracts define not-found, conflict, validation and I/O errors. Asset lookup is a separate `AssetStore` interface. Use UUID-based filenames, deterministic JSON serialization, UTF-8 and safe path resolution. Write via a temporary file in the same directory, then replace atomically under a process-safe lock to avoid partial updates. The last successful save is the current record.
 
+Local spaces use `data/spaces/<id>/`, `assets/spaces/<id>/`, and `output/spaces/<id>/`. The space's `.space.json` holds its stable ID and display name. FastAPI selects the repositories, preview state, and export jobs for each `/spaces/<id>/` URL. The bare URL and CLI use `default` after provisioning. Creating `default` copies the earlier local library and preserves recipe and asset IDs. Subsequent startups open the saved copy. Space URLs are intended for trusted local access. Hosted access requires an authenticated identity and verified space membership on every private request. [Create and switch users](web-app.md#create-and-switch-users)
+
 The recipe and cookbook repositories check new names and renames inside their write locks. The recipe namespace spans the root and all library folders. The cookbook namespace covers cookbook definitions. Comparison normalizes case, whitespace, and Unicode, and the JSON stores the entered spelling. Existing duplicate names can be resolved in the editor.
 
 The web app's recipe deletion locks recipes and then cookbooks. It validates every target and removes cookbook references before unlinking the recipe files. Cookbook and library saves hold the recipe lock while checking references. Library changes move existing files within the recipe tree and reverse completed moves on write failure. Library change tokens are computed from the current folder's membership and name, so changes to either are detected on save.
@@ -76,7 +78,11 @@ SQLite is an optional next step for durable transactional local editing and rich
 
 ## 6. Asset management
 
+Named spaces read a common flag and icon catalog in `assets/shared/`. First-time provisioning copies the current flags and icons with their existing IDs and metadata. Asset writes use the active space's own manifest and image folders. A custom flag takes precedence on that space's cards for its country or region.
+
 `assets/img/original/` stores imported source images unchanged. `optimized/` and `thumbnails/` hold regenerable derivatives. Preserve existing extracted image folders until a deliberate migration maps them to asset IDs. `assets/manifest.json` maps registered asset IDs to storage-relative paths, media types, hashes, dimensions and rights metadata. The icon and flag lists come from valid PNG and JPEG files currently in those folders. Files that match a manifest entry reuse the registered ID and metadata. Other folder assets have deterministic IDs and can be used directly. A registered photo appears in the asset list when its original or print portrait is available. Recipe records reference asset IDs so multiple recipes can share the same artwork. Deduplicate identical originals by checksum using human-readable filenames with collision-resistant suffixes. Generate variants by explicit size and quality profiles and preserve the original bytes. Respect EXIF orientation, strip private metadata from distributed derivatives, validate decoded image sizes, and track copyright and attribution. Preserve native image quality when generating derivatives. Distribute flags and fonts only with the applicable rights. Later object storage can use the same logical asset IDs through an adapter.
+
+Photo import saves the original and one optimized portrait in the regular card's photo proportions. The same framing controls work during import and in the card preview. A new adjustment samples from the oriented original and replaces the optimized portrait at its existing path under the manifest lock. The stable asset ID links the updated portrait to every recipe that uses it.
 
 Asset imports and explicit deletions use the manifest lock. Asset deletion takes the recipe lock first and removes the asset ID from current icon lists and older source symbol lists before removing the registration and matching files. Shared files used by other registrations stay available. A failed deletion restores any affected recipe files, and a failed manifest write restores the removed asset files.
 
@@ -90,13 +96,15 @@ Recipes are entered in the web form or authored as JSON and saved through the CL
 
 The workspace stores card design preferences and course color overrides in `data/card-settings.json`, keyed by recipe UUID and course. Recipe JSON keeps the same schema. With no saved settings, automatic fit, photo placement, and built-in course colors apply. The card settings repository writes the file atomically and checks tokens for individual recipes and the palette independently. The browser previews unsaved card settings and saves them through the editor. The preview, web export, and CLI use the same print card projection.
 
+The card preview applies unsaved adjustments in the browser. After save, preview and PDF read the same optimized portrait. The double layout takes its square crop from the center of that portrait.
+
 Templates consume immutable recipe records and resolved artwork. Odd-numbered pages place portraits left, right, left and even-numbered pages mirror that pattern. The approved card uses a bold uppercase title, accents based on the first stored course, and a torn-paper texture on the inside photo edge. The course color appears in a 2.4 mm strip along the card edge beside the text, with orange accents for recipes without a recognized course. The metadata row shows country and region, optional time and calories, five difficulty circles, and attached and dietary icons. A description and two columns follow. Template files control layout and decoration. Escape user text, use local assets and fonts, and wait for fonts and images before measuring physical dimensions or exporting.
 
 The regular card trim is 210 × 99 mm, and the double card trim is 210 × 198 mm. A4 is 210 × 297 mm and holds three 99 mm slots. The renderer fills the slots in recipe order and starts a new sheet when the next card needs more room. Typical home printers have nonprintable margins. Use an inset layout or larger stock when needed and distinguish nominal from scaled dimensions. Verify PDF MediaBox and page count. Embed licensed fonts, retain vector text, and aim for source images sufficient for approximately 300 ppi at final crop where practical. The attached reference is a visual guide, not a source of licensed font files or original image bytes.
 
 Measure overflow after layout at fixed type sizes. Keep recipe titles at 40 pt with a common first-line baseline and wrap longer titles as needed. Switch directly to the double card when content overflows the regular card. Overflow on the double card reports the affected regions and stops the export. The PDF uses the authored wording by default. An explicit `--language` picks the text before layout, and a cookbook checks coverage for each distinct recipe before rendering. Missing image, unresolved metadata, long title, long instructions and international characters require deterministic handling and tests. A local export writes one PDF for the requested card or cookbook. Preserve that PDF for exact reproduction.
 
-A card preview sends the primary and double layouts in one isolated frame. The browser applies the same fit check used by the PDF renderer at 210 mm width before scaling the preview. The book preview and PDF both use the same headless layout batches, including unfinished sheets carried to the next batch. A book preview returns only the selected A4 sheet. A single local worker runs PDF exports and publishes complete files via atomic writes.
+A card preview sends the primary and double layouts in one isolated frame. The browser applies the same fit check used by the PDF renderer at 210 mm width before scaling the preview. The book preview and PDF both use the same headless layout batches, including unfinished sheets carried to the next batch. Book previews cache the exact sheet assignments for the current placement order, recipe files, card settings, flags, and icons. The layout pass measures cards with their fixed photo frames. Only the selected sheet loads its photos and returns HTML, along with the total and the sheet number of each placement. A single local worker runs PDF exports and publishes complete files via atomic writes.
 
 ## 9. Cookbooks, analytics and future services
 

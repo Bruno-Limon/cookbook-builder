@@ -102,7 +102,7 @@ class Contracts:
         record = {**data, "source": {key: value for key, value in source.items() if key != "symbols"}}
         attached = data.get("icons", [])
         if older_ids and self.icon_ids.is_valid(attached):
-            registered = self.assets.registered_inventory() if self.assets else {}
+            registered = self.assets.registered_inventory(include_shared=True) if self.assets else {}
             # Older records mixed icons with flags and other source images.
             icons = (key for key in older_ids if key not in registered or registered[key].kind == "icon")
             merged = list(dict.fromkeys((*icons, *attached)))

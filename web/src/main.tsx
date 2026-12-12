@@ -2,6 +2,7 @@ import { Apple, BookCopy, BookOpen, ChartNoAxesColumn, Image, LibraryBig, Notebo
 import { lazy, Suspense } from "react";
 import { createRoot } from "react-dom/client";
 import { createBrowserRouter, Link, Navigate, NavLink, Outlet, RouterProvider, useRouteError } from "react-router-dom";
+import { spaceBase } from "./api";
 import { AssetsPage } from "./Assets";
 import { RecipesPage } from "./Catalog";
 import { BookPage, GroupsPage, LibraryPage } from "./Groups";
@@ -77,7 +78,7 @@ const router = createBrowserRouter([{
     { path: "nutrition", element: <NutritionPage /> },
     { path: "*", element: <MissingPage /> },
   ],
-}]);
+}], { basename: spaceBase || "/" });
 
 createRoot(document.getElementById("root")!).render(
   <LanguageProvider><ThemeProvider><RouterProvider router={router} /></ThemeProvider></LanguageProvider>,

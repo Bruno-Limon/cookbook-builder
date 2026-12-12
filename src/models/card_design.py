@@ -3,18 +3,47 @@
 from typing import Annotated, Literal
 from uuid import UUID
 
-from pydantic import Field, StringConstraints, field_validator
+from pydantic import Field, StringConstraints, field_validator, model_validator
 
 from src.course_settings import COURSE_COLORS
 from src.models.recipe import Record
 
 type HexColor = Annotated[str, StringConstraints(pattern=r"^#[0-9A-Fa-f]{6}$", to_upper=True)]
+type PhotoLayout = Literal["single", "double"]
+type PhotoSource = Literal["original", "portrait"]
+type Fraction = Annotated[float, Field(ge=0, le=1, allow_inf_nan=False)]
+
+class PhotoCrop(Record):
+    left: Fraction
+    top: Fraction
+    right: Fraction
+    bottom: Fraction
+
+    @model_validator(mode="after")
+    def ordered_edges(self):
+        if self.right - self.left < 0.001 or self.bottom - self.top < 0.001:
+            raise ValueError("The photo crop must have positive width and height.")
+        return self
 
 
-class CardDesign(Record):
+class PhotoFraming(Record):
+    source: PhotoSource
+    crop: PhotoCrop
+
+
+class CardPhotoDesign(Record):
+    asset_id: Annotated[str, StringConstraints(pattern=r"^[a-zA-Z0-9][a-zA-Z0-9_-]*$")]
+    frames: dict[PhotoLayout, PhotoFraming] = Field(min_length=1)
+
+
+class CardAppearance(Record):
     image_side: Literal["auto", "left", "right"] = "auto"
     layout: Literal["auto", "single", "double"] = "auto"
     accent_color: HexColor | None = None
+
+
+class CardDesign(CardAppearance):
+    photo: CardPhotoDesign | None = Field(default=None, exclude_if=lambda value: value is None)
 
 
 class CardSettings(Record):

@@ -22,6 +22,9 @@
   },
   "difficulty": 1,
   "servings": 1,
+  "yield": null,
+  "time": null,
+  "calories": 859,
   "ingredients": [
     {
       "name": "Floury potatoes",
@@ -100,12 +103,14 @@
   "images": [
     {
       "asset_id": "aligot--img-ff03a6e014058b4e8880b1f0ffbb4fd9bcaf50a60dde06ffc7b4f755af793108-portrait-v1-left",
-      "role": "primary",
       "alt_text": "Aligot"
     }
   ],
+  "icons": [
+    "img-b6981ec9687142f46ba522bcb8677de91e11658a2c5f108f3aaca7237cabd994"
+  ],
   "dietary": {
-    "vegetarian": null,
+    "vegetarian": true,
     "vegan": false,
     "gluten_free": true,
     "dairy_free": false
@@ -119,10 +124,6 @@
     "rights": null,
     "raw_text": "-\nAligot\nSa\nMixed greens, or let\nSlice baguette and top with goat chees",
     "sha256": "d814fec40e0aa1b7296cf4045d646a64700f135e10216ee98be4de616c733db2",
-    "symbols": [
-      "img-243ced5ab274b1b54e7eca4b8c2ce63ceb5adbe9e1c6bb49bb92828faddf6af4",
-      "img-b6981ec9687142f46ba522bcb8677de91e11658a2c5f108f3aaca7237cabd994"
-    ],
     "original_difficulty": {
       "filled": 1,
       "total": 3
@@ -130,8 +131,5 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-12-06T23:42:48Z",
-  "yield": null,
-  "time": null,
-  "calories": 859
+  "updated_at": "2026-12-11T23:02:43.923298Z"
 }

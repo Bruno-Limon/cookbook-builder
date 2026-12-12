@@ -1,6 +1,6 @@
 import { Download, ExternalLink, Printer, X } from "lucide-react";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import { api, json } from "./api";
+import { api, apiUrl, json } from "./api";
 import { useLanguage } from "./i18n";
 import type { Export, PrintOptions } from "./types";
 import { DiagnosticMessage, ErrorBox } from "./ui";
@@ -57,8 +57,8 @@ export function PrintWorkspace({ children }: { children: ReactNode }) {
           {job.status === "ready" && <p>{job.filename}</p>}
         </div>
         {job.status === "ready" && <div className="actions">
-          <a className="button small" target="_blank" rel="noreferrer" href={"/api/exports/" + job.id + "/file"}><ExternalLink size={15} />{t("openPdf")}</a>
-          <a className="button small" href={"/api/exports/" + job.id + "/file?download=true"}><Download size={15} />{t("download")}</a>
+          <a className="button small" target="_blank" rel="noreferrer" href={apiUrl("/exports/" + job.id + "/file")}><ExternalLink size={15} />{t("openPdf")}</a>
+          <a className="button small" href={apiUrl("/exports/" + job.id + "/file?download=true")}><Download size={15} />{t("download")}</a>
         </div>}
         {job.status !== "rendering" && <button className="icon-button" type="button" aria-label={t("dismissExport")}
           onClick={() => setJob(undefined)}><X size={17} /></button>}

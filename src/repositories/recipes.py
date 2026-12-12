@@ -113,16 +113,18 @@ class JsonRecipeRepository:
                       if not folder.name.startswith(".") and not folder.is_symlink()
                       and not folder.is_junction())
 
-    def _recipe_paths(self, pattern: str) -> Iterator[Path]:
+    def _recipe_paths(self, pattern: str, *, keys: set[str] | None = None) -> Iterator[Path]:
         for folder in (self.directory, *self.folders()):
             for path in folder.glob(pattern, case_sensitive=False):
-                if not path.name.startswith("."):
-                    if path.is_symlink():
-                        raise CookbookError(f"Recipe file {path.name!r} is a link.")
-                    yield within(self.directory, path.relative_to(self.directory).as_posix())
+                if path.name.startswith(".") or (keys is not None and path.stem.lower().rsplit("--", 1)[-1] not in keys):
+                    continue
+                if path.is_symlink():
+                    raise CookbookError(f"Recipe file {path.name!r} is a link.")
+                yield within(self.directory, path.relative_to(self.directory).as_posix())
 
-    def locations(self) -> dict[UUID, Path]:
-        return {UUID(key): path for path, key in self._recipe_files()}
+    def locations(self, ids: set[UUID] | None = None) -> dict[UUID, Path]:
+        keys = {str(recipe_id) for recipe_id in ids} if ids is not None else None
+        return {UUID(key): path for path, key in self._recipe_files(keys=keys)}
 
     def _existing_recipe(self, document: dict) -> Recipe:
         return self.contracts.recipe(document, existing=True)
@@ -214,9 +216,9 @@ class JsonRecipeRepository:
             if query in recipe.name.casefold():
                 yield recipe, document
 
-    def _recipe_files(self) -> Iterator[tuple[Path, str]]:
+    def _recipe_files(self, *, keys: set[str] | None = None) -> Iterator[tuple[Path, str]]:
         seen = set()
-        for path in sorted(self._recipe_paths("*.json"), key=lambda entry: (entry.name.casefold(), entry)):
+        for path in sorted(self._recipe_paths("*.json", keys=keys), key=lambda entry: (entry.name.casefold(), entry)):
             suffix = path.stem.rsplit("--", 1)[-1]
             key = uuid_name(suffix)
             if suffix.lower() != key:

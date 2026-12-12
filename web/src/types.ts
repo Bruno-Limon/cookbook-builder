@@ -63,12 +63,15 @@ export type LibraryRow = Pick<Library, "id" | "name"> & { count: number };
 export type BookRow = Pick<Book, "id" | "title"> & { count: number };
 export type Saved<T> = { record: T; token: string; warnings?: string[]; names?: Record<string, string | null> };
 export type Paged<T> = { items: T[]; total: number };
+export type UserSpace = { id: string; name: string; path: string };
+export type UserSpaces = { current: string; items: UserSpace[] };
 export type AssetKind = "photo" | "icon" | "flag";
 type ImageFile = { path: string; width: number; height: number; byte_size: number; media_type: string; sha256: string };
 export type Asset = ImageFile & {
   id: string;
   label: string;
   kind: AssetKind;
+  read_only: boolean;
   dietary_field: keyof Dietary | null;
   variants: Record<string, ImageFile>;
   rights: string | null;
@@ -90,6 +93,12 @@ export type RecipeFilterOptions = {
 export type ArtworkOptions = { dietary_icons: Partial<Record<keyof Dietary, string>>; regions: Record<string, string[]> };
 export type PrintOptions = { resolution?: string; ppi?: number; jpeg_quality?: number };
 export type Export = { id: string; status: "rendering" | "ready" | "failed"; filename: string; message: string | null };
-export type CardDesign = { image_side: "auto" | "left" | "right"; layout: "auto" | "single" | "double"; accent_color: string | null };
+export type PhotoLayout = "single" | "double";
+export type PhotoCrop = { left: number; top: number; right: number; bottom: number };
+export type PhotoSources = { reference: string; id: string; original: string | null };
+export type CardDesign = {
+  image_side: "auto" | "left" | "right"; layout: "auto" | PhotoLayout; accent_color: string | null;
+};
 export type CourseColors = Saved<Record<string, string>> & { defaults: Record<string, string>; fallback: string };
-export type Preview = { html: string; height_mm?: number; warnings?: string[]; has_next?: boolean };
+export type Preview = { html: string; height_mm?: number; photo_sources?: PhotoSources; warnings?: string[] };
+export type BookPreview = { html: string; sheet: number; sheet_count: number; placement_sheets: number[] };

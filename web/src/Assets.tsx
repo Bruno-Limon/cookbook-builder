@@ -5,7 +5,8 @@ import { api, assetImage, query, request, useDebounced, useResource } from "./ap
 import { importAssetLabels } from "./display";
 import { useLanguage } from "./i18n";
 import type { MessageKey } from "./messages";
-import type { Asset, AssetDetail, AssetKind, Options, Origin, Paged } from "./types";
+import { ImportPhotoFrame } from "./PhotoEditor";
+import type { Asset, AssetDetail, AssetKind, Options, Origin, Paged, PhotoCrop } from "./types";
 import {
   defaultPageSize, Dialog, ErrorBox, PageHeading, PageSizeSelect, Pagination, readPageSize, SortableHeader, TabBar, Thumbnail,
 } from "./ui";
@@ -55,51 +56,23 @@ export function AssetImport({ kind, initialOrigin, onImported, onClose }: {
   const { t, country: countryName } = useLanguage();
   const [file, setFile] = useState<File>();
   const [name, setName] = useState("");
-  const [focus, setFocus] = useState("center");
-  const [box, setBox] = useState({ left: "", top: "", right: "", bottom: "" });
+  const [crop, setCrop] = useState<PhotoCrop>();
   const [country, setCountry] = useState(initialOrigin?.country ?? "");
   const [region, setRegion] = useState(initialOrigin?.region ?? "");
   const [rights, setRights] = useState("");
   const [attribution, setAttribution] = useState("");
-  const [cropped, setCropped] = useState<Blob>();
-  const [previewReady, setPreviewReady] = useState(false);
   const [error, setError] = useState<unknown>();
-  const [cropError, setCropError] = useState<unknown>();
   const [busy, setBusy] = useState(false);
   const { data: options } = useResource<Options>(kind === "flag" ? "/options" : null);
   const original = useObjectUrl(file);
-  const optimized = useObjectUrl(cropped);
-  const cropQuery = query({ focus, ...box });
-  useEffect(() => {
-    if (!file || kind !== "photo") return;
-    const controller = new AbortController();
-    setPreviewReady(false);
-    setCropError(undefined);
-    const timer = window.setTimeout(async () => {
-      try {
-        const response = await request("/assets/preview" + cropQuery, { method: "POST", body: file, signal: controller.signal });
-        const image = await response.blob();
-        if (!controller.signal.aborted) {
-          setCropped(image);
-          setPreviewReady(true);
-        }
-      } catch (reason) {
-        if (!controller.signal.aborted) {
-          setCropError(reason);
-          setCropped(undefined);
-        }
-      }
-    }, 220);
-    return () => { controller.abort(); window.clearTimeout(timer); };
-  }, [file, cropQuery, kind]);
 
   async function submit() {
-    if (!file) return;
+    if (!file || (kind === "photo" && !crop)) return;
     setBusy(true);
     setError(undefined);
     try {
       const asset = await api<Asset>("/assets/import" + query({
-        kind, label: name, focus, ...box, country, region, rights, attribution,
+        kind, label: name, country, region, rights, attribution, framing: crop ? JSON.stringify(crop) : undefined,
       }), { method: "POST", body: file });
       onImported(asset);
     } catch (reason) {
@@ -114,7 +87,7 @@ export function AssetImport({ kind, initialOrigin, onImported, onClose }: {
       <fieldset disabled={busy} className="form-stack">
         <ImageFilePicker file={file} required onChange={selected => {
           setFile(selected);
-          setCropped(undefined);
+          setCrop(undefined);
           setName(selected?.name.replace(/\.[^.]+$/, "") ?? "");
         }} />
         {kind === "flag" ? <div className="form-grid">
@@ -125,28 +98,10 @@ export function AssetImport({ kind, initialOrigin, onImported, onClose }: {
           <label>{t("optionalRegion")}<input value={region} maxLength={80}
             onChange={event => setRegion(event.target.value)} /></label>
         </div> : <label>{t("name")}<input value={name} onChange={event => setName(event.target.value)} maxLength={140} /></label>}
-        {kind === "photo" && <>
-          <label>{t("cropFocus")}<select value={focus} onChange={event => setFocus(event.target.value)}>
-            {(["left", "center", "right"] as const).map(side => <option value={side} key={side}>{t(side)}</option>)}
-          </select></label>
-          <details className="more-fields">
-            <summary>{t("cropCoordinates")}</summary>
-            <p className="muted">{t("cropHelp")}</p>
-            <div className="form-grid four">
-              {(["left", "top", "right", "bottom"] as const).map(edge => <label key={edge}>{t(edge)}
-                <input type="number" min={edge === "left" || edge === "top" ? 0 : 1} step="1" value={box[edge]}
-                  onChange={event => setBox({ ...box, [edge]: event.target.value })} /></label>)}
-            </div>
-          </details>
-          <ErrorBox error={cropError} />
-        </>}
-        {original && <div className="image-proof-grid">
-          <figure><img src={original} alt={t("selectedImage")} /><figcaption>{t("original")}</figcaption></figure>
-          {kind === "photo" && <figure className="crop-proof">
-            {optimized ? <img src={optimized} alt={t("optimizedPortrait")} /> : <p className="muted">{t("preparingCrop")}</p>}
-            <figcaption>{t("printPortraitRatio")}</figcaption>
-          </figure>}
-        </div>}
+        {original && (kind === "photo" ? <ImportPhotoFrame key={original} url={original} crop={crop} onChange={setCrop} /> :
+          <div className="image-proof-grid">
+            <figure><img src={original} alt={t("selectedImage")} /><figcaption>{t("original")}</figcaption></figure>
+          </div>)}
         <div className="form-grid">
           <label>{t("attribution")}<input value={attribution} maxLength={1000} onChange={event => setAttribution(event.target.value)} /></label>
           <label>{t("rights")}<input value={rights} maxLength={1000} onChange={event => setRights(event.target.value)} /></label>
@@ -155,7 +110,7 @@ export function AssetImport({ kind, initialOrigin, onImported, onClose }: {
       <footer className="dialog-actions">
         <button className="button" type="button" onClick={onClose}>{t("cancel")}</button>
         <button className="button primary" type="submit"
-          disabled={busy || !file || (kind === "photo" && !previewReady) || (kind === "flag" && !country)}>
+          disabled={busy || !file || (kind === "photo" && !crop) || (kind === "flag" && !country)}>
           <Upload size={15} />{t(busy ? "importing" : importAssetLabels[kind])}
         </button>
       </footer>
@@ -163,8 +118,8 @@ export function AssetImport({ kind, initialOrigin, onImported, onClose }: {
   </Dialog>;
 }
 
-function AssetBrowser({ kind, onSelect, display, onDisplayChange, needsPortrait = false, revision = 0 }: {
-  kind: AssetKind; onSelect: (asset: Asset) => void; needsPortrait?: boolean; revision?: number;
+function AssetBrowser({ kind, onSelect, display, onDisplayChange, revision = 0 }: {
+  kind: AssetKind; onSelect: (asset: Asset) => void; revision?: number;
   display: AssetDisplay; onDisplayChange: (display: AssetDisplay) => void;
 }) {
   const { t } = useLanguage();
@@ -189,7 +144,6 @@ function AssetBrowser({ kind, onSelect, display, onDisplayChange, needsPortrait 
     setPage(0);
   }
   const rows = results.data?.items ?? [];
-  const missingPortrait = (asset: Asset) => needsPortrait && !asset.variants[portrait];
   return <>
     <div className="actions asset-search">
       <label className="search-field"><span className="sr-only">{t(searchAssetLabels[kind])}</span><Search size={17} />
@@ -212,10 +166,9 @@ function AssetBrowser({ kind, onSelect, display, onDisplayChange, needsPortrait 
     {results.data?.total === 0 && <p className="empty small-empty">{t("noAssets")}</p>}
     {view === "grid" && rows.length > 0 && <div className="asset-grid">
       {rows.map(asset => <button type="button" className={"asset-tile tile-" + kind}
-        key={asset.id} onClick={() => onSelect(asset)} disabled={missingPortrait(asset)}>
+        key={asset.id} onClick={() => onSelect(asset)}>
         <Thumbnail id={asset.id} size={160} version={asset.kind === "icon" ? asset.sha256 : undefined} />
         <strong>{asset.label}</strong>
-        {missingPortrait(asset) && <span className="muted">{t("needsPortrait")}</span>}
       </button>)}
     </div>}
     {view === "list" && (results.pending || !!results.data?.total) && <div className="table-scroll">
@@ -224,22 +177,21 @@ function AssetBrowser({ kind, onSelect, display, onDisplayChange, needsPortrait 
           order={sort.field === field ? (sort.direction === "asc" ? "ascending" : "descending") : undefined}
           onSort={() => sortBy(field)} />)}</tr></thead>
         <tbody>{rows.map(asset => <tr key={asset.id}>
-          <td><button className={"text-button asset-row-link tile-" + kind} type="button"
-            disabled={missingPortrait(asset)} onClick={() => onSelect(asset)}>
+          <td><button className={"text-button asset-row-link tile-" + kind} type="button" onClick={() => onSelect(asset)}>
             <Thumbnail id={asset.id} version={asset.kind === "icon" ? asset.sha256 : undefined} />
-            <span>{asset.label}{missingPortrait(asset) && <small className="muted">{t("needsPortrait")}</small>}</span>
+            <span>{asset.label}</span>
           </button></td>
           <td className="nowrap">{asset.width} px</td>
           <td className="nowrap">{asset.height} px</td>
         </tr>)}</tbody>
       </table>
     </div>}
-    {results.data && <Pagination page={page} size={size} total={results.data.total} onPage={setPage} />}
+    <Pagination page={page} size={size} total={results.lastData?.total} onPage={setPage} />
   </>;
 }
 
-export function AssetChooser({ kind, needsPortrait, onSelect, onClose }: {
-  kind: "photo" | "icon"; needsPortrait?: boolean; onSelect: (asset: Asset) => void; onClose: () => void;
+export function AssetChooser({ kind, onSelect, onClose }: {
+  kind: "photo" | "icon"; onSelect: (asset: Asset) => void; onClose: () => void;
 }) {
   const { t } = useLanguage();
   const [importing, setImporting] = useState(false);
@@ -249,7 +201,7 @@ export function AssetChooser({ kind, needsPortrait, onSelect, onClose }: {
     <div className="actions picker-actions">
       <button className="button" type="button" onClick={() => setImporting(true)}><Plus size={16} />{t(importAssetLabels[kind])}</button>
     </div>
-    <AssetBrowser kind={kind} onSelect={onSelect} needsPortrait={needsPortrait} display={display} onDisplayChange={setDisplay} />
+    <AssetBrowser kind={kind} onSelect={onSelect} display={display} onDisplayChange={setDisplay} />
   </Dialog>;
 }
 
@@ -289,7 +241,7 @@ function AssetDetails({ id, onClose, onUpdated, onDeleted }: {
     }} />;
   }
   return <Dialog title={asset?.label ?? t("assetDetails")} onClose={onClose}
-    actions={asset && <>
+    actions={asset && !asset.read_only && <>
       {asset.kind === "icon" && <button className="button" type="button" onClick={() => setAction("replace")}>
         <ImagePlus size={16} />{t("replaceIcon")}
       </button>}
@@ -299,6 +251,7 @@ function AssetDetails({ id, onClose, onUpdated, onDeleted }: {
     <ErrorBox error={details.error ?? error} />
     {details.pending && <p role="status" className="muted">{t("loadingAsset")}</p>}
     {asset && <div className="form-stack">
+      {asset.read_only && <p className="muted">{t("sharedArtwork")}</p>}
       {asset.variants[portrait] && <TabBar name="photoVersion" selected={view}
         tabs={[["original", "original"], ["portrait", "printPortrait"]]} onSelect={setView} />}
       <figure className="asset-detail-image">

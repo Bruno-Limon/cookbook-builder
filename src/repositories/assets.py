@@ -13,12 +13,14 @@ from filelock import FileLock
 from PIL import Image, ImageOps, UnidentifiedImageError
 from pydantic import Field
 
+from src.models.card_design import PhotoCrop
 from src.models.recipe import Conflict, CookbookError, Dietary, NotFound, Origin, Record
 from src.repositories.files import atomic_write, digest, filename_slug, json_bytes, read_bytes, read_json, within
 
 MAX_IMAGE_BYTES = 32 * 1024 * 1024
 MAX_PIXELS = 24_000_000
 PORTRAIT = "portrait-v1"
+CARD_PORTRAIT_RATIO = (20, 33)  # 60 × 99 mm on a single card.
 DIETARY_ICON_PATHS = {
     "vegetarian": "img/optimized/icons/vegetarian.png",
     "vegan": "img/optimized/icons/vegan.png",
@@ -180,26 +182,71 @@ def _portrait(data: bytes, path: str, focus: str,
     return inspect_image(encoded, path), encoded
 
 
+def _framed_portrait(data: bytes, path: str, crop: PhotoCrop) -> ResolvedImage:
+    across, down = CARD_PORTRAIT_RATIO
+    output_format = "PNG" if Path(path).suffix.lower() == ".png" else "JPEG"
+    with Image.open(BytesIO(data)) as image, BytesIO() as output:
+        oriented = ImageOps.exif_transpose(image)
+        width, height = oriented.size
+        box = (crop.left * width, crop.top * height, crop.right * width, crop.bottom * height)
+        unit = max(1, int(min(1200 // down, (box[2] - box[0]) / across, (box[3] - box[1]) / down)))
+        pixels = oriented.convert("RGBA" if output_format == "PNG" and oriented.has_transparency_data else "RGB")
+        framed = pixels.resize((across * unit, down * unit), Image.Resampling.LANCZOS, box=box)
+        framed.info.clear()
+        if output_format == "PNG":
+            framed.save(output, format="PNG", optimize=True)
+        else:
+            framed.save(output, format="JPEG", quality=91, subsampling=2, optimize=True)
+        encoded = output.getvalue()
+    return ResolvedImage(inspect_image(encoded, path), encoded)
+
+
+def is_card_portrait(image: ImageFile) -> bool:
+    across, down = CARD_PORTRAIT_RATIO
+    return image.width * down == image.height * across
+
+
 class AssetStore:
-    def __init__(self, root: Path):
+    def __init__(self, root: Path, *, shared_artwork: Path | None = None):
         self.root = root
         self.manifest_path = root / "manifest.json"
         self._write_lock = FileLock(root / ".manifest.lock", timeout=10)
+        self._shared_root = shared_artwork
+        self._shared: dict[str, Asset] = {}
+        if shared_artwork is not None:
+            self._shared = {
+                asset.id: asset.model_copy(update={"variants": {}})
+                for asset in AssetStore(shared_artwork).inventory().values() if asset.kind != "photo"
+            }
 
     def write_lock(self) -> FileLock:
         return self._write_lock
 
-    def registered_inventory(self) -> dict[str, Asset]:
+    def registered_inventory(self, *, include_shared: bool = False) -> dict[str, Asset]:
         try:
             version = _file_version(self.manifest_path)
         except FileNotFoundError:
-            return {}
-        return _read_inventory(self.manifest_path, version).copy()
+            registered = {}
+        else:
+            registered = _read_inventory(self.manifest_path, version).copy()
+        if include_shared:
+            registered.update(self._shared)
+        return registered
 
     def inventory(self) -> dict[str, Asset]:
-        return self._include_local_artwork(self.registered_inventory())
+        # A custom flag takes precedence in cards for its country or region. Shared IDs are reserved.
+        return self._include_local_artwork(self.registered_inventory()) | self._shared
+
+    def is_shared(self, asset_id: str) -> bool:
+        return asset_id in self._shared
+
+    def require_writable(self, asset_id: str) -> None:
+        if self.is_shared(asset_id):
+            raise Conflict("Shared artwork is read-only. Add a custom flag or icon to your space.")
 
     def get(self, asset_id: str) -> Asset:
+        if asset := self._shared.get(asset_id):
+            return asset
         registered = self.registered_inventory()
         if asset := registered.get(asset_id):
             if asset.kind == "photo":
@@ -213,15 +260,16 @@ class AssetStore:
         return self.find_asset(asset_id, self._include_local_artwork(registered))
 
     def has_photo_file(self, photo: Asset) -> bool:
-        for image in (photo, photo.variants.get(PORTRAIT)):
-            if image is None:
-                continue
-            try:
-                if within(self.root, image.path).is_file():
-                    return True
-            except (CookbookError, OSError):
-                continue
-        return False
+        return bool(self.photo_source_version(photo) or self.photo_source_version(photo, PORTRAIT))
+
+    def photo_source_version(self, asset: Asset, profile: str | None = None) -> str | None:
+        image = asset if profile is None else asset.variants.get(profile)
+        try:
+            if image and within(self.root, image.path).is_file():
+                return image.sha256
+        except (CookbookError, OSError):
+            pass
+        return None
 
     def _local_image(self, relative: str) -> ImageFile:
         path = within(self.root, relative)
@@ -276,38 +324,75 @@ class AssetStore:
 
     def import_photo(
         self, data: bytes, label: str, focus: str, crop_box: tuple[int, int, int, int] | None, *,
-        rights: str | None, attribution: str | None,
+        rights: str | None, attribution: str | None, framing: PhotoCrop | None = None,
     ) -> Asset:
         original = inspect_image(data, "upload")
         ext = "jpg" if original.media_type == "image/jpeg" else "png"
         prefix = filename_slug(label, fallback="photo")[:60]
         original = original.model_copy(update={"path": f"img/original/{prefix}--{original.sha256}.{ext}"})
         return self._register_portrait(original, data, focus, crop_box, imported=True,
-                                       rights=rights, attribution=attribution)
+                                       rights=rights, attribution=attribution, framing=framing)
+
+    def prepare_photo(self, asset_id: str) -> Asset:
+        self.root.mkdir(parents=True, exist_ok=True)
+        with self.write_lock():
+            asset = self.get(asset_id)
+            if asset.kind != "photo":
+                raise CookbookError("Choose a photo to prepare a print portrait.")
+            if PORTRAIT in asset.variants:
+                return asset
+            source = self.resolve(asset.id, inventory={asset.id: asset})
+            return self._register_portrait(source.metadata, source.content, "center", None, asset_id=asset.id)
+
+    def replace_portrait(self, asset_id: str, framing: PhotoCrop) -> Asset:
+        with self.write_lock():
+            asset = self.get(asset_id)
+            if asset.kind != "photo":
+                raise CookbookError("Choose a photo to edit its framing.")
+            source = self.resolve(asset.id, inventory={asset.id: asset})
+            return self._register_portrait(source.metadata, source.content, "center", None,
+                                           asset_id=asset.id, framing=framing)
+
+    def preview_framing(self, source: ResolvedImage, framing: PhotoCrop) -> ResolvedImage:
+        return _framed_portrait(source.content, "preview.png" if source.metadata.media_type == "image/png"
+                                else "preview.jpg", framing)
 
     def _register_portrait(
         self, original: ImageFile, data: bytes, focus: str, crop_box: tuple[int, int, int, int] | None, *,
-        imported: bool = False, rights: str | None = None, attribution: str | None = None,
+        imported: bool = False, rights: str | None = None, attribution: str | None = None, asset_id: str | None = None,
+        framing: PhotoCrop | None = None,
     ) -> Asset:
-        asset_id = "img-" + original.sha256
         stem = Path(original.path).stem
-        label = filename_slug(stem.rsplit("--", 1)[0] if imported else stem, fallback="photo")
+        if imported or asset_id is not None:
+            stem = stem.removesuffix("--" + original.sha256)
+        asset_id = asset_id or "img-" + original.sha256
+        if self.is_shared(asset_id):
+            asset_id += "-photo"
+            self.require_writable(asset_id)
+        label = filename_slug(stem, fallback="photo")
         legacy_path = f"img/optimized/{asset_id}-{PORTRAIT}-{focus}.jpg"
         portrait_path = f"img/optimized/{label}--{asset_id}-{PORTRAIT}-{focus}.jpg"
-        variant, encoded = _portrait(data, portrait_path, focus, crop_box)
-
         self.root.mkdir(parents=True, exist_ok=True)
         with self.write_lock():
             inventory = self.registered_inventory()
             existing = inventory.get(asset_id)
             variants = dict(existing.variants) if existing else {}
             previous_portrait = variants.get(PORTRAIT)
-            if imported and previous_portrait is not None and previous_portrait.sha256 == variant.sha256:
-                variant = previous_portrait
-            if (previous_portrait is not None and previous_portrait != variant
-                    and not (previous_portrait.path == legacy_path
-                             and (crop_box is not None or previous_portrait.sha256 == variant.sha256))):
-                raise Conflict(f"asset already has a different {PORTRAIT} crop")
+            if framing is None:
+                variant, encoded = _portrait(data, portrait_path, focus, crop_box)
+                if imported and previous_portrait is not None and previous_portrait.sha256 == variant.sha256:
+                    variant = previous_portrait
+                if (previous_portrait is not None and previous_portrait != variant
+                        and not (previous_portrait.path == legacy_path
+                                 and (crop_box is not None or previous_portrait.sha256 == variant.sha256))):
+                    raise Conflict(f"asset already has a different {PORTRAIT} crop")
+            else:
+                if previous_portrait:
+                    portrait_path = previous_portrait.path
+                elif original.media_type == "image/png":
+                    portrait_path = portrait_path.removesuffix(".jpg") + ".png"
+                photo = _framed_portrait(data, portrait_path, framing)
+                variant, encoded = photo.metadata, photo.content
             variants[PORTRAIT] = variant
             previous = existing.document() if existing else {
                 **original.document(), "id": asset_id, "rights": rights, "attribution": attribution}
@@ -315,11 +400,29 @@ class AssetStore:
                 previous["path"] = original.path
             if imported:
                 self._write_image(previous["path"], original.sha256, data)
-            self._write_image(variant.path, variant.sha256, encoded)
             asset = Asset.model_validate({**previous, "variants": variants})
             inventory[asset_id] = asset
-            self._write_inventory(inventory)
+            if framing is None:
+                self._write_image(variant.path, variant.sha256, encoded)
+                self._write_inventory(inventory)
+            else:
+                self._save_framed_portrait(variant, encoded, inventory)
             return asset
+
+    def _save_framed_portrait(self, variant: ImageFile, encoded: bytes, inventory: dict[str, Asset]) -> None:
+        if not variant.path.startswith("img/optimized/"):
+            raise CookbookError(f"{PORTRAIT} must resolve within img/optimized")
+        path = within(self.root, variant.path)
+        previous = read_bytes(path, MAX_IMAGE_BYTES) if path.is_file() else None
+        atomic_write(path, encoded, replace=previous is not None)
+        try:
+            self._write_inventory(inventory)
+        except Exception:
+            if previous is None:
+                path.unlink()
+            else:
+                atomic_write(path, previous)
+            raise
 
     def _write_image(self, relative: str, sha256: str, data: bytes) -> None:
         path = within(self.root, relative)
@@ -364,7 +467,7 @@ class AssetStore:
             existing_assets = list(active.values())
             existing_assets.extend(asset for asset in inventory.values() if asset.id not in active)
             for existing in existing_assets:
-                if existing.kind != kind:
+                if existing.kind != kind or self.is_shared(existing.id):
                     continue
                 if kind == "flag" and flag_key(Path(existing.path).stem) != target:
                     continue
@@ -380,12 +483,13 @@ class AssetStore:
                 if kind == "flag" and existing.id in active:
                     place = ", ".join(part for part in (origin.country, origin.region) if part)
                     raise Conflict(f"A different flag is registered for {place}.")
-            if kind == "icon" and (
+            if self.is_shared(asset_id) or (kind == "icon" and (
                 asset_id in inventory or any(Path(asset.path) == Path(relative) for asset in active.values())
-            ):
+            )):
                 suffix = uuid4().hex
                 asset_id = f"{asset_id}-{suffix}"
-                relative = f"{ICONS_DIRECTORY}/{prefix}--{image.sha256}-{suffix}.{ext}"
+                if kind == "icon":
+                    relative = f"{ICONS_DIRECTORY}/{prefix}--{image.sha256}-{suffix}.{ext}"
             self._write_image(relative, image.sha256, data)
             asset = Asset.model_validate({**image.document(), "path": relative, "id": asset_id,
                                           "rights": rights, "attribution": attribution, "variants": {}})
@@ -396,6 +500,7 @@ class AssetStore:
     def replace_icon(
         self, asset_id: str, data: bytes, *, expected_sha256: str, rights: str | None, attribution: str | None,
     ) -> Asset:
+        self.require_writable(asset_id)
         image = inspect_image(data, "upload")
         with self.write_lock():
             inventory = self.registered_inventory()
@@ -473,6 +578,7 @@ class AssetStore:
             return updated
 
     def delete(self, asset_id: str) -> None:
+        self.require_writable(asset_id)
         if not self.root.is_dir():
             raise NotFound(f"unresolved asset: {asset_id}")
         with self.write_lock():
@@ -586,9 +692,10 @@ class AssetStore:
             raise NotFound(f"missing {profile} derivative for {asset_id}")
         if profile and not metadata.path.startswith("img/optimized/"):
             raise CookbookError(f"{profile} must resolve within img/optimized")
-        if profile == PORTRAIT and metadata.width * 3 != metadata.height * 2:
-            raise CookbookError(f"{asset_id}: portrait must be 2:3")
-        path = within(self.root, metadata.path)
+        if profile == PORTRAIT and metadata.width * 3 != metadata.height * 2 and not is_card_portrait(metadata):
+            raise CookbookError(f"{asset_id}: portrait must fit the card frame or use the legacy 2:3 ratio")
+        root = self._shared_root if self._shared_root is not None and self.is_shared(asset.id) else self.root
+        path = within(root, metadata.path)
         if not path.is_file():
             raise NotFound(f"missing asset file: {metadata.path}")
         data = read_bytes(path, MAX_IMAGE_BYTES)

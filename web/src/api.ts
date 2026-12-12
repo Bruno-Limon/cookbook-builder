@@ -1,6 +1,9 @@
 import { useEffect, useState } from "react";
 import type { Saved } from "./types";
 
+export const spaceBase = /^\/spaces\/[^/]+(?=\/|$)/.exec(window.location.pathname)?.[0] ?? "";
+export const apiUrl = (path: string) => spaceBase + "/api" + path;
+
 export class ApiError extends Error {
   readonly issues: { path: (string | number)[]; message: string }[];
 
@@ -11,7 +14,7 @@ export class ApiError extends Error {
 }
 
 export async function request(path: string, init?: RequestInit): Promise<Response> {
-  const response = await fetch("/api" + path, init);
+  const response = await fetch(apiUrl(path), init);
   if (!response.ok) {
     const body = await response.json().catch(() => null);
     throw new ApiError(body?.message ?? "The request failed (" + response.status + ").", body?.issues, response.status);
@@ -47,6 +50,7 @@ export function useResource<T>(path: string | null, revision = 0) {
   }, [path, key]);
   return {
     data: result?.key === key ? result.data : undefined,
+    lastData: result?.data,
     error: result?.key === key ? result.error : undefined,
     pending: key !== null && result?.key !== key,
   };
@@ -70,4 +74,4 @@ export function query(values: Record<string, string | number | boolean | null | 
 }
 
 export const assetImage = (id: string, variant = "thumbnail", version?: string, size?: number) =>
-  "/api/assets/" + encodeURIComponent(id) + "/image" + query({ variant, v: version, size });
+  apiUrl("/assets/" + encodeURIComponent(id) + "/image") + query({ variant, v: version, size });

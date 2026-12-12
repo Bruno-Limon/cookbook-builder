@@ -1,5 +1,5 @@
 import { ArrowDown, ArrowDownUp, ArrowLeft, ArrowUp, ChevronLeft, ChevronRight, ImageOff, X } from "lucide-react";
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Link, useBeforeUnload, useBlocker } from "react-router-dom";
 import { assetImage, ApiError } from "./api";
 import { translateDiagnostic } from "./diagnostics";
@@ -80,14 +80,55 @@ export function TabBar<T extends string>({ selected, tabs, onSelect, name }: {
 }
 
 export function Pagination({ page, total, size, onPage }: {
-  page: number; total: number; size: number; onPage: (page: number) => void;
+  page: number; total?: number; size: number; onPage: (page: number) => void;
 }) {
   const { t } = useLanguage();
-  if (total <= size && page === 0) return null;
+  if (!total) return null;
+  const pages = Math.ceil(total / size);
+  const current = Math.min(page + 1, pages);
   return <div className="pagination">
-    <span className="muted">{t("pagination", { first: page * size + 1, last: Math.min((page + 1) * size, total), total })}</span>
-    <button className="icon-button" type="button" aria-label={t("previousResults")} disabled={page === 0} onClick={() => onPage(page - 1)}><ChevronLeft size={18} /></button>
-    <button className="icon-button" type="button" aria-label={t("nextResults")} disabled={(page + 1) * size >= total} onClick={() => onPage(page + 1)}><ChevronRight size={18} /></button>
+    <span className="muted">{t("pagination", { first: (current - 1) * size + 1, last: Math.min(current * size, total), total })}</span>
+    <PageControl page={current} pages={pages} onPage={next => onPage(next - 1)} />
+  </div>;
+}
+
+export function PageControl({ page, pages, onPage, sheets = false }: {
+  page: number; pages: number; onPage: (page: number) => void; sheets?: boolean;
+}) {
+  const { t, number } = useLanguage();
+  const totalId = useId();
+  const [draft, setDraft] = useState<string>();
+  useEffect(() => { setDraft(undefined); }, [page]);
+
+  function commit() {
+    setDraft(undefined);
+    const value = draft?.trim() ?? "";
+    if (!/^\d+$/.test(value)) return;
+    const next = Math.max(1, Math.min(Number(value), pages));
+    if (next !== page) onPage(next);
+  }
+
+  return <div className="page-control" role="group" aria-label={t(sheets ? "sheetPagination" : "resultPagination")}>
+    <button className="icon-button" type="button" aria-label={t(sheets ? "previousSheet" : "previousResults")}
+      disabled={page <= 1} onClick={() => onPage(page - 1)}><ChevronLeft size={18} /></button>
+    <input type="text" inputMode="numeric" enterKeyHint="go" autoComplete="off"
+      aria-label={t(sheets ? "sheetNumberInput" : "pageNumberInput")} aria-describedby={totalId}
+      value={draft ?? String(page)} readOnly={pages === 1}
+      style={{ width: `calc(${String(pages).length}ch + 1.25rem)` }}
+      onFocus={event => event.currentTarget.select()} onChange={event => setDraft(event.currentTarget.value)}
+      onBlur={commit} onKeyDown={event => {
+        if (event.key === "Enter") {
+          event.preventDefault();
+          commit();
+        } else if (event.key === "Escape" && draft !== undefined) {
+          event.stopPropagation();
+          event.preventDefault();
+          setDraft(undefined);
+        }
+      }} />
+    <span id={totalId} className="muted">/ {number(pages)}</span>
+    <button className="icon-button" type="button" aria-label={t(sheets ? "nextSheet" : "nextResults")}
+      disabled={page >= pages} onClick={() => onPage(page + 1)}><ChevronRight size={18} /></button>
   </div>;
 }
 

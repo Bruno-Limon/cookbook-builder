@@ -55,6 +55,8 @@ From the project folder, start the app and leave the PowerShell window open.
 
 Open [Cookbook](http://127.0.0.1:8765/). This address is on your computer. To stop the app, press **Ctrl+C** in the same terminal that is running the startup command. A server launched in the background can keep running after you close VS Code or Codex. Use `--browser-channel chrome` or `--browser-channel msedge` to choose an installed browser for PDF generation and cookbook sheet previews.
 
+On first launch, the app copies the existing library into the **Default** space. On later launches, the app opens that space at the usual address. To open another space at the bare address, use `--space ID`.
+
 Use `--workspace` to open a different data folder. The folder should contain `data/` and `assets/`. The checkout supplies the schemas and print templates. `--port 8766` is useful if another local program is already listening on the default port.
 
 ~~~powershell
@@ -129,17 +131,19 @@ Interface messages live in [the frontend message catalog](../web/src/messages.ts
 
 ### Change the theme
 
-Select the color ribbon and chevron at the bottom of the sidebar to see the active theme and choose **Blueberries and Cream**, **Burnt Honey**, **Dark Passionfruit**, or **Light Passionfruit**. Blueberries and Cream is the default. The palette applies immediately, and your browser remembers it the next time you open Cookbook at the same address. If you had Passionfruit Tart selected, it now appears as Dark Passionfruit. Card and A4 preview artwork and exported PDFs use the print templates.
+Select the color ribbon at the bottom of the sidebar to see the active theme and choose **Blueberries and Cream**, **Burnt Honey**, **Dark Passionfruit**, or **Light Passionfruit**. Blueberries and Cream is the default. The palette applies immediately, and your browser remembers it the next time you open Cookbook at the same address. If you had Passionfruit Tart selected, it now appears as Dark Passionfruit. Card and A4 preview artwork and exported PDFs use the print templates.
 
-### Preview user switching
+### Create and switch users
 
-Select the user icon at the bottom of the sidebar. Choose a placeholder account and then select **Change user** to preview the switch. The preview resets when you reload the page.
+Open **User space** using the user icon at the bottom of the sidebar. Enter a name, then select **Create user**. Cookbook assigns a space ID, creates its folders, and opens it at `/spaces/<id>/recipes`. To return to an existing space, choose it under **User** and select **Change user**. Reload a space URL to open that same space again.
+
+Every space can use the base flags and icons. Photos, custom artwork, recipes, and cookbooks belong to the space open in that tab. This local prototype uses the space URL to select a library. Anyone who can reach the local server can open its spaces.
 
 ### Write and edit recipes
 
-1. Select **New recipe**. Under **Save in library**, keep **All recipes** to save directly in `data/recipes/`, choose a named folder, or select **New library…** to create one here. Enter the recipe's name. The editor starts with an English draft for one serving.
+1. Select **New recipe**. Under **Save in library**, keep **All recipes** to save in the active space's recipe folder, choose a named folder, or select **New library…** to create one here. Enter the recipe's name. The editor starts with an English draft for one serving.
 2. Fill in **Details**. The **Category** dropdown lists categories used by saved recipes across all libraries. To add one, choose **Other category…**, enter a lowercase key such as `summer-salad`, and save the recipe. That category will be available when you open another recipe. The **Course** dropdown lists the configured courses, which control the card accent. Leave unknown values blank or choose **Unknown** where available.
-3. Use **Ingredients** and **Method** for the ordered lists. Ingredients and steps start collapsed and show the text that prints. Click a line to edit its fields, move it, or remove it. **Add ingredient** and **Add step** stay visible as you scroll their lists, and new rows open ready to edit. Enter measured quantities for one serving in grams or milliliters. Include household measures in **Line that prints** where appropriate.
+3. Use **Ingredients** and **Method** for the ordered lists. Ingredients and steps start collapsed and show the text that prints. Click a line to open or close its fields. You can leave several lines open and use the move arrows and remove button on any line. **Add ingredient** and **Add step** stay visible as you scroll their lists, and new rows open ready to edit. Enter measured quantities for one serving in grams or milliliters. Include household measures in **Line that prints** where appropriate.
 4. In **Origin** under **Details**, select a country. The **Region** field suggests regions with flag artwork for that country and accepts a new name. Older recipes with additional recorded origins list them below the editable pair. In **Artwork**, use **Add photo** to attach the recipe's single photo or **Change photo** to replace it. Use the up and down arrows in **Attached icons** to set the order for icons and dietary badges on the card.
 5. Click **Save**. Ingredients and steps can be reordered with their existing translations. Notes and source fields are accessible under **Source, notes, and additional details**. To publish under the existing editorial workflow, save the content as **Reviewed** first.
 
@@ -152,6 +156,10 @@ Recipe names are unique across the workspace, including named library folders. C
 ### Design a recipe card
 
 Use **Card preview** to compare layouts while you edit. **Photo position** has **Left**, **Right**, and **Automatic**. Automatic puts the photo on the left for an individual card and follows the sheet's alternating pattern in cookbooks.
+
+Select **Adjust photo** to edit the image directly on the card. Drag the photo to move it inside the frame. Drag a corner handle to zoom and crop, or drag an edge handle to stretch horizontally or vertically. When a photo or handle has keyboard focus, the arrow keys make the same adjustments. **Center photo** restores a centered crop from the editing source. **Cancel** restores the framing from before you opened the editor. **Done** hides the handles. Click **Save** to use the framing in the recipe preview, cookbook sheets, and PDFs.
+
+Each edit opens the original centered. **Save** replaces the optimized portrait at the same path, so every recipe using that photo sees the new version. Double cards show the center square of that portrait. If a legacy photo is missing its original, attach the original to adjust it again.
 
 **Card size** has **Single** (210 × 99 mm), **Double** (210 × 198 mm), and **Automatic**. Automatic starts with Single and switches to Double if the content needs more room. An explicit size stays selected so you can see exactly where content overflows. If it overflows, choose a size that fits before printing.
 
@@ -173,6 +181,8 @@ Click any data column header in **Recipes** to sort across all matching pages. C
 
 Use **Per page** to show 24, 50, or 100 recipes. The default is 50. Changing the page size returns to the first page and keeps your filters, sort order, and selections.
 
+The page control shows the current page and total. Type a page number and press **Enter** to jump there, or use the arrows. The same control is available in Assets, recipe and asset pickers, and the matching recipes table in Visualizations.
+
 Use the checkbox above the recipe rows to select or clear all recipes on the displayed page. Selections on other pages stay selected as you page through the results. The same checkbox is available in the catalog, the cookbook and library recipe pickers, and the library editor. In a picker, **Add all matches** uses every recipe that matches the current filters across all pages.
 
 ### Delete recipes
@@ -185,11 +195,11 @@ Deletion also removes their saved cookbook placements and library memberships. A
 
 The **Assets** screen opens in a compact **Grid** with names and small thumbnails. Select **List** for separate **Width** and **Height** columns. Click either header to sort numerically across all pages for the current asset type and search. **Per page** offers 24, 50, or 100 assets, with 50 as the default. Open any item to view its original dimensions and artwork.
 
-- **Photo.** Select **Import photo** and choose a JPEG or PNG. The browser shows the original and the generated 2:3 portrait. Choose left, center, or right focus. For a specific crop, open **Set crop coordinates** and enter all four edges in pixels on the oriented original. The app preserves the original and registers the optimized portrait. In the recipe, **Change photo** selects an existing photo or uploads a replacement. Edit the existing photo's alternative text in **Artwork**.
-- **Icon.** Select **Import icon**, or copy a PNG or JPEG into `assets/img/optimized/icons/` in the active workspace. **Add icon** in **Artwork** shows the folder's icons. Selecting a standard dietary badge sets the corresponding declaration in **Details** to **Yes**. Removing that badge sets a **Yes** declaration to **Unknown**. **No** suppresses its badge on the card.
-- **Flag.** **Add flag to Assets** at the bottom of **Artwork** and **Import flag** in Assets add artwork to the workspace's shared flag collection. The recipe dialog starts with the current country and region. Clear **Region** for a country flag, or enter the region for a regional flag. The recipe's **Details → Origin** values determine which flags print. To add files directly, use `assets/img/optimized/flags/` with the country code and optional region, such as `IT.png` and `IT_Piemonte.png`. Import reports a conflict if different artwork already exists for that place. The card shows the origin's text when artwork is unavailable.
+- **Photo.** **Import photo** opens a centered portrait with the same drag and resize handles as **Card preview**. The space saves its untouched original in `img/original/` and the selected portrait in `img/optimized/`. You can import from **Assets** or from **Add photo** and **Change photo** in a recipe's **Artwork** tab.
+- **Icon.** Select **Import icon**, or copy a PNG or JPEG into `assets/spaces/<id>/img/optimized/icons/`. **Add icon** in **Artwork** shows both custom and base icons. Selecting a standard dietary badge sets the corresponding declaration in **Details** to **Yes**. Removing that badge sets a **Yes** declaration to **Unknown**. **No** suppresses its badge on the card.
+- **Flag.** **Add flag to Assets** and **Import flag** add artwork to the current space. The recipe dialog starts with the current country and region. Clear **Region** for a country flag, or enter the region for a regional flag. To add files directly, use `assets/spaces/<id>/img/optimized/flags/` and a filename such as `IT.png` or `IT_Piemonte.png`. Cards in that space prefer its custom flag for the same place. The card shows the origin's text when artwork is unavailable.
 
-Add attribution and rights when you know them. An import records this information in the manifest. Keep folder-added files at their existing names once a recipe references them. The workspace shares one print portrait per original. For a registered original without a portrait, open its detail view in Assets and select **Prepare centered print portrait**. Asset uploads and folder discovery accept JPEG or PNG up to 32 MiB and 24 million pixels.
+Add attribution and rights when you know them. An import records this information in the manifest. Keep folder-added files at their existing names once a recipe references them. The workspace shares one default print portrait per original. To prepare it from Assets, open the photo's detail view and select **Prepare centered print portrait**. Asset uploads and folder discovery accept JPEG or PNG up to 32 MiB and 24 million pixels.
 
 ### Replace an icon
 
@@ -203,13 +213,15 @@ Open an item in **Assets**, select **Delete asset**, and confirm. This removes i
 
 A standalone recipe uses a 210 × 99 mm card or a 210 × 198 mm double card. The layout check follows the saved card size. In Automatic, it tries the double card when the regular card overflows. An overflowing explicit size or double card blocks export and reports the affected sections. A standalone PDF requires a print portrait. Cookbook sheets can include recipes with a blank photo area.
 
-A cookbook stores ordered recipe IDs. Its sheet preview sits beside the print order on wide screens and below it on narrower screens. It follows the PDF's A4 pagination, using alternating photo placement for cards set to Automatic and honoring individual card designs. A regular card occupies one of the three 99 mm slots on a side, and a double card occupies two consecutive slots. Use the sheet arrows to inspect the layout.
+A cookbook stores ordered recipe IDs. Its sheet preview sits beside the print order on wide screens and below it on narrower screens. It follows the PDF's A4 pagination, using alternating photo placement for cards set to Automatic and honoring individual card designs. A regular card occupies one of the three 99 mm slots on a side, and a double card occupies two consecutive slots.
+
+The sheet control displays the current sheet and the total. Type a sheet number and press **Enter** to jump directly to it, or use the arrows. Each entry in **Print order** has a clickable page number. Repeated recipes show the sheet for that particular placement.
 
 The recipe picker keeps **Add selected recipes** and **Add all matches** visible below the scrolling list in both cookbooks and libraries.
 
-The trash button on the **Cookbooks** list removes the selected definition from `data/cookbooks/` after confirmation. Generated PDFs are stored separately under `output/`.
+The trash button on the **Cookbooks** list removes the selected definition from the active space after confirmation. Generated PDFs are stored separately under `output/spaces/<id>/`.
 
-Open **Print PDF**, keep the registered portrait or select a resolution, and choose **Generate PDF**. If the record has unsaved edits, use **Save & print**. The optional JPEG quality is 1–95. A custom PPI is an alternative to the Low, Medium, and High presets. The result appears at the top of the app when the export is ready. **Open PDF** opens it in the browser's PDF viewer and **Download** saves a copy. The app writes one named PDF in the workspace's `output/` directory.
+Open **Print PDF**, keep the registered portrait or select a resolution, and choose **Generate PDF**. If the record has unsaved edits, use **Save & print**. The optional JPEG quality is 1–95. A custom PPI is an alternative to the Low, Medium, and High presets. The result appears at the top of the app when the export is ready. **Open PDF** opens it in the browser's PDF viewer and **Download** saves a copy. The app writes one named PDF in `output/spaces/<id>/`.
 
 Use the PDF viewer's **Actual size** or **100%** setting for a physical print check. Typical printers need a margin. Use borderless A4 or larger paper trimmed to size for the nominal 210 mm width. Save a copy of the PDF if you need to reproduce a particular print after the recipes change.
 
@@ -223,13 +235,12 @@ Counts come from the same Python report used by the notebook. The report retains
 
 | Location in the workspace | Contents |
 | --- | --- |
-| `data/recipes/` | Recipe JSON saved in **All recipes**. The catalog also includes recipes in its direct subfolders. |
-| `data/recipes/<library name>/` | Recipe JSON in a named library. The `.library.json` file carries the library UUID for saved links. |
-| `data/cookbooks/` | Titles and ordered recipe UUIDs. A book can repeat a UUID. |
-| `assets/manifest.json` and `assets/img/` | Registered asset IDs and metadata, originals and portrait derivatives, and flag and icon folders. |
-| `output/` | Generated PDFs. |
+| `data/spaces/<id>/` | Space name, recipes and library folders, cookbooks, and card settings. |
+| `assets/spaces/<id>/` | Original photos, print portraits, custom flags and icons, and the space's asset manifest. |
+| `assets/shared/` | Read-only base flags and icons, with their registered IDs. |
+| `output/spaces/<id>/` | Generated PDFs. |
 
-To back up, stop edits and copy `data/` and `assets/` together. Copy `output/` as well if your saved print files matter. To verify a restore, place the copy in a new folder, launch with `--workspace`, and open a recipe and its photo before using the restored library.
+To back up a space, stop edits and copy its data and asset folders plus `assets/shared/`. Copy its output folder for any PDFs you want to keep. To verify a restore, place the folders at the same relative paths inside a new directory, launch with `--workspace` pointing there, and open the space and one of its recipe photos. The files from before initialization remain at their original paths as a local backup. Edit the copies under the active space for changes you want to see in the app.
 
 When opening an older backup with libraries in `data/libraries/`, organize them into folders before browsing by library. [Convert older libraries](backend.md#convert-older-libraries)
 
@@ -290,8 +301,9 @@ The API description is at `/api/openapi.json`. The app uses the following resour
 | `/api/cookbooks`, `/api/libraries` | `GET` lists and `POST` creates. `GET` or `PUT` an individual record by its UUID. |
 | `/api/libraries/{id}/recipes` | `POST` a new recipe to save it directly inside that library folder. |
 | `/api/cookbooks/{id}` | `DELETE` removes one saved definition by UUID and returns HTTP 204. |
-| `/api/previews/card`, `/api/previews/book` | `POST` the current document to preview it. For cards, send `image_side`, `layout`, and an optional `accent_color` query parameter to preview a design override. Set `sheet` for a particular A4 side. |
-| `/api/assets` | `GET` lists registered and folder-added artwork with up to 100 items per request. Use `sort=name`, `sort=width`, or `sort=height` and `direction=asc` or `direction=desc`. `POST /preview` or `/import` sends the original JPEG or PNG bytes with crop and classification parameters in the query. |
+| `/api/previews/card`, `/api/previews/book` | `POST` the current document to preview it. For cards, send `image_side`, `layout`, and an optional `accent_color` query parameter to preview a design override. For books, set `sheet` for a particular A4 side. The response includes the selected sheet HTML, `sheet_count`, and a `placement_sheets` array in print order. Set `clamp=true` to use the last sheet when the requested sheet is beyond the book. |
+| `/api/assets` | `GET` lists registered and folder-added artwork with up to 100 items per request. Use `sort=name`, `sort=width`, or `sort=height` and `direction=asc` or `direction=desc`. `POST /import` sends the original JPEG or PNG bytes. For photo framing, send `framing` as a JSON object in the query with fractional `left`, `top`, `right`, and `bottom` edges. |
+| `/api/assets/{id}/portrait` | `PUT` sends the fractional crop edges in a JSON body and replaces the optimized portrait using the original. |
 | `/api/assets/{id}` | `DELETE` removes the selected asset files, manifest entry, and any entries in saved recipe symbol lists. It returns HTTP 204. |
 | `/api/assets/{id}/image` | `GET` serves the original, print portrait, or thumbnail. For thumbnails, use `size` to set the longest edge in pixels from 48 to 320. `PUT` replaces an icon with JPEG or PNG bytes and keeps the existing asset ID. Send the icon's current `expected_sha256` in the query, with optional `attribution` and `rights`. |
 | `/api/options` | `GET` returns the country and course choices for the editor and categories in use across all saved recipes. |

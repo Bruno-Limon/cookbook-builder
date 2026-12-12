@@ -176,47 +176,54 @@ function RecipeRows<Row>({ title, addLabel, rowLabel, field, rows, blank, printe
   children: (row: Row, change: (patch: Partial<Row>) => void, autoFocus: boolean) => ReactNode;
 }) {
   const { t, language } = useLanguage();
-  const groupId = useId();
-  const [expanded, setExpanded] = useState<number>();
-  const [focusNew, setFocusNew] = useState(false);
+  const [editors, setEditors] = useState(() => rows.map(() => ({
+    key: crypto.randomUUID(), open: false, autoFocus: false,
+  })));
 
-  function show(index?: number, focus = false) {
-    setExpanded(index);
-    setFocusNew(focus);
+  function addRow() {
+    const key = crypto.randomUUID();
+    setEditors(current => [...current, { key, open: true, autoFocus: true }]);
+    onChange([...rows, blank]);
+  }
+
+  function toggleRow(index: number) {
+    setEditors(current => current.map((editor, position) =>
+      position === index ? { ...editor, open: !editor.open, autoFocus: false } : editor,
+    ));
+  }
+
+  function moveRow(from: number, to: number) {
+    setEditors(current => moved(current, from, to));
+    onChange(moved(rows, from, to));
+  }
+
+  function removeRow(index: number) {
+    setEditors(current => current.filter((_, position) => position !== index));
+    onChange(rows.filter((_, position) => position !== index));
   }
 
   return <div className="recipe-row-list">
     <div className="section-heading recipe-row-toolbar">
       <h3>{t(title)}</h3>
-      <button type="button" className="button small" onClick={() => {
-        onChange([...rows, blank]);
-        show(rows.length, true);
-      }}><Plus size={15} />{t(addLabel)}</button>
+      <button type="button" className="button small" onClick={addRow}><Plus size={15} />{t(addLabel)}</button>
     </div>
     {rows.map((row, index) => {
-      const open = expanded === index;
+      const { key, open, autoFocus } = editors[index];
       const name = t(rowLabel, { index: index + 1 });
-      const panel = groupId + "-" + index;
+      const panel = "recipe-row-" + key;
       const change = (patch: Partial<Row>) => onChange(rows.map((item, position) => position === index ? { ...item, ...patch } : item));
-      return <div className="recipe-edit-row" key={index}>
-        <button type="button" className="recipe-row-summary" aria-expanded={open} aria-controls={panel}
-          onClick={() => show(open ? undefined : index)}>
-          <ChevronRight size={16} aria-hidden="true" />
-          <span>{printedText(row) || name}</span>
-        </button>
+      return <div className="recipe-edit-row" key={key}>
+        <div className="recipe-row-header">
+          <button type="button" className="recipe-row-summary" aria-expanded={open} aria-controls={panel}
+            onClick={() => toggleRow(index)}>
+            <ChevronRight size={16} aria-hidden="true" />
+            <span>{printedText(row) || name}</span>
+          </button>
+          <MoveButtons index={index} total={rows.length} name={name.toLocaleLowerCase(language)}
+            onMove={moveRow} onRemove={() => removeRow(index)} />
+        </div>
         <div id={panel} className="recipe-row-fields" hidden={!open}>
-          {open && <>
-            <MoveButtons index={index} total={rows.length} name={name.toLocaleLowerCase(language)}
-              onMove={(from, to) => {
-                onChange(moved(rows, from, to));
-                show(to);
-              }}
-              onRemove={() => {
-                onChange(rows.filter((_, position) => position !== index));
-                show();
-              }} />
-            {children(row, change, focusNew)}
-          </>}
+          {open && children(row, change, autoFocus)}
         </div>
         <FieldError error={error} path={[field, index]} />
       </div>;
@@ -299,6 +306,8 @@ export function RecipeArtwork({ recipe, update, artwork, onAssetsChanged }: Artw
       const alias = asset.variants["portrait-v1"]?.path.split("/").at(-1)?.replace(/\.[^.]+$/, "");
       if (!photo || (photo.asset_id !== asset.id && photo.asset_id !== alias)) {
         update({ ...recipe, images: [{ asset_id: asset.id, alt_text: null }] });
+      } else {
+        onAssetsChanged();
       }
     }
     setChooser(undefined);
@@ -340,8 +349,7 @@ export function RecipeArtwork({ recipe, update, artwork, onAssetsChanged }: Artw
       <p className="muted">{t("flagAssetsHelp")}</p>
       <button className="button small" type="button" onClick={() => setAddingFlag(true)}><Plus size={15} />{t("addFlagToAssets")}</button>
     </section>
-    {chooser && <AssetChooser kind={chooser} needsPortrait={chooser === "photo"}
-      onSelect={select} onClose={() => setChooser(undefined)} />}
+    {chooser && <AssetChooser kind={chooser} onSelect={select} onClose={() => setChooser(undefined)} />}
     {addingFlag && <AssetImport kind="flag" initialOrigin={recipe.origins[0]} onClose={() => setAddingFlag(false)}
       onImported={() => { setAddingFlag(false); onAssetsChanged(); }} />}
   </div>;

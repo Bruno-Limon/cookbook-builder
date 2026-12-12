@@ -1,3 +1,4 @@
+from io import BytesIO
 import os
 from pathlib import Path
 import re
@@ -7,6 +8,7 @@ from time import monotonic, sleep
 from uuid import uuid4
 
 import pytest
+import pypdfium2 as pdfium
 from PIL import Image
 from pypdf import PdfReader
 
@@ -16,6 +18,7 @@ uvicorn = pytest.importorskip("uvicorn")
 from playwright.sync_api import Error as BrowserError, expect, sync_playwright
 
 from src.course_settings import COURSE_COLORS
+from src.models.card_design import CardDesign
 from src.repositories.collections import CollectionRepository
 from src.repositories.files import digest
 from src.web.app import PROJECT, create_app
@@ -207,7 +210,6 @@ def test_web_theme_switches_in_place_and_persists(local_app, saved):
         choices = page.get_by_role("group", name="Theme", exact=True)
         expect(picker).to_have_text("")
         expect(picker.locator(".theme-swatch")).to_be_visible()
-        expect(picker.locator(".theme-chevron")).to_be_visible()
         expect(choices).to_have_count(0)
         picker.click()
         expect(choices.get_by_role("button")).to_have_text([
@@ -277,7 +279,7 @@ def test_web_theme_switches_in_place_and_persists(local_app, saved):
         browser.close()
 
 
-def test_web_sidebar_controls_and_placeholder_user_switch(local_app):
+def test_web_sidebar_creates_and_switches_user_spaces(local_app, saved):
     url, channel = local_app
     with sync_playwright() as playwright:
         try:
@@ -302,25 +304,39 @@ def test_web_sidebar_controls_and_placeholder_user_switch(local_app):
         panel = page.get_by_role("group", name="User space", exact=True)
         expect(panel).to_be_in_viewport(ratio=1)
         assert panel.bounding_box()["y"] < trigger.bounding_box()["y"]
-        expect(panel.get_by_text("Preview accounts", exact=True)).to_be_visible()
         user = panel.get_by_label("User", exact=True)
         change = panel.get_by_role("button", name="Change user", exact=True)
-        expect(user.locator("option")).to_have_text(["User 1 (current)", "User 2"])
+        expect(user.locator("option")).to_have_text(["Default (current)"])
         expect(change).to_be_disabled()
-        user.select_option("2")
-        change.click()
-        expect(trigger).to_be_focused()
-        expect(trigger).to_have_attribute("aria-expanded", "false")
-        expect(page).to_have_url(f"{url}/nutrition")
+        create = panel.get_by_role("button", name="Create user", exact=True)
+        expect(create).to_be_disabled()
+        panel.get_by_label("Name", exact=True).fill("Sòfia")
+        create.click()
+        expect(page).to_have_url(re.compile(re.escape(url) + r"/spaces/[a-f0-9]{32}/recipes$"))
+        space = page.url.removesuffix("/recipes")
+        expect(page.get_by_role("link", name=saved.name, exact=True)).to_have_count(0)
+        record = {**saved.document(), "id": str(uuid4()), "name": "Private test recipe", "images": []}
+        assert page.request.post(f"{space}/api/recipes", data=record).status == 201
+        page.reload()
+        page.get_by_role("link", name=record["name"], exact=True).click()
+        expect(page).to_have_url(f"{space}/recipes/{record['id']}")
+        json_link = page.get_by_role("link", name="Recipe JSON", exact=True)
+        expect(json_link).to_have_attribute("href", re.compile(r"^/spaces/[a-f0-9]{32}/api/recipes/.+/json$"))
+        assert page.request.get(url + json_link.get_attribute("href")).json()["name"] == record["name"]
+
         trigger.click()
-        expect(user.locator("option:checked")).to_have_text("User 2 (current)")
+        expect(user.locator("option:checked")).to_have_text("Sòfia (current)")
+        user.select_option("default")
+        change.click()
+        expect(page).to_have_url(f"{url}/recipes")
+        expect(page.get_by_role("link", name=saved.name, exact=True)).to_be_visible()
+        expect(page.get_by_role("link", name=record["name"], exact=True)).to_have_count(0)
+        trigger.click()
+        expect(user.locator("option")).to_have_text(["Default (current)", "Sòfia"])
         controls.get_by_role("button", name="Theme", exact=True).click()
         expect(panel).to_have_count(0)
-        page.get_by_role("heading", name="Nutrition & diet", exact=True).click()
+        page.get_by_role("heading", name="Recipes", exact=True).click()
         expect(page.get_by_role("group", name="Theme", exact=True)).to_have_count(0)
-        page.reload()
-        trigger.click()
-        expect(user.locator("option:checked")).to_have_text("User 1 (current)")
         browser.close()
 
 
@@ -388,6 +404,194 @@ def test_live_card_design_and_course_color_editor(local_app, workspace, saved):
         expect(hex_input).to_be_visible()
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         browser.close()
+
+
+def test_recipe_rows_keep_their_controls_and_expand_independently(local_app, workspace, saved):
+    url, channel = local_app
+    ingredients = ["50 g flour", "90 ml water", "1 g salt"]
+    steps = ["Mix the ingredients.", "Rest the dough.", "Bake until golden."]
+    record = saved.document()
+    record["ingredients"] = [{**record["ingredients"][0], "original_text": line} for line in ingredients]
+    record["instructions"] = [{"text": line, "group": None} for line in steps]
+    workspace.recipes.update(workspace.recipes.contracts.recipe(record))
+
+    with sync_playwright() as playwright:
+        try:
+            browser = playwright.chromium.launch(channel=channel, timeout=10000)
+        except BrowserError as exc:
+            pytest.skip(f"Install the browser used by Playwright or set COOKBOOK_TEST_BROWSER. {exc}")
+        page = browser.new_page(viewport={"width": 360, "height": 720}, is_mobile=True, has_touch=True)
+        page.goto(f"{url}/recipes/{saved.id}")
+        summaries = page.locator(".recipe-row-summary")
+        for tab, item, field, lines, new_line in (
+            ("Ingredients", "ingredient", "Line that prints", ingredients, "2 g sugar"),
+            ("Method", "step", "Instruction", steps, "Cool before serving."),
+        ):
+            page.get_by_role("button", name=tab, exact=True).click()
+            first, second, third = [page.get_by_role("button", name=line, exact=True) for line in lines]
+            fields = page.get_by_label(field, exact=True)
+            expect(second).to_have_attribute("aria-expanded", "false")
+            move_up = page.get_by_role("button", name=f"Move {item} 2 up", exact=True)
+            expect(move_up).to_be_visible()
+            expect(page.get_by_role("button", name=f"Move {item} 2 down", exact=True)).to_be_visible()
+            expect(page.get_by_role("button", name=f"Remove {item} 2", exact=True)).to_be_visible()
+            move_up.click()
+            expect(summaries).to_have_text([lines[1], lines[0], lines[2]])
+            expect(second).to_have_attribute("aria-expanded", "false")
+
+            first.click()
+            third.click()
+            expect(fields).to_have_count(2)
+            move_up.click()
+            expect(summaries).to_have_text(lines)
+            expect(first).to_have_attribute("aria-expanded", "true")
+            expect(second).to_have_attribute("aria-expanded", "false")
+            expect(third).to_have_attribute("aria-expanded", "true")
+            page.get_by_role("button", name=f"Remove {item} 2", exact=True).click()
+            expect(summaries).to_have_text([lines[0], lines[2]])
+
+            first.click()
+            expect(fields).to_have_value(lines[2])
+            page.get_by_role("button", name=f"Add {item}", exact=True).click()
+            expect(fields).to_have_count(2)
+            expect(fields.last).to_be_focused()
+            fields.last.fill(new_line)
+            page.get_by_role("button", name=f"Remove {item} 2", exact=True).click()
+            expect(summaries).to_have_text([lines[0], new_line])
+            expect(fields).to_have_value(new_line)
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+        page.get_by_role("button", name="Save", exact=True).click()
+        expect(page.get_by_text("Saved", exact=True)).to_be_visible()
+        updated = workspace.recipes.get(saved.id).document()
+        assert [row["original_text"] for row in updated["ingredients"]] == [ingredients[0], "2 g sugar"]
+        assert [row["text"] for row in updated["instructions"]] == [steps[0], "Cool before serving."]
+        expect(page.get_by_label("Instruction", exact=True)).to_have_value("Cool before serving.")
+
+        updated["instructions"].append({"text": "Garnish the plate.", "group": None})
+        workspace.recipes.update(workspace.recipes.contracts.recipe(updated))
+        page.get_by_label("Instruction", exact=True).fill("An unsaved instruction.")
+        page.get_by_role("button", name="Save", exact=True).click()
+        expect(page.get_by_text("This recipe changed on disk. Reload it before saving.", exact=False)).to_be_visible()
+        page.on("dialog", lambda dialog: dialog.accept())
+        page.get_by_role("button", name="Reload saved recipe", exact=True).click()
+        expect(summaries).to_have_text([steps[0], "Cool before serving.", "Garnish the plate."])
+        expect(page.get_by_label("Instruction", exact=True)).to_have_count(0)
+        browser.close()
+
+
+def test_drag_crop_and_stretch_live_then_print_the_saved_framing(local_app, workspace, saved, photo):
+    url, channel = local_app
+    asset_id = saved.images[0].asset_id
+    book = workspace.builder.define("Photo framing proof", [str(saved.id)], 2)
+    with sync_playwright() as playwright:
+        try:
+            browser = playwright.chromium.launch(channel=channel, timeout=10000)
+        except BrowserError as exc:
+            pytest.skip(f"Install the browser used by Playwright or set COOKBOOK_TEST_BROWSER. {exc}")
+        page = browser.new_page(base_url=url, viewport={"width": 1440, "height": 960})
+        page.goto(f"/recipes/{saved.id}")
+        iframe = page.locator('iframe[title="Printable recipe card"]')
+        card = iframe.content_frame
+        picture = card.locator(".photo img")
+        adjust = page.get_by_role("button", name="Adjust photo", exact=True)
+        save = page.get_by_role("button", name="Save", exact=True)
+        page.get_by_role("button", name="Artwork", exact=True).click()
+        page.get_by_role("button", name="Change photo", exact=True).click()
+        page.get_by_role("button", name="Import photo", exact=True).click()
+        photo_import = page.get_by_role("dialog", name="Import photo")
+        photo_import.get_by_label("JPEG or PNG file").set_input_files(photo)
+        expect(photo_import.get_by_role("group", name="Move card photo")).to_be_visible()
+        photo_import.locator(".photo-handle-e").press("ArrowRight")
+        photo_import.get_by_role("button", name="Import photo", exact=True).click()
+        expect(photo_import).to_be_hidden()
+        page.reload()
+        expect(adjust).to_be_enabled()
+        portrait = workspace.assets.resolve(asset_id, "portrait-v1")
+        assert portrait.metadata.width * 33 == portrait.metadata.height * 20
+        initial = picture.get_attribute("src")
+        html = iframe.get_attribute("srcdoc")
+        adjust.click()
+        expect(card.locator(".photo.photo-editing")).to_be_visible()
+        page.get_by_role("button", name="Cancel", exact=True).click()
+        expect(picture).to_have_attribute("src", initial)
+        expect(save).to_be_disabled()
+
+        adjust.click()
+        editing = card.locator(".photo.photo-editing")
+        expect(editing).to_be_visible()
+        start = editing.get_attribute("style")
+        for handle, distance in ((".photo-handle-se", (18, 19)), (".photo-handle-e", (8, 0))):
+            grip = page.locator(handle)
+            grip.scroll_into_view_if_needed()
+            bounds = grip.bounding_box()
+            x, y = bounds["x"] + bounds["width"] / 2, bounds["y"] + bounds["height"] / 2
+            page.mouse.move(x, y)
+            page.mouse.down()
+            page.mouse.move(x + distance[0], y + distance[1], steps=5)
+            expect(editing).not_to_have_attribute("style", start)
+            page.mouse.up()
+            start = editing.get_attribute("style")
+
+        bounds = page.get_by_role("group", name="Move card photo").bounding_box()
+        x, y = bounds["x"] + bounds["width"] / 2, bounds["y"] + bounds["height"] / 2
+        page.mouse.move(x, y)
+        page.mouse.down()
+        page.mouse.move(x - 9, y + 6, steps=4)
+        expect(editing).not_to_have_attribute("style", start)
+        page.mouse.up()
+        assert iframe.get_attribute("srcdoc") == html
+        assert not workspace.settings.path.exists()
+
+        page.get_by_role("button", name="Done", exact=True).click()
+        live = page.locator(".paper-window").screenshot()
+        save.click()
+        expect(page.get_by_text("Saved", exact=True)).to_be_visible()
+        expect(picture).to_have_attribute("src", re.compile(r"^data:"))
+        expect(picture).not_to_have_attribute("src", initial)
+        persisted = picture.get_attribute("src")
+        assert persisted != initial
+        assert workspace.assets.resolve(asset_id, "portrait-v1").metadata.path == portrait.metadata.path
+        assert not workspace.settings.path.exists()
+        page.reload()
+        expect(picture).to_have_attribute("src", persisted)
+
+        page.goto(f"/cookbooks/{book.id}")
+        sheet = page.frame_locator('iframe[title="Cookbook sheet"]')
+        expect(sheet.locator(".photo img")).to_have_count(2)
+        page.get_by_role("button", name="Print PDF", exact=True).click()
+        page.get_by_role("button", name="Generate PDF", exact=True).click()
+        expect(page.get_by_text("PDF ready", exact=True)).to_be_visible(timeout=25000)
+        download = page.get_by_role("link", name="Download", exact=True).get_attribute("href")
+        pdf_path = next((workspace.root / "output").glob("*.pdf"))
+        assert page.request.get(download).body() == pdf_path.read_bytes()
+        browser.close()
+
+    with Image.open(BytesIO(live)) as card_preview:
+        preview = card_preview.crop((0, 0, round(card_preview.width * 60 / 210), card_preview.height)).convert("RGB")
+    preview.save(workspace.root / "framing-preview.png")
+    with pdfium.PdfDocument(pdf_path) as document:
+        assert len(document) == 1
+        scale = 2
+        bitmap = document[0].render(scale=scale)
+        printed = bitmap.to_pil().convert("RGB")
+        bitmap.close()
+    printed.save(workspace.root / "framing-cookbook.png")
+    pixels_per_mm = scale * 72 / 25.4
+    samples = [(x, y) for x in (0.18, 0.43, 0.81) for y in (0.24, 0.61)]
+    colors = {preview.getpixel((round(preview.width * x), round(preview.height * y))) for x, y in samples}
+    assert len(colors) >= 2
+    transition = next(x for x in range(preview.width) if preview.getpixel((x, preview.height // 2))[0] > 170)
+    for left, top in ((0, 0), (150, 99)):
+        for x, y in samples:
+            screen = preview.getpixel((round(preview.width * x), round(preview.height * y)))
+            paper = printed.getpixel((round((left + 60 * x) * pixels_per_mm), round((top + 99 * y) * pixels_per_mm)))
+            assert paper == pytest.approx(screen, abs=10)
+        start = round(left * pixels_per_mm)
+        paper_y = round((top + 99 / 2) * pixels_per_mm)
+        width = round(60 * pixels_per_mm)
+        red_start = next(x for x in range(width // 3, width) if printed.getpixel((start + x, paper_y))[0] > 170)
+        assert red_start / width == pytest.approx(transition / preview.width, abs=0.02)
 
 
 def test_local_browser_recipe_assets_book_library_and_charts(local_app, workspace, photo):
@@ -466,7 +670,7 @@ def test_local_browser_recipe_assets_book_library_and_charts(local_app, workspac
         page.get_by_role("button", name="Add photo", exact=True).click()
         page.get_by_role("button", name="Import photo", exact=True).click()
         page.get_by_label("JPEG or PNG file").set_input_files(PROJECT / "examples/demo-pancakes.jpg")
-        expect(page.get_by_alt_text("Optimized portrait")).to_be_visible()
+        expect(page.get_by_alt_text("Selected image")).to_be_visible()
         page.get_by_role("button", name="Import photo", exact=True).click()
         expect(card.locator(".photo img")).to_be_visible()
         expect(page.get_by_role("button", name="Add photo", exact=True)).to_have_count(0)
@@ -474,7 +678,7 @@ def test_local_browser_recipe_assets_book_library_and_charts(local_app, workspac
         page.get_by_role("button", name="Import photo", exact=True).click()
         photo_import = page.get_by_role("dialog", name="Import photo")
         photo_import.get_by_label("JPEG or PNG file").set_input_files(photo)
-        expect(photo_import.get_by_alt_text("Optimized portrait")).to_be_visible()
+        expect(photo_import.get_by_alt_text("Selected image")).to_be_visible()
         photo_import.get_by_role("button", name="Import photo", exact=True).click()
         expect(photo_import).to_be_hidden()
         expect(page.get_by_label("Alternative text")).to_have_count(1)
@@ -738,6 +942,14 @@ def test_recipe_removal_controls_and_recipe_picker_actions(local_app, workspace,
         chooser = page.get_by_role("dialog", name="Choose recipes")
         expect(chooser.get_by_role("button", name="Add selected recipes (0)", exact=True)).to_be_in_viewport(ratio=1)
         chooser.get_by_label("Items per page").select_option("24")
+        page_number = chooser.get_by_label("Page number", exact=True)
+        expect(chooser.get_by_role("group", name="Result pages", exact=True)).to_contain_text("/ 2")
+        expect(page_number).to_be_in_viewport(ratio=1)
+        page_number.fill("2")
+        page_number.press("Enter")
+        expect(chooser.get_by_role("button", name="Picker recipe 25", exact=True)).to_be_visible()
+        page_number.fill("1")
+        page_number.press("Enter")
         page_checkbox = chooser.get_by_role("checkbox", name="Select all recipes on this page")
         page_checkbox.check()
         expect(chooser.get_by_role("button", name="Add selected recipes (24)", exact=True)).to_be_enabled()
@@ -924,6 +1136,69 @@ def test_recipe_filter_dropdowns_follow_library_and_other_filters(local_app, wor
         browser.close()
 
 
+def test_cookbook_preview_jumps_to_numbered_placements(local_app, workspace, saved):
+    double = workspace.recipes.create(workspace.recipes.contracts.recipe({
+        **saved.document(), "id": str(uuid4()), "name": "Double layout",
+    }))
+    last = workspace.recipes.create(workspace.recipes.contracts.recipe({
+        **saved.document(), "id": str(uuid4()), "name": "Finale",
+    }))
+    workspace.settings.set_design(double.id, CardDesign(layout="double"), token=None)
+    order = [str(saved.id)] * 100 + [str(double.id)] + [str(saved.id)] * 10 + [str(last.id)]
+    book = workspace.builder.define("Numbered print order", order, 1)
+
+    url, channel = local_app
+    with sync_playwright() as playwright:
+        try:
+            browser = playwright.chromium.launch(channel=channel, timeout=10000)
+        except BrowserError as exc:
+            pytest.skip(f"Install the browser used by Playwright or set COOKBOOK_TEST_BROWSER. {exc}")
+        page = browser.new_page(viewport={"width": 375, "height": 720}, is_mobile=True, has_touch=True)
+        page.goto(f"{url}/cookbooks/{book.id}")
+        page_number = page.get_by_label("Sheet number", exact=True)
+        pager = page.get_by_role("group", name="Cookbook sheets", exact=True)
+        expect(page_number).to_have_value("1", timeout=25000)
+        expect(pager).to_contain_text("/ 38")
+        page_number.fill("38")
+        page_number.press("Enter")
+        sheet = page.frame_locator('iframe[title="Cookbook sheet"]')
+        expect(sheet.locator("main")).to_have_attribute("aria-label", "Page 38")
+        expect(sheet.get_by_role("heading", name="Finale", exact=True)).to_be_visible()
+        expect(sheet.locator(".card.double")).to_have_count(0)
+        expect(page.get_by_role("button", name="Next sheet", exact=True)).to_be_disabled()
+
+        double_row = page.locator(".placement-list > li").nth(100)
+        ordinal = double_row.locator(".placement-number")
+        expect(ordinal).to_have_text("101.")
+        ordinal.scroll_into_view_if_needed()
+        assert ordinal.evaluate("""marker => {
+            const range = document.createRange();
+            range.selectNodeContents(marker);
+            const text = range.getBoundingClientRect();
+            const list = marker.closest('ol').getBoundingClientRect();
+            return text.left >= list.left && text.right <= list.right;
+        }""")
+        double_row.get_by_role("button", name="Preview sheet 34 for Double layout", exact=True).click()
+        expect(page_number).to_have_value("34")
+        expect(sheet.locator("main")).to_have_attribute("aria-label", "Page 34")
+        expect(sheet.locator(".card.double").get_by_role("heading", name="Double layout", exact=True)).to_be_visible()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+        remove = double_row.get_by_role("button", name="Remove Double layout", exact=True)
+        remove.scroll_into_view_if_needed()
+        expect(remove).to_be_in_viewport()
+        remove.tap()
+        expect(page.locator(".placement-list > li")).to_have_count(111)
+        expect(pager).to_contain_text("/ 37", timeout=25000)
+        jump_to_finale = page.get_by_role("button", name="Preview sheet 37 for Finale", exact=True)
+        jump_to_finale.scroll_into_view_if_needed()
+        jump_to_finale.tap()
+        expect(page_number).to_have_value("37")
+        expect(sheet.locator("main")).to_have_attribute("aria-label", "Page 37")
+        expect(sheet.get_by_role("heading", name="Finale", exact=True)).to_be_visible()
+        browser.close()
+
+
 def test_recipe_catalog_headers_sort_across_pages(local_app, workspace, contracts, sample):
     for index in range(104):
         workspace.recipes.create(contracts.recipe({
@@ -945,6 +1220,12 @@ def test_recipe_catalog_headers_sort_across_pages(local_app, workspace, contract
         calories = table.get_by_role("columnheader", name="Calories", exact=True)
         difficulty = table.get_by_role("columnheader", name="Difficulty", exact=True)
         expect(names).to_have_count(50)
+        page_number = page.get_by_label("Page number", exact=True)
+        expect(page.get_by_role("group", name="Result pages", exact=True)).to_contain_text("/ 3")
+        page_number.fill("3")
+        page_number.press("Enter")
+        expect(names).to_have_text([f"Sort recipe {index:03}" for index in range(100, 104)])
+        expect(page_number).to_have_value("3")
         page.get_by_label("Items per page").select_option("100")
         expect(names).to_have_count(100)
         calories.get_by_role("button").click()
@@ -969,6 +1250,14 @@ def test_recipe_catalog_headers_sort_across_pages(local_app, workspace, contract
         expect(difficulty).to_have_attribute("aria-sort", "descending")
         expect(names.first).to_have_text("Sort recipe 102")
         expect(table.get_by_role("cell", name="5 / 5", exact=True)).to_be_visible()
+
+        page.get_by_role("link", name="Visualizations", exact=True).click()
+        expect(page.get_by_role("group", name="Result pages", exact=True)).to_contain_text("/ 6")
+        page_number.fill("6")
+        page_number.press("Enter")
+        report_rows = page.locator(".results-heading + .table-scroll tbody tr")
+        expect(report_rows).to_have_count(4)
+        expect(report_rows.last.get_by_role("link")).to_have_text("Sort recipe 103")
         browser.close()
 
 
@@ -992,6 +1281,13 @@ def test_asset_grid_list_and_page_size(local_app, workspace):
         expect(tiles.first).to_have_text("Icon 001")
         expect(tiles.first.locator("img")).to_have_attribute("loading", "lazy")
         assert "size=160" in tiles.first.locator("img").get_attribute("src")
+        page_number = page.get_by_label("Page number", exact=True)
+        expect(page.get_by_role("group", name="Result pages", exact=True)).to_contain_text("/ 3")
+        page_number.fill("99")
+        page_number.press("Enter")
+        expect(tiles).to_have_count(5)
+        expect(tiles.first).to_have_text("Icon 101")
+        expect(page_number).to_have_value("3")
         page_size.select_option("100")
         expect(tiles).to_have_count(100)
 
@@ -1007,7 +1303,8 @@ def test_asset_grid_list_and_page_size(local_app, workspace):
         expect(width).to_have_attribute("aria-sort", "descending")
         expect(names.first).to_have_text("Icon 105")
         expect(table.get_by_role("cell", name="117 px", exact=True)).to_be_visible()
-        page.get_by_role("button", name="Next results", exact=True).click()
+        page_number.fill("2")
+        page_number.press("Enter")
         expect(names).to_have_text([f"Icon {index:03}" for index in range(5, 0, -1)])
         height.get_by_role("button").click()
         expect(height).to_have_attribute("aria-sort", "ascending")
