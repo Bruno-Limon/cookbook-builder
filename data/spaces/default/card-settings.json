@@ -51,6 +51,12 @@
           }
         }
       }
+    },
+    "ace6b339-2054-4984-94e1-929fe3681885": {
+      "accent_color": "#B36300"
+    },
+    "498e07a6-cd66-4714-a2e1-c45b3fbf55eb": {
+      "layout": "single"
     }
   },
   "course_colors": {
