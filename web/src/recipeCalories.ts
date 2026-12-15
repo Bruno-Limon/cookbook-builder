@@ -1,0 +1,46 @@
+import { useEffect, useState } from "react";
+import { api } from "./api";
+import type { Recipe } from "./types";
+
+type CalorieAmount = { min: number; max: number };
+type CalorieIssue = "unlinked" | "missing_food" | "missing_energy" | "quantity" | "unit" | "density";
+type IngredientCalories = { amount: CalorieAmount | null; issue: CalorieIssue | null };
+type CaloriePreview = { total: CalorieAmount | null; ingredients: IngredientCalories[]; card_text: string };
+export type CalorieState = { data?: CaloriePreview; pending: boolean; failed: boolean };
+
+export function useRecipeCalories(recipe: Recipe | undefined, revision: number): CalorieState {
+  const [refresh, setRefresh] = useState(0);
+  const [response, setResponse] = useState<{ key: string; data?: CaloriePreview }>();
+  const manual = recipe?.calories;
+  const body = recipe ? JSON.stringify({
+    calories: manual != null && Number.isFinite(manual) && manual >= 0 ? manual : null,
+    language: recipe.language,
+    ingredients: recipe.ingredients.map(({ food_id, quantity, unit }) => ({ food_id, quantity, unit })),
+  }) : null;
+  const key = body === null ? null : [revision, refresh, body].join("/");
+  useEffect(() => {
+    const reload = () => setRefresh(previous => previous + 1);
+    window.addEventListener("focus", reload);
+    return () => window.removeEventListener("focus", reload);
+  }, []);
+  useEffect(() => {
+    if (key === null || body === null) return;
+    const controller = new AbortController();
+    api<CaloriePreview>("/previews/calories", {
+      method: "POST", headers: { "Content-Type": "application/json" }, signal: controller.signal, body,
+    }).then(data => {
+      if (!controller.signal.aborted) setResponse({ key, data });
+    }, () => {
+      if (!controller.signal.aborted) setResponse({ key });
+    });
+    return () => controller.abort();
+  }, [body, key]);
+  const current = response?.key === key ? response : undefined;
+  return { data: current?.data, pending: key !== null && !current, failed: !!current && !current.data };
+}
+
+export function calorieAmountText(amount: CalorieAmount, quantity: (value: number) => string) {
+  const lower = quantity(amount.min);
+  const upper = quantity(amount.max);
+  return lower === upper ? lower : `${lower}–${upper}`;
+}

@@ -10,6 +10,7 @@ import { useLanguage } from "./i18n";
 import { CardPreview } from "./Preview";
 import { PrintButton } from "./Print";
 import { RecipeArtwork, RecipeDetails, RecipeIngredients, RecipeMethod } from "./RecipeFields";
+import { useRecipeCalories } from "./recipeCalories";
 import type { ArtworkOptions, CardDesign, CourseColors, Library, LibraryRow, PhotoCrop, Recipe, Saved } from "./types";
 import { DiagnosticMessage, Dialog, ErrorBox, PageHeading, TabBar, useDirtyGuard } from "./ui";
 
@@ -44,6 +45,7 @@ function RecipeWorkspace({ id }: { id: string }) {
   const designResource = useResource<Saved<CardDesign>>(isNew ? null : "/recipes/" + id + "/card-design", revision);
   const paletteResource = useResource<CourseColors>("/course-colors");
   const [recipe, setRecipe] = useState<Recipe | undefined>(() => isNew ? blankRecipe() : undefined);
+  const calories = useRecipeCalories(recipe, previewRevision);
   const [destination, setDestination] = useState("");
   const [token, setToken] = useState<string>();
   const [warnings, setWarnings] = useState<string[]>([]);
@@ -179,9 +181,9 @@ function RecipeWorkspace({ id }: { id: string }) {
           <fieldset className="editor-body" disabled={busy} key={loadedRevision}>
             {tab === "details" && <>
               {isNew && !token && <RecipeDestination value={destination} onChange={setDestination} />}
-              <RecipeDetails recipe={recipe} update={update} error={error} artwork={artwork.data} />
+              <RecipeDetails recipe={recipe} update={update} error={error} artwork={artwork.data} calories={calories} />
             </>}
-            {tab === "ingredients" && <RecipeIngredients recipe={recipe} update={update} error={error} />}
+            {tab === "ingredients" && <RecipeIngredients recipe={recipe} update={update} error={error} calories={calories} />}
             {tab === "method" && <RecipeMethod recipe={recipe} update={update} error={error} />}
             {tab === "artwork" && <RecipeArtwork recipe={recipe} update={update} error={error} artwork={artwork.data}
               onAssetsChanged={() => setPreviewRevision(current => current + 1)} />}
@@ -196,6 +198,7 @@ function RecipeWorkspace({ id }: { id: string }) {
         </li>)}</ul>}
       </section>}
       <CardPreview id={isNew ? undefined : id} draft={dirty || isNew ? recipe : undefined}
+        liveCalories={calories.data?.card_text}
         design={designDirty ? nextDesign : undefined} revision={previewRevision}
         expanded={expanded} onExpand={() => setExpanded(current => !current)}
         photoEditor={{ photoId, crop, disabled: busy, onChange: editFraming }}

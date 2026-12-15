@@ -33,13 +33,14 @@
   "servings": 1,
   "yield": null,
   "time": 10,
-  "calories": 300,
+  "calories": null,
   "ingredients": [
     {
-      "name": "Salted anchovies",
+      "name": "Anchovy",
+      "food_id": "anchovy-cured",
       "quantity": 100,
       "unit": "g",
-      "original_text": "100g Salted anchovies",
+      "original_text": "100 g Salted anchovies",
       "preparation": null,
       "group": null,
       "optional": null,
@@ -51,8 +52,9 @@
     },
     {
       "name": "Parsley",
-      "quantity": null,
-      "unit": null,
+      "food_id": "parsley",
+      "quantity": 30,
+      "unit": "g",
       "original_text": "Parsley",
       "preparation": null,
       "group": null,
@@ -65,6 +67,7 @@
     },
     {
       "name": "Garlic",
+      "food_id": "garlic",
       "quantity": 20,
       "unit": "g",
       "original_text": "2 cloves of garlic",
@@ -78,7 +81,8 @@
       }
     },
     {
-      "name": "Stale bread",
+      "name": "Bread",
+      "food_id": "bread",
       "quantity": 50,
       "unit": "g",
       "original_text": "50g Stale bread",
@@ -92,9 +96,10 @@
       }
     },
     {
-      "name": "Wine vinegar",
+      "name": "Wine Vinegar",
+      "food_id": "wine-vinegar",
       "quantity": 15,
-      "unit": "ml",
+      "unit": "g",
       "original_text": "1 tablespoon wine vinegar",
       "preparation": null,
       "group": null,
@@ -106,7 +111,8 @@
       }
     },
     {
-      "name": "Olive oil",
+      "name": "Extra Virgin Olive Oil",
+      "food_id": "extra-virgin-olive-oil",
       "quantity": 45,
       "unit": "ml",
       "original_text": "3 tablespoons Olive oil",
@@ -184,5 +190,5 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-12-12T18:19:48.596223Z"
+  "updated_at": "2026-12-15T11:13:42.161632Z"
 }

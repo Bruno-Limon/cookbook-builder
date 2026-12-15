@@ -74,8 +74,12 @@ class QuantityRange(Record):
         return self
 
 
+type FoodId = Annotated[str, Field(pattern=r"^[a-z0-9]+(?:-[a-z0-9]+)*$", max_length=120)]
+
+
 class Ingredient(Record):
     name: str | None
+    food_id: FoodId | None = None
     quantity: int | float | QuantityRange | None
     unit: str | None
     original_text: str

@@ -18,6 +18,7 @@ from src.repositories.card_settings import CardSettingsRepository
 from src.repositories.collections import CollectionRepository
 from src.repositories.contracts import Contracts
 from src.repositories.files import atomic_write, json_bytes
+from src.repositories.nutrition import JsonFoodRepository
 from src.repositories.recipes import JsonRecipeRepository
 from src.repositories.workspaces import initialize_space, open_workspace
 from src.services.cookbooks import CookbookBuilder
@@ -118,7 +119,8 @@ def run(args: argparse.Namespace) -> dict | list:
     recipes = JsonRecipeRepository(paths.data / "recipes", contracts)
     library = Library(recipes, assets)
     books = BookRepository(paths.data / "cookbooks", contracts)
-    builder = CookbookBuilder(library, books, contracts, CardSettingsRepository(paths.data / "card-settings.json"))
+    builder = CookbookBuilder(library, books, contracts, CardSettingsRepository(paths.data / "card-settings.json"),
+                              JsonFoodRepository(paths.data))
     match args.command:
         case "optimize":
             crop_box = tuple(args.crop_box) if args.crop_box is not None else None

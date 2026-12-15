@@ -10,6 +10,7 @@ from pypdf import PdfReader
 from src.cli import PROJECT, main
 from src.course_settings import COURSE_COLORS
 from src.models.card_design import CardDesign
+from src.models.nutrition import FoodInput, Nutrients
 from src.models.recipe import CookbookError
 from src.renderers import classic
 from src.renderers.classic import ClassicRenderer, PrintCard
@@ -111,6 +112,29 @@ def test_book_prints_with_a_missing_derivative(workspace, saved):
     assert pdf.pages[0].extract_text().count("DEMO CAFÉ") == 3
     with pdfplumber.open(BytesIO(output)) as printed:
         assert all(image["height"] * 25.4 / 72 < 50 for image in printed.pages[0].images)
+
+
+def test_pdfs_print_calculated_calories_or_pending_for_each_card(workspace, contracts, saved):
+    food = workspace.foods.create(FoodInput(name="Test grain", nutrients=Nutrients(energy_kcal=240)))
+    record = saved.document()
+    ingredient = {**record["ingredients"][0], "food_id": food.id, "quantity": {"min": 50, "max": 80}, "unit": "g"}
+    ready = workspace.recipes.update(contracts.recipe({**record, "calories": None, "ingredients": [ingredient]}))
+    pending = workspace.recipes.create(contracts.recipe({
+        **record, "id": str(uuid4()), "name": "Pending energy", "calories": None,
+        "ingredients": [{**ingredient, "quantity": None}],
+    }))
+    renderer = ClassicRenderer(PROJECT / "templates")
+
+    single = PdfReader(BytesIO(workspace.builder.build_card(str(ready.id), renderer)))
+    assert_trim(single, 210, 99)
+    assert "120–192 kcal" in single.pages[0].extract_text()
+
+    book = workspace.builder.define("Energy proof", [str(ready.id), str(pending.id)], 1)
+    output = PdfReader(BytesIO(workspace.builder.build(book, renderer)))
+    assert_trim(output, 210, 297)
+    text = output.pages[0].extract_text()
+    assert "120–192 kcal" in text
+    assert "Calories pending" in text
 
 
 def test_course_accent_and_strip_follow_the_text_side(workspace, contracts, saved, long_recipe, monkeypatch):

@@ -16,6 +16,8 @@ import "./themes.css";
 import "./style.css";
 
 const VisualizationsPage = lazy(() => import("./Analytics"));
+const NutritionPage = lazy(() => import("./NutritionCatalog").then(module => ({ default: module.NutritionPage })));
+const NutritionEditorPage = lazy(() => import("./Nutrition").then(module => ({ default: module.NutritionEditorPage })));
 const navigation = [
   ["/recipes", "recipes", NotebookPen],
   ["/cookbooks", "cookbooks", BookCopy],
@@ -58,9 +60,11 @@ function VisualizationsRoute() {
   return <Suspense fallback={<p role="status">{t("loadingVisualizations")}</p>}><VisualizationsPage /></Suspense>;
 }
 
-function NutritionPage() {
+function NutritionRoute({ editor = false }: { editor?: boolean }) {
   const { t } = useLanguage();
-  return <><PageHeading title={t("nutrition")} /><p className="muted">{t("planned")}</p></>;
+  return <Suspense fallback={<p role="status">{t("loadingFoods")}</p>}>
+    {editor ? <NutritionEditorPage /> : <NutritionPage />}
+  </Suspense>;
 }
 
 const router = createBrowserRouter([{
@@ -75,7 +79,9 @@ const router = createBrowserRouter([{
     { path: "libraries/:id", element: <LibraryPage /> },
     { path: "assets", element: <AssetsPage /> },
     { path: "visualizations", element: <VisualizationsRoute /> },
-    { path: "nutrition", element: <NutritionPage /> },
+    { path: "nutrition", element: <NutritionRoute /> },
+    { path: "nutrition/new", element: <NutritionRoute editor /> },
+    { path: "nutrition/:id", element: <NutritionRoute editor /> },
     { path: "*", element: <MissingPage /> },
   ],
 }], { basename: spaceBase || "/" });

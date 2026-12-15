@@ -4,6 +4,7 @@ export type Origin = { country: string | null; region: string | null };
 export type Classification = { category: string | null; course: string[]; tags: string[] };
 export type Ingredient = {
   name: string | null;
+  food_id?: string | null;
   quantity: number | { min: number | null; max: number | null } | null;
   unit: string | null;
   original_text: string;

@@ -20,17 +20,19 @@ from starlette.types import Receive, Scope, Send
 from src.course_settings import COURSE_BY_CATEGORY, COURSE_COLORS, DEFAULT_CARD_ACCENT
 from src.models.analytics import AnalyticsFilters
 from src.models.card_design import CardAppearance, PhotoCrop
+from src.models.nutrition import CaloriePortion
 from src.models.recipe import (
     Book, Conflict, CookbookError, Dietary, InvalidField, NotFound, Origin, PrintableRecipe, Recipe, RecipeBrowse,
     RecipeFilters, RecipeStatus, Record,
 )
-from src.renderers.classic import CARD_HEIGHT_MM, PHOTO_RESOLUTION_HEIGHTS, ClassicRenderer
+from src.renderers.classic import CARD_HEIGHT_MM, PHOTO_RESOLUTION_HEIGHTS, ClassicRenderer, card_calorie_text
 from src.repositories.assets import MAX_IMAGE_BYTES, PORTRAIT, Asset, AssetKind, AssetStore, dietary_badges
 from src.repositories.books import BookRepository
 from src.repositories.card_settings import CardSettingsRepository
 from src.repositories.collections import CollectionRepository
 from src.repositories.contracts import Contracts
 from src.repositories.files import MAX_JSON_BYTES, digest, filename_slug, json_bytes, parse_json
+from src.repositories.nutrition import JsonFoodRepository
 from src.repositories.recipes import JsonRecipeRepository
 from src.repositories.removal import RecipeRemoval, remove_asset, remove_recipes
 from src.repositories.workspaces import DEFAULT_SPACE, create_space, default_space, list_spaces, open_workspace
@@ -38,7 +40,9 @@ from src.services.analytics import analyze_recipes, matches_analytics_text
 from src.services.asset_catalog import flag_regions, recipe_asset_usage
 from src.services.cookbooks import CookbookBuilder
 from src.services.library import Library
+from src.services.recipe_calories import calculate_calories
 from src.web.exports import ExportQueue
+from src.web.nutrition import nutrition_routes
 
 PROJECT = Path(__file__).resolve().parents[2]
 RecipeSortField = Literal["name", "course", "origin", "time", "calories", "difficulty", "status"]
@@ -85,6 +89,12 @@ class Change(Record):
 
 class NewSpace(Record):
     name: str = Field(max_length=80)
+
+
+class RecipeCaloriePreview(Record):
+    calories: Annotated[int, Field(ge=0, strict=True)] | Annotated[float, Field(ge=0, strict=True)] | None = None
+    language: str | None = None
+    ingredients: tuple[CaloriePortion, ...]
 
 
 class CardDesignChange(Record):
@@ -197,8 +207,9 @@ def _create_space_app(
     books = BookRepository(paths.data / "cookbooks", contracts)
     collections = CollectionRepository(recipes)
     library = Library(recipes, assets)
+    foods = JsonFoodRepository(paths.data)
     card_settings = CardSettingsRepository(paths.data / "card-settings.json")
-    builder = CookbookBuilder(library, books, contracts, card_settings)
+    builder = CookbookBuilder(library, books, contracts, card_settings, foods)
     exports = ExportQueue(paths.output)
 
     def asset_document(asset: Asset) -> dict:
@@ -212,6 +223,7 @@ def _create_space_app(
     preview_renderer = classic()
 
     app = FastAPI(title="Cookbook", docs_url=None, redoc_url=None, openapi_url="/api/openapi.json")
+    app.include_router(nutrition_routes(foods))
 
     @app.middleware("http")
     async def local_requests(request: Request, call_next):
@@ -436,6 +448,17 @@ def _create_space_app(
     @app.post("/api/previews/card")
     def preview_card(record: Annotated[dict, Body()], request: Request, design: Annotated[CardAppearance, Query()]):
         return card_preview(contracts.printable_recipe(record), design if request.query_params else None)
+
+    @app.post("/api/previews/calories")
+    def preview_calories(draft: RecipeCaloriePreview):
+        catalog = foods.snapshot().entries if any(row.food_id for row in draft.ingredients) else {}
+        calculated = calculate_calories(draft.ingredients, catalog)
+        return {
+            "total": calculated.total.rounded() if calculated.total is not None else None,
+            "ingredients": [{"amount": row.amount.rounded() if row.amount is not None else None, "issue": row.issue}
+                            for row in calculated.ingredients],
+            "card_text": card_calorie_text(draft.calories, calculated.total, draft.language),
+        }
 
     def named_entries(ids: tuple[UUID, ...]) -> dict[str, str | None]:
         names = {}

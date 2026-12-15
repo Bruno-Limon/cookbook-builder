@@ -58,7 +58,7 @@ Recipes can carry optional `translations` maps at the recipe, ingredient, and in
 
 The `images` array holds at most one photo reference. An optional `icons` array contains ordered asset IDs for attached icons and any explicitly placed dietary badges. Dietary declarations add their standard badges when available, and the artwork editor can order them alongside other icons. The input adapter reads earlier artwork fields and supplies the same format to the editor, print renderer, and analytics service. [Artwork compatibility](backend.md#recipe-artwork-format)
 
-Write new and revised recipes for one serving. Record the source's total time in whole minutes under `time` and include `calories` in kcal for that serving. Use null for unknown values. Zero is explicit. Replace the former `times` object with `time` when editing older recipes. Store measured amounts in grams or milliliters and keep scaled household measures in `original_text` for print. Quantity can be a number, a numeric range, or null. Do not infer missing amounts. Ingredient and instruction group labels support multi-component recipes. Category, course and tags are separate.
+Write new and revised recipes for one serving. Record the source's total time in whole minutes under `time`. A number in `calories` overrides the calculation for the recipe as written. Null or omission enables automatic calculation. Zero is explicit. Replace the former `times` object with `time` when editing older recipes. Store measured amounts in grams or milliliters and keep scaled household measures in `original_text` for print. Quantity can be a number, a numeric range, or null. Do not infer missing amounts. Ingredient and instruction group labels support multi-component recipes. Category, course and tags are separate.
 
 The `dietary` object requires exactly four flags named `vegetarian`, `vegan`, `gluten_free` and `dairy_free`. Each value is `true`, `false` or `null` for unknown. Migrate recipes that use the former `labels`, `allergens` and `review_status` fields before validating or printing them. Review dietary declarations before publication. Each `true` flag displays its corresponding registered icon on the card.
 
@@ -75,6 +75,12 @@ The recipe and cookbook repositories check new names and renames inside their wr
 The recipe list, filter choices, and category picker reuse in-memory data keyed by the file path, identity, and timestamps. Each browse checks the directory for new, moved, and removed files. Opening a recipe for editing reads the current JSON for its content token.
 
 The web app's recipe deletion locks recipes and then cookbooks. It validates every target and removes cookbook references before unlinking the recipe files. Cookbook and library saves hold the recipe lock while checking references. Library changes move existing files within the recipe tree and reverse completed moves on write failure. Library change tokens are computed from the current folder's membership and name, so changes to either are detected on save.
+
+The food database stores one `nutrition-catalog.json` per space under `data/spaces/<id>/`. Entries have stable IDs and unique name and form combinations. `JsonFoodRepository` locks and atomically replaces the catalog for adds, edits, and deletes. The editor uses a separate content token for each ingredient.
+
+The [food catalog schema](../schemas/nutrition-catalog.schema.json) describes amounts per 100 g of edible food. Values may be null or be nonnegative numbers. The catalog records USDA FoodData Central IDs, source descriptions, the dataset release, and the original CSV location when available. Supplementary references can name the nutrients they supply. Approximate matches and ingredients awaiting a reference stay visible in the editor.
+
+The food list endpoint returns the identifiers and nutrient amounts needed to browse. The browser filters and sorts that summary before paginating, and it loads the two full food records and their shared field definitions when opening a comparison. The comparison reads the catalog values on their common edible-portion basis and shows a signed difference for each pair of known values.
 
 SQLite is an optional next step for durable transactional local editing and richer queries. PostgreSQL is the preferred default for hosted multi-user persistence when needed. Keep structured arrays in relational child tables or JSON columns according to query needs; preserve order and IDs. JSON remains a first-class portable interchange format. An eventual export package includes recipe JSON, asset manifest and actual image bytes; JSON alone cannot transport images.
 
@@ -95,6 +101,10 @@ Replacing an icon updates its file metadata and checksum under the manifest lock
 ## 7. Recipe entry
 
 Recipes are entered in the web form or authored as JSON and saved through the CLI. The web editor offers the configured courses and one editable country/region pair. It shows any additional saved origins separately and preserves them on save. The web editor sends updates with a content token. The repository checks the token under the write lock so a save cannot unknowingly overwrite another edit. Source coordinates and attribution can be kept as provenance. [Web authoring workflow](web-app.md#write-and-edit-recipes)
+
+A recipe ingredient can store `food_id` for a specific entry in the active space's food catalog. The picker uses the catalog's name, form and food group. A selection writes the ID and the catalog's base `name`. `original_text`, quantities and translations are edited on the recipe line. Files without a food ID still load as authored and require no migration. If a link is unavailable in the active space, the editor shows the saved name and lets the author choose a replacement. A portable recipe file can therefore carry its ID when copied to another space, even before that space has the food entry.
+
+The editor and print services calculate calories from the same space's food catalog. Automatic values are derived at request time, and the cookbook preview cache includes the catalog version. The optional food field `grams_per_ml` enables volume conversion. Earlier food files can omit it, and earlier numeric recipe calories remain valid manual overrides. The editor sends ingredient measurements to a lightweight endpoint so calorie readouts can update while the card text draft is still incomplete.
 
 ## 8. Rendering and print
 

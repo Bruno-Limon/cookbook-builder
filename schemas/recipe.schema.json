@@ -118,6 +118,12 @@
             }
           ]
         },
+        "food_id": {
+          "description": "Stable ID of a specific food entry in the recipe's nutrition catalog.",
+          "type": ["string", "null"],
+          "maxLength": 120,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
         "quantity": {
           "$ref": "#/$defs/quantity"
         },
@@ -505,7 +511,7 @@
       "minimum": 0
     },
     "calories": {
-      "description": "Calories in kcal. Use a per-serving value for a one-serving recipe. Null means unknown.",
+      "description": "Manual kcal override for the recipe as written. Null or omission lets the app calculate calories from the ingredient amounts.",
       "type": ["number", "null"],
       "minimum": 0
     },

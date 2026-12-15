@@ -1,0 +1,540 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Amount": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "FattyAcids": {
+      "additionalProperties": false,
+      "properties": {
+        "saturated_g": {
+          "$ref": "#/$defs/Amount",
+          "default": null
+        },
+        "trans_g": {
+          "$ref": "#/$defs/Amount",
+          "default": null
+        },
+        "monounsaturated_g": {
+          "$ref": "#/$defs/Amount",
+          "default": null
+        },
+        "polyunsaturated_g": {
+          "$ref": "#/$defs/Amount",
+          "default": null
+        },
+        "omega_3_total_g": {
+          "$ref": "#/$defs/Amount",
+          "default": null
+        },
+        "omega_6_total_g": {
+          "$ref": "#/$defs/Amount",
+          "default": null
+        },
+        "oleic_acid_g": {
+          "$ref": "#/$defs/Amount",
+          "default": null
+        },
+        "linoleic_acid_g": {
+          "$ref": "#/$defs/Amount",
+          "default": null
+        },
+        "ala_g": {
+          "$ref": "#/$defs/Amount",
+          "default": null
+        },
+        "epa_g": {
+          "$ref": "#/$defs/Amount",
+          "default": null
+        },
+        "dpa_g": {
+          "$ref": "#/$defs/Amount",
+          "default": null
+        },
+        "dha_g": {
+          "$ref": "#/$defs/Amount",
+          "default": null
+        },
+        "arachidonic_acid_g": {
+          "$ref": "#/$defs/Amount",
+          "default": null
+        }
+      },
+      "title": "FattyAcids",
+      "type": "object"
+    },
+    "FoodBasis": {
+      "additionalProperties": false,
+      "properties": {
+        "mass_g": {
+          "const": 100,
+          "default": 100,
+          "title": "Mass G",
+          "type": "integer"
+        },
+        "edible_portion": {
+          "const": true,
+          "default": true,
+          "title": "Edible Portion",
+          "type": "boolean"
+        }
+      },
+      "title": "FoodBasis",
+      "type": "object"
+    },
+    "FoodEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/Label"
+        },
+        "form": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Label"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "food_group": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Label"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "grams_per_ml": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Grams Per Ml"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "maxLength": 4000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        },
+        "nutrients": {
+          "$ref": "#/$defs/Nutrients"
+        },
+        "references": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/FoodReference"
+          },
+          "maxItems": 20,
+          "title": "References",
+          "type": "array"
+        },
+        "id": {
+          "$ref": "#/$defs/FoodId"
+        },
+        "match": {
+          "$ref": "#/$defs/FoodMatch"
+        },
+        "edited_nutrients": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Edited Nutrients",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "id",
+        "match"
+      ],
+      "title": "FoodEntry",
+      "type": "object"
+    },
+    "FoodId": {
+      "maxLength": 120,
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "type": "string"
+    },
+    "FoodMatch": {
+      "enum": [
+        "exact",
+        "approximate",
+        "unmatched",
+        "manual"
+      ],
+      "type": "string"
+    },
+    "FoodReference": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/Label"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "format": "uri",
+              "maxLength": 2083,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        },
+        "fdc_id": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fdc Id"
+        },
+        "dataset": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Label"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "release": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Label"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "csv_file": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Label"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "csv_line": {
+          "anyOf": [
+            {
+              "minimum": 2,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Csv Line"
+        },
+        "nutrients": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Nutrients",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "FoodReference",
+      "type": "object"
+    },
+    "Label": {
+      "maxLength": 250,
+      "minLength": 1,
+      "type": "string"
+    },
+    "Minerals": {
+      "additionalProperties": false,
+      "properties": {
+        "calcium_mg": {
+          "$ref": "#/$defs/Amount",
+          "default": null
+        },
+        "iron_mg": {
+          "$ref": "#/$defs/Amount",
+          "default": null
+        },
+        "potassium_mg": {
+          "$ref": "#/$defs/Amount",
+          "default": null
+        },
+        "magnesium_mg": {
+          "$ref": "#/$defs/Amount",
+          "default": null
+        },
+        "phosphorus_mg": {
+          "$ref": "#/$defs/Amount",
+          "default": null
+        },
+        "sodium_mg": {
+          "$ref": "#/$defs/Amount",
+          "default": null
+        },
+        "zinc_mg": {
+          "$ref": "#/$defs/Amount",
+          "default": null
+        },
+        "copper_mg": {
+          "$ref": "#/$defs/Amount",
+          "default": null
+        },
+        "manganese_mg": {
+          "$ref": "#/$defs/Amount",
+          "default": null
+        },
+        "selenium_mcg": {
+          "$ref": "#/$defs/Amount",
+          "default": null
+        },
+        "fluoride_mcg": {
+          "$ref": "#/$defs/Amount",
+          "default": null
+        },
+        "molybdenum_mcg": {
+          "$ref": "#/$defs/Amount",
+          "default": null
+        },
+        "chloride_mg": {
+          "$ref": "#/$defs/Amount",
+          "default": null
+        }
+      },
+      "title": "Minerals",
+      "type": "object"
+    },
+    "Nutrients": {
+      "additionalProperties": false,
+      "properties": {
+        "energy_kcal": {
+          "$ref": "#/$defs/Amount",
+          "default": null
+        },
+        "protein_g": {
+          "$ref": "#/$defs/Amount",
+          "default": null
+        },
+        "total_fat_g": {
+          "$ref": "#/$defs/Amount",
+          "default": null
+        },
+        "total_carbohydrate_g": {
+          "$ref": "#/$defs/Amount",
+          "default": null
+        },
+        "water_g": {
+          "$ref": "#/$defs/Amount",
+          "default": null
+        },
+        "dietary_fiber_g": {
+          "$ref": "#/$defs/Amount",
+          "default": null
+        },
+        "soluble_fiber_g": {
+          "$ref": "#/$defs/Amount",
+          "default": null
+        },
+        "insoluble_fiber_g": {
+          "$ref": "#/$defs/Amount",
+          "default": null
+        },
+        "starch_g": {
+          "$ref": "#/$defs/Amount",
+          "default": null
+        },
+        "total_sugars_g": {
+          "$ref": "#/$defs/Amount",
+          "default": null
+        },
+        "added_sugars_g": {
+          "$ref": "#/$defs/Amount",
+          "default": null
+        },
+        "sucrose_g": {
+          "$ref": "#/$defs/Amount",
+          "default": null
+        },
+        "glucose_g": {
+          "$ref": "#/$defs/Amount",
+          "default": null
+        },
+        "fructose_g": {
+          "$ref": "#/$defs/Amount",
+          "default": null
+        },
+        "lactose_g": {
+          "$ref": "#/$defs/Amount",
+          "default": null
+        },
+        "maltose_g": {
+          "$ref": "#/$defs/Amount",
+          "default": null
+        },
+        "galactose_g": {
+          "$ref": "#/$defs/Amount",
+          "default": null
+        },
+        "total_sugar_alcohols_g": {
+          "$ref": "#/$defs/Amount",
+          "default": null
+        },
+        "cholesterol_mg": {
+          "$ref": "#/$defs/Amount",
+          "default": null
+        },
+        "caffeine_mg": {
+          "$ref": "#/$defs/Amount",
+          "default": null
+        },
+        "alcohol_g": {
+          "$ref": "#/$defs/Amount",
+          "default": null
+        },
+        "fatty_acids": {
+          "$ref": "#/$defs/FattyAcids"
+        },
+        "minerals": {
+          "$ref": "#/$defs/Minerals"
+        },
+        "vitamins": {
+          "$ref": "#/$defs/Vitamins"
+        }
+      },
+      "title": "Nutrients",
+      "type": "object"
+    },
+    "Vitamins": {
+      "additionalProperties": false,
+      "properties": {
+        "vitamin_a_rae_mcg": {
+          "$ref": "#/$defs/Amount",
+          "default": null
+        },
+        "vitamin_c_mg": {
+          "$ref": "#/$defs/Amount",
+          "default": null
+        },
+        "vitamin_d_total_mcg": {
+          "$ref": "#/$defs/Amount",
+          "default": null
+        },
+        "vitamin_d2_mcg": {
+          "$ref": "#/$defs/Amount",
+          "default": null
+        },
+        "vitamin_d3_mcg": {
+          "$ref": "#/$defs/Amount",
+          "default": null
+        },
+        "vitamin_e_alpha_tocopherol_mg": {
+          "$ref": "#/$defs/Amount",
+          "default": null
+        },
+        "vitamin_k_phylloquinone_mcg": {
+          "$ref": "#/$defs/Amount",
+          "default": null
+        },
+        "thiamin_b1_mg": {
+          "$ref": "#/$defs/Amount",
+          "default": null
+        },
+        "riboflavin_b2_mg": {
+          "$ref": "#/$defs/Amount",
+          "default": null
+        },
+        "niacin_b3_mg": {
+          "$ref": "#/$defs/Amount",
+          "default": null
+        },
+        "pantothenic_acid_b5_mg": {
+          "$ref": "#/$defs/Amount",
+          "default": null
+        },
+        "vitamin_b6_mg": {
+          "$ref": "#/$defs/Amount",
+          "default": null
+        },
+        "biotin_b7_mcg": {
+          "$ref": "#/$defs/Amount",
+          "default": null
+        },
+        "folate_total_b9_mcg": {
+          "$ref": "#/$defs/Amount",
+          "default": null
+        },
+        "vitamin_b12_mcg": {
+          "$ref": "#/$defs/Amount",
+          "default": null
+        }
+      },
+      "title": "Vitamins",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "basis": {
+      "$ref": "#/$defs/FoodBasis"
+    },
+    "entries": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/FoodEntry"
+      },
+      "title": "Entries",
+      "type": "array"
+    }
+  },
+  "title": "FoodCatalog",
+  "type": "object"
+}

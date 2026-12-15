@@ -24,7 +24,7 @@
           {% if card.time is not none %}
           <span class="cooking-time" aria-label="Total time {{ card.time }} minutes"><img class="clock" src="{{ clock_icon }}" alt="">{{ card.time }} min</span>
           {% endif %}
-          {% if card.calories is not none %}<span class="calories">{{ card.calories }} kcal</span>{% endif %}
+          <span class="calories">{{ card.calories }}</span>
           <span class="rating">
             <img src="{{ difficulty_icons[(card.card_color or accent, card.difficulty or 0)] }}" alt="{{ 'Difficulty unknown' if card.difficulty is none else 'Difficulty %d of 5' | format(card.difficulty) }}">
           </span>

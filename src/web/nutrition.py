@@ -1,0 +1,63 @@
+"""HTTP endpoints for the workspace food catalog."""
+from typing import Annotated
+
+from fastapi import APIRouter
+from pydantic import Field
+
+from src.models.nutrition import FoodBasis, FoodEntry, FoodInput, nutrient_groups
+from src.models.recipe import FoodId, Record
+from src.repositories.nutrition import JsonFoodRepository, food_token
+
+type FoodToken = Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")]
+
+
+class FoodVersion(Record):
+    token: FoodToken
+
+
+class FoodChange(FoodVersion):
+    record: FoodInput
+
+
+def _saved(entry: FoodEntry) -> dict:
+    return {"record": entry.model_dump(mode="json"), "token": food_token(entry)}
+
+
+def _summary(entry: FoodEntry) -> dict:
+    nutrients = entry.nutrients
+    return {
+        "id": entry.id, "name": entry.name, "form": entry.form, "food_group": entry.food_group, "match": entry.match,
+        "energy_kcal": nutrients.energy_kcal, "protein_g": nutrients.protein_g, "total_fat_g": nutrients.total_fat_g,
+        "total_carbohydrate_g": nutrients.total_carbohydrate_g, "dietary_fiber_g": nutrients.dietary_fiber_g,
+        "omega_3_total_g": nutrients.fatty_acids.omega_3_total_g, "omega_6_total_g": nutrients.fatty_acids.omega_6_total_g,
+    }
+
+
+def nutrition_routes(foods: JsonFoodRepository) -> APIRouter:
+    router = APIRouter(prefix="/api/nutrition")
+
+    @router.get("")
+    def list_foods():
+        return {"items": [_summary(entry) for entry in foods.list()]}
+
+    @router.get("/fields")
+    def food_fields():
+        return {"basis": FoodBasis(), "groups": nutrient_groups()}
+
+    @router.post("", status_code=201)
+    def add_food(details: FoodInput):
+        return _saved(foods.create(details))
+
+    @router.get("/{food_id}")
+    def open_food(food_id: FoodId):
+        return _saved(foods.get(food_id))
+
+    @router.put("/{food_id}")
+    def edit_food(food_id: FoodId, change: FoodChange):
+        return _saved(foods.update(food_id, change.record, token=change.token))
+
+    @router.delete("/{food_id}", status_code=204)
+    def delete_food(food_id: FoodId, version: FoodVersion) -> None:
+        foods.delete(food_id, token=version.token)
+
+    return router

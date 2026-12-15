@@ -19,6 +19,7 @@
   --focus: var(--primary);
   --danger: #ffab9c;
   --danger-bg: #4a2d37;
+  --increase: #acdcb8;
   --chart-primary: var(--link);
   --chart-secondary: var(--primary);
   --chart-unknown: #a6a0ad;
@@ -92,6 +93,7 @@
   --focus: var(--accent-ink);
   --danger: #982f30;
   --danger-bg: #fae3dc;
+  --increase: #236340;
   --chart-primary: #9e5015;
   --chart-secondary: #5d7845;
   --chart-unknown: #737d83;

@@ -1,5 +1,5 @@
 import { Crop, Maximize2, Minimize2 } from "lucide-react";
-import { useEffect, useRef, useState, type ReactNode, type Ref } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode, type Ref } from "react";
 import { api, json, query, useDebounced } from "./api";
 import { useLanguage } from "./i18n";
 import type { MessageKey } from "./messages";
@@ -16,14 +16,21 @@ const fitAreas: Readonly<Record<string, MessageKey | undefined>> = {
 
 type CardFit = { height: number; areas?: string[]; error?: string; photoBox?: PhotoBox | null };
 
-export function Paper({ html, height, onFit, photoReady, livePhoto, overlay }: {
+export function Paper({ html, height, onFit, photoReady, livePhoto, liveCalories, overlay }: {
   html: string; height: number; onFit?: (result: CardFit) => void; photoReady?: boolean; livePhoto?: LivePhoto;
+  liveCalories?: string;
   overlay?: (scale: number) => ReactNode;
 }) {
   const { t } = useLanguage();
   const viewport = useRef<HTMLDivElement>(null);
   const frame = useRef<HTMLIFrameElement>(null);
   const width = 210 * pxPerMm;
+  const sendCalories = useCallback(() => {
+    if (liveCalories !== undefined) {
+      frame.current?.contentWindow?.postMessage({ type: "cookbook-card-calories", text: liveCalories }, "*");
+    }
+  }, [liveCalories]);
+  useEffect(sendCalories, [sendCalories]);
   const [available, setAvailable] = useState(0);
   useEffect(() => {
     const element = viewport.current;
@@ -52,7 +59,8 @@ export function Paper({ html, height, onFit, photoReady, livePhoto, overlay }: {
   return <div className="paper-viewport" ref={viewport}>
     <div className="paper-window" style={{ width: width * scale, height: height * pxPerMm * scale }}>
       <iframe ref={frame} title={t(height === 297 ? "cookbookSheet" : "printableRecipe")} sandbox={onFit ? "allow-scripts" : ""}
-        srcDoc={html} style={{ width: Math.ceil(width), height: Math.ceil(height * pxPerMm), transform: "scale(" + scale + ")" }} />
+        srcDoc={html} onLoad={sendCalories}
+        style={{ width: Math.ceil(width), height: Math.ceil(height * pxPerMm), transform: "scale(" + scale + ")" }} />
       {overlay?.(scale)}
     </div>
   </div>;
@@ -92,9 +100,9 @@ type PhotoEditing = {
   photoId?: string; crop?: PhotoCrop; disabled: boolean; onChange: (crop: PhotoCrop | undefined) => void;
 };
 
-export function CardPreview({ id, draft, design, revision, expanded, onExpand, controls, photoEditor }: {
+export function CardPreview({ id, draft, design, revision, expanded, onExpand, controls, photoEditor, liveCalories }: {
   id?: string; draft?: Recipe; design?: CardDesign; revision?: number; expanded: boolean; onExpand: () => void;
-  controls?: ReactNode; photoEditor: PhotoEditing;
+  controls?: ReactNode; photoEditor: PhotoEditing; liveCalories?: string;
 }) {
   const previewDraft = draft && (id || draft.name.trim());
   const path = previewDraft ? "/previews/card" : id ? "/recipes/" + id + "/preview" : null;
@@ -104,10 +112,10 @@ export function CardPreview({ id, draft, design, revision, expanded, onExpand, c
   const sources = proof?.photo_sources?.reference === photoEditor.photoId ? proof?.photo_sources : undefined;
   return <MeasuredCard proof={proof} pending={pending} error={error}
     expanded={expanded} onExpand={onExpand} empty={path === null} controls={controls} photoEditor={photoEditor}
-    sources={sources} />;
+    sources={sources} liveCalories={liveCalories} />;
 }
 
-function MeasuredCard({ proof, pending, error, expanded, onExpand, empty, controls, photoEditor, sources }: {
+function MeasuredCard({ proof, pending, error, expanded, onExpand, empty, controls, photoEditor, sources, liveCalories }: {
   proof?: Preview;
   pending: boolean;
   error: unknown;
@@ -117,6 +125,7 @@ function MeasuredCard({ proof, pending, error, expanded, onExpand, empty, contro
   controls?: ReactNode;
   photoEditor: PhotoEditing;
   sources?: PhotoSources;
+  liveCalories?: string;
 }) {
   const { t } = useLanguage();
   const [fit, setFit] = useState<CardFit & { html?: string }>({ height: 99 });
@@ -140,7 +149,7 @@ function MeasuredCard({ proof, pending, error, expanded, onExpand, empty, contro
     {proof && <>
       <EditablePaper key={photoEditor.photoId} html={proof.html} fit={currentFit} sources={sources}
         onFit={result => setFit({ ...result, html: proof.html })} crop={photoEditor.crop}
-        onChange={photoEditor.onChange} disabled={photoEditor.disabled} />
+        onChange={photoEditor.onChange} disabled={photoEditor.disabled} liveCalories={liveCalories} />
       {currentFit.error && <p className="notice error" role="alert">{t("measureCardFailed")}</p>}
       {!!currentFit.areas?.length && <p className="notice error" role="alert">
         {t(currentFit.height === 99 ? "singleCardOverflow" : "doubleCardOverflow", {
@@ -158,9 +167,10 @@ function MeasuredCard({ proof, pending, error, expanded, onExpand, empty, contro
   </aside>;
 }
 
-function EditablePaper({ html, fit, onFit, sources, crop, disabled, onChange }: {
+function EditablePaper({ html, fit, onFit, sources, crop, disabled, onChange, liveCalories }: {
   html: string; fit: CardFit; onFit: (fit: CardFit) => void; sources?: PhotoSources;
   crop?: PhotoCrop; disabled: boolean; onChange: (crop: PhotoCrop | undefined) => void;
+  liveCalories?: string;
 }) {
   const { t } = useLanguage();
   const [session, setSession] = useState<{ before?: PhotoCrop }>();
@@ -204,7 +214,7 @@ function EditablePaper({ html, fit, onFit, sources, crop, disabled, onChange }: 
         </button>
       </div>}
     </div>}
-    <Paper html={html} height={fit.height} onFit={onFit} photoReady={Boolean(box)} livePhoto={livePhoto}
+    <Paper html={html} height={fit.height} onFit={onFit} photoReady={Boolean(box)} livePhoto={livePhoto} liveCalories={liveCalories}
       overlay={editing && box && crop && center ? scale => <PhotoHandles box={box} scale={scale}
         crop={crop} center={center} onChange={onChange} /> : undefined} />
   </>;

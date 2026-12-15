@@ -199,6 +199,41 @@ td { overflow-wrap: anywhere }
 .page-size { display: inline-flex; align-items: center; gap: .42rem; white-space: nowrap; font-size: .84rem }
 .page-size select { width: auto; min-height: 33px; padding-block: .2rem }
 
+.nutrition-range { max-width: 510px }
+.nutrition-range[hidden] { display: none }
+.nutrition-table caption { color: var(--muted); font-size: .82rem; padding: .5rem .65rem; text-align: start }
+.nutrition-table th, .nutrition-table td, .nutrition-table .sort-button { padding: .45rem .6rem }
+.nutrition-table .sort-header { padding: 0 }
+.nutrition-table tr > :first-child { position: sticky; inset-inline-start: 0; z-index: 1; min-width: 148px }
+.nutrition-table td:first-child { background: var(--surface); max-width: 205px }
+.nutrition-table .selected-row td:first-child { background: var(--selection) }
+.nutrition-name-cell { display: flex; align-items: center; gap: .42rem }
+.nutrition-name-cell input { flex: none; margin: 0 }
+.nutrition-name-cell a { font-weight: 650 }
+.nutrition-amount { white-space: nowrap; text-align: end; font-variant-numeric: tabular-nums }
+.food-compare-picks { display: flex; flex-wrap: wrap; gap: .35rem; margin-block: 0 .55rem }
+.food-compare-picks > .button { max-width: 100%; text-align: start; overflow-wrap: anywhere }
+.nutrition-editor { display: grid; gap: .9rem }
+.nutrition-editor-actions {
+  position: sticky; top: .4rem; z-index: 3; background: var(--surface);
+  border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--shadow);
+}
+.nutrition-editor-actions > .notice { flex: 1 1 100% }
+.nutrition-editor-actions > .actions { margin-inline-start: auto }
+.nutrition-profile, .nutrition-references, .nutrition-values { display: grid; gap: .7rem }
+.nutrition-reference {
+  display: grid; gap: .45rem; min-width: 0; margin: 0; padding: .65rem;
+  border: 1px solid var(--line); border-radius: 6px; overflow-wrap: anywhere;
+}
+.nutrition-reference .text-link { min-width: 0; display: inline }
+.nutrition-reference .text-link svg { vertical-align: middle; margin-inline-start: .35rem }
+.food-status { display: grid; align-content: end; gap: .3rem; justify-items: start; font-size: .88rem }
+.nutrition-value-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: .65rem .85rem;
+}
+.nutrition-value { display: grid; align-content: start; gap: .25rem; min-width: 0; overflow-wrap: anywhere }
+.nutrition-value input { font-variant-numeric: tabular-nums }
+
 .workspace-grid { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.15fr); gap: 1.05rem; align-items: start; margin-top: .55rem }
 .workspace-grid.preview-expanded { grid-template-columns: minmax(0, 1fr) }
 .book-editor > .page-heading > .actions { margin-inline-start: auto }
@@ -228,6 +263,16 @@ td { overflow-wrap: anywhere }
 .recipe-row-summary span { overflow-wrap: anywhere; white-space: pre-line }
 .recipe-row-fields { display: grid; padding: .6rem; gap: .6rem }
 .recipe-row-fields[hidden] { display: none }
+.recipe-calorie-field { display: grid; align-content: start; gap: .25rem }
+.recipe-row-calories {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .55rem;
+  padding-top: .5rem; border-top: 1px solid var(--line); font-size: .88rem;
+}
+.recipe-row-calories > span { color: var(--muted) }
+.recipe-row-calories > output { color: var(--ink); font-weight: 650; font-variant-numeric: tabular-nums }
+.recipe-row-calories > small { flex-basis: 100% }
+.recipe-food-field { display: grid; gap: .25rem; min-width: 0; overflow-wrap: anywhere }
+.recipe-food-trigger { width: 100%; justify-content: space-between; text-align: start; font-weight: 500 }
 .recipe-edit-row > .field-error { display: block; padding: .2rem .6rem .5rem }
 .artwork-line { display: flex; align-items: center; gap: .65rem; min-width: 0 }
 .artwork-line .thumbnail { height: 38px }
@@ -340,6 +385,46 @@ dialog::backdrop { background: var(--scrim) }
 .dialog-with-actions > .dialog-body { min-height: 0; overflow: auto }
 .dialog-with-actions > .dialog-actions { margin: 0; padding: .65rem .95rem; border-top: 1px solid var(--line) }
 .dialog-actions > .pagination { margin-inline-end: auto; padding-top: 0 }
+.food-comparison[open] { display: flex; flex-direction: column; width: min(840px, calc(100vw - 32px)); overflow: hidden }
+.food-comparison > .dialog-heading { flex: none }
+.food-comparison > .dialog-body { display: flex; flex-direction: column; gap: .65rem; min-height: 0 }
+.food-comparison-scroll { overflow: auto }
+.food-comparison-scroll table { table-layout: fixed; font-variant-numeric: tabular-nums }
+.food-comparison-measure { width: 35% }
+.food-comparison-change { width: 19% }
+.food-comparison-scroll th, .food-comparison-scroll td { white-space: normal; overflow-wrap: anywhere; padding: .42rem .6rem }
+.food-comparison-scroll thead th { position: sticky; top: 0; color: var(--ink); z-index: 1 }
+.food-comparison-scroll th[scope="row"] { background: var(--surface); font-weight: 500 }
+.food-comparison-scroll th[scope="rowgroup"] { padding-block-start: .55rem }
+.food-comparison-scroll :is(thead th:not(:first-child), td) { text-align: end }
+.food-comparison-scroll :is(thead th:last-child, td:last-child) { border-inline-start: 1px solid var(--line) }
+.food-comparison-scroll [data-change="higher"] { color: var(--increase) }
+.food-comparison-scroll [data-change="lower"] { color: var(--danger) }
+.ingredient-picker[open] {
+  display: flex; flex-direction: column; width: min(590px, calc(100vw - 32px));
+  height: min(610px, 85dvh); overflow: hidden;
+}
+.ingredient-picker > .dialog-heading { flex: none }
+.ingredient-picker > .dialog-body { display: flex; flex-direction: column; min-height: 0; padding: 0; flex: 1 }
+.ingredient-picker-controls {
+  flex: none; padding: .75rem .95rem; border-bottom: 1px solid var(--line);
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+}
+.ingredient-picker-results { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: .7rem .95rem }
+.ingredient-picker-results ul { list-style: none; padding: 0 }
+.ingredient-group-list {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 208px), 1fr)); gap: .35rem;
+}
+.ingredient-result-group + .ingredient-result-group { margin-top: .8rem }
+.ingredient-result-group h3 { color: var(--muted); margin: 0 .45rem .22rem; overflow-wrap: anywhere }
+.ingredient-option {
+  display: flex; align-items: center; justify-content: space-between; gap: .35rem; width: 100%; min-height: 42px;
+  border: 0; border-radius: 6px; background: transparent; color: var(--ink); padding: .35rem .5rem;
+  text-align: start; overflow-wrap: anywhere;
+}
+.ingredient-option:hover, .ingredient-option[aria-pressed="true"] { background: var(--selection) }
+.ingredient-option:focus-visible { outline-offset: -2px }
+.ingredient-group-list .ingredient-option { border: 1px solid var(--line) }
 .delete-recipe-list { padding-inline-start: 1.4rem; margin-block: .45rem; overflow-wrap: anywhere }
 .delete-recipe-scope { margin-top: .45rem }
 .picker-actions { margin-bottom: .6rem }
@@ -413,12 +498,16 @@ dialog::backdrop { background: var(--scrim) }
   .filter-toolbar .button { padding-inline: .5rem }
   .image-proof-grid { grid-template-columns: minmax(0, 1fr) }
   .form-grid { grid-template-columns: minmax(0, 1fr) }
+  .ingredient-picker-controls { gap: .4rem }
+  .food-comparison > .dialog-body { padding: .6rem }
+  .food-comparison-scroll th, .food-comparison-scroll td { padding-inline: .28rem; font-size: .83rem }
 }
 @media (pointer: coarse) {
   .button, .button.small, .icon-button, .tabs button, .sidebar nav a { min-height: 44px }
   .sidebar-menu-button, .sidebar-menu-choice, .sidebar-user-options select { min-height: 44px }
   .card-design-layout .tabs button, .card-color-inputs input[type="range"] { min-height: 44px }
   .recipe-row-summary { min-height: 44px; align-items: center }
+  .ingredient-option { min-height: 44px }
   .icon-button, .sidebar-menu-button { min-width: 44px }
   input:not([type="checkbox"]), textarea, select { font-size: 16px }
   .page-control input, .placement-number { min-height: 44px }

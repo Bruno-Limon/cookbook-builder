@@ -1,3 +1,11 @@
+window.addEventListener("message", event => {
+  if (event.source !== parent || event.data?.type !== "cookbook-card-calories" || typeof event.data.text !== "string") return;
+  for (const root of [document, document.querySelector("#double-layout")?.content]) {
+    const calories = root?.querySelector(".calories");
+    if (calories) calories.textContent = event.data.text;
+  }
+});
+
 async function previewCard(check, layout) {
   let height = layout === "double" ? 198 : 99;
   let areas, error;

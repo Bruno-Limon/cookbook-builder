@@ -30,6 +30,16 @@ The local React/TypeScript app and FastAPI adapter implement browsing, filtering
 
 The Python service summarizes validated recipe selections as a typed, JSON-ready report. The notebook and the Visualizations page share the same report, including empty selections, missing values and recipe UUIDs for drill-down. [Analytics guide](analytics.md)
 
+### Food and nutrient database
+
+The web app browses and edits a per-space food catalog with stable IDs, food forms, nutrient values and source references. [Food database guide](web-app.md#manage-the-food-and-nutrient-database)
+
+The food list supports group, form, source and nutrient range filters, sortable nutrient columns, and paging controls above and below the table. The two-food comparison displays all catalog measures and their signed differences on the same per-100 g basis.
+
+Recipe ingredient rows can search the catalog, browse food groups including Uncategorized, and save the selected form by ID. Browser checks cover selection, saving, reopening, and choosing a replacement for a deleted catalog entry. [Recipe editor guide](web-app.md#write-and-edit-recipes)
+
+Recipe cards calculate calories from linked ingredient amounts. The editor previews the total and individual amounts as they change. A manual override can supply the printed value. When a calculation is incomplete, the card displays Calories pending. [Calorie workflow](web-app.md#write-and-edit-recipes)
+
 ## Phase 5 — Cookbook builder (in progress)
 
 The book contract stores an ordered list of recipe UUIDs and uses the current recipe for each entry when building. It supports repeated placements and paginates single- and double-height cards across A4 sheets in one PDF. Chapters, covers and contents remain planned.
@@ -46,7 +56,7 @@ Validate market and deployment requirements before choosing infrastructure. Add 
 
 ## Deferred features
 
-Serving scaling, shopping lists, nutrition and verified allergens, recipe variants, sharing, Schema.org Recipe interchange, AI-assisted imports, custom themes and cloud sync. Model for portability now; implement only against a validated use case.
+Serving scaling, shopping lists, recipe nutrient totals beyond calories, verified allergens, recipe variants, sharing, Schema.org Recipe interchange, AI-assisted imports, custom themes and cloud sync. Model for portability now; implement only against a validated use case.
 
 ## First implementation ticket
 

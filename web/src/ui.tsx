@@ -1,5 +1,5 @@
 import { ArrowDown, ArrowDownUp, ArrowLeft, ArrowUp, ChevronLeft, ChevronRight, ImageOff, X } from "lucide-react";
-import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useId, useRef, useState, type ReactNode, type RefObject } from "react";
 import { Link, useBeforeUnload, useBlocker } from "react-router-dom";
 import { assetImage, ApiError } from "./api";
 import { translateDiagnostic } from "./diagnostics";
@@ -206,17 +206,19 @@ export function moved<T>(rows: T[], from: number, to: number): T[] {
   return next;
 }
 
-export function Dialog({ title, onClose, children, actions }: {
+export function Dialog({ title, onClose, children, actions, className = "", initialFocus }: {
   title: string; onClose: () => void; children: ReactNode; actions?: ReactNode;
+  className?: string; initialFocus?: RefObject<HTMLElement | null>;
 }) {
   const { t } = useLanguage();
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const element = dialog.current;
     element?.showModal();
+    initialFocus?.current?.focus();
     return () => element?.close();
-  }, []);
-  return <dialog ref={dialog} className={actions ? "dialog-with-actions" : undefined}
+  }, [initialFocus]);
+  return <dialog ref={dialog} className={actions ? `dialog-with-actions ${className}` : className}
     aria-label={title} onCancel={event => { event.preventDefault(); onClose(); }}>
     <header className="dialog-heading"><h2>{title}</h2><button className="icon-button" type="button" aria-label={t("closeDialog")}
       onClick={onClose}><X size={19} /></button></header>

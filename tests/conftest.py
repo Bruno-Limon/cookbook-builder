@@ -9,6 +9,7 @@ from src.repositories.books import BookRepository
 from src.repositories.card_settings import CardSettingsRepository
 from src.repositories.contracts import Contracts
 from src.repositories.files import read_json
+from src.repositories.nutrition import JsonFoodRepository
 from src.repositories.recipes import JsonRecipeRepository
 from src.services.cookbooks import CookbookBuilder
 from src.services.library import Library
@@ -31,8 +32,9 @@ def workspace(tmp_path, contracts):
     books = BookRepository(tmp_path / "data/cookbooks", contracts)
     library = Library(recipes, assets)
     settings = CardSettingsRepository(tmp_path / "data/card-settings.json")
+    foods = JsonFoodRepository(tmp_path / "data")
     return SimpleNamespace(root=tmp_path, assets=assets, recipes=recipes, books=books, library=library,
-                           settings=settings, builder=CookbookBuilder(library, books, contracts, settings))
+                           settings=settings, foods=foods, builder=CookbookBuilder(library, books, contracts, settings, foods))
 
 
 @pytest.fixture

@@ -121,7 +121,21 @@ Windows error **10048** means a process already owns the address. The process ID
 | **Libraries** | Create a named folder and add recipes from the picker. On save, added recipes move into that folder. **Browse recipes** opens its members in the main catalog. **Remove from library** moves a recipe back to the root when you save. The trash button deletes the recipe from the workspace. |
 | **Assets** | Browse Photos, Icons, and Flags. Import an image, inspect its original and portrait when available, and see the recipes that reference it. |
 | **Visualizations** | Filter a library, choose a chart, and open a recipe from the results. Click supported chart marks to narrow the results table. |
-| **Nutrition & diet** | Reserved for future tools. Edit the existing calorie and dietary fields in Recipes. |
+| **Food and Nutrient Database** | Filter and sort ingredients, compare two foods, and open a row to inspect, edit, or delete it. Use **Add ingredient** to create a record. |
+
+### Manage the food and nutrient database
+
+Open the food database and search by ingredient name, form, or food group. Combine the **Food group**, **Food form**, and **Source match** dropdowns, or open **Filters** to set a minimum or maximum for a listed nutrient. Foods without a group appear under **Uncategorized**. A nutrient range searches known amounts and includes either bound. [Food and Nutrient Database](http://127.0.0.1:8765/nutrition)
+
+Select any column heading to sort all matching ingredients, then select it again to reverse the order. Unknown nutrient amounts appear last in either direction. The list includes calories, protein, fat, carbohydrates, fiber, omega-3, and omega-6. Use the page control above or below the table and choose 24, 50, or 100 entries per page.
+
+Check two ingredient rows and click **Compare ingredients**. Picks stay selected while you change pages or filters. The comparison shows all 62 nutrient measures per 100 g, with the first selection on the left. The difference is the second value minus the first. Green and `+` indicate a higher value in the second food, and red and `−` indicate a lower value. A dash means a value is unknown. A stored zero appears as `0`.
+
+Open an ingredient to see its USDA link and the filename and line number when the food appears in the original CSV. A reference can identify the particular nutrient values it supplies. Approximate entries point to a comparable food and show the source description in **Notes**. Check the food form before using those values. [USDA FoodData Central datasets](https://fdc.nal.usda.gov/download-datasets/)
+
+All nutrient amounts are per 100 g of edible food. Leave an unknown value blank and enter zero when the source reports zero. To create a food, choose **Add ingredient**, enter its name and form, add any reference links and amounts, and click **Save**. You can rename an ingredient or edit its amount fields from the same screen. **Delete ingredient** removes the entire entry after confirmation. The catalog belongs to the selected user space.
+
+Enter **Density (g/mL)** for a food measured by volume when you have its mass per milliliter. The calculator uses that value to convert the recipe's milliliters or liters to grams. You can record where the density came from in the food entry's references.
 
 ### Change the interface language
 
@@ -146,6 +160,12 @@ Every new space starts with its own copies of the country flags, base recipe ico
 3. Use **Ingredients** and **Method** for the ordered lists. Ingredients and steps start collapsed and show the text that prints. Click a line to open or close its fields. You can leave several lines open and use the move arrows and remove button on any line. **Add ingredient** and **Add step** stay visible as you scroll their lists, and new rows open ready to edit. Enter measured quantities for one serving in grams or milliliters. Include household measures in **Line that prints** where appropriate.
 4. In **Origin** under **Details**, select a country. The **Region** field suggests regions with flag artwork for that country and accepts a new name. Older recipes with additional recorded origins list them below the editable pair. In **Artwork**, use **Add photo** to attach the recipe's single photo or **Change photo** to replace it. Use the up and down arrows in **Attached icons** to set the order for icons and dietary badges on the card.
 5. Click **Save**. Ingredients and steps can be reordered with their existing translations. Notes and source fields are accessible under **Source, notes, and additional details**. To publish under the existing editorial workflow, save the content as **Reviewed** first.
+
+Open **Choose ingredient** on a recipe line to search the active space's food catalog by name or form. Start with **All food groups** or choose a group to browse its entries. Foods without a group appear under **Uncategorized** and in the full search. The picker and the selected field show the form, such as **Chicken Breast (Skinless, Raw)**. The recipe saves that form's catalog ID and the base name. Edit **Line that prints** to control the card wording. A line with an older ingredient name can be linked when you edit it. If a catalog entry is deleted or unavailable after importing a recipe, choose another entry to repair its link.
+
+Expand an ingredient line to see the calories for its entered amount. A quantity range gives a calorie range. The card adds the amounts across the recipe as written, including optional ingredients. An incomplete line makes the card say **Calories pending**. The opened line explains what it needs. For a volume without a density, enter the measured weight in grams or add **Density (g/mL)** to the linked food entry.
+
+The card preview recalculates as you edit ingredients and amounts. In **Details**, leave **Calories (kcal)** blank to use the calculation. Enter a value to override the total printed on the card. Existing saved calorie values act as overrides. Clear the field to return to the calculated total. Individual ingredient amounts and the calculated total remain visible in the editor while an override is active.
 
 The preview loads when you open a recipe. It refreshes after a short pause while you type. If the current edit fails preview validation, the app identifies the issue and labels the last valid preview. **Expand** gives the card the full workspace width. Editor forms and the preview use authored recipe text. Existing translation maps and original source fields are carried through saves.
 
@@ -294,6 +314,7 @@ The API description is at `/api/openapi.json`. The app uses the following resour
 | Resource | Operations |
 | --- | --- |
 | `/api/recipes` | `GET` finds and pages recipes with their calories and difficulty. Use `sort` with `name`, `course`, `origin`, `time`, `calories`, `difficulty`, or `status`, and `direction` with `asc` or `desc`. `POST` creates a recipe. `/import` accepts a JSON file and `/assign-courses` checks or applies the default mapping. |
+| `/api/previews/calories` | `POST` calculates recipe and ingredient calories from a draft's food IDs, quantities, and units. It accepts a partial quantity range during editing and returns the card text for the current automatic or manual total. |
 | `/api/recipes/{id}` | `GET` reads the editor record, `PUT` saves it, and `DELETE` removes it and its references. `/json` downloads it and `/preview` returns the saved card HTML. |
 | `/api/recipes/{id}/card-design` | `GET` reads the photo side, size, and accent override. `PUT` saves them with a change token. |
 | `/api/course-colors` | `GET` reads the current palette and original colors. `PUT` sets workspace overrides with a change token. |
@@ -310,6 +331,8 @@ The API description is at `/api/openapi.json`. The app uses the following resour
 | `/api/options/artwork` | `GET` returns the standard dietary icon IDs and available flag regions grouped by country code. |
 | `/api/options/recipes` | `GET` accepts the recipe search and filter parameters, including `library`. It returns the choices for each dropdown after applying the other filters. Omit the library ID for the entire workspace. |
 | `/api/analytics` | `GET` returns the report for the current search and library scope. |
+| `/api/nutrition` | `GET` lists catalog entries and `POST` creates one. `/fields` describes the nutrient groups and 100 g basis. |
+| `/api/nutrition/{id}` | `GET` reads the full entry and its token. `PUT` saves the edited fields with that token. `DELETE` accepts a JSON body with the token and returns HTTP 204. |
 | `/api/exports/{kind}/{id}` | `POST` starts a card or book export. Read its status at `/api/exports/{job_id}` and the finished PDF at its `/file` URL. |
 
 The editor reads a `record` and its `token` from the API. Updates send both in a JSON object. A stale token or duplicate name produces HTTP 409. Field problems include a path in `issues` when the validator can identify a field. Asset endpoints use the asset store to resolve IDs from the manifest and artwork folders.

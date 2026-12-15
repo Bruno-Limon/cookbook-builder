@@ -143,9 +143,10 @@ def _copy_tree(source: Path, target: Path) -> None:
 def _import_default(root: Path, paths: WorkspacePaths, source: AssetStore) -> None:
     for directory in ("recipes", "cookbooks", "libraries"):
         _copy_tree(root / "data" / directory, paths.data / directory)
-    settings = _unlinked(root / "data/card-settings.json")
-    if settings.is_file():
-        _copy_bytes(paths.data / settings.name, settings.read_bytes())
+    for name in ("card-settings.json", "nutrition-catalog.json"):
+        record = _unlinked(root / "data" / name)
+        if record.is_file():
+            _copy_bytes(paths.data / name, record.read_bytes())
 
     _copy_tree(source.root / "img/original", paths.assets / "img/original")
     _copy_tree(source.root / "img/optimized", paths.assets / "img/optimized")

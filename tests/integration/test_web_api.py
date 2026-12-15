@@ -14,9 +14,11 @@ pytest.importorskip("httpx")
 from fastapi.testclient import TestClient
 
 from src.models.card_design import CardDesign
+from src.models.nutrition import FoodInput, Nutrients
 from src.renderers.classic import ClassicRenderer
 from src.repositories.assets import PORTRAIT, AssetStore
 from src.repositories.files import atomic_write, json_bytes, read_json
+from src.repositories.nutrition import food_token
 from src.web.app import PROJECT, create_app
 
 
@@ -73,6 +75,51 @@ def test_recipe_editor_round_trips_hidden_fields_and_detects_external_edit(clien
     stale = client.put(url, json={"record": changed, "token": saved["token"]})
     assert stale.status_code == 409
     assert client.get(url).json()["record"]["name"] == "External edit"
+
+
+def test_recipe_calories_use_the_catalog_in_drafts_and_saved_card_previews(client, sample):
+    grain = client.post("/api/nutrition", json={"name": "Grain", "nutrients": {"energy_kcal": 240}}).json()
+    oil = client.post("/api/nutrition", json={
+        "name": "Oil", "grams_per_ml": .9, "nutrients": {"energy_kcal": 800},
+    }).json()["record"]
+    portions = [
+        {"food_id": grain["record"]["id"], "quantity": {"min": 50, "max": 70}, "unit": "g"},
+        {"food_id": oil["id"], "quantity": 20, "unit": "ml"},
+    ]
+    endpoint = "/api/previews/calories"
+    draft = client.post(endpoint, json={"ingredients": portions}).json()
+    assert draft == {
+        "total": {"min": 264, "max": 312}, "card_text": "264–312 kcal",
+        "ingredients": [
+            {"amount": {"min": 120, "max": 168}, "issue": None},
+            {"amount": {"min": 144, "max": 144}, "issue": None},
+        ],
+    }
+    rounded = client.post(endpoint, json={"ingredients": [{**portions[0], "quantity": 3.4375}]}).json()
+    assert rounded["total"] == rounded["ingredients"][0]["amount"] == {"min": 8.2, "max": 8.2}
+    assert rounded["card_text"] == "8.2 kcal"
+    incomplete = {**portions[0], "quantity": {"min": None, "max": 70}}
+    assert client.post(endpoint, json={"ingredients": [incomplete, portions[1]]}).json()["card_text"] == "Calories pending"
+    assert client.post(endpoint, json={
+        "ingredients": [incomplete, portions[1]], "calories": 0,
+    }).json()["card_text"] == "0 kcal"
+    sample.update(language="en", calories=None, ingredients=[
+        {**sample["ingredients"][index], **portion} for index, portion in enumerate(portions)
+    ])
+    url = f"/api/recipes/{sample['id']}"
+    assert '<span class="calories">264–312 kcal</span>' in client.post("/api/previews/card", json=sample).json()["html"]
+    assert client.post("/api/recipes", json=sample).status_code == 201
+    assert client.get(url + "/json").json()["calories"] is None
+    assert '<span class="calories">264–312 kcal</span>' in client.get(url + "/preview").json()["html"]
+
+    food_path = f"/api/nutrition/{grain['record']['id']}"
+    edit = client.put(food_path, json={"record": {
+        "name": "Grain", "nutrients": {"energy_kcal": 300},
+    }, "token": grain["token"]})
+    assert edit.status_code == 200
+    assert '<span class="calories">294–354 kcal</span>' in client.get(url + "/preview").json()["html"]
+    assert client.request("DELETE", food_path, json={"token": edit.json()["token"]}).status_code == 204
+    assert '<span class="calories">Calories pending</span>' in client.get(url + "/preview").json()["html"]
 
 
 def test_invalid_fields_and_import_preserve_contract(client, sample):
@@ -164,12 +211,15 @@ def test_photo_import_and_reframing_keep_the_same_two_files(client, workspace, s
 
 
 def test_book_preview_returns_sheet_numbers_and_reuses_the_layout(client, workspace, sample, monkeypatch):
+    nutrition = workspace.foods.create(FoodInput(name="Test grain", nutrients=Nutrients(energy_kcal=200)))
     a, b, c = [
         workspace.recipes.create(workspace.recipes.contracts.recipe({
             **sample, "id": str(uuid4()), "name": name,
         }))
         for name in ("Short card", "Double card", "Last card")
     ]
+    grain = {**sample["ingredients"][0], "food_id": nutrition.id, "quantity": 50, "unit": "g"}
+    c = workspace.recipes.update(workspace.recipes.contracts.recipe({**c.document(), "ingredients": [grain], "calories": None}))
     token = workspace.settings.set_design(b.id, CardDesign(layout="double"), token=None)
     entries = [a.id, a.id, b.id, c.id, a.id, b.id, c.id]
     book = {"id": str(uuid4()), "title": "Mixed menu", "entries": [str(entry) for entry in entries]}
@@ -191,6 +241,7 @@ def test_book_preview_returns_sheet_numbers_and_reuses_the_layout(client, worksp
     assert not preview["has_next"]
     assert preview["html"].count('data-recipe="') == 1
     assert f'data-recipe="{c.id}"' in preview["html"]
+    assert '<span class="calories">100 kcal</span>' in preview["html"]
 
     first = client.post(url, json=book).json()
     assert first["sheet"] == 1 and first["has_next"]
@@ -208,6 +259,12 @@ def test_book_preview_returns_sheet_numbers_and_reuses_the_layout(client, worksp
     changed_recipe = client.post(url, params={"sheet": 3}, json=book).json()
     assert "Renamed</h1>" in changed_recipe["html"]
     assert layouts == 3
+
+    workspace.foods.update(nutrition.id, FoodInput(name="Test grain", nutrients=Nutrients(energy_kcal=300)),
+                           token=food_token(nutrition))
+    changed_food = client.post(url, params={"sheet": 3}, json=book).json()
+    assert '<span class="calories">150 kcal</span>' in changed_food["html"]
+    assert layouts == 4
 
 
 def test_named_library_selection_and_cookbook_order(client, workspace, sample):

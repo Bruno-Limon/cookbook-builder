@@ -22,6 +22,10 @@ test-results/
 /data/libraries/*
 /data/card-settings.json
 /data/card-settings.lock
+/data/nutrition-catalog.json
+/data/.nutrition-catalog.lock
+/data/spaces/*/nutrition-catalog.json
+/data/spaces/*/.nutrition-catalog.lock
 /tmp/
 /assets/.manifest.lock
 /assets/.spaces.lock

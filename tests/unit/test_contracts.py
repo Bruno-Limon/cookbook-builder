@@ -123,6 +123,23 @@ def test_time_and_calorie_fields(contracts, sample):
         contracts.printable_recipe(sample)
 
 
+def test_ingredient_food_link_accepts_catalog_ids_and_legacy_rows(contracts, sample):
+    row = sample["ingredients"][0]
+    assert "food_id" not in contracts.recipe(sample).document()["ingredients"][0]
+    for food_id in (None, "chicken-breast-skinless-raw"):
+        row["food_id"] = food_id
+        assert contracts.recipe(sample).document() == sample
+        assert Recipe.model_validate(sample).ingredients[0].food_id == food_id
+        assert contracts.printable_recipe(sample).ingredients[0].original_text == row["original_text"]
+
+    for food_id in ("", "../food", "Chicken Breast", "a" * 121, 42):
+        row["food_id"] = food_id
+        with pytest.raises(CookbookError, match=r"\$\.ingredients\[0\]\.food_id"):
+            contracts.recipe(sample)
+        with pytest.raises(ValidationError):
+            Recipe.model_validate(sample)
+
+
 @pytest.mark.parametrize("translations", [
     {"it-IT": {"name": "Frittelle"}},
     {"IT": {"name": "Frittelle"}},

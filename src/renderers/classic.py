@@ -16,6 +16,7 @@ from pypdf.generic import RectangleObject
 
 from src.course_settings import COURSE_COLORS, DEFAULT_CARD_ACCENT
 from src.models.card_design import CardDesign
+from src.models.nutrition import CalorieAmount
 from src.models.recipe import CookbookError, PrintableRecipe, PrintLine, RecipePrintText
 from src.repositories.assets import (
     CARD_PORTRAIT_RATIO, EFFECTS_DIRECTORY, MAX_IMAGE_BYTES, LabeledImage, ResolvedImage, inspect_image, is_card_portrait,
@@ -30,6 +31,23 @@ DEFAULT_EXPORT_JPEG_QUALITY = 88
 MAX_BATCH_CARDS = 18
 MAX_BATCH_IMAGE_BYTES = 12 * 1024 * 1024
 MAX_BATCH_IMAGE_PIXELS = 24_000_000
+
+
+def card_calorie_text(
+    override: int | float | None, calculated: CalorieAmount | None, language: str | None,
+) -> str:
+    if override is not None:
+        return f"{override} kcal"
+    base_language = (language or "").lower().partition("-")[0]
+    if calculated is None:
+        return {"it": "Calorie da calcolare", "es": "Calorías pendientes"}.get(base_language, "Calories pending")
+    shown = calculated.rounded()
+    lower = f"{shown.min:.1f}".removesuffix(".0")
+    upper = f"{shown.max:.1f}".removesuffix(".0")
+    value = lower if lower == upper else f"{lower}–{upper}"
+    if base_language in {"it", "es"}:
+        value = value.replace(".", ",")
+    return f"{value} kcal"
 
 
 def _groups(lines: tuple[PrintLine, ...]) -> list[tuple[str | None, list[str]]]:
@@ -59,6 +77,7 @@ class PrintCard:
     text: RecipePrintText | None = None
     design: CardDesign = field(default_factory=CardDesign)
     course_colors: Mapping[str, str] = field(default_factory=lambda: COURSE_COLORS)
+    calculated_calories: CalorieAmount | None = None
 
     def view(self) -> dict:
         def uri(image: ResolvedImage) -> str:
@@ -76,7 +95,8 @@ class PrintCard:
                 "difficulty": self.recipe.difficulty,
                 "card_color": self.design.accent_color or (self.course_colors.get(courses[0]) if courses else None),
                 "image_side": self.design.image_side, "layout": self.design.layout,
-                "time": self.recipe.time, "calories": self.recipe.calories,
+                "time": self.recipe.time,
+                "calories": card_calorie_text(self.recipe.calories, self.calculated_calories, text.language),
                 "flags": [labeled(flag) for flag in self.flags], "icons": [labeled(icon) for icon in self.icons],
                 "description": text.description, "ingredients": text.ingredients, "instructions": text.instructions,
                 "group_labels": text.group_labels,

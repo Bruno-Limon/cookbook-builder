@@ -19,8 +19,10 @@ from playwright.sync_api import Error as BrowserError, expect, sync_playwright
 
 from src.course_settings import COURSE_COLORS
 from src.models.card_design import CardDesign
+from src.models.nutrition import FattyAcids, FoodInput, Nutrients
 from src.repositories.collections import CollectionRepository
 from src.repositories.files import digest
+from src.repositories.nutrition import JsonFoodRepository, food_token
 from src.web.app import PROJECT, create_app
 
 
@@ -69,6 +71,327 @@ def assert_pdf(page, size, width, height, output):
 def pick_sidebar_option(page, control, name):
     page.get_by_role("button", name=control, exact=True).click()
     page.get_by_role("group", name=control, exact=True).get_by_role("button", name=name, exact=True).click()
+
+
+def test_recipe_ingredient_picker_saves_forms_and_browses_uncategorized(local_app, workspace, saved):
+    catalog = JsonFoodRepository(workspace.root / "data")
+    raw = catalog.create(FoodInput(name="Chicken Breast", form="Skinless, Raw", food_group="Meats"))
+    roasted = catalog.create(FoodInput(name="Chicken Breast", form="Skin-On, Roasted", food_group="Meats"))
+    egg = catalog.create(FoodInput(name="Egg"))
+    for index in range(18):
+        catalog.create(FoodInput(name=f"Test food {index}", food_group="Meats"))
+
+    url, channel = local_app
+    with sync_playwright() as playwright:
+        try:
+            browser = playwright.chromium.launch(channel=channel, timeout=10000)
+        except BrowserError as exc:
+            pytest.skip(f"Install the browser used by Playwright or set COOKBOOK_TEST_BROWSER. {exc}")
+        page = browser.new_page(viewport={"width": 360, "height": 720}, is_mobile=True, has_touch=True)
+        page.goto(f"{url}/recipes/{saved.id}")
+        ingredients = page.get_by_role("button", name="Ingredients", exact=True)
+        ingredients.click()
+        row = page.locator(".recipe-edit-row").first
+        row.get_by_role("button", name=saved.ingredients[0].original_text, exact=True).click()
+        choose = row.get_by_role("button", name="Choose ingredient", exact=True)
+        choose.click()
+        dialog = page.get_by_role("dialog", name="Choose ingredient", exact=True)
+        search = dialog.get_by_role("searchbox", name="Search ingredients", exact=True)
+        groups = dialog.get_by_role("combobox", name="Food group", exact=True)
+        raw_label = "Chicken Breast (Skinless, Raw)"
+        roasted_label = "Chicken Breast (Skin-On, Roasted)"
+        raw_option = dialog.get_by_role("button", name=raw_label, exact=True)
+        roasted_option = dialog.get_by_role("button", name=roasted_label, exact=True)
+        expect(search).to_be_focused()
+        expect(groups.locator("option:checked")).to_have_text("All food groups")
+        expect(raw_option).to_have_count(0)
+        dialog.get_by_role("button", name="Meats", exact=True).click()
+        expect(groups.locator("option:checked")).to_have_text("Meats")
+        results = dialog.locator(".ingredient-picker-results")
+        assert results.evaluate("list => { list.scrollTop = list.scrollHeight; return list.scrollTop; }") > 0
+        expect(search).to_be_in_viewport()
+        expect(groups).to_be_in_viewport()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+        search.fill("egg")
+        expect(dialog.get_by_text("No ingredients match this search.")).to_be_visible()
+        groups.select_option(label="All food groups")
+        expect(dialog.get_by_role("heading", name="Uncategorized", exact=True)).to_be_visible()
+        expect(dialog.get_by_role("button", name="Egg", exact=True)).to_be_visible()
+        search.fill("chicken breast")
+        expect(raw_option).to_be_visible()
+        expect(roasted_option).to_be_visible()
+        search.fill("chicken breast raw skinless")
+        expect(roasted_option).to_have_count(0)
+        search.press("ArrowDown")
+        expect(raw_option).to_be_focused()
+        raw_option.press("Enter")
+        expect(dialog).to_be_hidden()
+        selected = row.get_by_role("button", name=f"Change {raw_label}", exact=True)
+        expect(selected).to_be_focused()
+        selected.press("Enter")
+        expect(search).to_be_focused()
+        search.press("Escape")
+        expect(selected).to_be_focused()
+        printed = row.get_by_label("Line that prints", exact=True)
+        expect(printed).to_have_value(saved.ingredients[0].original_text)
+        printed.fill("150 g chicken breast for roasting")
+
+        page.get_by_role("button", name="Add ingredient", exact=True).click()
+        new_row = page.locator(".recipe-edit-row").last
+        new_row.get_by_role("button", name="Choose ingredient", exact=True).click()
+        dialog.get_by_role("button", name="Uncategorized", exact=True).click()
+        expect(groups.locator("option:checked")).to_have_text("Uncategorized")
+        dialog.get_by_role("button", name="Egg", exact=True).click()
+        expect(new_row.get_by_role("button", name="Change Egg", exact=True)).to_be_visible()
+        new_row.get_by_label("Line that prints", exact=True).fill("1 egg, beaten, for breading")
+        page.get_by_role("button", name="Save", exact=True).click()
+        expect(page.get_by_text("Saved", exact=True)).to_be_visible()
+        record = workspace.recipes.get(saved.id)
+        assert record.ingredients[0].food_id == raw.id
+        assert record.ingredients[0].name == raw.name
+        assert record.ingredients[-1].food_id == egg.id
+        assert record.ingredients[-1].original_text == "1 egg, beaten, for breading"
+        assert record.ingredients[1].document() == saved.ingredients[1].document()
+
+        page.reload()
+        ingredients.click()
+        row.get_by_role("button", name="150 g chicken breast for roasting", exact=True).click()
+        expect(selected).to_be_visible()
+        catalog.delete(raw.id, token=food_token(raw))
+        page.reload()
+        ingredients.click()
+        row.get_by_role("button", name="150 g chicken breast for roasting", exact=True).click()
+        expect(row.get_by_text("Catalog entry unavailable", exact=False)).to_be_visible()
+        choose.click()
+        search.fill("roasted chicken breast")
+        roasted_option.click()
+        expect(printed).to_have_value("150 g chicken breast for roasting")
+        page.get_by_role("button", name="Save", exact=True).click()
+        expect(page.get_by_text("Saved", exact=True)).to_be_visible()
+        assert workspace.recipes.get(saved.id).ingredients[0].food_id == roasted.id
+        browser.close()
+
+
+def test_recipe_calories_update_before_save_and_manual_override_can_be_cleared(local_app, workspace, saved):
+    grain = workspace.foods.create(FoodInput(name="Test grain", nutrients=Nutrients(energy_kcal=240)))
+    oil = workspace.foods.create(FoodInput(name="Test oil", grams_per_ml=.9, nutrients=Nutrients(energy_kcal=800)))
+    record = saved.document()
+    ingredient = {**record["ingredients"][0], "food_id": grain.id, "quantity": 50, "unit": "g"}
+    workspace.recipes.update(workspace.recipes.contracts.recipe({
+        **record, "calories": None, "ingredients": [ingredient],
+    }))
+    url, channel = local_app
+    with sync_playwright() as playwright:
+        try:
+            browser = playwright.chromium.launch(channel=channel, timeout=10000)
+        except BrowserError as exc:
+            pytest.skip(f"Install the browser used by Playwright or set COOKBOOK_TEST_BROWSER. {exc}")
+        page = browser.new_page(viewport={"width": 1440, "height": 900})
+        page.goto(f"{url}/recipes/{saved.id}")
+        card = page.frame_locator('iframe[title="Printable recipe card"]').locator(".calories")
+        expect(card).to_have_text("120 kcal")
+        ingredients = page.get_by_role("button", name="Ingredients", exact=True)
+        ingredients.click()
+        rows = page.locator(".recipe-edit-row")
+        rows.first.get_by_role("button", name=ingredient["original_text"], exact=True).click()
+        first_calories = rows.first.get_by_label("Ingredient calories", exact=True)
+        expect(first_calories).to_have_text("120 kcal")
+        rows.first.get_by_label("Amount", exact=True).fill("80")
+        expect(first_calories).to_have_text("192 kcal")
+        expect(card).to_have_text("192 kcal")
+
+        page.get_by_role("button", name="Add ingredient", exact=True).click()
+        second = rows.last
+        expect(card).to_have_text("Calories pending")
+        expect(second.get_by_label("Ingredient calories", exact=True)).to_have_text("Calories pending")
+        second.get_by_role("button", name="Choose ingredient", exact=True).click()
+        picker = page.get_by_role("dialog", name="Choose ingredient", exact=True)
+        picker.get_by_role("searchbox", name="Search ingredients", exact=True).fill("Test oil")
+        picker.get_by_role("button", name="Test oil", exact=True).click()
+        second.get_by_label("Unit", exact=True).fill("ml")
+        second.get_by_label("Amount", exact=True).fill("20")
+        expect(second.get_by_label("Ingredient calories", exact=True)).to_have_text("144 kcal")
+        expect(card).to_have_text("336 kcal")
+        second.get_by_label("Line that prints", exact=True).fill("20 ml test oil")
+
+        page.get_by_role("button", name="Details", exact=True).click()
+        override = page.get_by_label("Calories (kcal)", exact=True)
+        total = page.get_by_label("Calculated calories", exact=True)
+        expect(override).to_have_value("")
+        expect(total).to_have_text("Calculated 336 kcal")
+        override.fill("0")
+        expect(card).to_have_text("0 kcal")
+        expect(total).to_have_text("Calculated 336 kcal")
+        override.fill("")
+        expect(card).to_have_text("336 kcal")
+        page.get_by_role("button", name="Save", exact=True).click()
+        expect(page.get_by_text("Saved", exact=True)).to_be_visible()
+        persisted = workspace.recipes.get(saved.id)
+        assert persisted.calories is None
+        assert persisted.ingredients[-1].food_id == oil.id
+        assert persisted.ingredients[-1].quantity == 20
+        page.reload()
+        expect(card).to_have_text("336 kcal")
+        browser.close()
+
+
+def test_web_food_catalog_add_edit_reference_and_delete(local_app):
+    url, channel = local_app
+    with sync_playwright() as playwright:
+        try:
+            browser = playwright.chromium.launch(channel=channel, timeout=10000)
+        except BrowserError as exc:
+            pytest.skip(f"Install the browser used by Playwright or set COOKBOOK_TEST_BROWSER. {exc}")
+        page = browser.new_page(viewport={"width": 1280, "height": 900})
+        page.goto(url)
+        page.get_by_role("link", name="Food and Nutrient Database", exact=True).click()
+        expect(page.get_by_role("heading", name="Food and Nutrient Database")).to_be_visible()
+        page.get_by_role("link", name="Add ingredient", exact=True).click()
+        expect(page.get_by_role("heading", name="Add ingredient", exact=True)).to_be_visible()
+        page.get_by_label("Ingredient name", exact=True).fill("Browser test bean")
+        page.get_by_label("Food form", exact=True).fill("Raw")
+        page.get_by_label("Density (g/mL)", exact=True).fill("0.95")
+        page.get_by_label("Energy", exact=True).fill("28")
+        page.get_by_label("DHA", exact=True).fill("0")
+        page.get_by_role("button", name="Add reference", exact=True).click()
+        page.get_by_label("Reference name", exact=True).fill("Example composition table")
+        page.get_by_label("Reference URL", exact=True).fill("https://example.test/bean")
+        page.get_by_role("button", name="Save", exact=True).click()
+        expect(page.get_by_role("heading", name="Browser test bean (Raw)", exact=True)).to_be_visible()
+        expect(page.get_by_label("Density (g/mL)", exact=True)).to_have_value("0.95")
+        expect(page.get_by_role("link", name="Example composition table")).to_have_attribute("href", "https://example.test/bean")
+        expect(page.get_by_label("DHA", exact=True)).to_have_value("0")
+        expect(page.get_by_label("Biotin (B7)", exact=True)).to_have_value("")
+        expect(page.locator(".nutrition-values input[type=number]")).to_have_count(62)
+
+        page.get_by_label("DHA", exact=True).fill("0.058")
+        page.get_by_role("button", name="Save", exact=True).click()
+        expect(page.get_by_role("status").filter(has_text="Saved")).to_be_visible()
+        page.reload()
+        expect(page.get_by_label("DHA", exact=True)).to_have_value("0.058")
+        page.get_by_role("link", name="Back to ingredients", exact=True).click()
+        page.get_by_label("Search ingredients", exact=True).fill("browser test bean")
+        page.get_by_role("link", name="Browser test bean (Raw)", exact=True).click()
+        page.get_by_role("button", name="Delete ingredient", exact=True).click()
+        dialog = page.get_by_role("dialog", name="Delete ingredient")
+        dialog.get_by_role("button", name="Cancel", exact=True).click()
+        expect(dialog).to_have_count(0)
+        page.get_by_role("button", name="Delete ingredient", exact=True).click()
+        dialog.get_by_role("button", name="Delete ingredient", exact=True).click()
+        expect(page.get_by_label("Search ingredients", exact=True)).to_have_value("browser test bean")
+        expect(page.get_by_text("No ingredients match this search.", exact=True)).to_be_visible()
+        browser.close()
+
+
+def test_food_database_filters_sort_pages_and_compares_all_nutrients(local_app, workspace):
+    catalog = JsonFoodRepository(workspace.root / "data")
+    catalog.create(FoodInput(name="Apple test", form="Cooked", food_group="Produce", nutrients=Nutrients(protein_g=2)))
+    catalog.create(FoodInput(
+        name="Apple test", form="Raw", food_group="Produce", nutrients=Nutrients(
+            energy_kcal=72, protein_g=0, total_fat_g=6, total_carbohydrate_g=10, dietary_fiber_g=4,
+            fatty_acids=FattyAcids(omega_3_total_g=0.005, omega_6_total_g=0.01),
+        ),
+    ))
+    for index in range(24):
+        catalog.create(FoodInput(name=f"Middle test {index:02}", food_group="Other", nutrients=Nutrients(protein_g=index + 1)))
+    catalog.create(FoodInput(name="Undefined protein test", food_group="Other"))
+    catalog.create(FoodInput(
+        name="Zebra test", form="Cooked", nutrients=Nutrients(
+            energy_kcal=72, protein_g=30, total_fat_g=2, total_carbohydrate_g=1, dietary_fiber_g=0,
+            fatty_acids=FattyAcids(omega_3_total_g=0.003, omega_6_total_g=0.03, dha_g=0),
+        ),
+    ))
+
+    url, channel = local_app
+    with sync_playwright() as playwright:
+        try:
+            browser = playwright.chromium.launch(channel=channel, timeout=10000)
+        except BrowserError as exc:
+            pytest.skip(f"Install the browser used by Playwright or set COOKBOOK_TEST_BROWSER. {exc}")
+        page = browser.new_page(viewport={"width": 1440, "height": 900})
+        page.goto(url + "/nutrition")
+        table = page.locator(".nutrition-table")
+        names = table.get_by_role("link")
+        pagers = page.get_by_role("group", name="Result pages", exact=True)
+        compare = page.get_by_role("button", name="Compare ingredients", exact=True)
+        page.get_by_label("Items per page").select_option("24")
+        expect(names).to_have_count(24)
+        expect(pagers).to_have_count(2)
+        expect(compare).to_be_disabled()
+        expect(table.get_by_role("columnheader")).to_have_text([
+            "Ingredient name", "Food form", "Food group", "kcal per 100 g", "Protein", "Fat", "Carbohydrates",
+            "Fiber", "Omega-3", "Omega-6", "Source match",
+        ])
+
+        table.get_by_role("checkbox", name="Select Apple test (Raw)", exact=True).check()
+        top_number = pagers.first.get_by_label("Page number", exact=True)
+        top_number.fill("2")
+        top_number.press("Enter")
+        expect(pagers.last.get_by_label("Page number", exact=True)).to_have_value("2")
+        expect(names).to_have_count(4)
+        group_filter = page.get_by_role("combobox", name="Food group", exact=True)
+        group_filter.select_option(label="Uncategorized")
+        expect(names).to_have_text(["Zebra test"])
+        expect(page.get_by_role("button", name="Remove Apple test (Raw)", exact=True)).to_be_visible()
+        table.get_by_role("checkbox", name="Select Zebra test (Cooked)", exact=True).check()
+        compare.click()
+        dialog = page.get_by_role("dialog", name="Compare ingredients", exact=True)
+        comparisons = dialog.get_by_role("table")
+        expect(comparisons.get_by_role("columnheader")).to_have_text(["Nutrient", "Apple test (Raw)", "Zebra test (Cooked)", "Difference"])
+        expect(comparisons.locator('th[scope="row"]')).to_have_count(62)
+        expect(comparisons.locator('th[scope="rowgroup"]')).to_have_text([
+            "Energy and composition", "Fatty acids", "Minerals", "Vitamins",
+        ])
+        for nutrient, values, direction in (
+            ("Protein (g)", ["0", "30", "+30"], "higher"),
+            ("Total fat (g)", ["6", "2", "-4"], "lower"),
+            ("Total omega-3 (g)", ["0.005", "0.003", "-0.002"], "lower"),
+            ("Energy (kcal)", ["72", "72", "0"], None),
+            ("DHA (g)", ["—", "0", "—"], None),
+        ):
+            cells = comparisons.get_by_role("row").filter(has=page.get_by_role("rowheader", name=nutrient, exact=True)).get_by_role("cell")
+            expect(cells).to_have_text(values)
+            assert cells.last.get_attribute("data-change") == direction
+        page.set_viewport_size({"width": 380, "height": 720})
+        scroll = dialog.locator(".food-comparison-scroll")
+        assert scroll.evaluate("element => { element.scrollTop = element.scrollHeight; return element.scrollTop; }") > 0
+        expect(comparisons.get_by_role("columnheader", name="Zebra test (Cooked)")).to_be_in_viewport()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.keyboard.press("Escape")
+        expect(dialog).to_be_hidden()
+        expect(compare).to_be_focused()
+        page.set_viewport_size({"width": 1440, "height": 900})
+
+        group_filter.select_option(label="Produce")
+        page.get_by_role("combobox", name="Food form", exact=True).select_option(label="Raw")
+        page.get_by_label("Search ingredients", exact=True).fill("apple (raw)")
+        source_filter = page.get_by_role("combobox", name="Source match", exact=True)
+        source_filter.select_option(label="Matched")
+        expect(page.get_by_text("No ingredients match this search.", exact=True)).to_be_visible()
+        source_filter.select_option(label="Manual")
+        expect(names).to_have_text(["Apple test"])
+        page.get_by_role("button", name="Filters", exact=True).click()
+        page.get_by_role("combobox", name="Nutrient", exact=True).select_option(label="Protein (g)")
+        page.get_by_label("Minimum", exact=True).fill("1")
+        expect(page.get_by_text("No ingredients match this search.", exact=True)).to_be_visible()
+        page.get_by_label("Minimum", exact=True).fill("0")
+        page.get_by_label("Maximum", exact=True).fill("0")
+        expect(names).to_have_text(["Apple test"])
+        page.get_by_role("button", name="Clear", exact=True).click()
+
+        protein = table.get_by_role("columnheader", name="Protein", exact=True)
+        protein.get_by_role("button").click()
+        expect(protein).to_have_attribute("aria-sort", "ascending")
+        expect(names.first).to_have_attribute("aria-label", "Apple test (Raw)")
+        apple = table.get_by_role("row").filter(has=page.get_by_role("link", name="Apple test (Raw)", exact=True))
+        expect(apple.get_by_role("cell", name="0 g", exact=True)).to_be_visible()
+        protein.get_by_role("button").click()
+        expect(protein).to_have_attribute("aria-sort", "descending")
+        expect(names.first).to_have_text("Zebra test")
+        pagers.last.get_by_role("button", name="Next results", exact=True).click()
+        expect(names.last).to_have_text("Undefined protein test")
+        browser.close()
 
 
 def test_web_language_switches_in_place_and_preserves_authored_content(local_app, workspace, saved, photo):
@@ -191,7 +514,7 @@ def test_web_language_picker_handles_unavailable_storage_on_mobile(local_app):
         expect(page.get_by_role("group", name="Language", exact=True)).to_be_in_viewport(ratio=1)
         page.get_by_role("button", name="Español", exact=True).click()
         expect(page.get_by_role("button", name="Idioma", exact=True)).to_have_text("es")
-        expect(page.get_by_role("heading", name="Nutrición y dieta", exact=True)).to_be_visible()
+        expect(page.get_by_role("heading", name="Base de datos de alimentos y nutrientes", exact=True)).to_be_visible()
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         browser.close()
 

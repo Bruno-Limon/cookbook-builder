@@ -124,7 +124,7 @@ Open `examples/recipe.example.json` in Notepad or another plain-text editor. Pas
 | `classification.category` | A lowercase category such as `salad`, or `null` if unknown. |
 | `classification.course` | A list containing the course for print, such as `["appetizer"]`. See [Course colors and assignments](#course-colors-and-assignments). |
 | `difficulty`, `servings` | Use a whole number from 1 to 5 for difficulty or `null` for unrated. Scale ingredient quantities and display text to `servings: 1`. |
-| `time`, `calories` | Enter the source's total time in minutes and the calories in kcal for one serving. Use `null` for unknown values. |
+| `time`, `calories` | Enter the source's total time in minutes. Enter a manual kcal override for the recipe, or use `null` to calculate calories from its ingredient amounts. |
 | `dietary` | Include `vegetarian`, `vegan`, `gluten_free` and `dairy_free` as `true`, `false` or `null`. The registered leaf appears when `vegetarian` is `true`. |
 | `notes` and other sample details | Notes are for your recipe file. Use `null` where a field allows an unknown value and `[]` for an empty list. Keep `"status": "draft"` as you work. |
 
