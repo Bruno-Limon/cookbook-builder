@@ -81,9 +81,9 @@ class Ingredient(Record):
     name: str | None
     food_id: FoodId | None = None
     quantity: int | float | QuantityRange | None
-    unit: str | None
+    unit: str | None = None
     original_text: str
-    preparation: str | None
+    preparation: str | None = None
     group: str | None
     optional: bool | None
     translations: dict[LanguageCode, IngredientTranslation] = Field(default_factory=dict)

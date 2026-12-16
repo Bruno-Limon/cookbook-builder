@@ -119,7 +119,7 @@ Open `examples/recipe.example.json` in Notepad or another plain-text editor. Pas
 | In the recipe file | What to enter |
 | --- | --- |
 | `name`, `slug`, `description` | The title, a short label for the saved filename such as `lemon-pasta`, and an optional description. |
-| `ingredients` | One entry per ingredient in the order you want it printed. `original_text` is the line shown on the card. |
+| `ingredients` | One entry per ingredient in print order. Enter `quantity` in grams and omit `unit` and `preparation` for new entries. `original_text` is the line shown on the card. |
 | `instructions` | One `text` entry for each cooking step, in order. |
 | `classification.category` | A lowercase category such as `salad`, or `null` if unknown. |
 | `classification.course` | A list containing the course for print, such as `["appetizer"]`. See [Course colors and assignments](#course-colors-and-assignments). |

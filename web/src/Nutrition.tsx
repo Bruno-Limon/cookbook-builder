@@ -1,7 +1,8 @@
 import { ExternalLink, Plus, Trash2 } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
-import { api, json, request, useResource } from "./api";
+import { api, json, useResource } from "./api";
+import { DeleteFoodDialog } from "./DeleteFood";
 import {
   fieldAmount, foodName, foodPath, groupTitles, matchTitles,
   type Food, type FoodFields, type FoodInput, type FoodReference, type NutrientGroup,
@@ -9,7 +10,7 @@ import {
 import { useLanguage } from "./i18n";
 import { nutrientLabel, nutrientUnit } from "./nutritionLabels";
 import type { Saved } from "./types";
-import { Dialog, ErrorBox, FieldError, PageHeading, useDirtyGuard } from "./ui";
+import { ErrorBox, FieldError, PageHeading, useDirtyGuard } from "./ui";
 
 function draftFrom(food?: Food): FoodInput {
   return {
@@ -41,10 +42,10 @@ function NutritionEditor({ back, fields, initial }: {
   const location = useLocation();
   const [saved, setSaved] = useState(initial);
   const [draft, setDraft] = useState<FoodInput>(() => draftFrom(initial?.record));
-  const [status, setStatus] = useState<"idle" | "saving" | "saved" | "deleting">("idle");
-  const [confirm, setConfirm] = useState(false);
+  const [status, setStatus] = useState<"idle" | "saving" | "saved">("idle");
+  const [deleteTrigger, setDeleteTrigger] = useState<HTMLButtonElement>();
   const [error, setError] = useState<unknown>();
-  const busy = status === "saving" || status === "deleting";
+  const busy = status === "saving";
   const dirty = JSON.stringify(draft) !== JSON.stringify(draftFrom(saved?.record));
   const skipGuard = useDirtyGuard(dirty);
   const edited = new Set(saved?.record.edited_nutrients);
@@ -64,7 +65,7 @@ function NutritionEditor({ back, fields, initial }: {
 
   async function save(event: FormEvent) {
     event.preventDefault();
-    if (busy) return;
+    if (busy || deleteTrigger) return;
     setStatus("saving");
     setError(undefined);
     try {
@@ -87,21 +88,6 @@ function NutritionEditor({ back, fields, initial }: {
     }
   }
 
-  async function remove() {
-    if (!saved || busy) return;
-    setStatus("deleting");
-    setError(undefined);
-    try {
-      await request(foodPath(saved.record.id), json({ token: saved.token }, "DELETE"));
-      skipGuard();
-      navigate(back.to, { replace: true });
-    } catch (problem) {
-      setStatus("idle");
-      setConfirm(false);
-      setError(problem);
-    }
-  }
-
   function changeReference(index: number, patch: Partial<FoodReference>) {
     change({ references: draft.references.map((reference, position) => position === index ? { ...reference, ...patch } : reference) });
   }
@@ -112,7 +98,8 @@ function NutritionEditor({ back, fields, initial }: {
       <div className="editor-footer nutrition-editor-actions">
         <span className="muted" role="status">{dirty ? t("unsaved") : status === "saved" ? t("saved") : ""}</span>
         <div className="actions">
-          {saved && <button type="button" className="button remove" disabled={busy} onClick={() => setConfirm(true)}>
+          {saved && <button type="button" className="button remove" disabled={busy}
+            onClick={event => setDeleteTrigger(event.currentTarget)}>
             <Trash2 size={16} />{t("deleteFood")}
           </button>}
           <button type="submit" className="button primary" disabled={busy || (Boolean(saved) && !dirty)}>
@@ -194,10 +181,10 @@ function NutritionEditor({ back, fields, initial }: {
           })}</div>
         </section>)}
     </form>
-    {confirm && saved && <Dialog title={t("deleteFood")} onClose={() => { if (!busy) setConfirm(false); }}
-      actions={<><button type="button" className="button" disabled={busy} onClick={() => setConfirm(false)}>{t("cancel")}</button>
-        <button type="button" className="button danger" disabled={busy} onClick={remove}>{t("deleteFood")}</button></>}>
-      <p>{t("deleteFoodPrompt", { name: foodName(saved.record) })}</p>
-    </Dialog>}
+    {deleteTrigger && saved && <DeleteFoodDialog food={saved.record} token={saved.token} trigger={deleteTrigger}
+      onClose={() => setDeleteTrigger(undefined)} onDeleted={() => {
+        skipGuard();
+        navigate(back.to, { replace: true });
+      }} />}
   </>;
 }

@@ -18,40 +18,34 @@
     ],
     "tags": []
   },
-  "difficulty": 1,
+  "difficulty": 3,
   "servings": 1,
+  "yield": null,
+  "time": 180,
+  "calories": null,
   "ingredients": [
     {
-      "name": "Baby back pork ribs",
-      "quantity": 453.59,
-      "unit": "g",
+      "name": "Pork Ribs",
+      "food_id": "pork-ribs",
+      "quantity": 300,
       "original_text": "1 pound baby back pork ribs",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
-      "name": "BBQ dry rub",
-      "quantity": null,
-      "unit": null,
+      "name": "Chili Powder",
+      "food_id": "chili-powder",
+      "quantity": 10,
       "original_text": "BBQ dry rub",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
-      "name": "Apple cider vinegar",
-      "quantity": 20.0,
-      "unit": "ml",
-      "original_text": "1/12 cup apple cider vinegar",
-      "preparation": null,
-      "group": null,
-      "optional": null
-    },
-    {
-      "name": "BBQ sauce",
-      "quantity": null,
-      "unit": null,
+      "name": "BBQ Sauce",
+      "food_id": "bbq-sauce",
+      "quantity": 50,
       "original_text": "BBQ sauce",
       "preparation": null,
       "group": null,
@@ -77,15 +71,17 @@
   "images": [
     {
       "asset_id": "baby-back-bbq-ribs--img-feb30c9e382caaa25b3ac4ce11d34e3781c62350cfe5fc38e6300b05e9784842-portrait-v1-right",
-      "role": "primary",
       "alt_text": "Baby back bbq ribs"
     }
+  ],
+  "icons": [
+    "img-f04360abfc14390948f9ed2d92e580502030c7f3d00b6f68525ed200c07bb5cb"
   ],
   "dietary": {
     "vegetarian": false,
     "vegan": false,
-    "gluten_free": null,
-    "dairy_free": null
+    "gluten_free": true,
+    "dairy_free": true
   },
   "source": {
     "type": "presentation",
@@ -96,10 +92,6 @@
     "rights": null,
     "raw_text": "baby back\nbbq ribs\nS\nMixed greens, or let\nSlice baguette and top with goat chees",
     "sha256": "fbdea4b7322e9b79bb744e1bfcddf0f07eebddd46a774b75d532bd2adfc82097",
-    "symbols": [
-      "img-bf4623fa5b70747d58d7dddf4196182c1a7eae9aead40edafca37aeac0d4f0be",
-      "img-017328a02bdc93ae839069217d4a7dc00e296b103f0c9c726a27997b3532c395"
-    ],
     "original_difficulty": {
       "filled": 1,
       "total": 3
@@ -107,8 +99,5 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-12-06T23:53:15Z",
-  "yield": null,
-  "time": 170,
-  "calories": null
+  "updated_at": "2026-12-15T14:24:46.254834Z"
 }

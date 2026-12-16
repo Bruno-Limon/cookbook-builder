@@ -207,8 +207,8 @@ function selectRows(current: Map<string, RecipeRow>, rows: RecipeRow[], selected
   return result;
 }
 
-export function RecipePicker({ onClose, onAdd, initialLibrary }: {
-  onClose: () => void; onAdd: (rows: RecipeRow[]) => void; initialLibrary?: string;
+export function RecipePicker({ onClose, onAdd, initialLibrary, title }: {
+  onClose: () => void; onAdd: (rows: RecipeRow[]) => void; initialLibrary?: string; title?: string;
 }) {
   const { t } = useLanguage();
   const [filters, setFilters] = useState<Filters>(initialLibrary ? { library: initialLibrary } : {});
@@ -235,7 +235,7 @@ export function RecipePicker({ onClose, onAdd, initialLibrary }: {
       setAdding(false);
     }
   }
-  return <Dialog title={t("chooseRecipes")} onClose={onClose} actions={<>
+  return <Dialog title={title ?? t("chooseRecipes")} onClose={onClose} actions={<>
     <Pagination page={page} size={pageSize} total={results.lastData?.total} onPage={setPage} />
     <button className="button" type="button" disabled={adding || results.pending || !results.data?.total}
       onClick={() => void allMatches()}>{t("addAllMatches")}</button>

@@ -2,9 +2,9 @@ import { useEffect, useState } from "react";
 import { api } from "./api";
 import type { Recipe } from "./types";
 
-type CalorieAmount = { min: number; max: number };
+export type CalorieAmount = { min: number; max: number };
 type CalorieIssue = "unlinked" | "missing_food" | "missing_energy" | "quantity" | "unit" | "density";
-type IngredientCalories = { amount: CalorieAmount | null; issue: CalorieIssue | null };
+type IngredientCalories = { amount: CalorieAmount | null; issue: CalorieIssue | null; grams: CalorieAmount | null };
 type CaloriePreview = { total: CalorieAmount | null; ingredients: IngredientCalories[]; card_text: string };
 export type CalorieState = { data?: CaloriePreview; pending: boolean; failed: boolean };
 

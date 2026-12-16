@@ -16,8 +16,8 @@ def foods():
 
 def test_sums_known_portions_and_ranges_in_their_entered_order(foods):
     portions = [CaloriePortion.model_validate(portion) for portion in (
-        {"food_id": "grain", "quantity": {"min": 50, "max": 70}, "unit": "g"},
-        {"food_id": "oil", "quantity": 20, "unit": "ml"},
+        {"food_id": "grain", "quantity": {"min": 50, "max": 70}},
+        {"food_id": "oil", "quantity": 20, "unit": "mL"},
         {"food_id": "water", "quantity": 30, "unit": "g"},
         {"food_id": "grain", "quantity": 5000, "unit": "mg"},
     )]

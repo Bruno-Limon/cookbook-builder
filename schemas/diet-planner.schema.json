@@ -1,0 +1,321 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Activity": {
+      "enum": [
+        "inactive",
+        "low_active",
+        "active",
+        "very_active"
+      ],
+      "type": "string"
+    },
+    "CustomReference": {
+      "additionalProperties": false,
+      "properties": {
+        "low": {
+          "$ref": "#/$defs/NonnegativeNumber"
+        },
+        "high": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NonnegativeNumber"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "low"
+      ],
+      "title": "CustomReference",
+      "type": "object"
+    },
+    "DietProfile": {
+      "additionalProperties": false,
+      "properties": {
+        "age": {
+          "maximum": 130,
+          "minimum": 19,
+          "title": "Age",
+          "type": "integer"
+        },
+        "sex": {
+          "$ref": "#/$defs/ReferenceSex"
+        },
+        "height_cm": {
+          "$ref": "#/$defs/PositiveNumber"
+        },
+        "weight_kg": {
+          "$ref": "#/$defs/PositiveNumber"
+        },
+        "activity": {
+          "$ref": "#/$defs/Activity"
+        },
+        "smokes": {
+          "default": false,
+          "title": "Smokes",
+          "type": "boolean"
+        },
+        "vegetarian": {
+          "default": false,
+          "title": "Vegetarian",
+          "type": "boolean"
+        },
+        "custom_references": {
+          "additionalProperties": {
+            "$ref": "#/$defs/CustomReference"
+          },
+          "description": "Daily overrides in the catalog units. Use a minimum of zero for an upper limit.",
+          "propertyNames": {
+            "enum": [
+              "added_sugars_g",
+              "alcohol_g",
+              "caffeine_mg",
+              "cholesterol_mg",
+              "dietary_fiber_g",
+              "energy_kcal",
+              "fatty_acids.ala_g",
+              "fatty_acids.arachidonic_acid_g",
+              "fatty_acids.dha_g",
+              "fatty_acids.dpa_g",
+              "fatty_acids.epa_g",
+              "fatty_acids.linoleic_acid_g",
+              "fatty_acids.monounsaturated_g",
+              "fatty_acids.oleic_acid_g",
+              "fatty_acids.omega_3_total_g",
+              "fatty_acids.omega_6_total_g",
+              "fatty_acids.polyunsaturated_g",
+              "fatty_acids.saturated_g",
+              "fatty_acids.trans_g",
+              "fructose_g",
+              "galactose_g",
+              "glucose_g",
+              "insoluble_fiber_g",
+              "lactose_g",
+              "maltose_g",
+              "minerals.calcium_mg",
+              "minerals.chloride_mg",
+              "minerals.copper_mg",
+              "minerals.fluoride_mcg",
+              "minerals.iron_mg",
+              "minerals.magnesium_mg",
+              "minerals.manganese_mg",
+              "minerals.molybdenum_mcg",
+              "minerals.phosphorus_mg",
+              "minerals.potassium_mg",
+              "minerals.selenium_mcg",
+              "minerals.sodium_mg",
+              "minerals.zinc_mg",
+              "protein_g",
+              "soluble_fiber_g",
+              "starch_g",
+              "sucrose_g",
+              "total_carbohydrate_g",
+              "total_fat_g",
+              "total_sugar_alcohols_g",
+              "total_sugars_g",
+              "vitamins.biotin_b7_mcg",
+              "vitamins.folate_total_b9_mcg",
+              "vitamins.niacin_b3_mg",
+              "vitamins.pantothenic_acid_b5_mg",
+              "vitamins.riboflavin_b2_mg",
+              "vitamins.thiamin_b1_mg",
+              "vitamins.vitamin_a_rae_mcg",
+              "vitamins.vitamin_b12_mcg",
+              "vitamins.vitamin_b6_mg",
+              "vitamins.vitamin_c_mg",
+              "vitamins.vitamin_d2_mcg",
+              "vitamins.vitamin_d3_mcg",
+              "vitamins.vitamin_d_total_mcg",
+              "vitamins.vitamin_e_alpha_tocopherol_mg",
+              "vitamins.vitamin_k_phylloquinone_mcg",
+              "water_g"
+            ]
+          },
+          "title": "Custom References",
+          "type": "object"
+        }
+      },
+      "required": [
+        "age",
+        "sex",
+        "height_cm",
+        "weight_kg",
+        "activity"
+      ],
+      "title": "DietProfile",
+      "type": "object"
+    },
+    "FoodId": {
+      "maxLength": 120,
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "type": "string"
+    },
+    "IngredientPortion": {
+      "additionalProperties": false,
+      "properties": {
+        "food_id": {
+          "$ref": "#/$defs/FoodId"
+        },
+        "grams": {
+          "$ref": "#/$defs/PositiveNumber"
+        }
+      },
+      "required": [
+        "food_id",
+        "grams"
+      ],
+      "title": "IngredientPortion",
+      "type": "object"
+    },
+    "NonnegativeNumber": {
+      "minimum": 0,
+      "type": "number"
+    },
+    "PlannedIngredient": {
+      "additionalProperties": false,
+      "properties": {
+        "food_id": {
+          "$ref": "#/$defs/FoodId"
+        },
+        "grams": {
+          "$ref": "#/$defs/PositiveNumber"
+        },
+        "id": {
+          "format": "uuid",
+          "title": "Id",
+          "type": "string"
+        },
+        "date": {
+          "format": "date",
+          "title": "Date",
+          "type": "string"
+        }
+      },
+      "required": [
+        "food_id",
+        "grams",
+        "id",
+        "date"
+      ],
+      "title": "PlannedIngredient",
+      "type": "object"
+    },
+    "PlannedMeal": {
+      "additionalProperties": false,
+      "properties": {
+        "recipe_id": {
+          "format": "uuid",
+          "title": "Recipe Id",
+          "type": "string"
+        },
+        "servings": {
+          "$ref": "#/$defs/PositiveNumber"
+        },
+        "id": {
+          "format": "uuid",
+          "title": "Id",
+          "type": "string"
+        },
+        "date": {
+          "format": "date",
+          "title": "Date",
+          "type": "string"
+        }
+      },
+      "required": [
+        "recipe_id",
+        "servings",
+        "id",
+        "date"
+      ],
+      "title": "PlannedMeal",
+      "type": "object"
+    },
+    "Portion": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RecipePortion"
+        },
+        {
+          "$ref": "#/$defs/IngredientPortion"
+        }
+      ]
+    },
+    "PositiveNumber": {
+      "exclusiveMinimum": 0,
+      "type": "number"
+    },
+    "RecipePortion": {
+      "additionalProperties": false,
+      "properties": {
+        "recipe_id": {
+          "format": "uuid",
+          "title": "Recipe Id",
+          "type": "string"
+        },
+        "servings": {
+          "$ref": "#/$defs/PositiveNumber"
+        }
+      },
+      "required": [
+        "recipe_id",
+        "servings"
+      ],
+      "title": "RecipePortion",
+      "type": "object"
+    },
+    "ReferenceSex": {
+      "enum": [
+        "female",
+        "male"
+      ],
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "profile": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DietProfile"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "entries": {
+      "default": [],
+      "items": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/PlannedMeal"
+          },
+          {
+            "$ref": "#/$defs/PlannedIngredient"
+          }
+        ]
+      },
+      "title": "Entries",
+      "type": "array"
+    },
+    "hotbar": {
+      "default": [],
+      "description": "Reusable portions in display order, one per recipe or food ID.",
+      "items": {
+        "$ref": "#/$defs/Portion"
+      },
+      "title": "Hotbar",
+      "type": "array",
+      "uniqueItems": true
+    }
+  },
+  "title": "DietPlan",
+  "type": "object"
+}

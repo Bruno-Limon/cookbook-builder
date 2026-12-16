@@ -121,7 +121,8 @@ Windows error **10048** means a process already owns the address. The process ID
 | **Libraries** | Create a named folder and add recipes from the picker. On save, added recipes move into that folder. **Browse recipes** opens its members in the main catalog. **Remove from library** moves a recipe back to the root when you save. The trash button deletes the recipe from the workspace. |
 | **Assets** | Browse Photos, Icons, and Flags. Import an image, inspect its original and portrait when available, and see the recipes that reference it. |
 | **Visualizations** | Filter a library, choose a chart, and open a recipe from the results. Click supported chart marks to narrow the results table. |
-| **Food and Nutrient Database** | Filter and sort ingredients, compare two foods, and open a row to inspect, edit, or delete it. Use **Add ingredient** to create a record. |
+| **Food and Nutrient Database** | Filter and sort ingredients, compare two foods, and delete entries with the trash button next to each name. Open an ingredient to edit it or use **Add ingredient** to create one. |
+| **Diet Planner** | Plan multiple recipes, adjust servings, and compare daily, weekly, or monthly nutrition with adult dietary references. |
 
 ### Manage the food and nutrient database
 
@@ -133,9 +134,92 @@ Check two ingredient rows and click **Compare ingredients**. Picks stay selected
 
 Open an ingredient to see its USDA link and the filename and line number when the food appears in the original CSV. A reference can identify the particular nutrient values it supplies. Approximate entries point to a comparable food and show the source description in **Notes**. Check the food form before using those values. [USDA FoodData Central datasets](https://fdc.nal.usda.gov/download-datasets/)
 
-All nutrient amounts are per 100 g of edible food. Leave an unknown value blank and enter zero when the source reports zero. To create a food, choose **Add ingredient**, enter its name and form, add any reference links and amounts, and click **Save**. You can rename an ingredient or edit its amount fields from the same screen. **Delete ingredient** removes the entire entry after confirmation. The catalog belongs to the selected user space.
+All nutrient amounts are per 100 g of edible food. Leave an unknown value blank and enter zero when the source reports zero. To create a food, choose **Add ingredient**, enter its name and form, add any reference links and amounts, and click **Save**. You can rename an ingredient or edit its amount fields from the same screen.
 
-Enter **Density (g/mL)** for a food measured by volume when you have its mass per milliliter. The calculator uses that value to convert the recipe's milliliters or liters to grams. You can record where the density came from in the food entry's references.
+Use the trash button next to an ingredient name or choose **Delete ingredient** in the editor. Confirm to remove the entry from the active space's catalog. Recipes linked to that entry need a replacement for automatic nutrition totals.
+
+Enter **Density (g/mL)** when you have a source for the food's mass per milliliter. The editor and nutrition calculators use it to convert older recipe amounts entered in milliliters or liters. Record the source in the food entry.
+
+The Default catalog includes conversions for matching olive, peanut, sesame, walnut, and safflower oils and for cider, balsamic, red wine, and distilled white vinegars. The conversion divides each source's tablespoon weight by 15 mL. [USDA oil weights](https://ods.od.nih.gov/pubs/usdandb/EPA-Food.pdf#page=115) · [USDA vinegar weights](https://www.ars.usda.gov/ARSUserFiles/80400525/Data/SR27/reports/sr27fg02.pdf#page=150) · [FDA household measures](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/guidance-industry-guidelines-determining-metric-equivalents-household-measures)
+
+### Plan nutrition
+
+Open **Diet Planner** and pick a date and a **Daily**, **Weekly**, or **Monthly** view. Weeks run Monday through Sunday. Months follow the calendar. **Add recipes** adds your selections to the chosen date. Use **Add ingredient** to choose a food and its form from the nutrition database and enter the amount in grams. Both kinds of entry share the plan and the nutrition totals. Edit the **Meal date**, **Servings**, or **Amount (g)** and click **Save** on that row. You can add the same recipe or ingredient several times.
+
+The **Hotbar** below the date controls keeps frequently used items for the active local user space. Choose **Pin recipes** or **Pin ingredient**. Recipe shortcuts use one serving. For an ingredient, enter the amount in grams when pinning it, and pin the ingredient again if you want to update that amount. Select a shortcut to add its portion to the chosen date. Press **×** on a shortcut to unpin it. Drag a shortcut onto another to reorder them, or focus its grip and press the left or right arrow key. The planner saves the order when you move a shortcut.
+
+Choose **Nutrition profile** to enter age, sex for the reference equations, height, weight, and activity level. The smoking and vegetarian options adjust vitamin C and iron. References apply to adults 19 and older outside pregnancy and breastfeeding. The profile and schedule live in the active local user space.
+
+Open **Custom references** in your nutrition profile to choose a nutrient target. Enter a daily minimum, maximum, or both, then save the profile. The planner labels the value **custom** and scales it to the selected period. Clear both amounts or remove the custom reference to restore the default value when one is available.
+
+The **Energy** reference updates from the protein, carbohydrate, and fat targets at 4, 4, and 9 kcal per gram, respectively. If the targets include a range, the planner calculates each end of the energy range using the corresponding daily amounts. A single target counts toward both ends.
+
+**Nutrition at a glance** shows energy and the three macronutrients against their references. Color and text show where an amount meets, falls below, or exceeds its reference. Select a key nutrient to open its group in the detailed chart. The overview follows the chart’s period total or daily average setting. Striped indicators use the amounts available in the catalog. The choice of key nutrients follows the FDA’s Nutrition Facts label guide. [FDA Nutrition Facts guide](https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label)
+
+Switch between **Energy and composition**, **Fatty acids**, **Minerals**, and **Vitamins**. Select **Period total** or **Daily average**, and choose **With a reference** to filter the chart. The daily average divides by every day in the period, including days with no planned recipes. Each bar starts at zero and scales to fit its intake and reference bounds. The tick marks move toward the left as a high intake stretches the scale. A striped bar compares the known subtotal when data is missing, and the amount column gives the number of affected entries. Open **Nutrition targets** for your daily values, the meaning of the reference markers, and the original sources. [USDA DRI calculator](https://www.nal.usda.gov/human-nutrition-and-food-safety/dri-calculator) · [U.S. and Canadian DRI tables](https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables.html) · [National Academies energy equations](https://www.nationalacademies.org/read/26818/chapter/7#100)
+
+The planner shows dietary fiber and **Vitamin D**, which combines D2 and D3. The food catalog keeps starch, soluble fiber, insoluble fiber, arachidonic acid, D2, and D3 as individual measures.
+
+Hover over or select a nutrient amount to see the day's contributions. The pop-up orders recipes and standalone ingredients from highest to lowest contribution, using the upper end of each range. Within recipes, it shows contributing ingredients in that same order, with weights in grams scaled to the planned servings. Recipes and standalone ingredients with zero or unknown contributions appear with a dash and no ingredient details. In weekly and monthly views, use **Breakdown day** to choose a date.
+
+Hover over or focus the filled portion of a comparison bar to see the intake amount. Hover over or focus a tick to read that individual reference value. Each tooltip uses the same units and period as the table.
+
+#### Vitamin and mineral upper intake levels
+
+With an adult profile, the **Vitamins** and **Minerals** tabs show tolerable upper intake levels (ULs) alongside intake targets. The planner uses U.S. and Canadian Dietary Reference Intakes for healthy adults aged 19 and older. A UL applies to habitual daily intake. The risk of adverse effects can increase above it. Sodium uses its chronic disease risk reduction reference (CDRR). Potassium and vitamins B1, B2, B5, B7, B12, and K have intake targets only. [DRI definitions](https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables.html) · [Vitamin tables](https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-vitamins.html) · [Mineral tables](https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html)
+
+A UL for total intake gets its own tick and an above-limit or crossing indicator when the logged amount warrants it. Custom targets can appear alongside the published UL. Weekly and monthly comparisons use the daily average across the selected calendar period. In **Period total**, the chart shows the equivalent for that number of days. Select **Daily** to check a specific date. Limits for a particular form or source appear as daily values for reference because the catalog records combined nutrient amounts.
+
+| Nutrient | Adult UL per day | Applies to |
+| --- | --- | --- |
+| Vitamin A | 3,000 µg RAE | Preformed vitamin A |
+| Vitamin C | 2,000 mg | Total intake |
+| Vitamin D | 100 µg | Total intake |
+| Vitamin E | 1,000 mg | Alpha-tocopherol from supplements or fortified foods. [NIH vitamin E guidance](https://ods.od.nih.gov/factsheets/VitaminE-HealthProfessional/) |
+| Niacin (B3) | 35 mg | Synthetic niacin from supplements or fortified foods |
+| Vitamin B6 | 100 mg | Total intake |
+| Folate (B9) | 1,000 µg | Folic acid from supplements or fortified foods, measured as folic acid |
+| Calcium | 2,500 mg at ages 19–50, 2,000 mg at 51 and older | Total intake |
+| Chloride | 3,600 mg | Total intake |
+| Copper | 10 mg | Total intake |
+| Fluoride | 10,000 µg | Total intake |
+| Iron | 45 mg | Total intake |
+| Magnesium | 350 mg | Magnesium from supplements or medicines |
+| Manganese | 11 mg | Total intake |
+| Molybdenum | 2,000 µg | Total intake |
+| Phosphorus | 4,000 mg at ages 19–70, 3,000 mg at 71 and older | Total intake |
+| Selenium | 400 µg | Total intake |
+| Zinc | 40 mg | Total intake |
+
+#### Supplemental adult references
+
+The planner keeps the existing U.S. and Canadian DRIs where available. Supplemental references link to their source beside the value. Percentages convert to grams using the profile’s estimated energy. The ANSES oleic acid range uses that budget as non-alcohol energy. Food-label references and the alcohol avoidance guide use neutral comparison bars. Approximate references use the regular comparison colors. The chart turns green at or above the vitamin estimates and at or below the sugar estimates.
+
+| Catalog measure | Additional reference | Source |
+| --- | --- | --- |
+| Saturated and trans fats | Upper guidelines of 10% and 1% of energy, respectively | [WHO fat guidance](https://www.who.int/news/item/17-07-2023-who-updates-guidelines-on-fats-and-carbohydrates) |
+| Total polyunsaturated fat, omega-3, and omega-6 | 6–11%, 0.5–2%, and 2.5–9% of energy, respectively. Linoleic acid is the basis for the FAO omega-6 range. | [FAO expert report, table 2.1](https://www.fao.org/4/i1953e/i1953e00.pdf#page=26) |
+| Oleic acid, EPA, and DHA | Oleic acid 15–20% of non-alcohol energy. EPA and DHA 250 mg per day each. | [ANSES fatty acid references](https://www.anses.fr/en/article/fats) |
+| Added sugars | Upper guideline of 6% of energy | [American Heart Association](https://www.heart.org/en/healthy-living/healthy-eating/eat-smart/sugar/added-sugars) |
+| Total sugars and cholesterol | Food-label comparison values of 90 g and 300 mg per day, respectively | [EU label reference intakes](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=oj%3AJOC_2018_196_R) · [FDA Daily Values](https://www.fda.gov/food/nutrition-facts-label/daily-value-nutrition-and-supplement-facts-labels) |
+| Caffeine | 400 mg per day for healthy, nonpregnant adults | [EFSA caffeine assessment](https://www.efsa.europa.eu/en/topics/topic/caffeine) |
+| Alcohol | 0 g as a guide for avoiding alcoholic drinks | [European Code Against Cancer](https://cancer-code-europe.iarc.who.int/wp-content/uploads/2025/10/European-Code-Against-Cancer-5th-edition.pdf) |
+| Folate | Approximately 400 µg per day in catalog units. The published target accounts for how well folic acid is absorbed. | [NIH folate guidance](https://ods.od.nih.gov/factsheets/Folate-HealthProfessional/) |
+| Niacin | Approximately 14 mg per day for women and 16 mg for men in catalog units. The published target includes niacin the body makes from tryptophan. | [NIH niacin guidance](https://ods.od.nih.gov/factsheets/Niacin-HealthProfessional/) |
+| Sucrose, glucose, and fructose | Approximate upper comparison marks of 56 g, 19 g, and 22 g per day, respectively. | [NutriNet-Santé study](https://doi.org/10.1093/ajcn/nqaa246) |
+| Lactose, maltose, and galactose | Approximate upper comparison marks of 14 g, 2.5 g, and 0.3 g per day, respectively. | [NutriNet-Santé study](https://doi.org/10.1093/ajcn/nqaa246) |
+| Total sugar alcohols | Approximate upper comparison mark of 20 g per day based on EU tolerability evidence for polyols in solid foods. | [EU polyol regulation](https://eur-lex.europa.eu/eli/reg/2021/1175/oj/eng) |
+
+The individual sugar estimates use rounded 75th-percentile intakes from the French NutriNet-Santé adult cohort. Each describes observed intake for that sugar. Use the sugar marks individually as planning comparisons. [NutriNet-Santé study](https://doi.org/10.1093/ajcn/nqaa246)
+
+Fatty acid categories overlap, and each reference applies to its own measure. Check intake on individual days when using daily limits, especially for caffeine.
+
+#### Measures without a comparable adult reference
+
+| Catalog measure | Why the reference is blank |
+| --- | --- |
+| Total monounsaturated fat | Nordic guidance gives 10–20% of energy for cis-monounsaturated fat. The catalog’s total combines source data without a consistent cis-only basis. [Nordic Nutrition Recommendations](https://pub.norden.org/nord2023-003/recommendations.html) · [USDA documentation](https://fdc.nal.usda.gov/Foundation_Foods_Documentation/) |
+| DPA | The general adult guidance covers total omega-3 and provides targets for specific fatty acids such as ALA. [FAO expert report, chapter 2](https://www.fao.org/4/i1953e/i1953e00.pdf#page=31) |
 
 ### Change the interface language
 
@@ -157,13 +241,13 @@ Every new space starts with its own copies of the country flags, base recipe ico
 
 1. Select **New recipe**. Under **Save in library**, keep **All recipes** to save in the active space's recipe folder, choose a named folder, or select **New library…** to create one here. Enter the recipe's name. The editor starts with an English draft for one serving.
 2. Fill in **Details**. The **Category** dropdown lists categories used by saved recipes across all libraries. To add one, choose **Other category…**, enter a lowercase key such as `summer-salad`, and save the recipe. That category will be available when you open another recipe. The **Course** dropdown lists the configured courses, which control the card accent. Leave unknown values blank or choose **Unknown** where available.
-3. Use **Ingredients** and **Method** for the ordered lists. Ingredients and steps start collapsed and show the text that prints. Click a line to open or close its fields. You can leave several lines open and use the move arrows and remove button on any line. **Add ingredient** and **Add step** stay visible as you scroll their lists, and new rows open ready to edit. Enter measured quantities for one serving in grams or milliliters. Include household measures in **Line that prints** where appropriate.
+3. Use **Ingredients** and **Method** for the ordered lists. Ingredients and steps start collapsed and show the text that prints. Click a line to open or close its fields. You can leave several lines open and use the move arrows and remove button on any line. **Add ingredient** and **Add step** stay visible as you scroll their lists, and new rows open ready to edit. Enter one serving's ingredient amounts in grams and put preparation directions in **Method**. Include household measures in **Line that prints** where appropriate.
 4. In **Origin** under **Details**, select a country. The **Region** field suggests regions with flag artwork for that country and accepts a new name. Older recipes with additional recorded origins list them below the editable pair. In **Artwork**, use **Add photo** to attach the recipe's single photo or **Change photo** to replace it. Use the up and down arrows in **Attached icons** to set the order for icons and dietary badges on the card.
 5. Click **Save**. Ingredients and steps can be reordered with their existing translations. Notes and source fields are accessible under **Source, notes, and additional details**. To publish under the existing editorial workflow, save the content as **Reviewed** first.
 
 Open **Choose ingredient** on a recipe line to search the active space's food catalog by name or form. Start with **All food groups** or choose a group to browse its entries. Foods without a group appear under **Uncategorized** and in the full search. The picker and the selected field show the form, such as **Chicken Breast (Skinless, Raw)**. The recipe saves that form's catalog ID and the base name. Edit **Line that prints** to control the card wording. A line with an older ingredient name can be linked when you edit it. If a catalog entry is deleted or unavailable after importing a recipe, choose another entry to repair its link.
 
-Expand an ingredient line to see the calories for its entered amount. A quantity range gives a calorie range. The card adds the amounts across the recipe as written, including optional ingredients. An incomplete line makes the card say **Calories pending**. The opened line explains what it needs. For a volume without a density, enter the measured weight in grams or add **Density (g/mL)** to the linked food entry.
+Calories, protein, fat, and carbs sit beside the collapsed line for the entered portion. Quantity ranges show nutrition ranges, and a dash marks an unknown nutrient value. Open the line and click the selected name next to **Ingredient name** to see its catalog entry in a new tab. The card adds the calories across the recipe as written, including optional ingredients. An incomplete line makes the card say **Calories pending**. The editor displays existing liquid amounts in grams when the linked food has a density. For other volumes, enter the measured weight or record the food's density.
 
 The card preview recalculates as you edit ingredients and amounts. In **Details**, leave **Calories (kcal)** blank to use the calculation. Enter a value to override the total printed on the card. Existing saved calorie values act as overrides. Clear the field to return to the calculated total. Individual ingredient amounts and the calculated total remain visible in the editor while an override is active.
 
@@ -314,7 +398,7 @@ The API description is at `/api/openapi.json`. The app uses the following resour
 | Resource | Operations |
 | --- | --- |
 | `/api/recipes` | `GET` finds and pages recipes with their calories and difficulty. Use `sort` with `name`, `course`, `origin`, `time`, `calories`, `difficulty`, or `status`, and `direction` with `asc` or `desc`. `POST` creates a recipe. `/import` accepts a JSON file and `/assign-courses` checks or applies the default mapping. |
-| `/api/previews/calories` | `POST` calculates recipe and ingredient calories from a draft's food IDs, quantities, and units. It accepts a partial quantity range during editing and returns the card text for the current automatic or manual total. |
+| `/api/previews/calories` | `POST` calculates recipe and ingredient calories from a draft's food IDs and amounts. It accepts optional legacy units and partial ranges and returns resolved ingredient grams and card text. |
 | `/api/recipes/{id}` | `GET` reads the editor record, `PUT` saves it, and `DELETE` removes it and its references. `/json` downloads it and `/preview` returns the saved card HTML. |
 | `/api/recipes/{id}/card-design` | `GET` reads the photo side, size, and accent override. `PUT` saves them with a change token. |
 | `/api/course-colors` | `GET` reads the current palette and original colors. `PUT` sets workspace overrides with a change token. |
@@ -333,6 +417,9 @@ The API description is at `/api/openapi.json`. The app uses the following resour
 | `/api/analytics` | `GET` returns the report for the current search and library scope. |
 | `/api/nutrition` | `GET` lists catalog entries and `POST` creates one. `/fields` describes the nutrient groups and 100 g basis. |
 | `/api/nutrition/{id}` | `GET` reads the full entry and its token. `PUT` saves the edited fields with that token. `DELETE` accepts a JSON body with the token and returns HTTP 204. |
+| `/api/diet-planner` | `GET` reads the plan record, token, and current hotbar names. `PUT` saves the profile, dated portions, and hotbar. |
+| `/api/diet-planner/report` | `GET` accepts `date` and `period` and returns nutrient totals, coverage, daily references, and any `daily_upper_limits` with their sources and intake scopes. `/api/diet-planner/sources` gives the general reference links. |
+| `/api/diet-planner/breakdown` | `GET` accepts a `date` and catalog `nutrient` key and returns that day's total and its recipe and ingredient contributions, including any known weight bounds in grams. |
 | `/api/exports/{kind}/{id}` | `POST` starts a card or book export. Read its status at `/api/exports/{job_id}` and the finished PDF at its `/file` URL. |
 
 The editor reads a `record` and its `token` from the API. Updates send both in a JSON object. A stale token or duplicate name produces HTTP 409. Field problems include a path in `issues` when the validator can identify a field. Asset endpoints use the asset store to resolve IDs from the manifest and artwork folders.

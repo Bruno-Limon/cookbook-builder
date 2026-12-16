@@ -1,7 +1,7 @@
 import { ChevronDown, ChevronRight } from "lucide-react";
-import { useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { foodName, foodSearchKey, foodSearchTerms, type FoodChoice } from "./foodCatalog";
+import { foodName, foodPath, foodSearchKey, foodSearchTerms, type FoodChoice } from "./foodCatalog";
 import { useLanguage } from "./i18n";
 import type { Ingredient } from "./types";
 import { Dialog, ErrorBox } from "./ui";
@@ -25,7 +25,8 @@ export function RecipeFoodField({ ingredient, catalog, onPick }: {
   }
 
   return <div className="recipe-food-field" role="group" aria-labelledby={labelId}>
-    <span id={labelId}>{t("ingredientName")}</span>
+    <span id={labelId}>{t("ingredientName")}{selected && <>: <Link to={foodPath(selected.id)}
+      target="_blank" rel="noopener">{label}</Link></>}</span>
     <button type="button" ref={trigger} className="button recipe-food-trigger" aria-haspopup="dialog" aria-expanded={open}
       aria-label={label ? t("changeRecipeIngredient", { name: label }) : undefined} onClick={() => setOpen(true)}>
       {label ?? t("chooseIngredient")}<ChevronDown size={16} aria-hidden="true" />
@@ -38,8 +39,9 @@ export function RecipeFoodField({ ingredient, catalog, onPick }: {
   </div>;
 }
 
-function IngredientPicker({ catalog, selectedId, onPick, onClose }: {
+export function IngredientPicker({ catalog, selectedId, title, actions, onPick, onClose }: {
   catalog: PickerCatalog; selectedId?: string | null; onPick: (food: FoodChoice) => void; onClose: () => void;
+  title?: string; actions?: ReactNode;
 }) {
   const { t, language } = useLanguage();
   const [search, setSearch] = useState("");
@@ -85,7 +87,8 @@ function IngredientPicker({ catalog, selectedId, onPick, onClose }: {
     next?.focus();
   }
 
-  return <Dialog title={t("chooseIngredient")} onClose={onClose} className="ingredient-picker" initialFocus={searchInput}>
+  return <Dialog title={title ?? t("chooseIngredient")} onClose={onClose} className="ingredient-picker"
+    initialFocus={searchInput} actions={actions}>
     <div className="ingredient-picker-controls form-grid">
       <label>{t("foodSearch")}<input type="search" ref={searchInput} value={search} aria-controls={resultsId}
         onChange={event => { setSearch(event.target.value); results.current?.scrollTo(0, 0); }}

@@ -1,7 +1,8 @@
-import { Columns2, Plus, Search, X } from "lucide-react";
+import { Columns2, Plus, Search, Trash2, X } from "lucide-react";
 import { useId, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useResource } from "./api";
+import { DeleteFoodDialog } from "./DeleteFood";
 import { FoodComparison } from "./FoodComparison";
 import {
   foodName, foodPath, foodSearchKey, foodSearchTerms, matchTitles, nutrientColumns, type FoodRow, type Match,
@@ -41,11 +42,14 @@ function FoodFacet({ title, all, unknown, values, active, onChange }: {
 export function NutritionPage() {
   const { t, language, quantity } = useLanguage();
   const [params, setParams] = useSearchParams();
-  const { data, error, pending } = useResource<{ items: FoodRow[] }>("/nutrition");
+  const [revision, setRevision] = useState(0);
+  const { data, error, pending } = useResource<{ items: FoodRow[] }>("/nutrition", revision);
   const [rangeOpen, setRangeOpen] = useState(Boolean(params.get("nutrient")));
   const [picked, setPicked] = useState<FoodRow[]>([]);
   const [comparing, setComparing] = useState(false);
+  const [toDelete, setToDelete] = useState<{ food: FoodRow; trigger: HTMLButtonElement }>();
   const compareButton = useRef<HTMLButtonElement>(null);
+  const searchInput = useRef<HTMLInputElement>(null);
   const rangeId = useId();
   const search = params.get("q") ?? "";
   const group = params.get("group") ?? "";
@@ -117,6 +121,13 @@ export function NutritionPage() {
     requestAnimationFrame(() => compareButton.current?.focus({ preventScroll: true }));
   }
 
+  function afterDelete(id: string) {
+    setPicked(current => current.filter(item => item.id !== id));
+    setToDelete(undefined);
+    setRevision(current => current + 1);
+    requestAnimationFrame(() => searchInput.current?.focus({ preventScroll: true }));
+  }
+
   const pagination = <Pagination page={page} size={size} total={items.length}
     onPage={next => updateList({ page: next ? String(next + 1) : "" })} />;
 
@@ -127,7 +138,8 @@ export function NutritionPage() {
     <div className="filters">
       <div className="filter-toolbar">
         <label className="search-field"><span className="sr-only">{t("foodSearch")}</span><Search size={17} aria-hidden="true" />
-          <input type="search" placeholder={t("foodSearch")} value={search} onChange={event => updateList({ q: event.target.value })} />
+          <input ref={searchInput} type="search" placeholder={t("foodSearch")} value={search}
+            onChange={event => updateList({ q: event.target.value })} />
         </label>
         <FoodFacet title={t("foodGroup")} all={t("allFoodGroups")} unknown={uncategorized}
           values={all.map(item => item.food_group)} active={group} onChange={value => updateList({ group: value })} />
@@ -192,6 +204,11 @@ export function NutritionPage() {
                 <input type="checkbox" checked={selected} disabled={!selected && picked.length === 2}
                   aria-label={t("selectNamed", { name: foodName(item) })} onChange={() => togglePick(item)} />
                 <Link to={foodPath(item.id)} state={state} aria-label={foodName(item)}>{item.name}</Link>
+                <button type="button" className="icon-button remove" title={t("deleteFood")} aria-haspopup="dialog"
+                  aria-label={t("deleteNamed", { name: foodName(item) })}
+                  onClick={event => setToDelete({ food: item, trigger: event.currentTarget })}>
+                  <Trash2 size={16} aria-hidden="true" />
+                </button>
               </div></td>
               <td>{item.form ?? "—"}</td><td>{item.food_group ?? uncategorized}</td>
               {nutrientColumns.map(([key]) => <td className="nutrition-amount" key={key}>
@@ -205,5 +222,7 @@ export function NutritionPage() {
       {pagination}
     </> : <p className="empty" role="status">{t(filtered ? "noMatchingFoods" : "noFoods")}</p>)}
     {comparing && picked.length === 2 && <FoodComparison firstId={picked[0].id} secondId={picked[1].id} onClose={closeComparison} />}
+    {toDelete && <DeleteFoodDialog food={toDelete.food} trigger={toDelete.trigger} onClose={() => setToDelete(undefined)}
+      onDeleted={() => afterDelete(toDelete.food.id)} />}
   </>;
 }

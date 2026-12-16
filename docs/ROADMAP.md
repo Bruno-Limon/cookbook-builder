@@ -40,6 +40,8 @@ Recipe ingredient rows can search the catalog, browse food groups including Unca
 
 Recipe cards calculate calories from linked ingredient amounts. The editor previews the total and individual amounts as they change. A manual override can supply the printed value. When a calculation is incomplete, the card displays Calories pending. [Calorie workflow](web-app.md#write-and-edit-recipes)
 
+The Diet Planner combines dated recipe servings, shows nutrition totals and chart comparisons, and uses an optional adult profile for daily reference values. Daily, weekly, and monthly views account for missing ingredient data. [Diet Planner guide](web-app.md#plan-nutrition)
+
 ## Phase 5 — Cookbook builder (in progress)
 
 The book contract stores an ordered list of recipe UUIDs and uses the current recipe for each entry when building. It supports repeated placements and paginates single- and double-height cards across A4 sheets in one PDF. Chapters, covers and contents remain planned.

@@ -163,6 +163,14 @@ class JsonRecipeRepository:
     def get(self, recipe_id: UUID | str) -> Recipe:
         return self._get(recipe_id, self._existing_recipe)
 
+    def get_many(self, recipe_ids: set[UUID]) -> dict[UUID, Recipe]:
+        if not recipe_ids:
+            return {}
+        return {
+            recipe_id: self._read(path, self._existing_recipe, key=str(recipe_id))[0]
+            for recipe_id, path in self.locations(recipe_ids).items()
+        }
+
     def get_for_edit(self, recipe_id: UUID | str) -> tuple[Recipe, str]:
         path = self.path(recipe_id)
         if not path.is_file():

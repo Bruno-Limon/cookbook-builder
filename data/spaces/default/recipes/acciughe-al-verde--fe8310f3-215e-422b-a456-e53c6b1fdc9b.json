@@ -38,9 +38,8 @@
     {
       "name": "Anchovy",
       "food_id": "anchovy-cured",
-      "quantity": 100,
-      "unit": "g",
-      "original_text": "100 g Salted anchovies",
+      "quantity": 80,
+      "original_text": "80 g Salted anchovies",
       "preparation": null,
       "group": null,
       "optional": null,
@@ -113,8 +112,7 @@
     {
       "name": "Extra Virgin Olive Oil",
       "food_id": "extra-virgin-olive-oil",
-      "quantity": 45,
-      "unit": "ml",
+      "quantity": 30,
       "original_text": "3 tablespoons Olive oil",
       "preparation": null,
       "group": null,
@@ -190,5 +188,5 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-12-15T11:13:42.161632Z"
+  "updated_at": "2026-12-15T13:47:38.071773Z"
 }

@@ -146,6 +146,10 @@ class FoodEntry(FoodInput):
     match: FoodMatch
     edited_nutrients: tuple[str, ...] = ()
 
+    @property
+    def display_name(self) -> str:
+        return f"{self.name} ({self.form})" if self.form else self.name
+
     @field_validator("edited_nutrients")
     @classmethod
     def nutrient_keys(cls, keys: tuple[str, ...]) -> tuple[str, ...]:

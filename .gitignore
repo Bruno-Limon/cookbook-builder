@@ -26,6 +26,10 @@ test-results/
 /data/.nutrition-catalog.lock
 /data/spaces/*/nutrition-catalog.json
 /data/spaces/*/.nutrition-catalog.lock
+/data/diet-planner.json
+/data/.diet-planner.lock
+/data/spaces/*/diet-planner.json
+/data/spaces/*/.diet-planner.lock
 /tmp/
 /assets/.manifest.lock
 /assets/.spaces.lock

@@ -31,6 +31,7 @@ from src.repositories.books import BookRepository
 from src.repositories.card_settings import CardSettingsRepository
 from src.repositories.collections import CollectionRepository
 from src.repositories.contracts import Contracts
+from src.repositories.diet_planner import DietPlannerRepository
 from src.repositories.files import MAX_JSON_BYTES, digest, filename_slug, json_bytes, parse_json
 from src.repositories.nutrition import JsonFoodRepository
 from src.repositories.recipes import JsonRecipeRepository
@@ -41,6 +42,7 @@ from src.services.asset_catalog import flag_regions, recipe_asset_usage
 from src.services.cookbooks import CookbookBuilder
 from src.services.library import Library
 from src.services.recipe_calories import calculate_calories
+from src.web.diet_planner import diet_planner_routes
 from src.web.exports import ExportQueue
 from src.web.nutrition import nutrition_routes
 
@@ -224,6 +226,7 @@ def _create_space_app(
 
     app = FastAPI(title="Cookbook", docs_url=None, redoc_url=None, openapi_url="/api/openapi.json")
     app.include_router(nutrition_routes(foods))
+    app.include_router(diet_planner_routes(DietPlannerRepository(paths.data), recipes, foods))
 
     @app.middleware("http")
     async def local_requests(request: Request, call_next):
@@ -455,7 +458,8 @@ def _create_space_app(
         calculated = calculate_calories(draft.ingredients, catalog)
         return {
             "total": calculated.total.rounded() if calculated.total is not None else None,
-            "ingredients": [{"amount": row.amount.rounded() if row.amount is not None else None, "issue": row.issue}
+            "ingredients": [{"amount": row.amount.rounded() if row.amount is not None else None,
+                             "issue": row.issue, "grams": row.grams}
                             for row in calculated.ingredients],
             "card_text": card_calorie_text(draft.calories, calculated.total, draft.language),
         }

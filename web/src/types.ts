@@ -6,9 +6,9 @@ export type Ingredient = {
   name: string | null;
   food_id?: string | null;
   quantity: number | { min: number | null; max: number | null } | null;
-  unit: string | null;
+  unit?: string | null;
   original_text: string;
-  preparation: string | null;
+  preparation?: string | null;
   group: string | null;
   optional: boolean | null;
   translations?: Record<string, unknown>;

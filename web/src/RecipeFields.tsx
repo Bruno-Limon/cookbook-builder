@@ -1,10 +1,10 @@
 import { ChevronRight, Plus, X } from "lucide-react";
-import { useId, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useId, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { useResource } from "./api";
 import { AssetChooser, AssetImport } from "./Assets";
 import { classificationLabel, dietaryFields, sourceTypes, statuses } from "./display";
-import { foodPath, type FoodChoice } from "./foodCatalog";
+import type { FoodRow } from "./foodCatalog";
 import { useLanguage } from "./i18n";
 import { RecipeFoodField } from "./IngredientPicker";
 import type { MessageKey } from "./messages";
@@ -177,12 +177,13 @@ export function RecipeDetails({ recipe, update, error, artwork, calories }: Artw
   </div>;
 }
 
-const blankIngredient: Ingredient = { name: null, quantity: null, unit: null, original_text: "", preparation: null, group: null, optional: null };
+const blankIngredient: Ingredient = { name: null, quantity: null, original_text: "", group: null, optional: null };
 const blankInstruction: Instruction = { text: "", group: null };
 
-function RecipeRows<Row>({ title, addLabel, rowLabel, field, rows, blank, printedText, onChange, error, children }: {
+function RecipeRows<Row>({ title, addLabel, rowLabel, field, rows, blank, printedText, collapsedValue, onChange, error, children }: {
   title: MessageKey; addLabel: MessageKey; rowLabel: MessageKey; field: "ingredients" | "instructions"; rows: Row[]; blank: Row;
   printedText: (row: Row) => string; onChange: (rows: Row[]) => void; error: unknown;
+  collapsedValue?: (index: number) => string;
   children: (row: Row, change: (patch: Partial<Row>) => void, autoFocus: boolean, index: number) => ReactNode;
 }) {
   const { t, language } = useLanguage();
@@ -221,13 +222,18 @@ function RecipeRows<Row>({ title, addLabel, rowLabel, field, rows, blank, printe
       const { key, open, autoFocus } = editors[index];
       const name = t(rowLabel, { index: index + 1 });
       const panel = "recipe-row-" + key;
+      const summaryValue = !open ? collapsedValue?.(index) : undefined;
       const change = (patch: Partial<Row>) => onChange(rows.map((item, position) => position === index ? { ...item, ...patch } : item));
       return <div className="recipe-edit-row" key={key}>
         <div className="recipe-row-header">
           <button type="button" className="recipe-row-summary" aria-expanded={open} aria-controls={panel}
+            aria-labelledby={panel + "-label"}
+            aria-describedby={summaryValue ? panel + "-value" : undefined}
             onClick={() => toggleRow(index)}>
             <ChevronRight size={16} aria-hidden="true" />
-            <span>{printedText(row) || name}</span>
+            <span><span id={panel + "-label"} className="recipe-row-text">{printedText(row) || name}</span>
+              {summaryValue && <> <span id={panel + "-value"} className="recipe-row-nutrition">{summaryValue}</span></>}
+            </span>
           </button>
           <MoveButtons index={index} total={rows.length} name={name.toLocaleLowerCase(language)}
             onMove={moveRow} onRemove={() => removeRow(index)} />
@@ -246,43 +252,73 @@ const calorieIssues = {
   quantity: "calorieNeedsAmount", unit: "calorieNeedsMass", density: "calorieNeedsDensity",
 } as const;
 
+const ingredientMacros = [
+  ["protein_g", "foodProtein"], ["total_fat_g", "foodFat"], ["total_carbohydrate_g", "foodCarbs"],
+] as const;
+
 export function RecipeIngredients({ recipe, update, error, calories }: RecipeFieldsProps & { calories: CalorieState }) {
-  const { t, quantity } = useLanguage();
-  const unitId = useId();
+  const { t, quantity, number } = useLanguage();
   const [catalogRevision, setCatalogRevision] = useState(0);
-  const catalog = useResource<{ items: FoodChoice[] }>("/nutrition", catalogRevision);
-  return <>
-    <datalist id={unitId}><option value="g" /><option value="ml" /></datalist>
-    <RecipeRows title="ingredients" addLabel="addIngredient" rowLabel="ingredientNumber" field="ingredients" rows={recipe.ingredients} blank={blankIngredient}
-      printedText={row => row.original_text} onChange={ingredients => update({ ...recipe, ingredients })} error={error}>
+  const catalog = useResource<{ items: FoodRow[] }>("/nutrition", catalogRevision);
+  const refreshCatalog = useCallback(() => setCatalogRevision(revision => revision + 1), []);
+  useEffect(() => {
+    window.addEventListener("focus", refreshCatalog);
+    return () => window.removeEventListener("focus", refreshCatalog);
+  }, [refreshCatalog]);
+
+  function rowCalories(index: number) {
+    const amount = calories.data?.ingredients[index]?.amount;
+    return amount ? t("caloriesValue", { value: calorieAmountText(amount, quantity) })
+      : t(calories.pending ? "calculatingCalories" : calories.failed ? "calorieCalculationUnavailable" : "caloriesPending");
+  }
+  function rowNutrition(index: number) {
+    const energy = rowCalories(index);
+    const grams = calories.data?.ingredients[index]?.grams;
+    const food = catalog.data?.items.find(item => item.id === recipe.ingredients[index].food_id);
+    if (!grams || !food) return energy;
+    const macros = ingredientMacros.map(([field, label]) => {
+      const per100g = food[field];
+      if (per100g == null) return t(label) + " —";
+      const perGram = per100g / 100;
+      const amount = { min: grams.min * perGram, max: grams.max * perGram };
+      return t(label) + " " + (Number.isFinite(amount.max) ? calorieAmountText(amount, number) + " g" : "—");
+    });
+    return [energy, ...macros].join(" · ");
+  }
+  return <RecipeRows title="ingredients" addLabel="addIngredient" rowLabel="ingredientNumber" field="ingredients" rows={recipe.ingredients} blank={blankIngredient}
+      printedText={row => row.original_text} collapsedValue={rowNutrition}
+      onChange={ingredients => update({ ...recipe, ingredients })} error={error}>
       {(row, change, autoFocus, index) => {
         const range = typeof row.quantity === "object" ? row.quantity : null;
         const kcal = calories.data?.ingredients[index];
-        const explanation = kcal?.issue && calorieIssues[kcal.issue];
-        const foodToEdit = kcal?.issue === "missing_energy" || kcal?.issue === "density" ? row.food_id : undefined;
+        const legacyUnit = row.unit && row.unit !== "g" ? row.unit : undefined;
+        const grams = legacyUnit ? kcal?.grams : undefined;
+        const explanation = kcal?.issue ? calorieIssues[kcal.issue]
+          : legacyUnit && row.quantity != null && !grams && !calories.pending ? "ingredientLegacyGrams" : undefined;
+        const setGrams = (value: Ingredient["quantity"]) => change({ quantity: value, unit: undefined });
+        const minimum = legacyUnit ? grams?.min ?? null : range?.min ?? null;
+        const maximum = legacyUnit ? grams?.max ?? null : range?.max ?? null;
+        const amount = legacyUnit ? grams?.min ?? null : typeof row.quantity === "number" ? row.quantity : null;
         return <>
           <RecipeFoodField ingredient={row} catalog={{
-            foods: catalog.data?.items, pending: catalog.pending, error: catalog.error,
-            refresh: () => setCatalogRevision(revision => revision + 1),
+            foods: (catalog.data ?? catalog.lastData)?.items, pending: catalog.pending,
+            error: catalog.error, refresh: refreshCatalog,
           }} onPick={food => change({ name: food.name, food_id: food.id })} />
           <label>{t("lineThatPrints")}<textarea aria-label={t("lineThatPrints")} rows={2} autoFocus={autoFocus} value={row.original_text}
             onChange={event => change({ original_text: event.target.value })} /></label>
           <div className="form-grid">
-            <label>{t("unit")}<input list={unitId} value={row.unit ?? ""}
-              onChange={event => change({ unit: optional(event.target.value.toLowerCase()) })} /></label>
             {range ? <>
-              <label>{t("minimumAmount")}<input type="number" step="any" min="0" value={range.min ?? ""}
-                onChange={event => change({ quantity: { ...range, min: numeric(event.target.value) } })} /></label>
-              <label>{t("maximumAmount")}<input type="number" step="any" min="0" value={range.max ?? ""}
-                onChange={event => change({ quantity: { ...range, max: numeric(event.target.value) } })} /></label>
-            </> : <label>{t("amount")}<input type="number" min="0" step="any" value={typeof row.quantity === "number" ? row.quantity : ""}
-              onChange={event => change({ quantity: numeric(event.target.value) })} /></label>}
+              <label>{t("minimumGrams")}<input type="number" step="any" min="0" value={minimum ?? ""}
+                onChange={event => setGrams({ min: numeric(event.target.value), max: maximum })} /></label>
+              <label>{t("maximumGrams")}<input type="number" step="any" min="0" value={maximum ?? ""}
+                onChange={event => setGrams({ min: minimum, max: numeric(event.target.value) })} /></label>
+            </> : <label>{t("amountGrams")}<input type="number" min="0" step="any" value={amount ?? ""}
+              onChange={event => setGrams(numeric(event.target.value))} /></label>}
             <label>{t("quantityFormat")}<select value={range ? "range" : "amount"} onChange={event =>
-              change({ quantity: event.target.value === "range" ? { min: null, max: null } : null })}>
+              setGrams(event.target.value === "range" ? { min: null, max: null } : null)}>
               <option value="amount">{t("singleAmount")}</option><option value="range">{t("range")}</option>
             </select></label>
             <label>{t("group")}<input value={row.group ?? ""} onChange={event => change({ group: optional(event.target.value) })} /></label>
-            <label>{t("preparation")}<input value={row.preparation ?? ""} onChange={event => change({ preparation: optional(event.target.value) })} /></label>
             <label>{t("optional")}<select value={row.optional === null ? "" : String(row.optional)}
               onChange={event => change({ optional: truth(event.target.value) })}>
               <option value="">{t("unknown")}</option><option value="true">{t("yes")}</option><option value="false">{t("no")}</option>
@@ -290,18 +326,12 @@ export function RecipeIngredients({ recipe, update, error, calories }: RecipeFie
           </div>
           <div className="recipe-row-calories">
             <span>{t("ingredientCalories")}</span>
-            <output aria-label={t("ingredientCalories")}>{kcal?.amount
-              ? t("caloriesValue", { value: calorieAmountText(kcal.amount, quantity) })
-              : t(calories.pending ? "calculatingCalories" : calories.failed ? "calorieCalculationUnavailable" : "caloriesPending")}</output>
+            <output aria-label={t("ingredientCalories")}>{rowCalories(index)}</output>
             {explanation && <small className="muted">{t(explanation)}</small>}
-            {foodToEdit && <Link className="text-link" to={foodPath(foodToEdit)} target="_blank" rel="noopener">
-              {t("openFoodEntry")}
-            </Link>}
           </div>
         </>;
       }}
-    </RecipeRows>
-  </>;
+    </RecipeRows>;
 }
 
 export function RecipeMethod({ recipe, update, error }: RecipeFieldsProps) {

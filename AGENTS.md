@@ -26,7 +26,7 @@ Read `docs/ARCHITECTURE.md`, `docs/ROADMAP.md`, and `schemas/recipe.schema.json`
 
 ## Recipe authoring
 
-- Write new and revised recipes for one serving. Set `servings` to 1 and scale every ingredient accordingly. Use grams or milliliters for quantitative fields and keep the scaled household measures in `original_text` for print.
+- Write new and revised recipes for one serving. Set `servings` to 1 and scale every ingredient accordingly. Store measured quantities in grams, keep scaled household measures in `original_text` for print, and put preparation directions in the method.
 - Use the source's total time in minutes. Include `calories` in kcal for the single serving, using null when the value is unknown.
 - Include `vegetarian`, `vegan`, `gluten_free` and `dairy_free` under `dietary`. Use null where the ingredients or source leave a value uncertain. Cards marked vegetarian use the registered leaf icon after the origin flags.
 

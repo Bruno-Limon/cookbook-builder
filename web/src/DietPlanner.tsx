@@ -1,0 +1,852 @@
+import { ArrowDown, ArrowUp, Bean, Check, ChevronRight, CircleAlert, Droplet, Flame, GripVertical, Info, Minus, Plus, SlidersHorizontal, Trash2, Wheat, X } from "lucide-react";
+import { useId, useLayoutEffect, useMemo, useRef, useState, type FormEvent, type SyntheticEvent } from "react";
+import { Link } from "react-router-dom";
+import { api, ApiError, json, query, useResource } from "./api";
+import { RecipePicker } from "./Catalog";
+import { foodName, foodPath, groupTitles, type FoodChoice, type FoodFields, type NutrientGroup } from "./foodCatalog";
+import { useLanguage, type Localizer, type Translate } from "./i18n";
+import { IngredientPicker } from "./IngredientPicker";
+import { NutrientBreakdown } from "./NutrientBreakdown";
+import { nutrientLabel, nutrientUnit } from "./nutritionLabels";
+import { calorieAmountText, type CalorieAmount } from "./recipeCalories";
+import type { RecipeRow } from "./types";
+import { Dialog, ErrorBox, moved, PageHeading, TabBar } from "./ui";
+import "./diet-planner.css";
+
+type Period = "daily" | "weekly" | "monthly";
+type Activity = "inactive" | "low_active" | "active" | "very_active";
+type CustomReference = { low: number; high: number | null };
+type ReferenceDraft = { low: string; high: string };
+type Profile = {
+  age: number; height_cm: number; weight_kg: number; sex: "female" | "male"; activity: Activity;
+  smokes: boolean; vegetarian: boolean;
+  custom_references: Record<string, CustomReference>;
+};
+type RecipePortion = { recipe_id: string; servings: number };
+type IngredientPortion = { food_id: string; grams: number };
+type Portion = RecipePortion | IngredientPortion;
+type Meal = { id: string; date: string } & Portion;
+type Plan = { profile: Profile | null; entries: Meal[]; hotbar: Portion[] };
+type SavedPlan = { record: Plan; token: string | null; names: Record<string, string | null> };
+type Reference = CustomReference & {
+  kind: "rda" | "ai" | "macros" | "amdr" | "ai_cdrr" | "pri" | "limit" | "benchmark" | "avoid" | "approximate" | "custom";
+  source: { name: string; url: string } | null;
+};
+type UpperLimit = {
+  amount: number;
+  source: NonNullable<Reference["source"]>;
+  scope: "total" | "preformed_vitamin_a" | "supplemental_alpha_tocopherol" | "synthetic_niacin" | "folic_acid" | "supplemental_magnesium";
+};
+type NutrientTotal = { amount: CalorieAmount | null; missing_entries: number };
+type PlannedItem = { meal: Meal; name: string | null; incomplete: boolean };
+type Report = {
+  start: string; end: string; days: number; planned_days: number; entries: PlannedItem[];
+  totals: Record<string, NutrientTotal>; daily_references: Record<string, Reference>;
+  daily_upper_limits: Record<string, UpperLimit>;
+};
+
+const periods = [["daily", "plannerDaily"], ["weekly", "plannerWeekly"], ["monthly", "plannerMonthly"]] as const;
+const activities = [
+  ["inactive", "plannerInactive"], ["low_active", "plannerLowActive"],
+  ["active", "plannerActive"], ["very_active", "plannerVeryActive"],
+] as const;
+const groups = Object.entries(groupTitles) as [NutrientGroup, (typeof groupTitles)[NutrientGroup]][];
+const hiddenPlannerNutrients = new Set([
+  "starch_g", "soluble_fiber_g", "insoluble_fiber_g", "fatty_acids.arachidonic_acid_g",
+  "vitamins.vitamin_d2_mcg", "vitamins.vitamin_d3_mcg",
+]);
+const referenceKinds = { rda: "RDA", ai: "AI", amdr: "AMDR", ai_cdrr: "AI / CDRR", pri: "PRI" };
+const upperLimitScopes = {
+  preformed_vitamin_a: "plannerLimitPreformedA",
+  supplemental_alpha_tocopherol: "plannerLimitSupplementalE",
+  synthetic_niacin: "plannerLimitSyntheticNiacin",
+  folic_acid: "plannerLimitFolicAcid",
+  supplemental_magnesium: "plannerLimitSupplementalMagnesium",
+} as const;
+const overviewMacros = [
+  ["energy_kcal", Flame, null], ["protein_g", Bean, "foodProtein"],
+  ["total_carbohydrate_g", Wheat, "foodCarbs"], ["total_fat_g", Droplet, "foodFat"],
+] as const;
+const overviewNutrients = [
+  ["composition", "dietary_fiber_g", "foodFiber"], ["vitamins", "vitamin_d_total_mcg", null],
+  ["minerals", "calcium_mg", null], ["minerals", "iron_mg", null],
+  ["minerals", "potassium_mg", null], ["fatty_acids", "saturated_g", null],
+  ["minerals", "sodium_mg", null], ["composition", "added_sugars_g", null],
+] as const;
+const progressLabels = {
+  below: "plannerBelow", met: "plannerMet", above: "plannerAbove", overlaps: "plannerOverlaps",
+  aboveLimit: "plannerAboveUpperLimit", crossesLimit: "plannerCrossesUpperLimit", neutral: null,
+} as const;
+const progressIcons = {
+  below: ArrowDown, met: Check, above: ArrowUp, overlaps: CircleAlert,
+  aboveLimit: ArrowUp, crossesLimit: CircleAlert, neutral: Minus,
+};
+const endpoints = "/diet-planner";
+const msPerDay = 86_400_000;
+
+function nutrientKey(group: NutrientGroup, key: string) {
+  return group === "composition" ? key : group + "." + key;
+}
+
+function plannerNutrients(fields: FoodFields, group: NutrientGroup) {
+  return fields.groups[group].filter(key => !hiddenPlannerNutrients.has(nutrientKey(group, key)));
+}
+
+function referenceLabel(reference: Reference, t: Translate) {
+  switch (reference.kind) {
+    case "custom": return t("plannerCustom");
+    case "macros": return t("plannerFromMacros");
+    case "limit": return t("plannerLimit");
+    case "benchmark": return t("plannerBenchmark");
+    case "avoid": return t("plannerAvoid");
+    case "approximate": return t("plannerApproximate");
+    default: return referenceKinds[reference.kind];
+  }
+}
+
+function ReferenceCaption({ reference }: { reference: Reference }) {
+  const { t } = useLanguage();
+  return <>{referenceLabel(reference, t)}{reference.source && <> · <a href={reference.source.url}
+    target="_blank" rel="noreferrer">{reference.source.name}</a></>}</>;
+}
+
+function referenceNumber(reference: Reference | undefined, { number, language }: Localizer) {
+  return reference?.kind === "custom" ? new Intl.NumberFormat(language, { maximumSignificantDigits: 12 }).format : number;
+}
+
+function localDate(day: Date) {
+  const pad = (value: number) => String(value).padStart(2, "0");
+  return [String(day.getFullYear()).padStart(4, "0"), pad(day.getMonth() + 1), pad(day.getDate())].join("-");
+}
+
+function displayDate(value: string, language: Localizer["language"]) {
+  return new Intl.DateTimeFormat(language, { dateStyle: "medium", timeZone: "UTC" })
+    .format(new Date(value + "T00:00:00Z"));
+}
+
+function periodLabel(report: Report, language: Localizer["language"]) {
+  const start = displayDate(report.start, language);
+  return report.start === report.end ? start : start + " – " + displayDate(report.end, language);
+}
+
+function dailyAmount(reference: Reference, unit: string, locale: Localizer, days = 1) {
+  const format = referenceNumber(reference, locale);
+  if (reference.high === null) return format(reference.low * days) + " " + unit;
+  if (reference.kind === "avoid") return format(reference.high * days) + " " + unit;
+  if (reference.low === 0) return "≤ " + format(reference.high * days) + " " + unit;
+  const divider = reference.kind === "ai_cdrr" ? " / " : "–";
+  return format(reference.low * days) + divider + format(reference.high * days) + " " + unit;
+}
+
+function UpperLimitCaption({ limit, unit, days = 1 }: { limit: UpperLimit; unit: string; days?: number }) {
+  const { number, t } = useLanguage();
+  const periodDays = limit.scope === "total" ? days : 1;
+  const amount = `${number(limit.amount * periodDays)} ${unit}`;
+  return <small className="muted diet-upper-limit">
+    {periodDays > 1 ? `${t("plannerUpperLimitPeriod")} ${amount}` : `UL ${t("plannerAmountPerDay", { amount })}`}
+    {limit.scope !== "total" && <> · {t(upperLimitScopes[limit.scope])}</>}
+    {" · "}<a href={limit.source.url} target="_blank" rel="noreferrer">{limit.source.name}</a>
+  </small>;
+}
+
+function CustomReferences({ fields, references, onChange }: {
+  fields: FoodFields; references: Record<string, ReferenceDraft>; onChange: (references: Record<string, ReferenceDraft>) => void;
+}) {
+  const { t, language } = useLanguage();
+  const editableReferences = Object.entries(references)
+    .filter(([field]) => field !== "energy_kcal" && !hiddenPlannerNutrients.has(field));
+  return <details className="diet-custom-references" onInvalid={event => { event.currentTarget.open = true; }}>
+    <summary>{t("plannerCustomReferences")}</summary>
+    <div className="form-stack">
+      <p className="muted">{t("plannerCustomHelp")}</p>
+      <label>{t("plannerAddReference")}<select value="" onChange={event => {
+        onChange({ ...references, [event.target.value]: { low: "", high: "" } });
+      }}>
+        <option value="" disabled>{t("plannerChooseNutrient")}</option>
+        {groups.map(([group, title]) => <optgroup key={group} label={t(title)}>
+          {plannerNutrients(fields, group).filter(key => key !== "energy_kcal").map(key => {
+            const field = nutrientKey(group, key);
+            return <option key={field} value={field} disabled={field in references}>{nutrientLabel(key, language)}</option>;
+          })}
+        </optgroup>)}
+      </select></label>
+      {editableReferences.map(([field, reference]) => {
+        const key = field.slice(field.lastIndexOf(".") + 1);
+        const name = nutrientLabel(key, language);
+        return <fieldset key={field} className="diet-reference-fields">
+          <legend>{name} ({nutrientUnit(key)})</legend>
+          <label>{t("plannerDailyMinimum")}<input type="number" min="0" step="any" value={reference.low}
+            onChange={event => onChange({ ...references, [field]: { ...reference, low: event.target.value } })} /></label>
+          <label>{t("plannerDailyMaximum")}<input type="number" min={reference.low || "0"} step="any" value={reference.high}
+            onChange={event => onChange({ ...references, [field]: { ...reference, high: event.target.value } })} /></label>
+          <button type="button" className="icon-button remove" aria-label={t("plannerRemoveReference", { name })} onClick={() => {
+            const next = { ...references };
+            delete next[field];
+            onChange(next);
+          }}><Trash2 size={17} aria-hidden="true" /></button>
+        </fieldset>;
+      })}
+    </div>
+  </details>;
+}
+
+function ProfileDialog({ profile, fields, onClose, onSave, saving, error }: {
+  profile: Profile | null; fields?: FoodFields; onClose: () => void;
+  onSave: (profile: Profile) => void; saving: boolean; error: unknown;
+}) {
+  const { t } = useLanguage();
+  const formId = useId();
+  const [references, setReferences] = useState<Record<string, ReferenceDraft>>(() =>
+    Object.fromEntries(Object.entries(profile?.custom_references ?? {}).map(([key, { low, high }]) =>
+      [key, { low: low === 0 && high !== null ? "" : String(low), high: high === null ? "" : String(high) }])));
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    const custom_references = Object.fromEntries(Object.entries(references)
+      .filter(([, { low, high }]) => low !== "" || high !== "")
+      .map(([key, { low, high }]) => [key, { low: Number(low), high: high === "" ? null : Number(high) }]));
+    onSave({
+      age: Number(form.get("age")), sex: form.get("sex") as Profile["sex"], height_cm: Number(form.get("height")),
+      weight_kg: Number(form.get("weight")), activity: form.get("activity") as Activity,
+      smokes: form.has("smokes"), vegetarian: form.has("vegetarian"),
+      custom_references,
+    });
+  }
+  return <Dialog title={t("plannerProfile")} onClose={onClose} className="diet-dialog" actions={
+    <button className="button primary" form={formId} disabled={saving}>{t(saving ? "plannerSaving" : "plannerSaveProfile")}</button>
+  }>
+    <p className="muted">{t("plannerAdults")}</p>
+    <ErrorBox error={error} />
+    <form id={formId} onSubmit={submit} className="diet-profile-form">
+      <label>{t("plannerAge")}<input name="age" type="number" min="19" max="130" step="1" defaultValue={profile?.age} required /></label>
+      <label>{t("plannerSex")}<select name="sex" defaultValue={profile?.sex ?? ""} required>
+        <option value="" disabled>{t("plannerChoose")}</option>
+        <option value="female">{t("plannerFemale")}</option>
+        <option value="male">{t("plannerMale")}</option>
+      </select></label>
+      <label>{t("plannerHeight")}<input name="height" type="number" min=".01" step="any" defaultValue={profile?.height_cm} required /></label>
+      <label>{t("plannerWeight")}<input name="weight" type="number" min=".01" step="any" defaultValue={profile?.weight_kg} required /></label>
+      <label className="diet-profile-activity">{t("plannerActivity")}<select name="activity" defaultValue={profile?.activity ?? ""} required>
+        <option value="" disabled>{t("plannerChoose")}</option>
+        {activities.map(([value, label]) => <option key={value} value={value}>{t(label)}</option>)}
+      </select></label>
+      <label className="check"><input name="smokes" type="checkbox" defaultChecked={profile?.smokes} />{t("plannerSmokes")}</label>
+      <label className="check"><input name="vegetarian" type="checkbox" defaultChecked={profile?.vegetarian} />{t("plannerVegetarian")}</label>
+      {fields && <CustomReferences fields={fields} references={references} onChange={setReferences} />}
+      <p className="muted diet-profile-activity">{t("plannerLocalProfile")}</p>
+    </form>
+  </Dialog>;
+}
+
+function TargetInfo({ report, fields, onClose }: { report?: Report; fields?: FoodFields; onClose: () => void }) {
+  const locale = useLanguage();
+  const { t, language } = locale;
+  const sourceKeys = ["usda", "energy", "tables", "folate", "niacin"] as const;
+  const sourceLabels = {
+    usda: "plannerUsda", energy: "plannerEnergySource", tables: "plannerTables",
+    folate: "plannerFolateSource", niacin: "plannerNiacinSource",
+  } as const;
+  const sources = useResource<Record<typeof sourceKeys[number], string>>(endpoints + "/sources");
+  const links = sources.data;
+  return <Dialog title={t("plannerTargets")} onClose={onClose} className="diet-dialog diet-info">
+    <p>{t("plannerInfoIntro")}</p>
+    <dl className="diet-reference-legend">
+      <dt>RDA / AI</dt><dd>{t("plannerInfoIntake")}</dd>
+      <dt>{t("plannerFromMacros")}</dt><dd>{t("plannerInfoEnergy")}</dd>
+      <dt>AMDR</dt><dd>{t("plannerInfoRange")}</dd>
+      <dt>CDRR</dt><dd>{t("plannerInfoSodium")}</dd>
+      <dt>PRI</dt><dd>{t("plannerInfoPri")}</dd>
+      <dt>{t("plannerLimit")}</dt><dd>{t("plannerInfoLimit")}</dd>
+      <dt>UL</dt><dd>{t("plannerInfoUpperLimit")}</dd>
+      <dt>{t("plannerBenchmark")}</dt><dd>{t("plannerInfoBenchmark")}</dd>
+      <dt>{t("plannerAvoid")}</dt><dd>{t("plannerInfoAvoid")}</dd>
+      <dt>{t("plannerApproximate")}</dt><dd>{t("plannerInfoApproximate")}</dd>
+      <dt>{t("plannerCustom")}</dt><dd>{t("plannerInfoCustom")}</dd>
+    </dl>
+    <p>{t("plannerInfoCoverage")}</p>
+    <p>{t("plannerInfoSupplemental")}</p>
+    <ErrorBox error={sources.error} />
+    {links && <ul className="diet-source-list">{sourceKeys.map(key =>
+      <li key={key}><a href={links[key]} target="_blank" rel="noreferrer">{t(sourceLabels[key])}</a></li>)}</ul>}
+    {fields && report && Object.keys(report.daily_references).length > 0 && <details>
+      <summary>{t("plannerDailyTargets")}</summary>
+      <dl className="diet-daily-targets">{groups.flatMap(([group]) => plannerNutrients(fields, group).map(key => {
+        const fullKey = nutrientKey(group, key);
+        const reference = report.daily_references[fullKey];
+        const upperLimit = report.daily_upper_limits[fullKey];
+        const unit = nutrientUnit(key);
+        return (reference || upperLimit) && <div key={fullKey}><dt>{nutrientLabel(key, language)}</dt>
+          <dd>
+            {reference && <>{dailyAmount(reference, unit, locale)} <span className="muted"><ReferenceCaption reference={reference} /></span></>}
+            {upperLimit && <UpperLimitCaption limit={upperLimit} unit={unit} />}
+          </dd></div>;
+      }))}</dl>
+    </details>}
+  </Dialog>;
+}
+
+function IngredientPlanDialog({ label, busy, error, onAdd, onClose }: {
+  label: string; busy: boolean; error: unknown; onAdd: (portion: IngredientPortion) => void; onClose: () => void;
+}) {
+  const { t } = useLanguage();
+  const [picked, setPicked] = useState<FoodChoice>();
+  const [grams, setGrams] = useState("");
+  const [revision, setRevision] = useState(0);
+  const gramsInput = useRef<HTMLInputElement>(null);
+  const catalog = useResource<{ items: FoodChoice[] }>("/nutrition", revision);
+  const amount = Number(grams);
+  const validAmount = Number.isFinite(amount) && amount > 0;
+  return <IngredientPicker title={label} selectedId={picked?.id} onClose={onClose}
+    catalog={{ foods: catalog.data?.items, pending: catalog.pending, error: catalog.error, refresh: () => setRevision(value => value + 1) }}
+    onPick={food => { setPicked(food); gramsInput.current?.focus(); }} actions={
+      <form className="diet-ingredient-form" onSubmit={event => {
+        event.preventDefault();
+        if (picked && validAmount) onAdd({ food_id: picked.id, grams: amount });
+      }}>
+        <ErrorBox error={error} />
+        <strong>{picked ? foodName(picked) : t("chooseIngredient")}</strong>
+        <label>{t("plannerIngredientGrams")}<input type="number" ref={gramsInput} min="0" step="any" required
+          value={grams} onChange={event => setGrams(event.target.value)} /></label>
+        <button type="submit" className="button primary" disabled={!picked || !validAmount || busy}>{label}</button>
+      </form>
+    } />;
+}
+
+function portionKey(portion: Portion) {
+  return "food_id" in portion ? `food:${portion.food_id}` : `recipe:${portion.recipe_id}`;
+}
+
+function recipePortions(rows: RecipeRow[]): RecipePortion[] {
+  return rows.map(({ id }) => ({ recipe_id: id, servings: 1 }));
+}
+
+const hotbarDragType = "text/x-cookbook-hotbar";
+
+function Hotbar({ plan, busy, onPinRecipes, onPinIngredient, onAdd, onRemove, onReorder }: {
+  plan?: SavedPlan; busy: boolean; onPinRecipes: () => void; onPinIngredient: () => void;
+  onAdd: (portion: Portion) => void; onRemove: (portion: Portion) => void; onReorder: (portions: Portion[]) => void;
+}) {
+  const { t, quantity } = useLanguage();
+  const [drag, setDrag] = useState<{ source: string; target?: string }>();
+  const portions = plan?.record.hotbar ?? [];
+  const canReorder = portions.length > 1;
+  const sourceIndex = drag ? portions.findIndex(portion => portionKey(portion) === drag.source) : -1;
+
+  function reorder(from: number, to: number) {
+    if (busy) return;
+    const next = moved(portions, from, to);
+    if (next !== portions) onReorder(next);
+  }
+
+  return <section className="diet-hotbar" aria-labelledby="diet-hotbar-heading">
+    <header>
+      <h2 id="diet-hotbar-heading">{t("plannerHotbar")}</h2>
+      <div className="diet-plan-actions">
+        <button type="button" className="button small" disabled={!plan || busy} onClick={onPinRecipes}>
+          <Plus size={15} aria-hidden="true" />{t("plannerPinRecipes")}</button>
+        <button type="button" className="button small" disabled={!plan || busy} onClick={onPinIngredient}>
+          <Plus size={15} aria-hidden="true" />{t("plannerPinIngredient")}</button>
+      </div>
+    </header>
+    {plan && (portions.length === 0 ? <p className="muted">{t("plannerHotbarEmpty")}</p> : <ul>
+      {portions.map((portion, index) => {
+        const key = portionKey(portion);
+        const savedName = plan.names[key];
+        const ingredient = "food_id" in portion;
+        const name = savedName ?? t(ingredient ? "foodEntryUnavailable" : "plannerDeletedRecipe");
+        const amount = ingredient ? `${quantity(portion.grams)} g` :
+          t(portion.servings === 1 ? "plannerHotbarServing" : "plannerHotbarServings", { count: quantity(portion.servings) });
+        const add = t("plannerHotbarAdd", { name });
+        const remove = t("plannerHotbarRemove", { name });
+        const dropEdge = drag?.target === key && sourceIndex >= 0 && sourceIndex !== index
+          ? sourceIndex < index ? "after" : "before" : undefined;
+        return <li key={key} className="diet-hotbar-item" draggable={canReorder && !busy}
+          data-dragging={drag?.source === key || undefined} data-drop-edge={dropEdge}
+          onDragStart={event => {
+            event.dataTransfer.effectAllowed = "move";
+            event.dataTransfer.setData(hotbarDragType, key);
+            setDrag({ source: key });
+          }}
+          onDragEnd={() => setDrag(undefined)}
+          onDragOver={event => {
+            if (!drag || busy) return;
+            event.preventDefault();
+            event.dataTransfer.dropEffect = "move";
+            if (drag.target !== key) setDrag({ ...drag, target: key });
+          }}
+          onDragLeave={event => {
+            if (event.relatedTarget instanceof Node && event.currentTarget.contains(event.relatedTarget)) return;
+            setDrag(current => current?.target === key ? { source: current.source } : current);
+          }}
+          onDrop={event => {
+            if (!drag) return;
+            event.preventDefault();
+            if (event.dataTransfer.getData(hotbarDragType) === drag.source) reorder(sourceIndex, index);
+            setDrag(undefined);
+          }}>
+          {canReorder && <span className="diet-hotbar-grip" role="group" tabIndex={0}
+            aria-label={t("plannerHotbarReorder", { name })} aria-description={t("plannerHotbarReorderKeys")}
+            aria-keyshortcuts="ArrowLeft ArrowRight" title={t("plannerHotbarReorder", { name })}
+            onKeyDown={event => {
+              if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+              event.preventDefault();
+              reorder(index, index + (event.key === "ArrowLeft" ? -1 : 1));
+            }}><GripVertical size={15} aria-hidden="true" /></span>}
+          <button type="button" className="button small" disabled={busy || !savedName}
+            aria-label={add} aria-description={amount} title={add} onClick={() => onAdd(portion)}>
+            <Plus size={15} aria-hidden="true" /><span>{name}</span><small>{amount}</small>
+          </button>
+          <button type="button" className="icon-button" disabled={busy} aria-label={remove} title={remove}
+            onClick={() => onRemove(portion)}><X size={15} aria-hidden="true" /></button>
+        </li>;
+      })}
+    </ul>)}
+  </section>;
+}
+
+function plannedAmount(meal: Meal) {
+  return "grams" in meal ? meal.grams : meal.servings;
+}
+
+function MealRow({ entry, busy, onEdit, onRemove }: {
+  entry: PlannedItem; busy: boolean; onEdit: (meal: Meal) => void; onRemove: () => void;
+}) {
+  const { t } = useLanguage();
+  const { meal } = entry;
+  const ingredient = "food_id" in meal;
+  const [day, setDay] = useState(meal.date);
+  const [quantity, setQuantity] = useState(String(plannedAmount(meal)));
+  const amount = Number(quantity);
+  const validAmount = Number.isFinite(amount) && amount > 0;
+  const dirty = day !== meal.date || amount !== plannedAmount(meal);
+  const name = entry.name ?? t(ingredient ? "foodEntryUnavailable" : "plannerDeletedRecipe");
+  return <li><form className="diet-meal" onSubmit={event => {
+    event.preventDefault();
+    if (validAmount) onEdit(ingredient ? { ...meal, date: day, grams: amount } : { ...meal, date: day, servings: amount });
+  }}>
+    <div className="diet-meal-name">
+      {entry.name ? <Link to={ingredient ? foodPath(meal.food_id) : "/recipes/" + meal.recipe_id}>{name}</Link> : <strong>{name}</strong>}
+      {entry.incomplete && <span className="muted">{t("plannerIncompleteRecipe")}</span>}
+    </div>
+    <label>{t("plannerMealDate")}<input type="date" value={day} onChange={event => setDay(event.target.value)} required /></label>
+    <label>{t(ingredient ? "plannerIngredientGrams" : "plannerServings")}<input type="number" value={quantity}
+      onChange={event => setQuantity(event.target.value)} min={ingredient ? "0" : ".001"} step="any" required /></label>
+    {dirty && <button className="button" disabled={busy || !validAmount}>{t("save")}</button>}
+    <button className="icon-button remove" type="button" disabled={busy} onClick={onRemove}
+      aria-label={t("plannerRemoveItem", { name })}><Trash2 size={17} aria-hidden="true" /></button>
+  </form></li>;
+}
+
+function totalUpperLimit(limit: UpperLimit | undefined, days: number) {
+  return limit?.scope === "total" ? limit.amount * days : undefined;
+}
+
+function progressState(amount: CalorieAmount | null, reference: Reference | undefined, basisDays: number,
+  upperLimit?: UpperLimit): keyof typeof progressLabels {
+  if (!amount) return "neutral";
+  const { min, max } = amount;
+  // Scaling and summing nutrient amounts can leave a small rounding difference at a bound.
+  const isBelow = (value: number, bound: number) => bound - value > 4 * Number.EPSILON * Math.max(value, bound);
+  const limit = totalUpperLimit(upperLimit, basisDays);
+  if (limit !== undefined && isBelow(limit, max)) return isBelow(limit, min) ? "aboveLimit" : "crossesLimit";
+  if (!reference || ["benchmark", "avoid"].includes(reference.kind)) return "neutral";
+  const low = reference.low * basisDays;
+  const high = reference.high === null ? null : reference.high * basisDays;
+  if (high !== null && isBelow(high, min)) return "above";
+  if (isBelow(max, low)) return "below";
+  return !isBelow(min, low) && (high === null || !isBelow(high, max)) ? "met" : "overlaps";
+}
+
+function ReferenceBar({ amount, reference, upperLimit, basisDays, state, incomplete, unit }: {
+  amount: CalorieAmount; reference?: Reference; upperLimit?: UpperLimit; basisDays: number; unit: string;
+  state: ReturnType<typeof progressState>; incomplete: boolean;
+}) {
+  const locale = useLanguage();
+  const { t, number } = locale;
+  const tooltip = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState<{ key: string; anchor: HTMLButtonElement }>();
+  const format = referenceNumber(reference, locale);
+  const low = (reference?.low ?? 0) * basisDays;
+  const high = (reference?.high ?? reference?.low ?? 0) * basisDays;
+  const limit = totalUpperLimit(upperLimit, basisDays);
+  // Keep space beyond the reference and expand the scale to fit the full intake.
+  const lastMark = Math.max(high, limit ?? 0);
+  const end = Math.max(lastMark > 0 ? lastMark * 1.25 : 1, amount.max);
+  const percent = (value: number) => Math.min(100, (value / end) * 100);
+  const marks: { value: number; label: string; isUpperLimit?: boolean }[] = [];
+  if (reference) {
+    if (reference.high === null || reference.low > 0) marks.push({ value: low,
+      label: reference.high === null ? t("plannerReference") : reference.kind === "ai_cdrr" ? "AI" : t("plannerReferenceMinimum"),
+    });
+    if (reference.high !== null) marks.push({ value: high,
+      label: reference.kind === "ai_cdrr" ? "CDRR" : t(reference.kind === "avoid" ? "plannerReference" : "plannerReferenceMaximum"),
+    });
+  }
+  if (limit !== undefined) marks.push({ value: limit, isUpperLimit: true,
+    label: t(basisDays > 1 ? "plannerUpperLimitPeriod" : "plannerUpperLimit"),
+  });
+  const fillWidth = percent(amount.max) + "%";
+  const intake = {
+    key: "intake", label: t(incomplete ? "plannerKnownIntake" : "plannerIntake"),
+    text: `${calorieAmountText(amount, number)} ${unit}`, style: { width: fillWidth },
+  };
+  const ticks = marks.map(({ value, label, isUpperLimit }) => ({
+    key: label, label, isUpperLimit, text: `${format(value)} ${unit}`, style: { insetInlineStart: percent(value) + "%" },
+  }));
+  const points = amount.max > 0 ? [intake, ...ticks] : ticks;
+  const activeText = points.find(({ key }) => key === active?.key)?.text;
+
+  useLayoutEffect(() => {
+    const tip = tooltip.current;
+    if (!tip) return;
+    if (!active || !activeText) {
+      if (tip.matches(":popover-open")) tip.hidePopover();
+      return;
+    }
+    const anchor = active.anchor.getBoundingClientRect();
+    if (!tip.matches(":popover-open")) tip.showPopover();
+    const { width, height } = tip.getBoundingClientRect();
+    const left = Math.max(12, Math.min(anchor.left + (anchor.width - width) / 2, window.innerWidth - width - 12));
+    tip.style.left = left + "px";
+    tip.style.top = (anchor.top >= height + 12 ? anchor.top - height : anchor.bottom) + "px";
+  }, [active, activeText, end]);
+
+  return <div className="diet-track-control" role="group" aria-label={t("plannerProgress")} onKeyDown={event => {
+    if (event.key === "Escape") setActive(undefined);
+  }}>
+    <div className="diet-track" data-state={state} data-incomplete={incomplete || undefined} aria-hidden="true">
+      <span className="diet-amount-max" style={{ width: fillWidth }} />
+      <span className="diet-amount-min" style={{ width: percent(amount.min) + "%" }} />
+      {ticks.map(({ key, style, isUpperLimit }) => <span key={key} className="diet-target-mark" data-upper-limit={isUpperLimit} style={style} />)}
+    </div>
+    {points.map(({ key, label, text, style }) => {
+      const show = (event: SyntheticEvent<HTMLButtonElement>) => setActive({ key, anchor: event.currentTarget });
+      const hide = () => setActive(current => current?.key === key ? undefined : current);
+      return <button key={key} type="button"
+        className={`diet-track-hit ${key === "intake" ? "diet-track-intake-hit" : "diet-track-reference-hit"}`}
+        style={style} aria-label={`${label} ${text}`}
+        onPointerEnter={show} onPointerLeave={hide} onFocus={show} onBlur={hide} />;
+    })}
+    <div ref={tooltip} popover="manual" role="tooltip" className="diet-track-tooltip">{activeText}</div>
+  </div>;
+}
+
+function NutritionOverview({ report, perDay, onInspect }: {
+  report: Report; perDay: boolean; onInspect: (group: NutrientGroup, key: string) => void;
+}) {
+  const locale = useLanguage();
+  const { t, number, language } = locale;
+  const days = perDay ? 1 : report.days;
+  const divisor = perDay ? report.days : 1;
+
+  function metric(group: NutrientGroup, key: string) {
+    const fullKey = nutrientKey(group, key);
+    const total = report.totals[fullKey];
+    const reference = report.daily_references[fullKey];
+    const upperLimit = report.daily_upper_limits[fullKey];
+    const amount = total.amount && { min: total.amount.min / divisor, max: total.amount.max / divisor };
+    const state = progressState(total.amount, reference, report.days, upperLimit);
+    const label = progressLabels[state];
+    const status = !amount ? t("plannerOverviewNoData") : label ? t(label)
+      : reference ? referenceLabel(reference, t) : t("plannerOverviewNoReference");
+    return { amount, reference, state, status, incomplete: !!amount && total.missing_entries > 0 };
+  }
+
+  const macros = overviewMacros.map(([key, Icon, label]) => ({
+    ...metric("composition", key), key, Icon, name: label ? t(label) : nutrientLabel(key, language), unit: nutrientUnit(key),
+  }));
+  const nutrients = overviewNutrients.map(([group, key, label]) => ({
+    ...metric(group, key), group, key, name: label ? t(label) : nutrientLabel(key, language),
+  }));
+  const hasIntake = report.entries.length > 0;
+  const showCoverage = report.days > 1 && report.planned_days < report.days;
+  const hasPartial = [...macros, ...nutrients].some(item => item.incomplete);
+
+  return <section className="diet-overview" aria-labelledby="diet-overview-heading">
+    <header className="diet-overview-header">
+      <h2 id="diet-overview-heading">{t("plannerOverview")}</h2>
+      {hasIntake && <span className="diet-overview-period muted">
+        {t(perDay ? "plannerDailyAverage" : "plannerPeriodTotal")}
+        {showCoverage && <> · {t("plannerDaysPlanned", { planned: report.planned_days, days: report.days })}</>}
+      </span>}
+    </header>
+    {hasIntake ? <>
+      <div className="diet-overview-macros">
+        {macros.map(({ key, name, unit, Icon, amount, reference, state, status, incomplete }) => {
+          const StatusIcon = progressIcons[state];
+          return <article key={key} aria-label={name}
+            className={"diet-overview-card" + (key === "energy_kcal" ? " diet-overview-energy" : "")}
+            data-state={state} data-incomplete={incomplete || undefined}>
+            <div className="diet-overview-card-title"><span><Icon size={18} aria-hidden="true" /></span><h3>{name}</h3></div>
+            <p className="diet-overview-value">{amount ? <>
+              <strong>{calorieAmountText(amount, number)}</strong> <span>{unit}</span>
+            </> : <strong>—</strong>}</p>
+            {reference && amount && <ReferenceBar amount={amount} reference={reference} basisDays={days}
+              state={state} incomplete={incomplete} unit={unit} />}
+            <div className="diet-overview-card-footer">
+              <span className="diet-overview-status"><StatusIcon size={15} aria-hidden="true" />{status}</span>
+              {reference && <span className="diet-overview-reference muted">
+                {t("plannerReference")} {dailyAmount(reference, unit, locale, days)}
+              </span>}
+            </div>
+          </article>;
+        })}
+      </div>
+      <div className="diet-overview-highlights">
+        <h3>{t("plannerOverviewNutrients")}</h3>
+        <ul className="diet-overview-nutrients">
+          {nutrients.map(({ group, key, name, state, status, incomplete }) => {
+            const StatusIcon = progressIcons[state];
+            return <li key={key}><button type="button" className="diet-overview-nutrient"
+              data-state={state} data-incomplete={incomplete || undefined} onClick={() => onInspect(group, key)}>
+              <span className="diet-overview-signal"><StatusIcon size={16} aria-hidden="true" /></span>
+              <span><strong>{name}</strong><small>{status}</small></span><ChevronRight size={15} aria-hidden="true" />
+            </button></li>;
+          })}
+        </ul>
+      </div>
+      {hasPartial && <p className="diet-overview-partial muted">{t("plannerOverviewPartial")}</p>}
+    </> : <p className="muted">{t("plannerOverviewEmpty")}</p>}
+  </section>;
+}
+
+function NutritionChart({ fields, report, day, revision, onProfile }: {
+  fields: FoodFields; report: Report; day: string; revision: number; onProfile: () => void;
+}) {
+  const locale = useLanguage();
+  const { t, language } = locale;
+  const [group, setGroup] = useState<NutrientGroup>("composition");
+  const [perDay, setPerDay] = useState(false);
+  const [targetsOnly, setTargetsOnly] = useState(false);
+  const [breakdownDay, setBreakdownDay] = useState("");
+  const chartHeading = useRef<HTMLHeadingElement>(null);
+  const breakdownDays = useMemo(() => {
+    const format = new Intl.DateTimeFormat(language, { dateStyle: "medium", timeZone: "UTC" });
+    const start = Date.parse(report.start + "T00:00:00Z");
+    return Array.from({ length: report.days }, (_, index) => {
+      const date = new Date(start + index * msPerDay);
+      return { date: date.toISOString().slice(0, 10), label: format.format(date) };
+    });
+  }, [language, report.start, report.days]);
+  const detailDay = breakdownDays.some(option => option.date === breakdownDay) ? breakdownDay
+    : breakdownDays.some(option => option.date === day) ? day : report.start;
+  const hasReferences = Object.keys(report.daily_references).length > 0;
+  const rows = plannerNutrients(fields, group).flatMap(key => {
+    const fullKey = nutrientKey(group, key);
+    const reference = report.daily_references[fullKey];
+    const upperLimit = report.daily_upper_limits[fullKey];
+    return targetsOnly && hasReferences && !reference && !upperLimit ? []
+      : [{ key, fullKey, reference, upperLimit, total: report.totals[fullKey] }];
+  });
+  const days = perDay ? 1 : report.days;
+  const divisor = perDay ? report.days : 1;
+  return <div className="diet-nutrition-content">
+    <NutritionOverview report={report} perDay={perDay} onInspect={(group, key) => {
+      setGroup(group);
+      const fullKey = nutrientKey(group, key);
+      if (!report.daily_references[fullKey] && !report.daily_upper_limits[fullKey]) setTargetsOnly(false);
+      chartHeading.current?.focus();
+    }} />
+    <section className="diet-chart" aria-labelledby="diet-chart-heading">
+      <header className="diet-chart-header">
+        <h2 id="diet-chart-heading" tabIndex={-1} ref={chartHeading}>{t("plannerNutrition")}</h2>
+        <div className="diet-chart-controls">
+          <label>{t("plannerAmountView")}<select value={perDay ? "average" : "total"}
+            onChange={event => setPerDay(event.target.value === "average")}>
+            <option value="total">{t("plannerPeriodTotal")}</option><option value="average">{t("plannerDailyAverage")}</option>
+          </select></label>
+          <label>{t("plannerShowNutrients")}<select value={targetsOnly && hasReferences ? "targets" : "all"}
+            onChange={event => setTargetsOnly(event.target.value === "targets")}>
+            <option value="all">{t("plannerAllNutrients")}</option>
+            <option value="targets" disabled={!hasReferences}>{t("plannerOnlyTargets")}</option>
+          </select></label>
+        </div>
+      </header>
+      {!hasReferences && <div className="diet-profile-prompt">
+        <p>{t("plannerProfilePrompt")}</p><button className="text-button" type="button" onClick={onProfile}>{t("plannerProfile")}</button>
+      </div>}
+      <TabBar selected={group} tabs={groups} name="plannerNutrientGroups" onSelect={setGroup} />
+      {hasReferences && <p className="muted diet-chart-note">{t("plannerMarkerNote")}
+        {report.days > 1 && rows.some(({ upperLimit }) => upperLimit?.scope === "total") && <> {t("plannerUpperLimitPeriodNote")}</>}
+      </p>}
+      <div className="table-scroll">
+        <table className="diet-nutrients" aria-label={t(groupTitles[group])}>
+          <thead><tr>
+            <th scope="col">{t("plannerNutrient")}</th>
+            <th scope="col">{t(perDay ? "plannerDailyAverage" : "plannerPeriodTotal")}</th>
+            <th scope="col">{t("plannerReference")}</th>
+            <th scope="col">{t("plannerProgress")}</th>
+          </tr></thead>
+          <tbody>{rows.map(({ key, fullKey, reference, upperLimit, total }) => {
+            const name = nutrientLabel(key, language);
+            const unit = nutrientUnit(key);
+            const amount = total.amount && { min: total.amount.min / divisor, max: total.amount.max / divisor };
+            const state = progressState(total.amount, reference, report.days, upperLimit);
+            const status = progressLabels[state];
+            const hasMark = reference || upperLimit?.scope === "total";
+            return <tr key={key}>
+              <th scope="row">{name}</th>
+              <td><NutrientBreakdown key={report.start + "/" + report.end} amount={amount} nutrient={fullKey} name={name}
+                unit={unit} days={breakdownDays} day={detailDay} onDay={setBreakdownDay} revision={revision} />
+              {total.missing_entries > 0 && <small className="muted">{t("plannerPartialCount", { count: total.missing_entries })}</small>}</td>
+              <td>
+                {reference && <>{dailyAmount(reference, unit, locale, days)} <small className="muted"><ReferenceCaption reference={reference} /></small></>}
+                {upperLimit && <UpperLimitCaption limit={upperLimit} unit={unit} days={days} />}
+                {!reference && !upperLimit && "—"}
+              </td>
+              <td className="diet-graph-cell">{hasMark && amount && <ReferenceBar amount={amount} reference={reference} upperLimit={upperLimit}
+                basisDays={days} state={state} incomplete={total.missing_entries > 0} unit={unit} />}
+                {status ? <small data-state={state}>{t(status)}</small> : (!hasMark || !amount) && "—"}
+              </td>
+            </tr>;
+          })}</tbody>
+        </table>
+      </div>
+    </section>
+  </div>;
+}
+
+export default function DietPlanner() {
+  const { t, language } = useLanguage();
+  const [period, setPeriod] = useState<Period>("daily");
+  const [day, setDay] = useState(() => localDate(new Date()));
+  const [revision, setRevision] = useState(0);
+  const [reload, setReload] = useState(0);
+  const [saved, setSaved] = useState<SavedPlan>();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<unknown>();
+  const [modal, setModal] = useState<"profile" | "targets" | "picker" | "ingredient" | "hotbar-recipes" | "hotbar-ingredient">();
+  const current = useResource<SavedPlan>(endpoints, reload);
+  const fields = useResource<FoodFields>("/nutrition/fields");
+  const report = useResource<Report>(endpoints + "/report" + query({ date: day, period }), revision);
+  const plan = saved ?? current.data;
+  const ingredientModal = modal === "ingredient" || modal === "hotbar-ingredient";
+
+  async function save(next: Plan) {
+    if (!plan || busy) return;
+    setBusy(true);
+    setError(undefined);
+    try {
+      setSaved(await api<SavedPlan>(endpoints, json({ record: next, token: plan.token }, "PUT")));
+      if (next.entries !== plan.record.entries || next.profile !== plan.record.profile) setRevision(value => value + 1);
+      setModal(undefined);
+    } catch (reason) {
+      setError(reason);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  function addPortions(portions: Portion[]) {
+    if (!plan || !portions.length) return;
+    const entries = portions.map(portion => ({ ...portion, id: crypto.randomUUID(), date: day }));
+    void save({ ...plan.record, entries: [...plan.record.entries, ...entries] });
+  }
+
+  function saveHotbar(hotbar: Portion[]) {
+    if (plan) void save({ ...plan.record, hotbar });
+  }
+
+  function pinPortions(portions: Portion[]) {
+    if (!plan || !portions.length) return;
+    const hotbar = new Map(plan.record.hotbar.map(portion => [portionKey(portion), portion]));
+    for (const portion of portions) hotbar.set(portionKey(portion), portion);
+    saveHotbar([...hotbar.values()]);
+  }
+
+  function removePin(portion: Portion) {
+    if (!plan) return;
+    const key = portionKey(portion);
+    saveHotbar(plan.record.hotbar.filter(item => portionKey(item) !== key));
+  }
+
+  function stepPeriod(direction: -1 | 1) {
+    const value = new Date(day + "T00:00:00Z");
+    if (period === "monthly") {
+      value.setUTCDate(1);
+      value.setUTCMonth(value.getUTCMonth() + direction);
+    } else {
+      value.setTime(value.getTime() + direction * (period === "weekly" ? 7 : 1) * msPerDay);
+    }
+    if (value.getUTCFullYear() >= 1 && value.getUTCFullYear() <= 9999) setDay(value.toISOString().slice(0, 10));
+  }
+
+  function updateMeal(meal: Meal) {
+    if (!plan) return;
+    void save({ ...plan.record, entries: plan.record.entries.map(entry => entry.id === meal.id ? meal : entry) });
+  }
+
+  return <div className="diet-planner">
+    <PageHeading title={t("dietPlanner")} actions={<>
+      <button className="button" type="button" onClick={() => setModal("targets")}><Info size={17} />{t("plannerTargets")}</button>
+      <button className="button" type="button" disabled={!plan || busy} onClick={() => {
+        setError(undefined);
+        setModal("profile");
+      }}><SlidersHorizontal size={17} />{t("plannerProfile")}</button>
+    </>} />
+    <ErrorBox error={current.error ?? fields.error ?? report.error ?? (modal === "profile" || ingredientModal ? undefined : error)} />
+    {error instanceof ApiError && error.status === 409 && <button className="button" type="button" onClick={() => {
+      setModal(undefined);
+      setError(undefined);
+      setSaved(undefined);
+      setReload(value => value + 1);
+      setRevision(value => value + 1);
+    }}>{t("plannerReload")}</button>}
+    <section className="diet-period" aria-label={t("plannerPeriod")}>
+      <TabBar selected={period} tabs={periods} name="plannerPeriod" onSelect={setPeriod} />
+      <div className="diet-date-navigation">
+        <button className="button" type="button" aria-label={t("plannerPrevious")} onClick={() => stepPeriod(-1)}>‹</button>
+        <input type="date" aria-label={t("plannerSelectDate")} min="0001-01-01" max="9999-12-31" value={day}
+          onChange={event => { if (event.target.validity.valid && event.target.value) setDay(event.target.value); }} />
+        <button className="button" type="button" aria-label={t("plannerNext")} onClick={() => stepPeriod(1)}>›</button>
+        <button className="text-button" type="button" onClick={() => setDay(localDate(new Date()))}>{t("plannerToday")}</button>
+      </div>
+      <div className="diet-period-label" aria-live="polite">
+        {report.data && <><strong>{periodLabel(report.data, language)}</strong>
+          <span className="muted">{t("plannerDaysPlanned", { planned: report.data.planned_days, days: report.data.days })}</span></>}
+      </div>
+    </section>
+    <Hotbar plan={plan} busy={busy} onPinRecipes={() => setModal("hotbar-recipes")}
+      onPinIngredient={() => { setError(undefined); setModal("hotbar-ingredient"); }}
+      onAdd={portion => addPortions([portion])} onRemove={removePin} onReorder={saveHotbar} />
+    <section aria-labelledby="diet-plan-heading" className="diet-plan">
+      <header><h2 id="diet-plan-heading">{t("plannerPlannedItems")}</h2>
+        <div className="diet-plan-actions">
+          <button type="button" className="button primary" disabled={!plan || busy} onClick={() => setModal("picker")}>
+            <Plus size={17} />{t("plannerAddRecipes")}</button>
+          <button type="button" className="button" disabled={!plan || busy} onClick={() => {
+            setError(undefined);
+            setModal("ingredient");
+          }}><Plus size={17} />{t("plannerAddIngredient")}</button>
+        </div>
+      </header>
+      {report.data?.entries.length === 0 && <p className="muted diet-empty">{t("plannerEmpty")}</p>}
+      {!!report.data?.entries.length && <ul>{report.data.entries.map(entry =>
+        <MealRow entry={entry} key={[entry.meal.id, entry.meal.date, plannedAmount(entry.meal)].join("/")} busy={busy} onEdit={updateMeal}
+          onRemove={() => plan && void save({ ...plan.record, entries: plan.record.entries.filter(meal => meal.id !== entry.meal.id) })} />,
+      )}</ul>}
+    </section>
+    {(report.pending || current.pending || fields.pending) && <p role="status" className="muted">{t("plannerLoading")}</p>}
+    {fields.data && report.lastData && <div hidden={!report.data}>
+      <NutritionChart fields={fields.data} report={report.data ?? report.lastData} day={day} revision={revision} onProfile={() => {
+        setError(undefined);
+        setModal("profile");
+      }} />
+    </div>}
+    {(modal === "picker" || modal === "hotbar-recipes") && <RecipePicker
+      title={modal === "hotbar-recipes" ? t("plannerPinRecipes") : undefined} onClose={() => setModal(undefined)} onAdd={rows => {
+        setModal(undefined);
+        const portions = recipePortions(rows);
+        if (modal === "hotbar-recipes") pinPortions(portions);
+        else addPortions(portions);
+      }} />}
+    {ingredientModal && <IngredientPlanDialog label={t(modal === "hotbar-ingredient" ? "plannerPinIngredient" : "plannerAddIngredient")}
+      busy={busy} error={error} onClose={() => setModal(undefined)} onAdd={portion => {
+        if (modal === "hotbar-ingredient") pinPortions([portion]);
+        else addPortions([portion]);
+      }} />}
+    {modal === "profile" && plan && <ProfileDialog profile={plan.record.profile} fields={fields.data} saving={busy} error={error}
+      onClose={() => setModal(undefined)} onSave={profile => void save({ ...plan.record, profile })} />}
+    {modal === "targets" && <TargetInfo fields={fields.data} report={report.data} onClose={() => setModal(undefined)} />}
+  </div>;
+}

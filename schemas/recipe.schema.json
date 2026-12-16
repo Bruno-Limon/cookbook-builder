@@ -125,9 +125,11 @@
           "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
         },
         "quantity": {
+          "description": "Measured amount in grams when the legacy unit is absent or null.",
           "$ref": "#/$defs/quantity"
         },
         "unit": {
+          "description": "Optional legacy unit. Omit for new gram amounts.",
           "anyOf": [
             {
               "type": "string",
@@ -144,6 +146,7 @@
           "minLength": 1
         },
         "preparation": {
+          "description": "Optional legacy preparation note. Write new preparation directions in the method.",
           "anyOf": [
             {
               "type": "string",
@@ -184,9 +187,7 @@
       "required": [
         "name",
         "quantity",
-        "unit",
         "original_text",
-        "preparation",
         "group",
         "optional"
       ]
