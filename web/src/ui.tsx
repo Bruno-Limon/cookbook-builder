@@ -69,13 +69,15 @@ export function DiagnosticMessage({ message, fallback }: { message: string; fall
   return translated ?? <>{t(fallback)}<TechnicalDetails messages={[message]} /></>;
 }
 
-export function TabBar<T extends string>({ selected, tabs, onSelect, name }: {
+export function TabBar<T extends string>({ selected, tabs, onSelect, name, children }: {
   selected: T; tabs: readonly (readonly [T, MessageKey])[]; onSelect: (tab: T) => void; name: MessageKey;
+  children?: ReactNode;
 }) {
   const { t } = useLanguage();
   return <div className="tabs" role="group" aria-label={t(name)}>
     {tabs.map(([tab, label]) => <button key={tab} type="button" aria-pressed={tab === selected}
       onClick={() => onSelect(tab)}>{t(label)}</button>)}
+    {children}
   </div>;
 }
 

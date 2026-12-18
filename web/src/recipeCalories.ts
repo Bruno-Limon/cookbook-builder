@@ -10,7 +10,7 @@ type IngredientCalories = { amount: CalorieAmount | null; issue: CalorieIssue | 
 type CaloriePreview = {
   total: CalorieAmount | null; ingredients: IngredientCalories[]; card_text: string; nutrition?: RecipeNutrition;
 };
-export type CalorieState = { data?: CaloriePreview; pending: boolean; failed: boolean };
+export type CalorieState = { data?: CaloriePreview; lastData?: CaloriePreview; pending: boolean; failed: boolean };
 
 export function useRecipeCalories(recipe: Recipe | undefined, revision: number, includeNutrition = false): CalorieState {
   const [refresh, setRefresh] = useState(0);
@@ -41,7 +41,7 @@ export function useRecipeCalories(recipe: Recipe | undefined, revision: number, 
     return () => controller.abort();
   }, [body, key, path]);
   const current = response?.key === key ? response : undefined;
-  return { data: current?.data, pending: key !== null && !current, failed: !!current && !current.data };
+  return { data: current?.data, lastData: response?.data, pending: key !== null && !current, failed: !!current && !current.data };
 }
 
 export function calorieAmountText(amount: CalorieAmount, quantity: (value: number) => string) {

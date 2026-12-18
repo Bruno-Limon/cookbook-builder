@@ -14,7 +14,7 @@ pytest.importorskip("httpx")
 from fastapi.testclient import TestClient
 
 from src.models.card_design import CardDesign
-from src.models.nutrition import FoodInput, Nutrients
+from src.models.nutrition import FoodInput, Nutrients, Vitamins
 from src.renderers.classic import ClassicRenderer
 from src.repositories.assets import PORTRAIT, AssetStore
 from src.repositories.files import atomic_write, json_bytes, read_json
@@ -108,9 +108,19 @@ def test_recipe_calories_use_the_catalog_in_drafts_and_saved_card_previews(clien
     assert overview["totals"]["protein_g"] == {"amount": {"min": 5, "max": 7}, "missing_entries": 0}
     assert overview["totals"]["minerals.iron_mg"] == {"amount": {"min": 4, "max": 5.6}, "missing_entries": 1}
     assert overview["totals"]["vitamins.vitamin_c_mg"] == {"amount": None, "missing_entries": 1}
-    rounded = client.post(endpoint, json={"ingredients": [{**portions[0], "quantity": 3.4375}]}).json()
-    assert rounded["total"] == rounded["ingredients"][0]["amount"] == {"min": 8.2, "max": 8.2}
-    assert rounded["card_text"] == "8.2 kcal"
+    fractional = client.post(endpoint, params=nutrition_params, json={
+        "ingredients": [{**portions[0], "quantity": {"min": 3.4375, "max": 3.7}}],
+    }).json()
+    assert fractional["total"] == fractional["ingredients"][0]["amount"] == {"min": 8, "max": 8}
+    assert fractional["card_text"] == "8 kcal"
+    assert fractional["nutrition"]["totals"]["energy_kcal"]["amount"] == pytest.approx({"min": 8.25, "max": 8.88})
+    small_portion = {**portions[0], "quantity": .4}
+    summed = client.post(endpoint, json={"ingredients": [small_portion, small_portion]}).json()
+    assert [row["amount"] for row in summed["ingredients"]] == [{"min": 0, "max": 0}] * 2
+    assert summed["total"] == {"min": 1, "max": 1}
+    manual = client.post(endpoint, params=nutrition_params, json={"ingredients": portions, "calories": 123.95}).json()
+    assert manual["card_text"] == "123 kcal"
+    assert manual["nutrition"]["totals"]["energy_kcal"]["amount"] == {"min": 123.95, "max": 123.95}
     incomplete = {**portions[0], "quantity": {"min": None, "max": 70}}
     assert client.post(endpoint, json={"ingredients": [incomplete, portions[1]]}).json()["card_text"] == "Calories pending"
     override = client.post(endpoint, params=nutrition_params, json={
@@ -279,6 +289,55 @@ def test_diet_plan_tracks_standalone_ingredients_in_grams(client, workspace):
     saved = response.json()
     saved["record"]["entries"] = []
     assert client.put(url, json=saved).status_code == 200
+
+
+def test_diet_nutrition_preview_matches_confirmed_portions_and_never_saves(client, workspace, sample):
+    food = workspace.foods.create(FoodInput(name="Preview food", nutrients=Nutrients(
+        energy_kcal=200, protein_g=10, vitamins=Vitamins(vitamin_k_phylloquinone_mcg=40),
+    )))
+    ingredient = {**sample["ingredients"][0], "food_id": food.id, "quantity": {"min": 50, "max": 100}}
+    ingredient.pop("unit")
+    recipe = {**sample, "servings": 2, "calories": 300, "ingredients": [
+        ingredient, {**ingredient, "food_id": None, "quantity": None, "original_text": "Seasoning"},
+    ]}
+    assert client.post("/api/recipes", json=recipe).status_code == 201
+    url = "/api/diet-planner"
+    day = "2024-02-29"
+    portions = [{"recipe_id": recipe["id"], "servings": 1.5}, {"food_id": food.id, "grams": 25}]
+    empty = client.post(url + "/preview", json={"date": day, "token": None, "portions": portions})
+    assert empty.status_code == 200, empty.text
+    assert empty.json()["current"]["energy_kcal"] == {"amount": {"min": 0, "max": 0}, "missing_entries": 0}
+    assert empty.json()["projected"] == empty.json()["added"]
+    assert client.get(url).json()["token"] is None
+    baseline = [{"id": str(uuid4()), "food_id": food.id, "date": date, "grams": grams}
+                for date, grams in ((day, 100), ("2024-03-01", 50), ("2024-03-11", 200))]
+    response = client.put(url, json={"token": None, "record": {"entries": baseline}})
+    assert response.status_code == 200, response.text
+    saved = response.json()
+    request = {"date": day, "period": "weekly", "token": saved["token"], "portions": portions}
+    response = client.post(url + "/preview", json=request)
+    assert response.status_code == 200, response.text
+    preview = response.json()
+    protein = "protein_g"
+    vitamin = "vitamins.vitamin_k_phylloquinone_mcg"
+    assert preview["current"] == client.get(url + "/report", params={"date": day, "period": "weekly"}).json()["totals"]
+    assert preview["added"][protein] == {"amount": {"min": 6.25, "max": 10}, "missing_entries": 1}
+    assert preview["added"][vitamin] == {"amount": {"min": 25, "max": 40}, "missing_entries": 1}
+    assert preview["projected"][vitamin] == {"amount": {"min": 85, "max": 100}, "missing_entries": 1}
+    assert preview["projected"]["energy_kcal"] == {"amount": {"min": 575, "max": 575}, "missing_entries": 0}
+    assert preview["added"]["dietary_fiber_g"] == {"amount": None, "missing_entries": 2}
+    for changes, status in (
+        ({"token": None}, 409), ({"portions": []}, 422),
+        ({"portions": [{"food_id": food.id, "grams": 0}]}, 422),
+        ({"portions": [{"food_id": "missing-food", "grams": 10}]}, 404),
+        ({"portions": [{"recipe_id": str(uuid4()), "servings": 1}]}, 404),
+    ):
+        assert client.post(url + "/preview", json={**request, **changes}).status_code == status
+    assert client.get(url).json() == saved
+    additions = [{**portion, "id": str(uuid4()), "date": day} for portion in portions]
+    response = client.put(url, json={"token": saved["token"], "record": {"entries": baseline + additions}})
+    assert response.status_code == 200, response.text
+    assert client.get(url + "/report", params={"date": day, "period": "weekly"}).json()["totals"] == preview["projected"]
 
 
 def test_diet_planner_hotbar_persists_portions_and_validates_references(client, workspace, saved):
@@ -551,6 +610,57 @@ def test_recipe_list_sorts_numeric_columns_before_paging(client, workspace, samp
     assert [row["difficulty"] for row in ratings] == [5, 2, 2]
     assert client.get(url, params={"sort": "nonexistent"}).status_code == 422
     assert client.get(url, params={"sort": "difficulty", "direction": "sideways"}).status_code == 422
+
+
+def test_nutrient_order_uses_recipe_amounts_and_preserves_filters(client, workspace, sample):
+    foods = {name: workspace.foods.create(FoodInput(name=name, nutrients=Nutrients(
+        vitamins=Vitamins(vitamin_k_phylloquinone_mcg=amount),
+    ))) for name, amount in (("Rich food", 40), ("Lower food", 10), ("Zero food", 0), ("Unknown food", None))}
+    nutrient = "vitamins.vitamin_k_phylloquinone_mcg"
+
+    def add(name, course, food, quantity, partial=False):
+        ingredient = {**sample["ingredients"][0], "food_id": foods[food].id, "quantity": quantity}
+        ingredient.pop("unit")
+        ingredients = [ingredient]
+        if partial:
+            ingredients.append({**ingredient, "food_id": None, "quantity": None, "original_text": "Seasoning"})
+        return workspace.recipes.create(workspace.recipes.contracts.recipe({
+            **sample, "name": name, "id": str(uuid4()), "slug": None, "ingredients": ingredients,
+            "classification": {**sample["classification"], "course": [course]},
+        }))
+
+    add("Range appetizer", "appetizer", "Rich food", {"min": 50, "max": 200}, partial=True)
+    large = add("Large appetizer", "appetizer", "Lower food", 500)
+    legacy = {**large.document(), "difficulty": True}
+    atomic_write(workspace.recipes.path(large.id), json_bytes(legacy))
+    add("Zero appetizer", "appetizer", "Zero food", 100)
+    add("Unknown appetizer", "appetizer", "Unknown food", 100)
+    add("Main dish", "main", "Rich food", 1000)
+    params = {"course": "appetizer", "nutrient": nutrient, "limit": 2}
+    response = client.get("/api/recipes", params=params)
+    assert response.status_code == 200, response.text
+    page = response.json()
+    assert page["total"] == 4
+    assert [row["name"] for row in page["items"]] == ["Range appetizer", "Large appetizer"]
+    assert page["items"][0]["nutrient_total"] == {"amount": {"min": 20, "max": 80}, "missing_entries": 1}
+    assert page["items"][1]["nutrient_total"] == {"amount": {"min": 50, "max": 50}, "missing_entries": 0}
+    page = client.get("/api/recipes", params={**params, "offset": 2}).json()
+    assert [row["name"] for row in page["items"]] == ["Zero appetizer", "Unknown appetizer"]
+    assert page["items"][0]["nutrient_total"] == {"amount": {"min": 0, "max": 0}, "missing_entries": 0}
+    assert page["items"][1]["nutrient_total"] == {"amount": None, "missing_entries": 1}
+    assert client.get("/api/recipes", params={"nutrient": "unknown"}).status_code == 422
+    ranked = client.get("/api/nutrition", params={"nutrient": nutrient}).json()["items"]
+    assert [(row["name"], row["nutrient_amount"]) for row in ranked] == [
+        ("Rich food", 40), ("Lower food", 10), ("Zero food", 0), ("Unknown food", None),
+    ]
+    assert client.get("/api/nutrition", params={"nutrient": "unknown"}).status_code == 422
+    lower = foods["Lower food"]
+    workspace.foods.update(lower.id, FoodInput(name=lower.name, nutrients=Nutrients(
+        vitamins=Vitamins(vitamin_k_phylloquinone_mcg=20),
+    )), token=food_token(lower))
+    refreshed = client.get("/api/recipes", params=params).json()["items"]
+    assert refreshed[0]["name"] == large.name
+    assert refreshed[0]["nutrient_total"]["amount"] == {"min": 100, "max": 100}
 
 
 def test_recipe_list_filters_linked_food_groups_and_ingredients(client, workspace, sample):

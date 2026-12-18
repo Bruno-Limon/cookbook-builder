@@ -57,6 +57,7 @@ const charts: Record<Group, readonly (readonly [string, MessageKey])[]> = {
 type Drill = { title: (copy: Localizer) => string; test: (row: AnalyticsRow) => boolean };
 type Spec = {
   data: Data[]; horizontal?: boolean; stack?: boolean; height?: number; x?: string; y?: string;
+  calorieAxis?: "x" | "y";
   values?: { name: string; count: number; value: Bucket }[];
   note?: string; numeric?: Numeric; drill?: (point: PlotDatum) => Drill | undefined;
 };
@@ -167,10 +168,10 @@ function plotSpecification(report: Report, key: string, copy: Localizer): Spec {
   if (key === "scatter") {
     const rows = report.recipes.filter(row => row.time !== null && row.calories !== null);
     return {
-      data: rows.length ? [{ type: "scatter", mode: "markers", x: rows.map(row => row.time), y: rows.map(row => row.calories),
+      data: rows.length ? [{ type: "scatter", mode: "markers", x: rows.map(row => row.time), y: rows.map(row => Math.floor(row.calories!)),
         text: rows.map(row => row.name), customdata: rows.map((_, index) => index), marker: { opacity: .7 },
-        hovertemplate: "%{text}<br>%{x} min · %{y} kcal<extra></extra>" }] : [],
-      x: t("totalTimeMinutes"), y: t("recordedCaloriesKcal"), height: 360,
+        hovertemplate: "%{text}<br>%{x} min · %{y:.0f} kcal<extra></extra>" }] : [],
+      x: t("totalTimeMinutes"), y: t("recordedCaloriesKcal"), calorieAxis: "y", height: 360,
       note: t(rows.length === 1 ? "oneRecipeHasBoth" : "recipesHaveBoth", { count: rows.length }),
       drill: point => {
         const row = rows[Number(point.customdata)];
@@ -227,16 +228,21 @@ function plotSpecification(report: Report, key: string, copy: Localizer): Spec {
   } as const;
   if (Object.hasOwn(numericLabels, key)) {
     const field = key as keyof typeof numericLabels;
-    const values = report.recipes.flatMap(row => row[field] === null ? [] : [row[field]]);
+    const values = report.recipes.flatMap(row => row[field] === null ? [] : [field === "calories" ? Math.floor(row[field]) : row[field]]);
     const counts = new Map<number, number>();
     for (const value of values) counts.set(value, (counts.get(value) ?? 0) + 1);
     const distinct = [...counts].sort(([first], [second]) => first - second);
+    const calorieBins = field === "calories" && distinct.length > 12 ? {
+      start: distinct[0][0], end: distinct[distinct.length - 1][0] + 1,
+      size: Math.max(1, Math.ceil((distinct[distinct.length - 1][0] - distinct[0][0] + 1) / 16)),
+    } : undefined;
     return {
       data: values.length ? distinct.length <= 12
         ? [{ type: "bar", x: distinct.map(([value]) => value), y: distinct.map(([, count]) => count),
           hovertext: distinct.map(([, count]) => recipeCount(t, count)), hovertemplate: "%{x}<br>%{hovertext}<extra></extra>" }]
-        : [{ type: "histogram", x: values, hovertemplate: "%{x}<br>" + t("recipes") + ": %{y}<extra></extra>" }] : [],
-      x: t(numericLabels[field]), y: t("recipes"), numeric: report.numeric[field], height: 345,
+        : [{ type: "histogram", x: values, xbins: calorieBins, hovertemplate: "%{x}<br>" + t("recipes") + ": %{y}<extra></extra>" }] : [],
+      x: t(numericLabels[field]), y: t("recipes"), calorieAxis: field === "calories" ? "x" : undefined,
+      numeric: report.numeric[field], height: 345,
     };
   }
   const frequencies = key === "difficulty" ? [...count(key)].sort((a, b) => Number(a.value ?? 6) - Number(b.value ?? 6)) : count(key);
@@ -268,8 +274,10 @@ function Chart({ spec, title, onSelect }: { spec: Spec; title: string; onSelect:
       paper_bgcolor: "transparent", plot_bgcolor: "transparent", font, colorway,
       separators: decimal + thousands,
       margin: { t: 12, r: 24, b: 55, l: 38 },
-      xaxis: { title: { text: spec.x ?? "" }, automargin: true, gridcolor: gridColor, zerolinecolor: gridColor },
-      yaxis: { title: { text: spec.y ?? "" }, automargin: true, gridcolor: gridColor, zerolinecolor: gridColor },
+      xaxis: { title: { text: spec.x ?? "" }, automargin: true, gridcolor: gridColor, zerolinecolor: gridColor,
+        tickformat: spec.calorieAxis === "x" ? ",.0f" : undefined },
+      yaxis: { title: { text: spec.y ?? "" }, automargin: true, gridcolor: gridColor, zerolinecolor: gridColor,
+        tickformat: spec.calorieAxis === "y" ? ",.0f" : undefined },
       legend: { orientation: "h", y: -.22 },
       modebar: { color: color("--muted"), activecolor: color("--accent-ink"), bgcolor: "transparent" },
       hoverlabel: { bgcolor: color("--field"), bordercolor: color("--control-line"), font: { color: font.color } },
@@ -308,7 +316,7 @@ function Chart({ spec, title, onSelect }: { spec: Spec; title: string; onSelect:
     {spec.numeric && <dl className="numeric-legend">
       {([["known", spec.numeric.known], ["missing", spec.numeric.missing], ["minimum", spec.numeric.minimum],
         ["median", spec.numeric.median], ["mean", spec.numeric.mean], ["maximum", spec.numeric.maximum]] as const).map(([field, value]) =>
-        <div key={field}><dt>{t(field)}</dt><dd>{value == null ? "—" : number(value)}</dd></div>)}
+        <div key={field}><dt>{t(field)}</dt><dd>{value == null ? "—" : number(spec.calorieAxis === "x" ? Math.floor(value) : value)}</dd></div>)}
     </dl>}
     {spec.data.length ? <div ref={element} className="chart-plot" role="img" aria-label={t("namedChart", { name: title })} />
       : <p className="empty small-empty">{t("chartEmpty")}</p>}
@@ -354,7 +362,7 @@ function ReportView({ report }: { report: Report }) {
         {rows.slice(page * pageSize, (page + 1) * pageSize).map(row => <tr key={row.id}>
           <td><Link to={"/recipes/" + row.id}>{row.name}</Link></td>
           <td>{row.classification.course.map(value => classificationLabel(t, value)).join(", ") || "—"}</td>
-          <td>{row.time == null ? "—" : quantity(row.time)}</td><td>{row.calories == null ? "—" : quantity(row.calories)}</td>
+          <td>{row.time == null ? "—" : quantity(row.time)}</td><td>{row.calories == null ? "—" : quantity(Math.floor(row.calories))}</td>
           <td>{number(row.ingredient_count)}</td><td>{number(row.instruction_count)}</td>
         </tr>)}
       </tbody></table>

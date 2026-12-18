@@ -175,6 +175,9 @@ tbody tr:last-child td { border-bottom: 0 }
 td { overflow-wrap: anywhere }
 .recipe-table th:first-child, .recipe-table td:first-child { width: 45px; text-align: center }
 .recipe-table td:nth-child(2) { min-width: 170px }
+.recipe-nutrient-order small { display: block; font-size: .75rem; font-weight: normal }
+.recipe-nutrient-order { font-variant-numeric: tabular-nums }
+.nutrient-order { min-width: 10rem; max-width: min(100%, 19rem) }
 .recipe-table-actions { width: 52px; text-align: center }
 .sort-header { padding: 0 }
 .sort-button {
@@ -253,6 +256,11 @@ td { overflow-wrap: anywhere }
 .editor-panel { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; min-width: 0 }
 .editor-body { padding: .95rem }
 .editor-footer { padding: .68rem .95rem; border-top: 1px solid var(--line); font-size: .88rem }
+.recipe-nutrition-pane {
+  display: flex; flex-direction: column; position: sticky; top: .8rem; max-height: calc(100dvh - 1.6rem);
+}
+.recipe-nutrition-heading { flex: none; padding: .6rem .95rem; border-bottom: 1px solid var(--line) }
+.recipe-nutrition-content { min-height: 0; overflow-y: auto; scrollbar-gutter: stable }
 .workspace-warnings { padding: .6rem 1.85rem; color: var(--danger); font-size: .83rem }
 .tabs { display: flex; flex-wrap: wrap; gap: 0 .92rem; border-bottom: 1px solid var(--line); align-items: end }
 .editor-panel > .tabs { padding: 0 .9rem }
@@ -426,6 +434,10 @@ dialog::backdrop { background: var(--scrim) }
   flex: none; padding: .75rem .95rem; border-bottom: 1px solid var(--line);
   grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
 }
+.ingredient-picker-controls > .nutrient-order { grid-column: 1 / -1; max-width: none; min-width: 0 }
+.ingredient-ranked-heading { margin: 0 .45rem .45rem }
+.ingredient-ranked-option small { display: block }
+.ingredient-ranked-option > strong { flex: none; font-variant-numeric: tabular-nums }
 .ingredient-picker-results { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: .7rem .95rem }
 .ingredient-picker-results ul { list-style: none; padding: 0 }
 .ingredient-group-list {
@@ -502,6 +514,8 @@ dialog::backdrop { background: var(--scrim) }
 }
 @media (max-width: 660px) {
   .workspace-grid { grid-template-columns: minmax(0, 1fr) }
+  .recipe-nutrition-pane { position: static; max-height: none }
+  .recipe-nutrition-content { overflow: visible }
   .course-colors-editor { grid-template-columns: minmax(0, 440px) }
   .page-heading { align-items: flex-start }
   .print-options { left: 0; right: auto }

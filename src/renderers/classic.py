@@ -5,6 +5,7 @@ from dataclasses import dataclass, field, replace
 from io import BytesIO
 from itertools import chain, groupby
 from json import dumps
+from math import floor
 from pathlib import Path
 from uuid import UUID
 
@@ -37,16 +38,14 @@ def card_calorie_text(
     override: int | float | None, calculated: CalorieAmount | None, language: str | None,
 ) -> str:
     if override is not None:
-        return f"{override} kcal"
+        return f"{floor(override)} kcal"
     base_language = (language or "").lower().partition("-")[0]
     if calculated is None:
         return {"it": "Calorie da calcolare", "es": "Calorías pendientes"}.get(base_language, "Calories pending")
-    shown = calculated.rounded()
-    lower = f"{shown.min:.1f}".removesuffix(".0")
-    upper = f"{shown.max:.1f}".removesuffix(".0")
+    shown = calculated.floored()
+    lower = str(shown.min)
+    upper = str(shown.max)
     value = lower if lower == upper else f"{lower}–{upper}"
-    if base_language in {"it", "es"}:
-        value = value.replace(".", ",")
     return f"{value} kcal"
 
 

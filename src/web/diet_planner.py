@@ -6,12 +6,14 @@ from uuid import UUID
 from fastapi import APIRouter, Query
 from pydantic import Field
 
-from src.models.diet_planner import DietPeriod, DietPlan, IngredientPortion, RecipePortion, portion_id
+from src.models.diet_planner import DietPeriod, DietPlan, IngredientPortion, Portion, RecipePortion, portion_id
 from src.models.recipe import Conflict, NotFound, Record
 from src.repositories.diet_planner import DietPlannerRepository
 from src.repositories.nutrition import JsonFoodRepository
 from src.repositories.recipes import JsonRecipeRepository
-from src.services.diet_planner import DietReport, NutrientBreakdown, nutrient_breakdown, report_nutrition
+from src.services.diet_planner import (
+    DietNutritionPreview, DietReport, NutrientBreakdown, nutrient_breakdown, preview_nutrition, report_nutrition,
+)
 from src.services.diet_references import DRI_TABLES, ENERGY_DRI, FOLATE_DRI, NIACIN_DRI, USDA_DRI
 
 
@@ -19,6 +21,13 @@ class PlanChange(Record):
     record: DietPlan
     token: Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")] | None
     names: dict[str, str | None] = Field(default_factory=dict, description="Display names are resolved on save.")
+
+
+class PlanPreview(Record):
+    day: date = Field(alias="date")
+    period: DietPeriod = "daily"
+    portions: tuple[Portion, ...] = Field(min_length=1)
+    token: Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")] | None
 
 
 def _links(record: DietPlan) -> set[tuple[UUID | None, UUID | str]]:
@@ -76,6 +85,13 @@ def diet_planner_routes(
     def plan_report(day: Annotated[date, Query(alias="date")], period: DietPeriod = "daily") -> DietReport:
         plan, _ = plans.read()
         return report_nutrition(plan, day, period, recipes.get_many, foods.snapshot().entries)
+
+    @router.post("/preview")
+    def plan_preview(change: PlanPreview) -> DietNutritionPreview:
+        plan, token = plans.read()
+        if token != change.token:
+            raise Conflict("The diet plan changed since it was opened. Reload it before previewing.")
+        return preview_nutrition(plan, change.day, change.period, change.portions, recipes.get_many, foods.snapshot().entries)
 
     @router.get("/breakdown")
     def breakdown(day: Annotated[date, Query(alias="date")], nutrient: str) -> NutrientBreakdown:

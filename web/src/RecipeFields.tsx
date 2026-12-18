@@ -8,6 +8,7 @@ import type { FoodRow } from "./foodCatalog";
 import { useLanguage } from "./i18n";
 import { RecipeFoodField } from "./IngredientPicker";
 import type { MessageKey } from "./messages";
+import { nutrientFormatter } from "./nutritionLabels";
 import { calorieAmountText, type CalorieState } from "./recipeCalories";
 import type { ArtworkOptions, Asset, Dietary, Ingredient, Instruction, Options, Origin, Recipe, Source } from "./types";
 import { FieldError, MoveButtons, moved, numeric, optional, Thumbnail, truth } from "./ui";
@@ -97,10 +98,13 @@ export function RecipeDetails({ recipe, update, error, artwork, calories }: Artw
         onChange={event => update({ ...recipe, time: numeric(event.target.value) })} />
         <FieldError error={error} path={["time"]} /></label>
       <div className="recipe-calorie-field">
-        <label>{t("caloriesKcal")}<input type="number" min="0" step="any" placeholder={t("automatic")} value={recipe.calories ?? ""}
-          onChange={event => update({ ...recipe, calories: numeric(event.target.value) })} /></label>
+        <label>{t("caloriesKcal")}<input type="number" min="0" step="1" placeholder={t("automatic")}
+          value={recipe.calories == null ? "" : Math.floor(recipe.calories)} onChange={event => {
+            const value = numeric(event.target.value);
+            update({ ...recipe, calories: value === null ? null : Math.floor(value) });
+          }} /></label>
         <output className="muted" aria-label={t("calculatedCalories")}>{automaticCalories
-          ? t("calculatedCaloriesValue", { value: calorieAmountText(automaticCalories, quantity) })
+          ? t("calculatedCaloriesValue", { value: calorieAmountText(automaticCalories, nutrientFormatter("kcal", quantity)) })
           : t(calories.pending ? "calculatingCalories" : calories.failed ? "calorieCalculationUnavailable" : "caloriesPending")}</output>
         <small className="muted">{t(recipe.calories == null ? "calorieOverrideHelp" : "calorieOverrideActive")}</small>
         <FieldError error={error} path={["calories"]} />
@@ -268,7 +272,7 @@ export function RecipeIngredients({ recipe, update, error, calories }: RecipeFie
 
   function rowCalories(index: number) {
     const amount = calories.data?.ingredients[index]?.amount;
-    return amount ? t("caloriesValue", { value: calorieAmountText(amount, quantity) })
+    return amount ? t("caloriesValue", { value: calorieAmountText(amount, nutrientFormatter("kcal", quantity)) })
       : t(calories.pending ? "calculatingCalories" : calories.failed ? "calorieCalculationUnavailable" : "caloriesPending");
   }
   function rowNutrition(index: number) {

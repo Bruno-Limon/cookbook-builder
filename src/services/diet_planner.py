@@ -4,11 +4,11 @@ from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import date
 from math import fsum, isfinite
-from uuid import UUID
+from uuid import UUID, uuid4
 
-from src.models.diet_planner import DietPeriod, DietPlan, PlannedIngredient, PlannedMeal
+from src.models.diet_planner import DietPeriod, DietPlan, PlannedIngredient, PlannedMeal, Portion, RecipePortion
 from src.models.nutrition import CalorieAmount, CaloriePortion, FoodBasis, FoodEntry, NUTRIENT_KEYS
-from src.models.recipe import Ingredient, InvalidField, QuantityRange, Recipe
+from src.models.recipe import Ingredient, InvalidField, NotFound, QuantityRange, Recipe
 from src.services.diet_references import DailyReference, DailyUpperLimit, adult_upper_limits, profile_references
 from src.services.recipe_calories import ingredient_grams
 
@@ -68,6 +68,13 @@ class DietReport:
     totals: dict[str, NutrientTotal]
     daily_references: dict[str, DailyReference]
     daily_upper_limits: dict[str, DailyUpperLimit]
+
+
+@dataclass(frozen=True)
+class DietNutritionPreview:
+    current: dict[str, NutrientTotal]
+    added: dict[str, NutrientTotal]
+    projected: dict[str, NutrientTotal]
 
 
 @dataclass(frozen=True)
@@ -207,6 +214,40 @@ def report_nutrition(
         start, end, (end - start).days + 1, len({meal.date for meal in meals}), tuple(entries), totals,
         profile_references(plan.profile), adult_upper_limits(plan.profile),
     )
+
+
+def preview_nutrition(
+    plan: DietPlan,
+    day: date,
+    period: DietPeriod,
+    portions: Sequence[Portion],
+    load_recipes: Callable[[set[UUID]], Mapping[UUID, Recipe]],
+    foods: Mapping[str, FoodEntry],
+) -> DietNutritionPreview:
+    """Calculate an unsaved addition and its effect using one recipe and food snapshot."""
+    added = tuple(
+        PlannedMeal(id=uuid4(), date=day, recipe_id=portion.recipe_id, servings=portion.servings)
+        if isinstance(portion, RecipePortion)
+        else PlannedIngredient(id=uuid4(), date=day, food_id=portion.food_id, grams=portion.grams)
+        for portion in portions
+    )
+    entries = plan.entries + added
+    start, end = _period_dates(day, period)
+    recipes = load_recipes({meal.recipe_id for meal in entries
+                            if isinstance(meal, PlannedMeal) and start <= meal.date <= end})
+    for meal in added:
+        if isinstance(meal, PlannedMeal) and meal.recipe_id not in recipes:
+            raise NotFound(f"recipe {meal.recipe_id} not found")
+        if isinstance(meal, PlannedIngredient) and meal.food_id not in foods:
+            raise NotFound(f"food {meal.food_id} not found")
+
+    def selected(ids: set[UUID]) -> Mapping[UUID, Recipe]:
+        return {key: recipe for key, recipe in recipes.items() if key in ids}
+
+    current = report_nutrition(plan, day, period, selected, foods)
+    addition = report_nutrition(DietPlan(entries=added), day, period, selected, foods)
+    projected = report_nutrition(plan.model_copy(update={"entries": entries}), day, period, selected, foods)
+    return DietNutritionPreview(current.totals, addition.totals, projected.totals)
 
 
 def nutrient_breakdown(

@@ -117,7 +117,7 @@ def test_book_prints_with_a_missing_derivative(workspace, saved):
 def test_pdfs_print_calculated_calories_or_pending_for_each_card(workspace, contracts, saved):
     food = workspace.foods.create(FoodInput(name="Test grain", nutrients=Nutrients(energy_kcal=240)))
     record = saved.document()
-    ingredient = {**record["ingredients"][0], "food_id": food.id, "quantity": {"min": 50, "max": 80}, "unit": "g"}
+    ingredient = {**record["ingredients"][0], "food_id": food.id, "quantity": {"min": 50.3, "max": 80.3}, "unit": "g"}
     ready = workspace.recipes.update(contracts.recipe({**record, "calories": None, "ingredients": [ingredient]}))
     pending = workspace.recipes.create(contracts.recipe({
         **record, "id": str(uuid4()), "name": "Pending energy", "calories": None,

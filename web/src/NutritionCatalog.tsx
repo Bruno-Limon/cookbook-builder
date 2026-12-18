@@ -225,7 +225,7 @@ export function NutritionPage() {
               </div></td>
               <td>{item.form ?? "—"}</td><td>{item.food_group ?? uncategorized}</td>
               {nutrientColumns.map(([key]) => <td className="nutrition-amount" key={key}>
-                {item[key] == null ? "—" : key === "energy_kcal" ? quantity(item[key]) : `${quantity(item[key])} ${nutrientUnit(key)}`}
+                {item[key] == null ? "—" : key === "energy_kcal" ? quantity(Math.floor(item[key])) : `${quantity(item[key])} ${nutrientUnit(key)}`}
               </td>)}
               <td><span className="status">{t(matchTitles[item.match])}</span></td>
             </tr>;

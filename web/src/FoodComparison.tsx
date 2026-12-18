@@ -29,8 +29,10 @@ export function FoodComparison({ firstId, secondId, onClose }: { firstId: string
           {(Object.entries(fields.data.groups) as [NutrientGroup, string[]][]).map(([group, keys]) => <tbody key={group}>
             <tr className="food-comparison-group"><th scope="rowgroup" colSpan={4}>{t(groupTitles[group])}</th></tr>
             {keys.map(key => {
-              const a = fieldAmount(left.nutrients, group, key);
-              const b = fieldAmount(right.nutrients, group, key);
+              const leftAmount = fieldAmount(left.nutrients, group, key);
+              const rightAmount = fieldAmount(right.nutrients, group, key);
+              const a = key === "energy_kcal" && leftAmount !== null ? Math.floor(leftAmount) : leftAmount;
+              const b = key === "energy_kcal" && rightAmount !== null ? Math.floor(rightAmount) : rightAmount;
               const difference = a === null || b === null ? null : b - a;
               return <tr key={key}>
                 <th scope="row">{nutrientLabel(key, language)} <small className="muted">({nutrientUnit(key)})</small></th>

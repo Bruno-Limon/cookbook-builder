@@ -170,11 +170,16 @@ function NutritionEditor({ back, fields, initial }: {
           <div className="nutrition-value-grid">{keys.map(key => {
             const path = group === "composition" ? [key] : [group, key];
             const label = nutrientLabel(key, language);
+            const amount = fieldAmount(draft.nutrients, group, key);
+            const isEnergy = key === "energy_kcal";
             return <label className="nutrition-value" key={key}>
               <span>{label} <small className="muted">({nutrientUnit(key)})</small></span>
-              <input aria-label={label} type="number" step="any" min={0} disabled={busy}
-                value={fieldAmount(draft.nutrients, group, key) ?? ""}
-                onChange={event => setAmount(group, key, event.target.value === "" ? null : event.target.valueAsNumber)} />
+              <input aria-label={label} type="number" step={isEnergy ? 1 : "any"} min={0} disabled={busy}
+                value={amount === null ? "" : isEnergy ? Math.floor(amount) : amount}
+                onChange={event => {
+                  const value = event.target.value === "" ? null : event.target.valueAsNumber;
+                  setAmount(group, key, value !== null && isEnergy ? Math.floor(value) : value);
+                }} />
               {edited.has(path.join(".")) && <small className="muted">{t("foodEditedLocally")}</small>}
               <FieldError error={error} path={["body", ...(saved ? ["record"] : []), "nutrients", ...path]} />
             </label>;

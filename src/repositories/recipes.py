@@ -12,7 +12,9 @@ from threading import Lock
 from uuid import UUID
 
 from filelock import FileLock
+from pydantic import ValidationError
 
+from src.models.nutrition import CaloriePortion
 from src.models.recipe import (
     Conflict, CookbookError, Dietary, InvalidField, NotFound, PrintableRecipe, Recipe, RecipeBrowse, RecipeFilters,
     RecipeSummary,
@@ -102,6 +104,20 @@ class RecipeBrowseCandidate:
             for item in ingredients:
                 if isinstance(item, dict) and isinstance(item.get("name"), str):
                     yield item["name"]
+
+    def nutrition_portions(self) -> tuple[CaloriePortion, ...]:
+        """Project the measurements used for nutrition without parsing unrelated recipe fields."""
+        ingredients = self._document.get("ingredients")
+        if not isinstance(ingredients, list):
+            return ()
+        portions = []
+        for item in ingredients:
+            try:
+                fields = {key: item.get(key) for key in CaloriePortion.model_fields} if isinstance(item, dict) else {}
+                portions.append(CaloriePortion.model_validate(fields))
+            except ValidationError:
+                portions.append(CaloriePortion())
+        return tuple(portions)
 
     def uses_food(self, food_id: str) -> bool:
         return self.matches_foods({food_id})

@@ -2,6 +2,7 @@ import { X } from "lucide-react";
 import { useEffect, useId, useRef, useState, type ComponentPropsWithoutRef } from "react";
 import { query, useResource } from "./api";
 import { useLanguage } from "./i18n";
+import { nutrientFormatter } from "./nutritionLabels";
 import { calorieAmountText, type CalorieAmount } from "./recipeCalories";
 import { ErrorBox } from "./ui";
 
@@ -47,8 +48,8 @@ function positionBreakdown(panel: HTMLDivElement, anchor: HTMLButtonElement) {
   return box;
 }
 
-export function NutrientBreakdown({ nutrient, name, days, day, onDay, revision, ...display }:
-  BreakdownSelection & BreakdownDisplay & { nutrient: string; name: string }) {
+export function NutrientBreakdown({ nutrient, name, days, day, onDay, revision, hover = true, ...display }:
+  BreakdownSelection & BreakdownDisplay & { nutrient: string; name: string; hover?: boolean }) {
   const { t, number, quantity } = useLanguage();
   const id = useId();
   const anchor = useRef<HTMLButtonElement>(null);
@@ -63,13 +64,18 @@ export function NutrientBreakdown({ nutrient, name, days, day, onDay, revision, 
   function formatNutrient(value: CalorieAmount | null, formatNumber = number) {
     if (!value) return "—";
     if ("formatPercentage" in display) return display.formatPercentage(value);
-    return `${calorieAmountText(value, formatNumber)} ${display.unit}`;
+    return `${calorieAmountText(value, nutrientFormatter(display.unit, formatNumber))} ${display.unit}`;
   }
   const trigger = "trigger" in display ? display.trigger : {
     className: "text-button diet-total-trigger", children: formatNutrient(display.amount),
   };
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
+  useEffect(() => {
+    if (hover) return;
+    window.clearTimeout(timer.current);
+    if (panel.current?.matches(":popover-open")) panel.current.hidePopover();
+  }, [hover]);
   useEffect(() => {
     if (!open) return;
     function dismiss(event: Event) {
@@ -113,7 +119,7 @@ export function NutrientBreakdown({ nutrient, name, days, day, onDay, revision, 
     <button {...trigger} ref={anchor} type="button" aria-haspopup="dialog"
       aria-controls={id} aria-expanded={open} onClick={() => show(true)}
       onPointerEnter={event => {
-        if (event.pointerType !== "mouse") return;
+        if (!hover || event.pointerType !== "mouse") return;
         window.clearTimeout(timer.current);
         timer.current = window.setTimeout(show, 140);
       }} onPointerLeave={leave} />

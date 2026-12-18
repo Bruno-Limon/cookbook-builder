@@ -1,8 +1,9 @@
 """Food composition records on a uniform 100 g edible portion basis."""
 from dataclasses import dataclass
+from math import floor
 from typing import Annotated, Literal, Self
 
-from pydantic import Field, HttpUrl, StringConstraints, field_validator, model_validator
+from pydantic import AfterValidator, Field, HttpUrl, StringConstraints, field_validator, model_validator
 
 from src.models.recipe import FoodId, Record
 
@@ -100,6 +101,15 @@ class Nutrients(Record):
 NUTRIENT_KEYS = frozenset(Nutrients().amounts())
 
 
+def _known_nutrient(key: str) -> str:
+    if key not in NUTRIENT_KEYS:
+        raise ValueError("choose a nutrient from the catalog")
+    return key
+
+
+type NutrientKey = Annotated[str, AfterValidator(_known_nutrient)]
+
+
 def nutrient_groups() -> dict[str, list[str]]:
     return {
         "composition": [key for key in Nutrients.model_fields if key not in {"fatty_acids", "minerals", "vitamins"}],
@@ -193,5 +203,5 @@ class CalorieAmount:
     min: float
     max: float
 
-    def rounded(self) -> "CalorieAmount":
-        return CalorieAmount(round(self.min, 1), round(self.max, 1))
+    def floored(self) -> "CalorieAmount":
+        return CalorieAmount(floor(self.min), floor(self.max))

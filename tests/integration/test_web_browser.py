@@ -175,10 +175,10 @@ def test_recipe_ingredient_picker_saves_forms_and_browses_uncategorized(local_ap
 
 def test_recipe_calories_update_before_save_and_manual_override_can_be_cleared(local_app, workspace, saved):
     grain = workspace.foods.create(FoodInput(name="Test grain", nutrients=Nutrients(
-        energy_kcal=240, protein_g=20, total_fat_g=4, total_carbohydrate_g=60, minerals=Minerals(iron_mg=8),
+        energy_kcal=241.2, protein_g=20, total_fat_g=4, total_carbohydrate_g=60, minerals=Minerals(iron_mg=8),
     )))
     oil = workspace.foods.create(FoodInput(name="Test oil", grams_per_ml=.9, nutrients=Nutrients(
-        energy_kcal=800, total_fat_g=90, total_carbohydrate_g=0,
+        energy_kcal=801.2, total_fat_g=90, total_carbohydrate_g=0,
     )))
     record = saved.document()
     ingredient = {**record["ingredients"][0], "food_id": grain.id, "quantity": .05, "unit": "kg",
@@ -199,11 +199,11 @@ def test_recipe_calories_update_before_save_and_manual_override_can_be_cleared(l
         tabs = page.get_by_role("group", name="Recipe fields", exact=True)
         expect(tabs.get_by_role("button")).to_have_text(["Details", "Ingredients", "Method", "Artwork", "Nutrition"])
         nutrition = tabs.get_by_role("button", name="Nutrition", exact=True)
-        overview = page.get_by_role("region", name="Nutrition at a glance", exact=True)
+        panel = page.get_by_role("complementary", name="Nutrition", exact=True)
+        overview = panel.get_by_role("region", name="Nutrition at a glance", exact=True)
         energy = overview.get_by_role("article", name="Energy", exact=True)
-        nutrition.click()
-        expect(overview.get_by_text("Whole recipe", exact=True)).to_be_visible()
-        expect(energy.locator(".diet-overview-value")).to_have_text("120 kcal")
+        close_nutrition = panel.get_by_role("button", name="Close nutrition", exact=True)
+        card_preview = page.get_by_role("complementary", name="Recipe preview", exact=True)
         ingredients = tabs.get_by_role("button", name="Ingredients", exact=True)
         ingredients.click()
         rows = page.locator(".recipe-edit-row")
@@ -215,9 +215,33 @@ def test_recipe_calories_update_before_save_and_manual_override_can_be_cleared(l
         expect(amount).to_have_value("50")
         expect(rows.first.get_by_label("Unit", exact=True)).to_have_count(0)
         expect(rows.first.get_by_label("Preparation", exact=True)).to_have_count(0)
+
+        nutrition.click()
+        expect(ingredients).to_have_attribute("aria-pressed", "true")
+        expect(nutrition).to_have_attribute("aria-pressed", "true")
+        expect(amount).to_be_visible()
+        expect(card_preview).to_be_hidden()
+        expect(overview.get_by_text("Whole recipe", exact=True)).to_be_visible()
+        expect(energy.locator(".diet-overview-value")).to_have_text("120 kcal")
+        editor_box = page.get_by_role("region", name="Recipe editor", exact=True).bounding_box()
+        panel_box = panel.bounding_box()
+        assert panel_box["x"] >= editor_box["x"] + editor_box["width"]
+        minerals = overview.get_by_role("button", name="Minerals", exact=True)
+        minerals.click()
+        iron = overview.get_by_role("listitem").filter(has=page.get_by_text("Iron", exact=True))
+        expect(iron.get_by_text("4 mg", exact=True)).to_be_visible()
         amount.fill("80")
         expect(first_calories).to_have_text("192 kcal")
+        expect(energy.locator(".diet-overview-value")).to_have_text("192 kcal")
+        expect(iron.get_by_text("6.4 mg", exact=True)).to_be_visible()
+        expect(minerals).to_have_attribute("aria-pressed", "true")
+        close_nutrition.click()
+        expect(nutrition).to_have_attribute("aria-pressed", "false")
+        expect(nutrition).to_be_focused()
+        expect(panel).to_be_hidden()
+        expect(card_preview).to_be_visible()
         expect(card).to_have_text("192 kcal")
+        expect(amount).to_be_visible()
         rows.first.get_by_role("button", name=ingredient["original_text"], exact=True).click()
         expect(rows.first.locator(".recipe-row-nutrition")).to_have_text("192 kcal · Protein 16 g · Fat 3.2 g · Carbs 48 g")
 
@@ -225,13 +249,16 @@ def test_recipe_calories_update_before_save_and_manual_override_can_be_cleared(l
         second = rows.last
         expect(card).to_have_text("Calories pending")
         expect(second.get_by_label("Ingredient calories", exact=True)).to_have_text("Calories pending")
+        nutrition.click()
+        expect(second.get_by_label("Amount (g)", exact=True)).to_be_visible()
+        expect(energy.get_by_text("Partial", exact=True)).to_be_visible()
         second.get_by_role("button", name="Choose ingredient", exact=True).click()
         picker = page.get_by_role("dialog", name="Choose ingredient", exact=True)
         picker.get_by_role("searchbox", name="Search ingredients", exact=True).fill("Test oil")
         picker.get_by_role("button", name="Test oil", exact=True).click()
         second.get_by_label("Amount (g)", exact=True).fill("18")
         expect(second.get_by_label("Ingredient calories", exact=True)).to_have_text("144 kcal")
-        expect(card).to_have_text("336 kcal")
+        expect(energy.locator(".diet-overview-value")).to_have_text("337 kcal")
         second.get_by_label("Line that prints", exact=True).fill("20 ml test oil")
         with page.expect_popup() as food_tab:
             second.get_by_role("link", name="Test oil", exact=True).click()
@@ -241,31 +268,35 @@ def test_recipe_calories_update_before_save_and_manual_override_can_be_cleared(l
         second.get_by_role("button", name="20 ml test oil", exact=True).click()
         expect(second.locator(".recipe-row-nutrition")).to_have_text("144 kcal · Protein — · Fat 16.2 g · Carbs 0 g")
 
-        nutrition.click()
-        expect(energy.locator(".diet-overview-value")).to_have_text("336 kcal")
         protein = overview.get_by_role("article", name="Protein", exact=True)
         expect(protein.locator(".diet-overview-value")).to_have_text("16 g")
         expect(protein.get_by_text("Partial", exact=True)).to_be_visible()
-        overview.get_by_role("button", name="Minerals", exact=True).click()
-        iron = overview.get_by_role("listitem").filter(has=page.get_by_text("Iron", exact=True))
+        minerals.click()
         expect(iron.get_by_text("6.4 mg", exact=True)).to_be_visible()
         assert len(workspace.recipes.get(saved.id).ingredients) == 1
 
         details = tabs.get_by_role("button", name="Details", exact=True)
         details.click()
+        expect(nutrition).to_have_attribute("aria-pressed", "true")
+        expect(details).to_have_attribute("aria-pressed", "true")
         override = page.get_by_label("Calories (kcal)", exact=True)
         total = page.get_by_label("Calculated calories", exact=True)
         expect(override).to_have_value("")
-        expect(total).to_have_text("Calculated 336 kcal")
+        expect(total).to_have_text("Calculated 337 kcal")
+        override.fill("123.95")
+        expect(override).to_have_value("123")
+        expect(energy.locator(".diet-overview-value")).to_have_text("123 kcal")
         override.fill("0")
-        expect(card).to_have_text("0 kcal")
-        expect(total).to_have_text("Calculated 336 kcal")
-        nutrition.click()
+        expect(total).to_have_text("Calculated 337 kcal")
         expect(energy.locator(".diet-overview-value")).to_have_text("0 kcal")
         expect(energy.get_by_text("Manual calories", exact=True)).to_be_visible()
-        details.click()
+        close_nutrition.click()
+        expect(card).to_have_text("0 kcal")
+        nutrition.click()
         override.fill("")
-        expect(card).to_have_text("336 kcal")
+        expect(energy.locator(".diet-overview-value")).to_have_text("337 kcal")
+        close_nutrition.click()
+        expect(card).to_have_text("337 kcal")
         page.get_by_role("button", name="Save", exact=True).click()
         expect(page.get_by_text("Saved", exact=True)).to_be_visible()
         persisted = workspace.recipes.get(saved.id)
@@ -275,7 +306,18 @@ def test_recipe_calories_update_before_save_and_manual_override_can_be_cleared(l
         assert persisted.ingredients[-1].unit is None
         assert persisted.ingredients[0].preparation == "Older preparation note"
         page.reload()
-        expect(card).to_have_text("336 kcal")
+        expect(card).to_have_text("337 kcal")
+
+        ingredients.click()
+        nutrition.click()
+        for _ in range(4):
+            page.get_by_role("button", name="Add ingredient", exact=True).click()
+        rows.last.get_by_label("Amount (g)", exact=True).scroll_into_view_if_needed()
+        assert page.evaluate("window.scrollY") > 0
+        expect(close_nutrition).to_be_in_viewport()
+        close_nutrition.click()
+        expect(card_preview.get_by_role("heading", name="Card preview", exact=True)).to_be_in_viewport()
+        expect(card).to_have_text("Calories pending")
         browser.close()
 
 
@@ -453,7 +495,7 @@ def test_diet_planner_reuses_recipe_picker_and_compares_calendar_totals(local_ap
 
         energy = page.get_by_role("row").filter(has=page.get_by_role("rowheader", name="Energy", exact=True))
         expect(energy.get_by_text("From macros", exact=True)).to_be_visible()
-        expect(energy.get_by_role("cell").nth(1)).to_contain_text("1,586.75–2,337.77 kcal")
+        expect(energy.get_by_role("cell").nth(1)).to_contain_text("1,586–2,337 kcal")
         page.get_by_role("button", name="Nutrition profile", exact=True).click()
         profile.get_by_text("Custom references", exact=True).click()
         add_nutrient = profile.get_by_label("Add a nutrient")
@@ -467,7 +509,7 @@ def test_diet_planner_reuses_recipe_picker_and_compares_calendar_totals(local_ap
         add_nutrient.select_option("total_sugars_g")
         profile.get_by_role("group", name="Total sugars (g)", exact=True).get_by_label("Daily maximum").fill("25")
         profile.get_by_role("button", name="Save profile").click()
-        expect(energy.get_by_role("cell").nth(1)).to_contain_text("1,607.6–2,126.75 kcal")
+        expect(energy.get_by_role("cell").nth(1)).to_contain_text("1,607–2,126 kcal")
         expect(sugars.get_by_role("cell").nth(1)).to_contain_text("≤ 25 g")
 
         page.get_by_role("button", name="Monthly", exact=True).click()
@@ -475,7 +517,7 @@ def test_diet_planner_reuses_recipe_picker_and_compares_calendar_totals(local_ap
         expect(overview.get_by_text("Period total · 1 of 29 days planned", exact=True)).to_be_visible()
         expect(fat_wheel.get_by_text("4%", exact=True)).to_be_visible()
         expect(protein.get_by_role("cell").nth(1)).to_contain_text("1,392 g")
-        expect(energy.get_by_role("cell").nth(1)).to_contain_text("46,620.3–61,675.76 kcal")
+        expect(energy.get_by_role("cell").nth(1)).to_contain_text("46,620–61,675 kcal")
         second_meal = meals.locator("li").filter(has_text=second.name)
         second_meal.get_by_label("Meal date").fill("2024-02-28")
         second_meal.get_by_role("button", name="Save", exact=True).click()
@@ -532,13 +574,13 @@ def test_diet_planner_reuses_recipe_picker_and_compares_calendar_totals(local_ap
         page.get_by_label("Choose a date").fill("2024-02-29")
         expect(meals.get_by_role("link", name=saved.name)).to_be_visible()
         expect(protein.get_by_role("cell").nth(1)).to_contain_text("48 g")
-        expect(energy.get_by_role("cell").nth(1)).to_contain_text("1,607.6–2,126.75 kcal")
+        expect(energy.get_by_role("cell").nth(1)).to_contain_text("1,607–2,126 kcal")
         page.get_by_role("button", name="Nutrition profile", exact=True).click()
         profile.get_by_text("Custom references", exact=True).click()
         expect(fat_inputs.get_by_label("Daily maximum")).to_have_value("60")
         profile.get_by_role("button", name="Remove custom reference for Total fat", exact=True).click()
         profile.get_by_role("button", name="Save profile").click()
-        expect(energy.get_by_role("cell").nth(1)).to_contain_text("1,586.75–2,337.77 kcal")
+        expect(energy.get_by_role("cell").nth(1)).to_contain_text("1,586–2,337 kcal")
         expect(sugars.get_by_text("custom", exact=True)).to_be_visible()
 
         meals.get_by_role("button", name="Add ingredient", exact=True).click()
@@ -570,6 +612,204 @@ def test_diet_planner_reuses_recipe_picker_and_compares_calendar_totals(local_ap
         expect(protein.get_by_role("button", name="10 g", exact=True)).to_be_visible()
         standalone.get_by_role("button", name=f"Remove {ingredient_name} from plan", exact=True).click()
         expect(standalone).to_have_count(0)
+        browser.close()
+
+
+def test_diet_planner_orders_filtered_choices_and_previews_portions(local_app, workspace, sample):
+    nutrient = "vitamins.vitamin_k_phylloquinone_mcg"
+
+    def food(name, group, vitamin, energy):
+        return workspace.foods.create(FoodInput(name=name, food_group=group, nutrients=Nutrients(
+            energy_kcal=energy, vitamins=Vitamins(vitamin_k_phylloquinone_mcg=vitamin),
+        )))
+
+    spinach = food("Spinach greens", "Produce", 80, 200.9)
+    lettuce = food("Lettuce greens", "Produce", 20, 101.9)
+    other = food("Herb flakes", "Spices", 120, 100)
+
+    def recipe(name, course, linked, grams, servings=1):
+        ingredient = {**sample["ingredients"][0], "food_id": linked.id, "quantity": grams,
+                      "name": linked.name, "original_text": f"{grams} g {linked.name}"}
+        ingredient.pop("unit")
+        return workspace.recipes.create(workspace.recipes.contracts.recipe({
+            **sample, "id": str(uuid4()), "slug": None, "name": name, "calories": None,
+            "servings": servings, "ingredients": [ingredient],
+            "classification": {**sample["classification"], "course": [course]},
+        }))
+
+    high = recipe("Zest appetizer", "appetizer", spinach, 50, servings=2)
+    low = recipe("Garden appetizer", "appetizer", lettuce, 100)
+    recipe("Main dish", "main", other, 100)
+    day = "2024-02-29"
+    plan_entry = {"id": str(uuid4()), "food_id": lettuce.id, "date": day, "grams": 50}
+    url, channel = local_app
+    plan_url = url + "/api/diet-planner"
+    with sync_playwright() as playwright:
+        try:
+            browser = playwright.chromium.launch(channel=channel, timeout=10000)
+        except BrowserError as exc:
+            pytest.skip(f"Install the browser used by Playwright or set COOKBOOK_TEST_BROWSER. {exc}")
+        page = browser.new_page(viewport={"width": 1440, "height": 900})
+        response = page.request.put(plan_url, data={"token": None, "record": {
+            "entries": [plan_entry],
+            "profile": {"age": 40, "height_cm": 175, "weight_kg": 75, "sex": "male", "activity": "active",
+                        "custom_references": {nutrient: {"low": 100, "high": None}}},
+        }})
+        assert response.ok, response.text()
+        initial = response.json()
+        page.goto(url + "/diet-planner")
+        page.get_by_label("Choose a date").fill(day)
+        meals = page.get_by_role("region", name="Planned recipes and ingredients", exact=True)
+        overview = page.get_by_role("region", name="Nutrition at a glance", exact=True)
+        energy_card = overview.get_by_role("article", name="Energy", exact=True)
+        chart_energy = page.locator(".diet-chart").get_by_role("row").filter(has=page.get_by_role("rowheader", name="Energy", exact=True))
+        vitamins = overview.get_by_role("button", name="Vitamins", exact=True)
+        vitamins.click()
+        wheel = overview.get_by_role("button", name=re.compile(r"^Vitamin K"))
+        arc = wheel.locator(".diet-overview-wheel")
+        center = wheel.locator(".diet-overview-wheel-value")
+
+        def percent_var(element, name):
+            return element.evaluate("(el, name) => parseFloat(el.style.getPropertyValue(name))", name)
+
+        expect(wheel.get_by_text("10%", exact=True)).to_be_visible()
+        expect(energy_card.locator(".diet-overview-actual")).to_have_text("50 kcal")
+
+        meals.get_by_role("button", name="Add recipes", exact=True).click()
+        picker = page.get_by_role("dialog", name="Choose recipes", exact=True)
+        course = picker.get_by_label("Course", exact=True)
+        course.select_option("appetizer")
+        order = picker.get_by_label("Order by", exact=True)
+        order.select_option("energy_kcal")
+        expect(picker.locator("tbody .recipe-cell button")).to_have_text([low.name, high.name])
+        expect(picker.locator("tbody .recipe-nutrient-order")).to_have_text(["101 kcal", "100 kcal"])
+        order.select_option(nutrient)
+        expect(picker.locator("tbody .recipe-cell button")).to_have_text([high.name, low.name])
+        expect(picker.locator("tbody .recipe-nutrient-order")).to_have_text(["40 µg", "20 µg"])
+        expect(course).to_have_value("appetizer")
+        picker.get_by_role("button", name=high.name, exact=True).click()
+        picker.get_by_role("button", name="See preview", exact=True).click()
+        panel = page.get_by_role("region", name="Preview addition", exact=True)
+        expect(picker).to_be_hidden()
+        expect(panel).to_be_in_viewport()
+        expect(overview.get_by_role("heading", name="Nutrition at a glance", exact=True)).to_be_in_viewport()
+        expect(panel.get_by_label("Servings")).to_have_value("1")
+        expect(wheel.locator(".diet-preview-extra")).to_have_text("+ 20 µg")
+        expect(center).to_have_text("30%")
+        expect(center).to_have_attribute("data-projected", "true")
+        assert percent_var(arc, "--wheel-max") == pytest.approx(10)
+        assert percent_var(arc, "--wheel-preview-min") == pytest.approx(30)
+        assert percent_var(arc, "--wheel-preview-max") == pytest.approx(30)
+        expect(energy_card.locator(".diet-overview-actual")).to_have_text("50 kcal")
+        projected = energy_card.locator(".diet-overview-projected")
+        expect(projected).to_have_text("101 kcal")
+        expect(energy_card.locator(".diet-preview-extra")).to_have_text("+ 50 kcal")
+        expect(chart_energy.locator(".diet-projected-amount")).to_have_text("101 kcal")
+        expect(overview.get_by_text(re.compile("If added"))).to_have_count(0)
+        pink = projected.evaluate("el => getComputedStyle(el).color")
+        assert center.evaluate("el => getComputedStyle(el).color") == pink
+        assert arc.evaluate("el => getComputedStyle(el, '::after').backgroundImage").find(pink) >= 0
+        for region in (energy_card, chart_energy):
+            actual_bar = region.locator(".diet-amount-max")
+            preview_bar = region.locator(".diet-preview-amount-min")
+            expect(preview_bar).to_be_visible()
+            assert preview_bar.evaluate("el => getComputedStyle(el).backgroundColor") == pink
+            assert preview_bar.evaluate("el => parseFloat(el.style.insetInlineStart)") == pytest.approx(
+                actual_bar.evaluate("el => parseFloat(el.style.width)"), rel=1e-6,
+            )
+            expect(region.get_by_role("button", name="Projected total 101 kcal", exact=True)).to_have_count(1)
+        wheel.hover()
+        panel.get_by_label("Servings").fill("100")
+        expect(projected).to_have_text("5,073 kcal")
+        track = energy_card.locator(".diet-track")
+        assert track.locator(".diet-preview-amount-max").evaluate(
+            "el => parseFloat(el.style.insetInlineStart) + parseFloat(el.style.width)"
+        ) == pytest.approx(100)
+        assert track.locator(".diet-target-mark").last.evaluate("el => parseFloat(el.style.insetInlineStart)") < 100
+        panel.get_by_label("Servings").fill("2")
+        expect(wheel.locator(".diet-preview-extra")).to_have_text("+ 40 µg")
+        expect(center).to_have_text("50%")
+        assert percent_var(arc, "--wheel-preview-max") == pytest.approx(50)
+        expect(page.get_by_role("dialog", name="Vitamin K (phylloquinone) breakdown", exact=True)).to_be_hidden()
+        page.get_by_role("button", name="Weekly", exact=True).click()
+        expect(center).to_have_text("7%")
+        assert percent_var(arc, "--wheel-preview-max") == pytest.approx(50 / 7)
+        page.get_by_label("Amount view").select_option("average")
+        expect(wheel.locator(".diet-preview-extra")).to_have_text("+ 5.71 µg")
+        expect(center).to_have_text("7%")
+        page.get_by_role("button", name="Daily", exact=True).click()
+        page.get_by_label("Amount view").select_option("total")
+        expect(wheel.locator(".diet-preview-extra")).to_have_text("+ 40 µg")
+        assert page.request.get(plan_url).json() == initial
+        panel.get_by_role("button", name="Back to choices", exact=True).click()
+        expect(picker).to_be_visible()
+        expect(course).to_have_value("appetizer")
+        expect(order).to_have_value(nutrient)
+        expect(picker.get_by_role("checkbox", name=f"Select {high.name}")).to_be_checked()
+        picker.get_by_role("button", name="See preview", exact=True).click()
+        panel.get_by_label("Servings").fill("2")
+        expect(wheel.locator(".diet-preview-extra")).to_have_text("+ 40 µg")
+        panel.get_by_role("button", name="Add to plan", exact=True).click()
+        expect(panel).to_be_hidden()
+        expect(meals.get_by_role("link", name=high.name, exact=True)).to_be_visible()
+        expect(wheel.get_by_text("50%", exact=True)).to_be_visible()
+        expect(center).not_to_have_attribute("data-projected", "true")
+        expect(energy_card.locator(".diet-overview-projected")).to_have_count(0)
+        expect(energy_card.locator(".diet-preview-amount-min")).to_have_count(0)
+        expect(wheel.locator(".diet-preview-extra")).to_have_count(0)
+        actual = page.request.get(plan_url).json()
+        added_recipe = actual["record"]["entries"][-1]
+        assert (added_recipe["recipe_id"], added_recipe["servings"]) == (str(high.id), 2)
+
+        meals.get_by_role("button", name="Add ingredient", exact=True).click()
+        ingredients = page.get_by_role("dialog", name="Add ingredient", exact=True)
+        group = ingredients.get_by_label("Food group")
+        search = ingredients.get_by_label("Search ingredients")
+        group.select_option("group:Produce")
+        search.fill("greens")
+        ranked = ingredients.locator(".ingredient-ranked-option")
+        ingredients.get_by_label("Order by").select_option("energy_kcal")
+        expect(ranked.locator("strong")).to_have_text(["200 kcal", "101 kcal"])
+        ingredients.get_by_label("Order by").select_option(nutrient)
+        expect(ranked.locator("strong")).to_have_text(["80 µg", "20 µg"])
+        expect(ranked.first).to_have_attribute("aria-label", spinach.name)
+        expect(group).to_have_value("group:Produce")
+        expect(search).to_have_value("greens")
+        group.select_option("")
+        search.fill("")
+        expect(ranked.locator("strong")).to_have_text(["120 µg", "80 µg", "20 µg"])
+        ingredients.get_by_role("button", name=spinach.name, exact=True).click()
+        ingredients.get_by_role("button", name="See preview", exact=True).click()
+        expect(ingredients).to_be_hidden()
+        expect(panel.get_by_label("Amount (g)")).to_have_value("100")
+        expect(wheel.locator(".diet-preview-extra")).to_have_text("+ 80 µg")
+        expect(center).to_have_text("130%")
+        assert percent_var(arc, "--wheel-max") == pytest.approx(50)
+        assert percent_var(arc, "--wheel-preview-max") == pytest.approx(100)
+        assert percent_var(arc, "--wheel-overflow-max") == pytest.approx(30)
+        expect(wheel.locator(".diet-overview-wheel-overflow")).to_be_visible()
+        panel.get_by_label("Amount (g)").fill("25")
+        expect(wheel.locator(".diet-preview-extra")).to_have_text("+ 20 µg")
+        expect(center).to_have_text("70%")
+        expect(wheel.locator(".diet-overview-wheel-overflow")).to_have_count(0)
+        assert page.request.get(plan_url).json() == actual
+        panel.get_by_role("button", name="Add to plan", exact=True).click()
+        expect(panel).to_be_hidden()
+        expect(wheel.get_by_text("70%", exact=True)).to_be_visible()
+        added_food = page.request.get(plan_url).json()["record"]["entries"][-1]
+        assert (added_food["food_id"], added_food["grams"]) == (spinach.id, 25)
+
+        meals.get_by_role("button", name="Add ingredient", exact=True).click()
+        ingredients.get_by_label("Search ingredients").fill(lettuce.name)
+        ingredients.get_by_role("button", name=lettuce.name, exact=True).click()
+        ingredients.get_by_role("button", name="See preview", exact=True).click()
+        expect(wheel.locator(".diet-preview-extra")).to_have_text("+ 20 µg")
+        panel.get_by_role("button", name="Close preview", exact=True).click()
+        expect(panel).to_be_hidden()
+        expect(wheel.locator(".diet-preview-extra")).to_have_count(0)
+        expect(center).to_have_text("70%")
+        expect(center).not_to_have_attribute("data-projected", "true")
+        assert len(page.request.get(plan_url).json()["record"]["entries"]) == 3
         browser.close()
 
 
@@ -884,13 +1124,15 @@ def test_web_food_catalog_add_edit_reference_and_delete(local_app):
         page.get_by_label("Ingredient name", exact=True).fill("Browser test bean")
         page.get_by_label("Food form", exact=True).fill("Raw")
         page.get_by_label("Density (g/mL)", exact=True).fill("0.95")
-        page.get_by_label("Energy", exact=True).fill("28")
+        page.get_by_label("Energy", exact=True).fill("28.95")
+        expect(page.get_by_label("Energy", exact=True)).to_have_value("28")
         page.get_by_label("DHA", exact=True).fill("0")
         page.get_by_role("button", name="Add reference", exact=True).click()
         page.get_by_label("Reference name", exact=True).fill("Example composition table")
         page.get_by_label("Reference URL", exact=True).fill("https://example.test/bean")
         page.get_by_role("button", name="Save", exact=True).click()
         expect(page.get_by_role("heading", name="Browser test bean (Raw)", exact=True)).to_be_visible()
+        expect(page.get_by_label("Energy", exact=True)).to_have_value("28")
         expect(page.get_by_label("Density (g/mL)", exact=True)).to_have_value("0.95")
         expect(page.get_by_role("link", name="Example composition table")).to_have_attribute("href", "https://example.test/bean")
         expect(page.get_by_label("DHA", exact=True)).to_have_value("0")
@@ -963,9 +1205,9 @@ def test_food_database_deletes_one_form_from_the_list(local_app, workspace):
 def test_food_database_filters_sort_pages_and_compares_all_nutrients(local_app, workspace):
     catalog = JsonFoodRepository(workspace.root / "data")
     catalog.create(FoodInput(name="Apple test", form="Cooked", food_group="Produce", nutrients=Nutrients(protein_g=2)))
-    catalog.create(FoodInput(
+    raw_apple = catalog.create(FoodInput(
         name="Apple test", form="Raw", food_group="Produce", nutrients=Nutrients(
-            energy_kcal=72, protein_g=0, total_fat_g=6, total_carbohydrate_g=10, dietary_fiber_g=4,
+            energy_kcal=72.9, protein_g=0, total_fat_g=6, total_carbohydrate_g=10, dietary_fiber_g=4,
             fatty_acids=FattyAcids(omega_3_total_g=0.005, omega_6_total_g=0.01),
         ),
     ))
@@ -974,7 +1216,7 @@ def test_food_database_filters_sort_pages_and_compares_all_nutrients(local_app, 
     catalog.create(FoodInput(name="Undefined protein test", food_group="Other"))
     catalog.create(FoodInput(
         name="Zebra test", form="Cooked", nutrients=Nutrients(
-            energy_kcal=72, protein_g=30, total_fat_g=2, total_carbohydrate_g=1, dietary_fiber_g=0,
+            energy_kcal=72.1, protein_g=30, total_fat_g=2, total_carbohydrate_g=1, dietary_fiber_g=0,
             fatty_acids=FattyAcids(omega_3_total_g=0.003, omega_6_total_g=0.03, dha_g=0),
         ),
     ))
@@ -999,6 +1241,9 @@ def test_food_database_filters_sort_pages_and_compares_all_nutrients(local_app, 
             "Ingredient name", "Food form", "Food group", "kcal per 100 g", "Protein", "Fat", "Carbohydrates",
             "Fiber", "Omega-3", "Omega-6", "Source match",
         ])
+
+        apple_row = table.get_by_role("row").filter(has=page.get_by_role("link", name="Apple test (Raw)", exact=True))
+        expect(apple_row.get_by_role("cell").nth(3)).to_have_text("72")
 
         table.get_by_role("checkbox", name="Select Apple test (Raw)", exact=True).check()
         top_number = pagers.first.get_by_label("Page number", exact=True)
@@ -1067,6 +1312,15 @@ def test_food_database_filters_sort_pages_and_compares_all_nutrients(local_app, 
         expect(names.first).to_have_text("Zebra test")
         pagers.last.get_by_role("button", name="Next results", exact=True).click()
         expect(names.last).to_have_text("Undefined protein test")
+        page.goto(f"{url}/nutrition/{raw_apple.id}")
+        expect(page.get_by_label("Energy", exact=True)).to_have_value("72")
+        expect(page.get_by_label("Total omega-3", exact=True)).to_have_value("0.005")
+        page.get_by_label("Protein", exact=True).fill("0.125")
+        page.get_by_role("button", name="Save", exact=True).click()
+        expect(page.get_by_role("status").filter(has_text="Saved")).to_be_visible()
+        stored = page.request.get(f"{url}/api/nutrition/{raw_apple.id}").json()["record"]["nutrients"]
+        assert stored["energy_kcal"] == 72.9
+        assert stored["protein_g"] == .125
         browser.close()
 
 
@@ -2321,7 +2575,7 @@ def test_recipe_catalog_headers_sort_across_pages(local_app, workspace, contract
     for index in range(104):
         workspace.recipes.create(contracts.recipe({
             **sample, "id": str(uuid4()), "name": f"Sort recipe {index:03}", "slug": f"sort-recipe-{index:03}",
-            "calories": None if index == 103 else index * 10,
+            "calories": None if index == 103 else index * 10 + .9,
             "difficulty": None if index == 103 else 5 if index == 102 else 2,
         }))
 
@@ -2379,6 +2633,14 @@ def test_recipe_catalog_headers_sort_across_pages(local_app, workspace, contract
         report_rows = page.locator(".results-heading + .table-scroll tbody tr")
         expect(report_rows).to_have_count(4)
         expect(report_rows.last.get_by_role("link")).to_have_text("Sort recipe 103")
+        expect(report_rows.first.get_by_role("cell").nth(3)).to_have_text("1000")
+        page.get_by_role("button", name="Recipe measures", exact=True).click()
+        expect(page.get_by_role("heading", name="Total time", exact=True)).to_be_visible()
+        page.locator(".chart-select select").select_option("calories")
+        legend = page.locator(".numeric-legend")
+        expect(legend.locator("dd")).to_have_text(["103", "1", "0", "510", "510", "1,020"])
+        expect(page.locator(".chart-plot .main-svg").first).to_be_visible()
+        assert page.locator(".chart-plot").evaluate("el => el.data[0].x.every(Number.isInteger)")
         browser.close()
 
 

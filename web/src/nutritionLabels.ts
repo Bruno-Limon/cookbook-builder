@@ -66,11 +66,16 @@ const labels: Record<string, readonly [string, string, string]> = {
 };
 
 export function nutrientLabel(key: string, language: Localizer["language"]): string {
-  return labels[key]?.[languageOrder.indexOf(language)] ?? key;
+  const field = key.split(".").at(-1) ?? key;
+  return labels[field]?.[languageOrder.indexOf(language)] ?? key;
 }
 
 export function nutrientUnit(key: string): string {
-  if (key === "vitamin_a_rae_mcg") return "µg RAE";
+  if ((key.split(".").at(-1) ?? key) === "vitamin_a_rae_mcg") return "µg RAE";
   const unit = key.split("_").at(-1) ?? "";
   return unit === "mcg" ? "µg" : unit;
+}
+
+export function nutrientFormatter(unit: string, format: (value: number) => string) {
+  return unit === "kcal" ? (value: number) => format(Math.floor(value)) : format;
 }

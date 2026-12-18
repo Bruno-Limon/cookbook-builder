@@ -20,7 +20,7 @@ from starlette.types import Receive, Scope, Send
 from src.course_settings import COURSE_BY_CATEGORY, COURSE_COLORS, DEFAULT_CARD_ACCENT
 from src.models.analytics import AnalyticsFilters
 from src.models.card_design import CardAppearance, PhotoCrop
-from src.models.nutrition import CaloriePortion
+from src.models.nutrition import CaloriePortion, NutrientKey
 from src.models.recipe import (
     Book, Conflict, CookbookError, Dietary, FoodId, InvalidField, NotFound, Origin, PrintableRecipe, Recipe, RecipeBrowse,
     RecipeFilters, RecipeStatus, Record,
@@ -40,7 +40,7 @@ from src.repositories.workspaces import DEFAULT_SPACE, create_space, default_spa
 from src.services.analytics import analyze_recipes, matches_analytics_text
 from src.services.asset_catalog import flag_regions, recipe_asset_usage
 from src.services.cookbooks import CookbookBuilder
-from src.services.diet_planner import recipe_nutrition
+from src.services.diet_planner import NutrientTotal, recipe_nutrition
 from src.services.food_usage import matching_food_ids
 from src.services.library import Library
 from src.services.recipe_calories import calculate_calories
@@ -81,6 +81,7 @@ class RecipeSelection(Selection):
     limit: int | None = Field(default=None, ge=1, le=200)
     sort: RecipeSortField | None = None
     direction: Literal["asc", "desc"] = "asc"
+    nutrient: NutrientKey | None = None
 
 
 class AnalyticsSelection(Selection):
@@ -366,18 +367,33 @@ def _create_space_app(
     def recipe_list(selection: Annotated[RecipeSelection, Query()]):
         filters = selection.filters()
         food_ids = matching_food_ids(foods, selection.food_group, selection.food_id)
-        rows = [
-            candidate.recipe for candidate in recipes.browse_candidates(selection.q, ids=members(selection.library))
-            if candidate.matches(filters) and selection.matches_browse(candidate.recipe) and candidate.matches_foods(food_ids)
-        ]
-        if selection.sort:
+        rows: list[RecipeBrowse] = []
+        nutrient_totals: dict[UUID, NutrientTotal] = {}
+        catalog = foods.snapshot().entries if selection.nutrient is not None else {}
+        for candidate in recipes.browse_candidates(selection.q, ids=members(selection.library)):
+            row = candidate.recipe
+            if not (candidate.matches(filters) and selection.matches_browse(row) and candidate.matches_foods(food_ids)):
+                continue
+            rows.append(row)
+            if selection.nutrient is not None:
+                nutrient_totals[row.id] = recipe_nutrition(
+                    candidate.nutrition_portions(), catalog, calories=row.calories, nutrient=selection.nutrient,
+                ).nutrients[selection.nutrient]
+        if selection.nutrient is not None:
+            def rank(row: RecipeBrowse) -> float:
+                amount = nutrient_totals[row.id].amount
+                return amount.max if amount is not None else -1
+
+            rows.sort(key=rank, reverse=True)
+        elif selection.sort:
             rows = _sort_recipe_rows(rows, selection.sort, descending=selection.direction == "desc")
         end = None if selection.limit is None else selection.offset + selection.limit
         return {"total": len(rows), "items": [
             {"id": str(row.id), "name": row.name, "status": row.status,
              "origins": [origin.document() for origin in row.origins], "courses": row.classification.course,
              "time": row.time, "calories": row.calories, "difficulty": row.difficulty,
-             "photo": row.images[0].asset_id if row.images else None}
+             "photo": row.images[0].asset_id if row.images else None,
+             **({"nutrient_total": nutrient_totals[row.id]} if selection.nutrient is not None else {})}
             for row in rows[selection.offset:end]
         ]}
 
@@ -468,8 +484,8 @@ def _create_space_app(
         catalog = foods.snapshot().entries if any(row.food_id for row in draft.ingredients) else {}
         calculated = calculate_calories(draft.ingredients, catalog)
         preview = {
-            "total": calculated.total.rounded() if calculated.total is not None else None,
-            "ingredients": [{"amount": row.amount.rounded() if row.amount is not None else None,
+            "total": calculated.total.floored() if calculated.total is not None else None,
+            "ingredients": [{"amount": row.amount.floored() if row.amount is not None else None,
                              "issue": row.issue, "grams": row.grams}
                             for row in calculated.ingredients],
             "card_text": card_calorie_text(draft.calories, calculated.total, draft.language),

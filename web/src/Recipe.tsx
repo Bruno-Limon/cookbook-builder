@@ -1,5 +1,5 @@
-import { Download, Save, Trash2 } from "lucide-react";
-import { lazy, Suspense, useCallback, useEffect, useState } from "react";
+import { Download, Save, Trash2, X } from "lucide-react";
+import { lazy, Suspense, useCallback, useEffect, useId, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { api, apiUrl, json, saveRecord, useResource } from "./api";
 import { CardDesignControls, CourseColorsPage, defaultCardDesign } from "./CardDesign";
@@ -11,14 +11,13 @@ import { useLanguage } from "./i18n";
 import { CardPreview } from "./Preview";
 import { PrintButton } from "./Print";
 import { RecipeArtwork, RecipeDetails, RecipeIngredients, RecipeMethod } from "./RecipeFields";
-import { useRecipeCalories } from "./recipeCalories";
+import { useRecipeCalories, type CalorieState } from "./recipeCalories";
 import type { ArtworkOptions, CardDesign, CourseColors, Library, LibraryRow, PhotoCrop, Recipe, Saved } from "./types";
 import { DiagnosticMessage, Dialog, ErrorBox, PageHeading, TabBar, useDirtyGuard } from "./ui";
 
 const NutritionOverview = lazy(() => import("./DietPlanner").then(module => ({ default: module.NutritionOverview })));
 const tabs = [
   ["details", "details"], ["ingredients", "ingredients"], ["method", "method"], ["artwork", "artwork"],
-  ["nutrition", "recipeNutrition"],
 ] as const;
 type Tab = typeof tabs[number][0];
 
@@ -51,8 +50,10 @@ function RecipeWorkspace({ id }: { id: string }) {
   const paletteResource = useResource<CourseColors>("/course-colors");
   const [recipe, setRecipe] = useState<Recipe | undefined>(() => isNew ? blankRecipe() : undefined);
   const [tab, setTab] = useState<Tab>("details");
-  const calories = useRecipeCalories(recipe, previewRevision, tab === "nutrition");
-  const nutritionFields = useResource<FoodFields>(tab === "nutrition" ? "/nutrition/fields" : null);
+  const [nutritionOpen, setNutritionOpen] = useState(false);
+  const nutritionPanelId = useId();
+  const nutritionButton = useRef<HTMLButtonElement>(null);
+  const calories = useRecipeCalories(recipe, previewRevision, nutritionOpen);
   const [destination, setDestination] = useState("");
   const [token, setToken] = useState<string>();
   const [warnings, setWarnings] = useState<string[]>([]);
@@ -160,7 +161,6 @@ function RecipeWorkspace({ id }: { id: string }) {
   }
   const course = recipe?.classification.course[0] ?? "";
   const standardColor = palette?.record[course] ?? palette?.fallback ?? "#FF9900";
-  const loadingNutrition = <p className="muted" role="status">{t("recipeNutritionLoading")}</p>;
 
   return <>
     <PageHeading title={recipe?.name || t(isNew ? "newRecipe" : "recipe")}
@@ -184,7 +184,11 @@ function RecipeWorkspace({ id }: { id: string }) {
       {!expanded && <section className="editor-panel" aria-label={t("recipeEditor")}>
         {resource.pending && !recipe && <p role="status" className="editor-body muted">{t("loadingRecipe")}</p>}
         {recipe && <>
-          <TabBar name="recipeFields" selected={tab} tabs={tabs} onSelect={setTab} />
+          <TabBar name="recipeFields" selected={tab} tabs={tabs} onSelect={setTab}>
+            <button type="button" ref={nutritionButton} aria-pressed={nutritionOpen}
+              aria-controls={nutritionOpen ? nutritionPanelId : undefined}
+              onClick={() => setNutritionOpen(open => !open)}>{t("recipeNutrition")}</button>
+          </TabBar>
           <fieldset className="editor-body" disabled={busy} key={loadedRevision}>
             {tab === "details" && <>
               {isNew && !token && <RecipeDestination value={destination} onChange={setDestination} />}
@@ -194,12 +198,6 @@ function RecipeWorkspace({ id }: { id: string }) {
             {tab === "method" && <RecipeMethod recipe={recipe} update={update} error={error} />}
             {tab === "artwork" && <RecipeArtwork recipe={recipe} update={update} error={error} artwork={artwork.data}
               onAssetsChanged={() => setPreviewRevision(current => current + 1)} />}
-            {tab === "nutrition" && <Suspense fallback={loadingNutrition}>
-              {calories.pending || nutritionFields.pending ? loadingNutrition
-                : calories.data?.nutrition && nutritionFields.data
-                  ? <NutritionOverview fields={nutritionFields.data} recipe={calories.data.nutrition} />
-                  : <p className="notice error" role="alert">{t("recipeNutritionUnavailable")}</p>}
-            </Suspense>}
           </fieldset>
           <footer className="editor-footer">
             <span className="muted" role="status">{t(hasChanges ? "unsaved" : token ? "saved" : "newDraft")}</span>
@@ -210,7 +208,7 @@ function RecipeWorkspace({ id }: { id: string }) {
           <DiagnosticMessage message={warning} fallback="artworkProblem" />
         </li>)}</ul>}
       </section>}
-      <CardPreview id={isNew ? undefined : id} draft={dirty || isNew ? recipe : undefined}
+      <CardPreview id={isNew ? undefined : id} draft={dirty || isNew ? recipe : undefined} hidden={nutritionOpen}
         liveCalories={calories.data?.card_text}
         design={designDirty ? nextDesign : undefined} revision={previewRevision}
         expanded={expanded} onExpand={() => setExpanded(current => !current)}
@@ -221,6 +219,10 @@ function RecipeWorkspace({ id }: { id: string }) {
             disabled={busy || !designReady}
             onChange={setDesign} onCourseColors={() => setCourseColorsOpen(true)} />
         </>} />
+      {nutritionOpen && <RecipeNutritionPanel id={nutritionPanelId} calories={calories} onClose={() => {
+        setNutritionOpen(false);
+        nutritionButton.current?.focus();
+      }} />}
     </div>
     {confirmDelete && recipe && <DeleteRecipesDialog recipes={[{ id: recipe.id, name: recipe.name || t("thisRecipe") }]}
       onClose={() => setConfirmDelete(false)} onDeleted={() => {
@@ -228,6 +230,34 @@ function RecipeWorkspace({ id }: { id: string }) {
         void navigate("/recipes", { replace: true });
       }} />}
   </>;
+}
+
+function RecipeNutritionPanel({ id, calories, onClose }: { id: string; calories: CalorieState; onClose: () => void }) {
+  const { t } = useLanguage();
+  const fields = useResource<FoodFields>("/nutrition/fields");
+  const nutrition = calories.data?.nutrition ?? (calories.pending ? calories.lastData?.nutrition : undefined);
+  const pending = calories.pending || fields.pending;
+  const loading = <p className="muted" role="status">{t("recipeNutritionLoading")}</p>;
+
+  return <aside id={id} className="editor-panel recipe-nutrition-pane" aria-label={t("recipeNutrition")}>
+    <header className="section-heading recipe-nutrition-heading">
+      <div>
+        <strong>{t("recipeNutrition")}</strong>
+        {nutrition && fields.data && <span className="muted proof-updating" role="status">
+          {pending ? t("recipeNutritionLoading") : ""}
+        </span>}
+      </div>
+      <button type="button" className="button small" onClick={onClose}>
+        <X size={15} aria-hidden="true" />{t("closeNutrition")}
+      </button>
+    </header>
+    <div className="editor-body recipe-nutrition-content" aria-busy={pending}>
+      <Suspense fallback={loading}>
+        {nutrition && fields.data ? <NutritionOverview fields={fields.data} recipe={nutrition} />
+          : pending ? loading : <p className="notice error" role="alert">{t("recipeNutritionUnavailable")}</p>}
+      </Suspense>
+    </div>
+  </aside>;
 }
 
 function RecipeDestination({ value, onChange }: { value: string; onChange: (id: string) => void }) {

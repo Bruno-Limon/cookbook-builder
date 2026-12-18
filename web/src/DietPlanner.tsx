@@ -3,11 +3,11 @@ import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useSta
 import { Link } from "react-router-dom";
 import { api, ApiError, json, query, useDebounced, useResource } from "./api";
 import { RecipePicker } from "./Catalog";
-import { foodName, foodPath, groupTitles, type FoodChoice, type FoodFields, type NutrientGroup } from "./foodCatalog";
+import { foodName, foodPath, groupTitles, nutrientKey, type FoodChoice, type FoodFields, type NutrientGroup, type RankedFoodChoice } from "./foodCatalog";
 import { useLanguage, type Localizer, type Translate } from "./i18n";
 import { IngredientPicker } from "./IngredientPicker";
 import { NutrientBreakdown, type BreakdownSelection } from "./NutrientBreakdown";
-import { nutrientLabel, nutrientUnit } from "./nutritionLabels";
+import { nutrientFormatter, nutrientLabel, nutrientUnit } from "./nutritionLabels";
 import { calorieAmountText, type CalorieAmount, type NutrientTotals, type RecipeNutrition } from "./recipeCalories";
 import type { RecipeRow } from "./types";
 import { Dialog, ErrorBox, moved, PageHeading, TabBar } from "./ui";
@@ -43,6 +43,10 @@ type Report = {
   totals: NutrientTotals; daily_references: Record<string, Reference>;
   daily_upper_limits: Record<string, UpperLimit>;
 };
+type PreviewDraft = { name: string; amount: string } & ({ recipe_id: string } | { food_id: string });
+type PreviewNutrition = { current: NutrientTotals; added: NutrientTotals; projected: NutrientTotals };
+type PreviewRequest = { date: string; period: Period; portions: Portion[]; token: string | null };
+type PlannerModal = "profile" | "targets" | "picker" | "ingredient" | "hotbar-recipes" | "hotbar-ingredient";
 
 const periods = [["daily", "plannerDaily"], ["weekly", "plannerWeekly"], ["monthly", "plannerMonthly"]] as const;
 const activities = [
@@ -77,10 +81,6 @@ const progressIcons = {
 };
 const endpoints = "/diet-planner";
 const msPerDay = 86_400_000;
-
-function nutrientKey(group: NutrientGroup, key: string) {
-  return group === "composition" ? key : group + "." + key;
-}
 
 function plannerNutrients(fields: FoodFields, group: NutrientGroup) {
   return fields.groups[group].filter(key => !hiddenPlannerNutrients.has(nutrientKey(group, key)));
@@ -128,7 +128,7 @@ function periodLabel(report: Report, language: Localizer["language"]) {
 }
 
 function dailyAmount(reference: Reference, unit: string, locale: Localizer, days = 1) {
-  const format = referenceNumber(reference, locale);
+  const format = nutrientFormatter(unit, referenceNumber(reference, locale));
   if (reference.high === null) return format(reference.low * days) + " " + unit;
   if (reference.kind === "avoid") return format(reference.high * days) + " " + unit;
   if (reference.low === 0) return "≤ " + format(reference.high * days) + " " + unit;
@@ -139,7 +139,7 @@ function dailyAmount(reference: Reference, unit: string, locale: Localizer, days
 function UpperLimitCaption({ limit, unit, days = 1 }: { limit: UpperLimit; unit: string; days?: number }) {
   const { number, t } = useLanguage();
   const periodDays = limit.scope === "total" ? days : 1;
-  const amount = `${number(limit.amount * periodDays)} ${unit}`;
+  const amount = `${nutrientFormatter(unit, number)(limit.amount * periodDays)} ${unit}`;
   return <small className="muted diet-upper-limit">
     {periodDays > 1 ? `${t("plannerUpperLimitPeriod")} ${amount}` : `UL ${t("plannerAmountPerDay", { amount })}`}
     {limit.scope !== "total" && <> · {t(upperLimitScopes[limit.scope])}</>}
@@ -283,19 +283,22 @@ function TargetInfo({ report, fields, onClose }: { report?: Report; fields?: Foo
   </Dialog>;
 }
 
-function IngredientPlanDialog({ label, busy, error, onAdd, onClose }: {
+function IngredientPlanDialog({ label, busy, error, onAdd, onClose, nutrientFields, onPreview, suspended }: {
   label: string; busy: boolean; error: unknown; onAdd: (portion: IngredientPortion) => void; onClose: () => void;
+  nutrientFields?: FoodFields; onPreview?: (food: FoodChoice, amount: string) => void; suspended?: boolean;
 }) {
   const { t } = useLanguage();
   const [picked, setPicked] = useState<FoodChoice>();
   const [grams, setGrams] = useState("");
   const [revision, setRevision] = useState(0);
+  const [nutrient, setNutrient] = useState("");
   const gramsInput = useRef<HTMLInputElement>(null);
-  const catalog = useResource<{ items: FoodChoice[] }>("/nutrition", revision);
+  const catalog = useResource<{ items: RankedFoodChoice[] }>("/nutrition" + query({ nutrient }), revision);
   const amount = Number(grams);
   const validAmount = Number.isFinite(amount) && amount > 0;
-  return <IngredientPicker title={label} selectedId={picked?.id} onClose={onClose}
-    catalog={{ foods: catalog.data?.items, pending: catalog.pending, error: catalog.error, refresh: () => setRevision(value => value + 1) }}
+  return <IngredientPicker title={label} selectedId={picked?.id} onClose={onClose} suspended={suspended}
+    catalog={{ foods: (catalog.data ?? catalog.lastData)?.items, pending: catalog.pending, error: catalog.error, refresh: () => setRevision(value => value + 1) }}
+    nutrientOrder={nutrientFields && { fields: nutrientFields, value: nutrient, onChange: setNutrient }}
     onPick={food => { setPicked(food); gramsInput.current?.focus(); }} actions={
       <form className="diet-ingredient-form" onSubmit={event => {
         event.preventDefault();
@@ -305,6 +308,8 @@ function IngredientPlanDialog({ label, busy, error, onAdd, onClose }: {
         <strong>{picked ? foodName(picked) : t("chooseIngredient")}</strong>
         <label>{t("plannerIngredientGrams")}<input type="number" ref={gramsInput} min="0" step="any" required
           value={grams} onChange={event => setGrams(event.target.value)} /></label>
+        {onPreview && <button type="button" className="button" disabled={!picked || busy}
+          onClick={() => picked && onPreview(picked, grams || "100")}>{t("seePreview")}</button>}
         <button type="submit" className="button primary" disabled={!picked || !validAmount || busy}>{label}</button>
       </form>
     } />;
@@ -411,6 +416,88 @@ function parsePortionAmount(value: string) {
   return Number.isFinite(amount) && amount > 0 ? amount : undefined;
 }
 
+function previewPortions(drafts: PreviewDraft[] | undefined): Portion[] | undefined {
+  if (!drafts?.length) return undefined;
+  const portions: Portion[] = [];
+  for (const draft of drafts) {
+    const amount = parsePortionAmount(draft.amount);
+    if (amount === undefined) return undefined;
+    portions.push("food_id" in draft ? { food_id: draft.food_id, grams: amount } : { recipe_id: draft.recipe_id, servings: amount });
+  }
+  return portions;
+}
+
+function useNutritionPreview(request: PreviewRequest | undefined) {
+  const body = request ? JSON.stringify(request) : null;
+  const context = request ? JSON.stringify([request.date, request.period, request.token, request.portions.map(portionKey)]) : null;
+  const settled = useDebounced(body, 180);
+  const [response, setResponse] = useState<{ body: string; context: string; data?: PreviewNutrition; error?: unknown }>();
+  useEffect(() => {
+    if (body === null) {
+      setResponse(undefined);
+      return;
+    }
+    if (context === null || settled !== body) return;
+    const controller = new AbortController();
+    api<PreviewNutrition>(endpoints + "/preview", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body, signal: controller.signal,
+    }).then(data => {
+      if (!controller.signal.aborted) setResponse({ body, context, data });
+    }, error => {
+      if (!controller.signal.aborted) setResponse({ body, context, error });
+    });
+    return () => controller.abort();
+  }, [body, context, settled]);
+  const current = response?.body === body ? response : undefined;
+  const pending = body !== null && !current;
+  const displayed = current?.data ?? (pending && response?.context === context ? response.data : undefined);
+  return { data: current?.data, displayed, error: current?.error, pending };
+}
+
+function AdditionPreview({ drafts, day, pending, valid, ready, busy, error, onChange, onAdd, onBack, onClose, onReload }: {
+  drafts: PreviewDraft[]; day: string; pending: boolean; valid: boolean; ready: boolean; busy: boolean;
+  error: unknown; onChange: (index: number, amount: string) => void; onAdd: () => void;
+  onBack: () => void; onClose: () => void; onReload: () => void;
+}) {
+  const { t, language } = useLanguage();
+  const panel = useRef<HTMLElement>(null);
+  const firstInput = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    panel.current?.scrollIntoView({ block: "start" });
+    firstInput.current?.focus({ preventScroll: true });
+  }, []);
+  const conflict = error instanceof ApiError && error.status === 409;
+  return <section ref={panel} className="diet-add-preview" aria-label={t("plannerPreviewHeading")}>
+    <header className="diet-preview-heading">
+      <h2>{t("plannerPreviewHeading")}</h2><span className="muted">{displayDate(day, language)}</span>
+    </header>
+    <div className="diet-preview-choices">
+      {drafts.map((draft, index) => {
+        const ingredient = "food_id" in draft;
+        return <div key={ingredient ? draft.food_id : draft.recipe_id} className="diet-preview-choice">
+          <strong>{draft.name}</strong>
+          <label>{t(ingredient ? "plannerIngredientGrams" : "plannerServings")}
+            <input ref={index === 0 ? firstInput : undefined} type="number" min="0" step="any" required
+              value={draft.amount} disabled={busy} aria-invalid={parsePortionAmount(draft.amount) === undefined || undefined}
+              onChange={event => onChange(index, event.target.value)} />
+          </label>
+        </div>;
+      })}
+    </div>
+    <div className="diet-plan-actions diet-preview-actions">
+      <button type="button" className="button small" disabled={busy} onClick={onBack}>{t("plannerBackToChoices")}</button>
+      <button type="button" className="button primary small" disabled={busy || !ready || conflict} onClick={onAdd}>
+        <Plus size={15} aria-hidden="true" />{t("plannerAddPreview")}</button>
+      <button type="button" className="icon-button" aria-label={t("plannerClosePreview")} disabled={busy} onClick={onClose}>
+        <X size={18} aria-hidden="true" /></button>
+    </div>
+    {!valid && <p className="muted" role="status">{t("plannerPreviewAmountRequired")}</p>}
+    {pending && <p className="muted" role="status">{t("updatingPreview")}</p>}
+    <ErrorBox error={error} />
+    {conflict && <button className="button small" type="button" onClick={onReload}>{t("plannerReload")}</button>}
+  </section>;
+}
+
 function MealRow({ entry, quantity, busy, onEditDate, onEditAmount, onApplyAmounts, onRemove }: {
   entry: PlannedItem; quantity: string; busy: boolean; onEditDate: (day: string) => void;
   onEditAmount: (quantity: string) => void; onApplyAmounts: () => void; onRemove: () => void;
@@ -465,21 +552,41 @@ function progressState(amount: CalorieAmount | null, reference: Reference | unde
   return !isBelow(min, low) && (high === null || !isBelow(high, max)) ? "met" : "overlaps";
 }
 
-function ReferenceBar({ amount, reference, upperLimit, basisDays, state, incomplete, unit }: {
-  amount: CalorieAmount; reference?: Reference; upperLimit?: UpperLimit; basisDays: number; unit: string;
-  state: ReturnType<typeof progressState>; incomplete: boolean;
+type DisplayedAmount = { amount: CalorieAmount | null; incomplete: boolean };
+type NutritionAddition = { added: DisplayedAmount; projected: DisplayedAmount };
+
+function scaledTotal(total: NutrientTotals[string], divisor: number): DisplayedAmount {
+  return {
+    amount: total.amount && { min: total.amount.min / divisor, max: total.amount.max / divisor },
+    incomplete: total.missing_entries > 0,
+  };
+}
+
+function nutrientAddition(preview: PreviewNutrition | undefined, key: string, divisor: number): NutritionAddition | undefined {
+  if (!preview) return undefined;
+  return { added: scaledTotal(preview.added[key], divisor), projected: scaledTotal(preview.projected[key], divisor) };
+}
+
+function ReferenceBar({ amount, reference, upperLimit, basisDays, state, incomplete, unit, addition }: {
+  amount: CalorieAmount | null; reference?: Reference; upperLimit?: UpperLimit; basisDays: number; unit: string;
+  state: ReturnType<typeof progressState>; incomplete: boolean; addition?: NutritionAddition;
 }) {
   const locale = useLanguage();
   const { t, number } = locale;
   const tooltip = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState<{ key: string; anchor: HTMLButtonElement }>();
-  const format = referenceNumber(reference, locale);
+  const format = nutrientFormatter(unit, referenceNumber(reference, locale));
+  const formatIntake = nutrientFormatter(unit, number);
   const low = (reference?.low ?? 0) * basisDays;
   const high = (reference?.high ?? reference?.low ?? 0) * basisDays;
   const limit = totalUpperLimit(upperLimit, basisDays);
-  // Keep space beyond the reference and expand the scale to fit the full intake.
+  const currentMax = amount?.max ?? 0;
+  const projected = addition?.projected.amount;
+  const projectedMax = Math.max(currentMax, projected?.max ?? 0);
+  const previewMin = Math.min(projectedMax, currentMax + (addition?.added.amount?.min ?? 0));
+  // The intake and the preview use the same reference scale, including amounts beyond the target.
   const lastMark = Math.max(high, limit ?? 0);
-  const end = Math.max(lastMark > 0 ? lastMark * 1.25 : 1, amount.max);
+  const end = Math.max(lastMark > 0 ? lastMark * 1.25 : 1, projectedMax);
   const percent = (value: number) => Math.min(100, (value / end) * 100);
   const marks: { value: number; label: string; isUpperLimit?: boolean }[] = [];
   if (reference) {
@@ -493,15 +600,21 @@ function ReferenceBar({ amount, reference, upperLimit, basisDays, state, incompl
   if (limit !== undefined) marks.push({ value: limit, isUpperLimit: true,
     label: t(basisDays > 1 ? "plannerUpperLimitPeriod" : "plannerUpperLimit"),
   });
-  const fillWidth = percent(amount.max) + "%";
-  const intake = {
+  const fillWidth = percent(currentMax) + "%";
+  const previewStart = percent(currentMax) + "%";
+  const previewWidth = percent(projectedMax - currentMax) + "%";
+  const intake = amount && currentMax > 0 ? [{
     key: "intake", label: t(incomplete ? "plannerKnownIntake" : "plannerIntake"),
-    text: `${calorieAmountText(amount, number)} ${unit}`, style: { width: fillWidth },
-  };
+    text: `${calorieAmountText(amount, formatIntake)} ${unit}`, style: { width: fillWidth },
+  }] : [];
+  const projection = projected && projectedMax > currentMax ? [{
+    key: "preview", label: t("plannerProjectedTotal"),
+    text: `${calorieAmountText(projected, formatIntake)} ${unit}`, style: { insetInlineStart: previewStart, width: previewWidth },
+  }] : [];
   const ticks = marks.map(({ value, label, isUpperLimit }) => ({
     key: label, label, isUpperLimit, text: `${format(value)} ${unit}`, style: { insetInlineStart: percent(value) + "%" },
   }));
-  const points = amount.max > 0 ? [intake, ...ticks] : ticks;
+  const points = [...intake, ...projection, ...ticks];
   const activeText = points.find(({ key }) => key === active?.key)?.text;
 
   useLayoutEffect(() => {
@@ -522,20 +635,27 @@ function ReferenceBar({ amount, reference, upperLimit, basisDays, state, incompl
   return <div className="diet-track-control" role="group" aria-label={t("plannerProgress")} onKeyDown={event => {
     if (event.key === "Escape") setActive(undefined);
   }}>
-    <div className="diet-track" data-state={state} data-incomplete={incomplete || undefined} aria-hidden="true">
+    <div className="diet-track" data-state={state} data-incomplete={incomplete || undefined}
+      data-preview-incomplete={addition?.added.incomplete || undefined} aria-hidden="true">
       <span className="diet-amount-max" style={{ width: fillWidth }} />
-      <span className="diet-amount-min" style={{ width: percent(amount.min) + "%" }} />
+      <span className="diet-amount-min" style={{ width: percent(amount?.min ?? 0) + "%" }} />
+      {projectedMax > currentMax && <>
+        <span className="diet-preview-amount-max" style={{ insetInlineStart: previewStart, width: previewWidth }} />
+        <span className="diet-preview-amount-min" style={{ insetInlineStart: previewStart,
+          width: percent(previewMin - currentMax) + "%" }} />
+      </>}
       {ticks.map(({ key, style, isUpperLimit }) => <span key={key} className="diet-target-mark" data-upper-limit={isUpperLimit} style={style} />)}
     </div>
     {points.map(({ key, label, text, style }) => {
       const show = (event: SyntheticEvent<HTMLButtonElement>) => setActive({ key, anchor: event.currentTarget });
       const hide = () => setActive(current => current?.key === key ? undefined : current);
       return <button key={key} type="button"
-        className={`diet-track-hit ${key === "intake" ? "diet-track-intake-hit" : "diet-track-reference-hit"}`}
+        className={`diet-track-hit diet-track-${key === "intake" || key === "preview" ? key : "reference"}-hit`}
         style={style} aria-label={`${label} ${text}`}
         onPointerEnter={show} onPointerLeave={hide} onFocus={show} onBlur={hide} />;
     })}
-    <div ref={tooltip} popover="manual" role="tooltip" className="diet-track-tooltip">{activeText}</div>
+    <div ref={tooltip} popover="manual" role="tooltip" className="diet-track-tooltip"
+      data-preview={active?.key === "preview" || undefined}>{activeText}</div>
   </div>;
 }
 
@@ -545,8 +665,18 @@ function referenceShare(amount: CalorieAmount | null, reference: Reference | und
   return { min: amount.min / days / dailyTarget, max: amount.max / days / dailyTarget };
 }
 
+function PreviewDelta({ added, unit }: { added: DisplayedAmount; unit: string }) {
+  const { t, number } = useLanguage();
+  const format = nutrientFormatter(unit, value => value > 0 && value < .01 ? `<${number(.01)}` : number(value));
+  return <span className="diet-preview-extra" data-unknown={!added.amount || undefined}>
+    + {added.amount ? `${calorieAmountText(added.amount, format)} ${unit}` : "—"}
+    {added.amount && added.incomplete && ` · ${t("recipeNutritionPartial")}`}
+  </span>;
+}
+
 type NutritionOverviewProps = { fields: FoodFields } & (
-  { report: Report; perDay: boolean; breakdown: BreakdownSelection } | { recipe: RecipeNutrition }
+  { report: Report; perDay: boolean; breakdown: BreakdownSelection; preview?: PreviewNutrition; previewing?: boolean }
+  | { recipe: RecipeNutrition }
 );
 
 export function NutritionOverview(props: NutritionOverviewProps) {
@@ -554,7 +684,7 @@ export function NutritionOverview(props: NutritionOverviewProps) {
   const planner = "report" in props ? props : undefined;
   const report = planner?.report;
   const perDay = planner?.perDay ?? false;
-  const totals = "recipe" in props ? props.recipe.totals : props.report.totals;
+  const totals = "recipe" in props ? props.recipe.totals : props.preview?.current ?? props.report.totals;
   const manualEnergy = "recipe" in props && props.recipe.manual_energy;
   const locale = useLanguage();
   const { t, number, language } = locale;
@@ -563,7 +693,8 @@ export function NutritionOverview(props: NutritionOverviewProps) {
   const reportDays = report?.days ?? 1;
   const days = perDay ? 1 : reportDays;
   const divisor = perDay ? reportDays : 1;
-  const formatNumber = (value: number) => !planner && value > 0 && value < .01 ? `<${number(.01)}` : number(value);
+  const smallAmountNumber = (value: number) => value > 0 && value < .01 ? `<${number(.01)}` : number(value);
+  const formatNumber = planner ? number : smallAmountNumber;
   const percent = useMemo(() => new Intl.NumberFormat(language, {
     style: "percent", notation: "compact", maximumFractionDigits: 0,
   }).format, [language]);
@@ -574,7 +705,7 @@ export function NutritionOverview(props: NutritionOverviewProps) {
     const total = totals[fullKey];
     const reference = report?.daily_references[fullKey];
     const upperLimit = report?.daily_upper_limits[fullKey];
-    const amount = total.amount && { min: total.amount.min / divisor, max: total.amount.max / divisor };
+    const { amount } = scaledTotal(total, divisor);
     const state = progressState(total.amount, reference, reportDays, upperLimit);
     const incomplete = !!amount && total.missing_entries > 0;
     let status: string | undefined;
@@ -587,7 +718,8 @@ export function NutritionOverview(props: NutritionOverviewProps) {
     } else if (incomplete) {
       status = t("recipeNutritionPartial");
     }
-    return { amount, totalAmount: total.amount, reference, state, status, incomplete };
+    const addition = nutrientAddition(planner?.preview, fullKey, divisor);
+    return { amount, reference, state, status, incomplete, addition };
   }
 
   const macros = overviewMacros.map(([key, Icon, label]) => ({
@@ -597,12 +729,15 @@ export function NutritionOverview(props: NutritionOverviewProps) {
     .filter(key => key !== "caffeine_mg" && key !== "alcohol_g")
     .filter(key => planner || !overviewMacros.some(([macro]) => key === macro))
     .map(key => ({ ...metric(group, key), key, name: nutrientLabel(key, language) }));
-  const hasIntake = report ? report.entries.length > 0 : Object.values(totals).some(total => total.amount !== null);
+  const hasIntake = report ? report.entries.length > 0 || !!planner?.previewing
+    : Object.values(totals).some(total => total.amount !== null);
   const showNote = [...macros, ...nutrients].some(item => item.incomplete || (!planner && !item.amount));
+  const previewMissing = [...macros, ...nutrients].some(item => item.addition?.projected.incomplete);
 
-  return <section className="diet-overview" data-recipe={!planner || undefined} aria-labelledby={heading}>
+  return <section className="diet-overview" data-recipe={!planner || undefined} data-preview={planner?.previewing || undefined} aria-labelledby={heading}>
     <header className="diet-overview-header">
       <h2 id={heading}>{t("plannerOverview")}</h2>
+      {planner?.preview && <span className="diet-preview-legend">{t("plannerPreviewLegend")}</span>}
       {hasIntake && <span className="diet-overview-period muted">
         {t(report ? perDay ? "plannerDailyAverage" : "plannerPeriodTotal" : "recipeNutritionTotal")}
         {report && reportDays > 1 && report.planned_days < reportDays &&
@@ -611,17 +746,26 @@ export function NutritionOverview(props: NutritionOverviewProps) {
     </header>
     {hasIntake ? <>
       <div className="diet-overview-macros">
-        {macros.map(({ key, name, unit, Icon, amount, reference, state, status, incomplete }) => {
+        {macros.map(({ key, name, unit, Icon, amount, reference, state, status, incomplete, addition }) => {
           const StatusIcon = progressIcons[state];
+          const format = nutrientFormatter(unit, formatNumber);
+          const previewFormat = nutrientFormatter(unit, smallAmountNumber);
+          const projected = addition?.projected.amount;
           return <article key={key} aria-label={name}
             className={"diet-overview-card" + (key === "energy_kcal" ? " diet-overview-energy" : "")}
             data-state={state} data-incomplete={incomplete || undefined}>
             <div className="diet-overview-card-title"><span><Icon size={18} aria-hidden="true" /></span><h3>{name}</h3></div>
-            <p className="diet-overview-value">{amount ? <>
-              <strong>{calorieAmountText(amount, formatNumber)}</strong> <span>{unit}</span>
-            </> : <strong>—</strong>}</p>
-            {reference && amount && <ReferenceBar amount={amount} reference={reference} basisDays={days}
-              state={state} incomplete={incomplete} unit={unit} />}
+            <p className="diet-overview-value">
+              <span className="diet-overview-actual">{amount ? <>
+                <strong>{calorieAmountText(amount, format)}</strong> <span>{unit}</span>
+              </> : <strong>—</strong>}</span>
+              {projected && <span className="diet-overview-projected" aria-label={`${t("plannerProjectedTotal")} ${calorieAmountText(projected, previewFormat)} ${unit}`}>
+                <strong>{calorieAmountText(projected, previewFormat)}</strong> <span>{unit}</span>
+              </span>}
+            </p>
+            {addition && <PreviewDelta added={addition.added} unit={unit} />}
+            {reference && (amount || projected) && <ReferenceBar amount={amount} reference={reference} basisDays={days}
+              state={state} incomplete={incomplete} unit={unit} addition={addition} />}
             {(status || reference) && <div className="diet-overview-card-footer">
               {status && <span className="diet-overview-status">{planner && <StatusIcon size={15} aria-hidden="true" />}{status}</span>}
               {reference && <span className="diet-overview-reference muted">
@@ -634,29 +778,48 @@ export function NutritionOverview(props: NutritionOverviewProps) {
       <div className="diet-overview-progress">
         <TabBar selected={group} tabs={groups} name="plannerOverviewNutrientGroups" onSelect={setGroup} />
         <ul className="diet-overview-nutrients">
-          {nutrients.map(({ key, name, state, status, incomplete, amount, totalAmount, reference }) => {
+          {nutrients.map(({ key, name, state, status, incomplete, amount, reference, addition }) => {
+            const unit = nutrientUnit(key);
+            const format = nutrientFormatter(unit, formatNumber);
             if (!planner) return <li key={key} className="diet-overview-nutrient">
               <strong>{name}</strong>
-              <span>{amount ? `${calorieAmountText(amount, formatNumber)} ${nutrientUnit(key)}` : "—"}</span>
+              <span>{amount ? `${calorieAmountText(amount, format)} ${unit}` : "—"}</span>
               {status && <small>{status}</small>}
             </li>;
             const { report, breakdown } = planner;
-            const share = referenceShare(totalAmount, reference, report.days);
-            const lower = share ? percentText(share.min) : "—";
-            const upper = share ? percentText(share.max) : lower;
+            const share = referenceShare(amount, reference, days);
+            const projected = addition?.projected.amount;
+            const projectedShare = referenceShare(projected ?? null, reference, days);
+            const addedShare = referenceShare(addition?.added.amount ?? null, reference, days);
+            const shownShare = projectedShare ?? share;
+            const lower = shownShare ? percentText(shownShare.min) : "—";
+            const upper = shownShare ? percentText(shownShare.max) : lower;
             const ranged = lower !== upper;
             const value = ranged ? `${lower}–${upper}` : lower;
+            const currentMax = share?.max ?? 0;
+            const projectedMax = Math.max(currentMax, projectedShare?.max ?? 0);
+            const previewMin = Math.min(projectedMax, currentMax + (addedShare?.min ?? 0));
+            const overflowStart = Math.max(currentMax, 1);
+            const ringPercent = (amount: number) => `${Math.max(0, Math.min(amount, 1)) * 100}%`;
             const arc = {
-              "--wheel-min": `${Math.min(share?.min ?? 0, 1) * 100}%`,
-              "--wheel-max": `${Math.min(share?.max ?? 0, 1) * 100}%`,
+              "--wheel-min": ringPercent(share?.min ?? 0),
+              "--wheel-max": ringPercent(currentMax),
+              "--wheel-preview-min": ringPercent(previewMin),
+              "--wheel-preview-max": ringPercent(projectedMax),
+              "--wheel-overflow-min": ringPercent(previewMin - overflowStart),
+              "--wheel-overflow-max": ringPercent(projectedMax - overflowStart),
             } as CSSProperties;
-            const caption = share && reference?.low === 0 ? t("plannerOverviewOfMaximum")
+            const caption = shownShare && reference?.low === 0 ? t("plannerOverviewOfMaximum")
               : reference?.kind === "benchmark" || reference?.kind === "avoid" ? referenceLabel(reference, t) : null;
-            const label = [name, share && value, caption === status ? null : caption, status].filter(Boolean).join(" · ");
+            const projectedText = projected ? `${calorieAmountText(projected, nutrientFormatter(unit, smallAmountNumber))} ${unit}` : undefined;
+            const label = [name, share && calorieAmountText(share, percentText), caption === status ? null : caption, status,
+              projectedText && `${t("plannerProjectedTotal")} ${projectedText}${projectedShare ? ` · ${value}` : ""}`]
+              .filter(Boolean).join(" · ");
             const caution = state === "above" || state === "aboveLimit" || state === "crossesLimit";
             const StatusIcon = progressIcons[state];
             return <li key={key}>
               <NutrientBreakdown key={report.start + "/" + report.end} {...breakdown} name={name} nutrient={nutrientKey(group, key)}
+                hover={!planner.previewing}
                 formatPercentage={amount => {
                   const dailyShare = referenceShare(amount, reference, 1);
                   return dailyShare ? calorieAmountText(dailyShare, percentText) : "—";
@@ -664,27 +827,34 @@ export function NutritionOverview(props: NutritionOverviewProps) {
                   className: "diet-overview-nutrient", "aria-label": label,
                   "data-state": state, "data-incomplete": incomplete || undefined,
                   children: <>
-                    <span className="diet-overview-wheel" style={arc} aria-hidden="true">
-                      <span className="diet-overview-wheel-value" data-range={ranged || undefined}>{value}</span>
+                    <span className="diet-overview-wheel" style={arc} aria-hidden="true"
+                      data-preview={projectedMax > currentMax || undefined}
+                      data-preview-incomplete={addition?.added.incomplete || undefined}>
+                      <span className="diet-overview-wheel-value" data-range={ranged || undefined}
+                        data-projected={!!projectedShare || undefined}>{value}</span>
+                      {projectedMax > overflowStart && <span className="diet-overview-wheel-overflow" />}
                       {caution && <StatusIcon className="diet-overview-wheel-alert" size={14} />}
                     </span>
                     <strong>{name}</strong>
                     {caption && <small>{caption}</small>}
+                    {projectedText && !projectedShare && <span className="diet-projected-amount">{projectedText}</span>}
+                    {addition && <PreviewDelta added={addition.added} unit={unit} />}
                   </>,
                 }} />
             </li>;
           })}
         </ul>
       </div>
-      {showNote && <p className="diet-overview-partial muted">
-        {t(planner ? "plannerOverviewPartial" : "recipeNutritionMissing")}
+      {(showNote || previewMissing) && <p className="diet-overview-partial muted">
+        {t(planner && !previewMissing ? "plannerOverviewPartial" : "recipeNutritionMissing")}
       </p>}
     </> : <p className="muted">{t(planner ? "plannerOverviewEmpty" : "recipeNutritionEmpty")}</p>}
   </section>;
 }
 
-function NutritionChart({ fields, report, day, revision, onProfile }: {
+function NutritionChart({ fields, report, day, revision, onProfile, preview, previewing }: {
   fields: FoodFields; report: Report; day: string; revision: number; onProfile: () => void;
+  preview?: PreviewNutrition; previewing?: boolean;
 }) {
   const locale = useLanguage();
   const { t, language } = locale;
@@ -704,17 +874,19 @@ function NutritionChart({ fields, report, day, revision, onProfile }: {
     : breakdownDays.some(option => option.date === day) ? day : report.start;
   const breakdown: BreakdownSelection = { days: breakdownDays, day: detailDay, onDay: setBreakdownDay, revision };
   const hasReferences = Object.keys(report.daily_references).length > 0;
+  const totals = preview?.current ?? report.totals;
   const rows = chartNutrients(fields, group).flatMap(key => {
     const fullKey = nutrientKey(group, key);
     const reference = report.daily_references[fullKey];
     const upperLimit = report.daily_upper_limits[fullKey];
     return targetsOnly && hasReferences && !reference && !upperLimit ? []
-      : [{ key, fullKey, reference, upperLimit, total: report.totals[fullKey] }];
+      : [{ key, fullKey, reference, upperLimit, total: totals[fullKey] }];
   });
   const days = perDay ? 1 : report.days;
   const divisor = perDay ? report.days : 1;
   return <div className="diet-nutrition-content">
-    <NutritionOverview fields={fields} report={report} perDay={perDay} breakdown={breakdown} />
+    <NutritionOverview fields={fields} report={report} perDay={perDay} breakdown={breakdown}
+      preview={preview} previewing={previewing} />
     <section className="diet-chart" aria-labelledby="diet-chart-heading">
       <header className="diet-chart-header">
         <h2 id="diet-chart-heading">{t("plannerNutrition")}</h2>
@@ -748,23 +920,29 @@ function NutritionChart({ fields, report, day, revision, onProfile }: {
           <tbody>{rows.map(({ key, fullKey, reference, upperLimit, total }) => {
             const name = nutrientLabel(key, language);
             const unit = nutrientUnit(key);
-            const amount = total.amount && { min: total.amount.min / divisor, max: total.amount.max / divisor };
+            const { amount, incomplete } = scaledTotal(total, divisor);
+            const addition = nutrientAddition(preview, fullKey, divisor);
+            const projected = addition?.projected.amount;
+            const format = nutrientFormatter(unit, locale.number);
             const state = progressState(total.amount, reference, report.days, upperLimit);
             const status = progressLabels[state];
             const hasMark = reference || upperLimit?.scope === "total";
             return <tr key={key}>
               <th scope="row">{name}</th>
               <td><NutrientBreakdown key={report.start + "/" + report.end} {...breakdown}
-                amount={amount} nutrient={fullKey} name={name} unit={unit} />
+                amount={amount} nutrient={fullKey} name={name} unit={unit} hover={!previewing} />
+              {projected && <span className="diet-projected-amount" aria-label={`${t("plannerProjectedTotal")} ${calorieAmountText(projected, format)} ${unit}`}>
+                {calorieAmountText(projected, format)} {unit}
+              </span>}
               {total.missing_entries > 0 && <small className="muted">{t("plannerPartialCount", { count: total.missing_entries })}</small>}</td>
               <td>
                 {reference && <>{dailyAmount(reference, unit, locale, days)} <small className="muted"><ReferenceCaption reference={reference} /></small></>}
                 {upperLimit && <UpperLimitCaption limit={upperLimit} unit={unit} days={days} />}
                 {!reference && !upperLimit && "—"}
               </td>
-              <td className="diet-graph-cell">{hasMark && amount && <ReferenceBar amount={amount} reference={reference} upperLimit={upperLimit}
-                basisDays={days} state={state} incomplete={total.missing_entries > 0} unit={unit} />}
-                {status ? <small data-state={state}>{t(status)}</small> : (!hasMark || !amount) && "—"}
+              <td className="diet-graph-cell">{hasMark && (amount || projected) && <ReferenceBar amount={amount} reference={reference} upperLimit={upperLimit}
+                basisDays={days} state={state} incomplete={incomplete} unit={unit} addition={addition} />}
+                {status ? <small data-state={state}>{t(status)}</small> : (!hasMark || (!amount && !projected)) && "—"}
               </td>
             </tr>;
           })}</tbody>
@@ -787,7 +965,12 @@ export default function DietPlanner() {
   const [portionDrafts, setPortionDrafts] = useState<Record<string, string>>({});
   const settledPortions = useDebounced(portionDrafts, 300);
   const attemptedPortions = useRef<typeof portionDrafts>(undefined);
-  const [modal, setModal] = useState<"profile" | "targets" | "picker" | "ingredient" | "hotbar-recipes" | "hotbar-ingredient">();
+  const [modal, setActiveModal] = useState<PlannerModal>();
+  const [previewDrafts, setPreviewDrafts] = useState<PreviewDraft[]>();
+  const setModal = useCallback((next: PlannerModal | undefined) => {
+    setPreviewDrafts(undefined);
+    setActiveModal(next);
+  }, []);
   const current = useResource<SavedPlan>(endpoints, reload);
   const fields = useResource<FoodFields>("/nutrition/fields");
   const report = useResource<Report>(endpoints + "/report" + query({ date: day, period }), revision);
@@ -796,6 +979,10 @@ export default function DietPlanner() {
   const savedMeals = useMemo(() => new Map(planEntries?.map(meal => [meal.id, meal])), [planEntries]);
   const displayedReport = report.lastDataForPath;
   const ingredientModal = modal === "ingredient" || modal === "hotbar-ingredient";
+  const previewing = previewDrafts !== undefined;
+  const portions = previewPortions(previewDrafts);
+  const preview = useNutritionPreview(portions && plan ? { date: day, period, portions, token: plan.token } : undefined);
+  const previewError = preview.error ?? (previewing ? error : undefined);
 
   const save = useCallback(async (next: Plan, closeModal = true) => {
     if (!plan || saving.current) return;
@@ -821,7 +1008,7 @@ export default function DietPlanner() {
       saving.current = false;
       setBusy(false);
     }
-  }, [plan]);
+  }, [plan, setModal]);
 
   const savePortions = useCallback(() => {
     if (!plan || saving.current || !Object.keys(portionDrafts).length) return;
@@ -840,21 +1027,21 @@ export default function DietPlanner() {
     if (!busy && settledPortions === portionDrafts && attemptedPortions.current !== portionDrafts) savePortions();
   }, [busy, portionDrafts, settledPortions, savePortions]);
 
-  function addPortions(portions: Portion[]) {
+  function addPortions(portions: Portion[], closeModal = true) {
     if (!plan || !portions.length) return;
     const entries = portions.map(portion => ({ ...portion, id: crypto.randomUUID(), date: day }));
-    void save({ ...plan.record, entries: [...plan.record.entries, ...entries] });
+    void save({ ...plan.record, entries: [...plan.record.entries, ...entries] }, closeModal);
   }
 
-  function saveHotbar(hotbar: Portion[]) {
-    if (plan) void save({ ...plan.record, hotbar });
+  function saveHotbar(hotbar: Portion[], closeModal = false) {
+    if (plan) void save({ ...plan.record, hotbar }, closeModal);
   }
 
   function pinPortions(portions: Portion[]) {
     if (!plan || !portions.length) return;
     const hotbar = new Map(plan.record.hotbar.map(portion => [portionKey(portion), portion]));
     for (const portion of portions) hotbar.set(portionKey(portion), portion);
-    saveHotbar([...hotbar.values()]);
+    saveHotbar([...hotbar.values()], true);
   }
 
   function removePin(portion: Portion) {
@@ -876,7 +1063,21 @@ export default function DietPlanner() {
 
   function updateMealDate(id: string, date: string) {
     if (!plan) return;
-    void save({ ...plan.record, entries: plan.record.entries.map(entry => entry.id === id ? { ...entry, date } : entry) });
+    void save({ ...plan.record, entries: plan.record.entries.map(entry => entry.id === id ? { ...entry, date } : entry) }, false);
+  }
+
+  function reloadPlan() {
+    setModal(undefined);
+    setError(undefined);
+    setSaved(undefined);
+    setPortionDrafts({});
+    setReload(value => value + 1);
+    setRevision(value => value + 1);
+  }
+
+  function startPreview(drafts: PreviewDraft[]) {
+    setError(undefined);
+    setPreviewDrafts(drafts);
   }
 
   return <div className="diet-planner">
@@ -887,15 +1088,9 @@ export default function DietPlanner() {
         setModal("profile");
       }}><SlidersHorizontal size={17} />{t("plannerProfile")}</button>
     </>} />
-    <ErrorBox error={current.error ?? fields.error ?? report.error ?? (modal === "profile" || ingredientModal ? undefined : error)} />
-    {error instanceof ApiError && error.status === 409 && <button className="button" type="button" onClick={() => {
-      setModal(undefined);
-      setError(undefined);
-      setSaved(undefined);
-      setPortionDrafts({});
-      setReload(value => value + 1);
-      setRevision(value => value + 1);
-    }}>{t("plannerReload")}</button>}
+    <ErrorBox error={current.error ?? fields.error ?? report.error ?? (modal === "profile" || ingredientModal || previewing ? undefined : error)} />
+    {!previewing && error instanceof ApiError && error.status === 409 &&
+      <button className="button" type="button" onClick={reloadPlan}>{t("plannerReload")}</button>}
     <section className="diet-period" aria-label={t("plannerPeriod")}>
       <TabBar selected={period} tabs={periods} name="plannerPeriod" onSelect={setPeriod} />
       <div className="diet-date-navigation">
@@ -912,7 +1107,7 @@ export default function DietPlanner() {
     </section>
     <Hotbar plan={plan} busy={busy} onPinRecipes={() => setModal("hotbar-recipes")}
       onPinIngredient={() => { setError(undefined); setModal("hotbar-ingredient"); }}
-      onAdd={portion => addPortions([portion])} onRemove={removePin} onReorder={saveHotbar} />
+      onAdd={portion => addPortions([portion], false)} onRemove={removePin} onReorder={saveHotbar} />
     <section aria-labelledby="diet-plan-heading" className="diet-plan">
       <header><h2 id="diet-plan-heading">{t("plannerPlannedItems")}</h2>
         <div className="diet-plan-actions">
@@ -932,17 +1127,29 @@ export default function DietPlanner() {
           quantity={portionDrafts[meal.id] ?? String(plannedAmount(meal))}
           onEditAmount={value => setPortionDrafts(drafts => ({ ...drafts, [meal.id]: value }))}
           onApplyAmounts={savePortions} onEditDate={date => updateMealDate(meal.id, date)}
-          onRemove={() => plan && void save({ ...plan.record, entries: plan.record.entries.filter(item => item.id !== meal.id) })} />;
+          onRemove={() => plan && void save({ ...plan.record, entries: plan.record.entries.filter(item => item.id !== meal.id) }, false)} />;
       })}</ul>}
     </section>
     {(report.pending || current.pending || fields.pending) && <p role="status" className="muted">{t("plannerLoading")}</p>}
+    {previewDrafts && <AdditionPreview drafts={previewDrafts} day={day} pending={preview.pending} valid={!!portions}
+      busy={busy} ready={!!preview.data && !!report.data && !!fields.data} error={previewError} onReload={reloadPlan}
+      onChange={(index, amount) => setPreviewDrafts(drafts => drafts?.map((draft, position) =>
+        position === index ? { ...draft, amount } : draft))}
+      onAdd={() => { if (portions) addPortions(portions); }}
+      onBack={() => { setError(undefined); setPreviewDrafts(undefined); }}
+      onClose={() => { setError(undefined); setModal(undefined); }} />}
     {fields.data && report.lastData && <div hidden={!displayedReport}>
-      <NutritionChart fields={fields.data} report={displayedReport ?? report.lastData} day={day} revision={revision} onProfile={() => {
+      <NutritionChart fields={fields.data} report={displayedReport ?? report.lastData} day={day} revision={revision}
+        preview={report.data && preview.displayed} previewing={previewing} onProfile={() => {
         setError(undefined);
         setModal("profile");
       }} />
     </div>}
     {(modal === "picker" || modal === "hotbar-recipes") && <RecipePicker
+      nutrientFields={modal === "picker" ? fields.data : undefined}
+      suspended={previewing} onPreview={modal === "picker" ? rows => startPreview(rows.map(row => ({
+        name: row.name, recipe_id: row.id, amount: "1",
+      }))) : undefined}
       title={modal === "hotbar-recipes" ? t("plannerPinRecipes") : undefined} onClose={() => setModal(undefined)} onAdd={rows => {
         setModal(undefined);
         const portions = recipePortions(rows);
@@ -950,6 +1157,10 @@ export default function DietPlanner() {
         else addPortions(portions);
       }} />}
     {ingredientModal && <IngredientPlanDialog label={t(modal === "hotbar-ingredient" ? "plannerPinIngredient" : "plannerAddIngredient")}
+      nutrientFields={modal === "ingredient" ? fields.data : undefined}
+      suspended={previewing} onPreview={modal === "ingredient" ? (food, amount) => startPreview([
+        { name: foodName(food), food_id: food.id, amount },
+      ]) : undefined}
       busy={busy} error={error} onClose={() => setModal(undefined)} onAdd={portion => {
         if (modal === "hotbar-ingredient") pinPortions([portion]);
         else addPortions([portion]);

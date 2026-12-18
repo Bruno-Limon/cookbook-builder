@@ -1,4 +1,5 @@
 export type FoodChoice = { id: string; name: string; form: string | null; food_group: string | null };
+export type RankedFoodChoice = FoodChoice & { nutrient_amount?: number | null };
 export type Match = "exact" | "approximate" | "unmatched" | "manual";
 export type NutrientGroup = "composition" | "fatty_acids" | "minerals" | "vitamins";
 type Amounts = Record<string, number | null>;
@@ -29,6 +30,7 @@ export const groupTitles = {
   composition: "nutritionComposition", fatty_acids: "nutritionFattyAcids",
   minerals: "nutritionMinerals", vitamins: "nutritionVitamins",
 } as const;
+export const nutrientKey = (group: NutrientGroup, key: string) => group === "composition" ? key : `${group}.${key}`;
 export const matchTitles = {
   exact: "foodMatchExact", approximate: "foodMatchApproximate", unmatched: "foodMatchUnmatched", manual: "foodMatchManual",
 } as const;

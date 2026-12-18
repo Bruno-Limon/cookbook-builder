@@ -250,7 +250,7 @@ def test_prints_translated_card_and_book(workspace, contracts, saved, capsys):
         assert text.count("FRITTELLE AL CAFFÈ") == copies
         assert all(phrase in text for phrase in (
             "Un esempio di frittelle.", "Pastella", "Toscana", "50 g di farina", "Foglie di caffè",
-            "Cuoci finché sono dorate.", "20 min", "123.5 kcal",
+            "Cuoci finché sono dorate.", "20 min", "123 kcal",
         ))
         assert "DEMO CAFÉ" not in text and "Whisk ingredients" not in text
     assert workspace.recipes.get(saved.id).name == saved.name

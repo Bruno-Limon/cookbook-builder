@@ -4,7 +4,7 @@ from typing import Annotated
 from fastapi import APIRouter
 from pydantic import Field
 
-from src.models.nutrition import FoodBasis, FoodEntry, FoodInput, nutrient_groups
+from src.models.nutrition import FoodBasis, FoodEntry, FoodInput, NutrientKey, nutrient_groups
 from src.models.recipe import FoodId, Record
 from src.repositories.nutrition import JsonFoodRepository, food_token
 from src.repositories.recipes import JsonRecipeRepository
@@ -39,8 +39,16 @@ def nutrition_routes(foods: JsonFoodRepository, recipes: JsonRecipeRepository) -
     router = APIRouter(prefix="/api/nutrition")
 
     @router.get("")
-    def list_foods():
-        return {"items": [_summary(entry) for entry in foods.list()]}
+    def list_foods(nutrient: NutrientKey | None = None):
+        items = []
+        for entry in foods.list():
+            item = _summary(entry)
+            if nutrient is not None:
+                item["nutrient_amount"] = entry.nutrients.amounts()[nutrient]
+            items.append(item)
+        if nutrient is not None:
+            items.sort(key=lambda item: item["nutrient_amount"] if item["nutrient_amount"] is not None else -1, reverse=True)
+        return {"items": items}
 
     @router.get("/fields")
     def food_fields():

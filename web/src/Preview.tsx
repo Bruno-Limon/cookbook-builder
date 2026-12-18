@@ -66,11 +66,12 @@ export function Paper({ html, height, onFit, photoReady, livePhoto, liveCalories
   </div>;
 }
 
-function useProof<T = Preview>(path: string | null, body?: Book | Recipe, debounce = 0, revision = 0) {
+function useProof<T = Preview>(path: string | null, body?: Book | Recipe, debounce = 0, revision = 0, paused = false) {
   const [loaded, setLoaded] = useState<{ path: string; body?: Book | Recipe; proof: T }>();
   const [error, setError] = useState<unknown>();
   const [pending, setPending] = useState(false);
   useEffect(() => {
+    if (paused) return;
     if (!path) {
       setLoaded(undefined);
       setPending(false);
@@ -92,7 +93,7 @@ function useProof<T = Preview>(path: string | null, body?: Book | Recipe, deboun
       });
     }, debounce);
     return () => { window.clearTimeout(timer); controller.abort(); };
-  }, [path, body, debounce, revision]);
+  }, [path, body, debounce, revision, paused]);
   return { loaded, proof: loaded?.proof, pending, error };
 }
 
@@ -100,22 +101,22 @@ type PhotoEditing = {
   photoId?: string; crop?: PhotoCrop; disabled: boolean; onChange: (crop: PhotoCrop | undefined) => void;
 };
 
-export function CardPreview({ id, draft, design, revision, expanded, onExpand, controls, photoEditor, liveCalories }: {
+export function CardPreview({ id, draft, design, revision, expanded, onExpand, controls, photoEditor, liveCalories, hidden = false }: {
   id?: string; draft?: Recipe; design?: CardDesign; revision?: number; expanded: boolean; onExpand: () => void;
-  controls?: ReactNode; photoEditor: PhotoEditing; liveCalories?: string;
+  controls?: ReactNode; photoEditor: PhotoEditing; liveCalories?: string; hidden?: boolean;
 }) {
   const previewDraft = draft && (id || draft.name.trim());
   const path = previewDraft ? "/previews/card" : id ? "/recipes/" + id + "/preview" : null;
   const url = path && design ? path + query({ image_side: design.image_side, layout: design.layout,
     accent_color: design.accent_color }) : path;
-  const { proof, pending, error } = useProof(url, previewDraft ? draft : undefined, draft || design ? 200 : 0, revision);
+  const { proof, pending, error } = useProof(url, previewDraft ? draft : undefined, draft || design ? 200 : 0, revision, hidden);
   const sources = proof?.photo_sources?.reference === photoEditor.photoId ? proof?.photo_sources : undefined;
   return <MeasuredCard proof={proof} pending={pending} error={error}
     expanded={expanded} onExpand={onExpand} empty={path === null} controls={controls} photoEditor={photoEditor}
-    sources={sources} liveCalories={liveCalories} />;
+    sources={sources} liveCalories={liveCalories} hidden={hidden} />;
 }
 
-function MeasuredCard({ proof, pending, error, expanded, onExpand, empty, controls, photoEditor, sources, liveCalories }: {
+function MeasuredCard({ proof, pending, error, expanded, onExpand, empty, controls, photoEditor, sources, liveCalories, hidden }: {
   proof?: Preview;
   pending: boolean;
   error: unknown;
@@ -126,11 +127,12 @@ function MeasuredCard({ proof, pending, error, expanded, onExpand, empty, contro
   photoEditor: PhotoEditing;
   sources?: PhotoSources;
   liveCalories?: string;
+  hidden: boolean;
 }) {
   const { t } = useLanguage();
   const [fit, setFit] = useState<CardFit & { html?: string }>({ height: 99 });
   const currentFit = fit.html === proof?.html ? fit : { height: proof?.height_mm ?? 99 };
-  return <aside className="proof-pane" aria-label={t("recipePreview")}>
+  return <aside className="proof-pane" aria-label={t("recipePreview")} hidden={hidden}>
     <div className="proof-heading">
       <div>
         <h2>{t("cardPreview")}</h2>
