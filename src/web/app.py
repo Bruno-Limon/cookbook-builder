@@ -22,7 +22,7 @@ from src.models.analytics import AnalyticsFilters
 from src.models.card_design import CardAppearance, PhotoCrop
 from src.models.nutrition import CaloriePortion
 from src.models.recipe import (
-    Book, Conflict, CookbookError, Dietary, InvalidField, NotFound, Origin, PrintableRecipe, Recipe, RecipeBrowse,
+    Book, Conflict, CookbookError, Dietary, FoodId, InvalidField, NotFound, Origin, PrintableRecipe, Recipe, RecipeBrowse,
     RecipeFilters, RecipeStatus, Record,
 )
 from src.renderers.classic import CARD_HEIGHT_MM, PHOTO_RESOLUTION_HEIGHTS, ClassicRenderer, card_calorie_text
@@ -40,6 +40,8 @@ from src.repositories.workspaces import DEFAULT_SPACE, create_space, default_spa
 from src.services.analytics import analyze_recipes, matches_analytics_text
 from src.services.asset_catalog import flag_regions, recipe_asset_usage
 from src.services.cookbooks import CookbookBuilder
+from src.services.diet_planner import recipe_nutrition
+from src.services.food_usage import matching_food_ids
 from src.services.library import Library
 from src.services.recipe_calories import calculate_calories
 from src.web.diet_planner import diet_planner_routes
@@ -56,6 +58,8 @@ class Selection(RecipeFilters):
     status: RecipeStatus | None = None
     course: str | None = None
     tag: str | None = None
+    food_group: str | None = Field(default=None, min_length=1, max_length=256)
+    food_id: FoodId | None = None
     vegetarian: bool | None = None
     vegan: bool | None = None
     gluten_free: bool | None = None
@@ -225,7 +229,7 @@ def _create_space_app(
     preview_renderer = classic()
 
     app = FastAPI(title="Cookbook", docs_url=None, redoc_url=None, openapi_url="/api/openapi.json")
-    app.include_router(nutrition_routes(foods))
+    app.include_router(nutrition_routes(foods, recipes))
     app.include_router(diet_planner_routes(DietPlannerRepository(paths.data), recipes, foods))
 
     @app.middleware("http")
@@ -315,9 +319,12 @@ def _create_space_app(
         regions_by_country: dict[str, set[str]] = {}
         country = selection.country.upper() if selection.country else None
         region = selection.region.casefold() if selection.region else None
+        food_ids = matching_food_ids(foods, selection.food_group, selection.food_id)
 
         for candidate in recipes.browse_candidates(selection.q, ids=members(selection.library)):
-            if not matches_analytics_text(candidate.language, candidate.ingredient_names(), text_filters):
+            if not candidate.matches_foods(food_ids) or not matches_analytics_text(
+                candidate.language, candidate.ingredient_names(), text_filters,
+            ):
                 continue
             row = candidate.recipe
             regional_origins = [origin for origin in row.origins if origin.region and origin.region.strip()
@@ -357,8 +364,12 @@ def _create_space_app(
 
     @app.get("/api/recipes")
     def recipe_list(selection: Annotated[RecipeSelection, Query()]):
-        rows = recipes.list_browse(selection.q, filters=selection.filters(), ids=members(selection.library))
-        rows = [row for row in rows if selection.matches_browse(row)]
+        filters = selection.filters()
+        food_ids = matching_food_ids(foods, selection.food_group, selection.food_id)
+        rows = [
+            candidate.recipe for candidate in recipes.browse_candidates(selection.q, ids=members(selection.library))
+            if candidate.matches(filters) and selection.matches_browse(candidate.recipe) and candidate.matches_foods(food_ids)
+        ]
         if selection.sort:
             rows = _sort_recipe_rows(rows, selection.sort, descending=selection.direction == "desc")
         end = None if selection.limit is None else selection.offset + selection.limit
@@ -453,16 +464,22 @@ def _create_space_app(
         return card_preview(contracts.printable_recipe(record), design if request.query_params else None)
 
     @app.post("/api/previews/calories")
-    def preview_calories(draft: RecipeCaloriePreview):
+    def preview_calories(draft: RecipeCaloriePreview, include_nutrition: bool = False):
         catalog = foods.snapshot().entries if any(row.food_id for row in draft.ingredients) else {}
         calculated = calculate_calories(draft.ingredients, catalog)
-        return {
+        preview = {
             "total": calculated.total.rounded() if calculated.total is not None else None,
             "ingredients": [{"amount": row.amount.rounded() if row.amount is not None else None,
                              "issue": row.issue, "grams": row.grams}
                             for row in calculated.ingredients],
             "card_text": card_calorie_text(draft.calories, calculated.total, draft.language),
         }
+        if include_nutrition:
+            preview["nutrition"] = {
+                "totals": recipe_nutrition(draft.ingredients, catalog, calories=draft.calories).nutrients,
+                "manual_energy": draft.calories is not None,
+            }
+        return preview
 
     def named_entries(ids: tuple[UUID, ...]) -> dict[str, str | None]:
         names = {}
@@ -621,6 +638,9 @@ def _create_space_app(
     @app.get("/api/analytics")
     def analytics(selection: Annotated[AnalyticsSelection, Query()]):
         records = recipes.list(selection.q, filters=selection.filters(), ids=members(selection.library))
+        food_ids = matching_food_ids(foods, selection.food_group, selection.food_id)
+        if food_ids is not None:
+            records = [recipe for recipe in records if any(item.food_id in food_ids for item in recipe.ingredients)]
         filters = AnalyticsFilters(**selection.model_dump(include=set(AnalyticsFilters.model_fields)))
         return analyze_recipes(records, filters=filters).model_dump(mode="json")
 

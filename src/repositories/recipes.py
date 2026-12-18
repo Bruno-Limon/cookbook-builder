@@ -103,6 +103,18 @@ class RecipeBrowseCandidate:
                 if isinstance(item, dict) and isinstance(item.get("name"), str):
                     yield item["name"]
 
+    def uses_food(self, food_id: str) -> bool:
+        return self.matches_foods({food_id})
+
+    def matches_foods(self, food_ids: set[str] | None) -> bool:
+        if food_ids is None:
+            return True
+        ingredients = self._document.get("ingredients")
+        return isinstance(ingredients, list) and any(
+            isinstance(item, dict) and isinstance(item.get("food_id"), str) and item["food_id"] in food_ids
+            for item in ingredients
+        )
+
 
 class JsonRecipeRepository:
     def __init__(self, directory: Path, contracts: Contracts):

@@ -38,19 +38,20 @@ export function saveRecord<T extends { id: string }>(resource: string, record: T
 
 export function useResource<T>(path: string | null, revision = 0) {
   const key = path === null ? null : path + "#" + revision;
-  const [result, setResult] = useState<{ key: string; data?: T; error?: unknown }>();
+  const [result, setResult] = useState<{ key: string; path: string; data?: T; error?: unknown }>();
   useEffect(() => {
     if (path === null || key === null) return;
     const controller = new AbortController();
     api<T>(path, { signal: controller.signal }).then(
-      data => setResult({ key, data }),
-      error => { if (!controller.signal.aborted) setResult({ key, error }); },
+      data => setResult({ key, path, data }),
+      error => { if (!controller.signal.aborted) setResult({ key, path, error }); },
     );
     return () => controller.abort();
   }, [path, key]);
   return {
     data: result?.key === key ? result.data : undefined,
     lastData: result?.data,
+    lastDataForPath: result?.path === path ? result.data : undefined,
     error: result?.key === key ? result.error : undefined,
     pending: key !== null && result?.key !== key,
   };

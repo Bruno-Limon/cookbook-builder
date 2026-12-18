@@ -1,14 +1,14 @@
-import { ArrowDown, ArrowUp, Bean, Check, ChevronRight, CircleAlert, Droplet, Flame, GripVertical, Info, Minus, Plus, SlidersHorizontal, Trash2, Wheat, X } from "lucide-react";
-import { useId, useLayoutEffect, useMemo, useRef, useState, type FormEvent, type SyntheticEvent } from "react";
+import { ArrowDown, ArrowUp, Bean, Check, CircleAlert, Droplet, Flame, GripVertical, Info, Minus, Plus, SlidersHorizontal, Sprout, Trash2, Wheat, X } from "lucide-react";
+import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent, type SyntheticEvent } from "react";
 import { Link } from "react-router-dom";
-import { api, ApiError, json, query, useResource } from "./api";
+import { api, ApiError, json, query, useDebounced, useResource } from "./api";
 import { RecipePicker } from "./Catalog";
 import { foodName, foodPath, groupTitles, type FoodChoice, type FoodFields, type NutrientGroup } from "./foodCatalog";
 import { useLanguage, type Localizer, type Translate } from "./i18n";
 import { IngredientPicker } from "./IngredientPicker";
-import { NutrientBreakdown } from "./NutrientBreakdown";
+import { NutrientBreakdown, type BreakdownSelection } from "./NutrientBreakdown";
 import { nutrientLabel, nutrientUnit } from "./nutritionLabels";
-import { calorieAmountText, type CalorieAmount } from "./recipeCalories";
+import { calorieAmountText, type CalorieAmount, type NutrientTotals, type RecipeNutrition } from "./recipeCalories";
 import type { RecipeRow } from "./types";
 import { Dialog, ErrorBox, moved, PageHeading, TabBar } from "./ui";
 import "./diet-planner.css";
@@ -37,11 +37,10 @@ type UpperLimit = {
   source: NonNullable<Reference["source"]>;
   scope: "total" | "preformed_vitamin_a" | "supplemental_alpha_tocopherol" | "synthetic_niacin" | "folic_acid" | "supplemental_magnesium";
 };
-type NutrientTotal = { amount: CalorieAmount | null; missing_entries: number };
 type PlannedItem = { meal: Meal; name: string | null; incomplete: boolean };
 type Report = {
   start: string; end: string; days: number; planned_days: number; entries: PlannedItem[];
-  totals: Record<string, NutrientTotal>; daily_references: Record<string, Reference>;
+  totals: NutrientTotals; daily_references: Record<string, Reference>;
   daily_upper_limits: Record<string, UpperLimit>;
 };
 
@@ -66,12 +65,7 @@ const upperLimitScopes = {
 const overviewMacros = [
   ["energy_kcal", Flame, null], ["protein_g", Bean, "foodProtein"],
   ["total_carbohydrate_g", Wheat, "foodCarbs"], ["total_fat_g", Droplet, "foodFat"],
-] as const;
-const overviewNutrients = [
-  ["composition", "dietary_fiber_g", "foodFiber"], ["vitamins", "vitamin_d_total_mcg", null],
-  ["minerals", "calcium_mg", null], ["minerals", "iron_mg", null],
-  ["minerals", "potassium_mg", null], ["fatty_acids", "saturated_g", null],
-  ["minerals", "sodium_mg", null], ["composition", "added_sugars_g", null],
+  ["dietary_fiber_g", Sprout, "foodFiber"],
 ] as const;
 const progressLabels = {
   below: "plannerBelow", met: "plannerMet", above: "plannerAbove", overlaps: "plannerOverlaps",
@@ -90,6 +84,10 @@ function nutrientKey(group: NutrientGroup, key: string) {
 
 function plannerNutrients(fields: FoodFields, group: NutrientGroup) {
   return fields.groups[group].filter(key => !hiddenPlannerNutrients.has(nutrientKey(group, key)));
+}
+
+function chartNutrients(fields: FoodFields, group: NutrientGroup) {
+  return plannerNutrients(fields, group).filter(key => key !== "water_g");
 }
 
 function referenceLabel(reference: Reference, t: Translate) {
@@ -408,21 +406,25 @@ function plannedAmount(meal: Meal) {
   return "grams" in meal ? meal.grams : meal.servings;
 }
 
-function MealRow({ entry, busy, onEdit, onRemove }: {
-  entry: PlannedItem; busy: boolean; onEdit: (meal: Meal) => void; onRemove: () => void;
+function parsePortionAmount(value: string) {
+  const amount = Number(value);
+  return Number.isFinite(amount) && amount > 0 ? amount : undefined;
+}
+
+function MealRow({ entry, quantity, busy, onEditDate, onEditAmount, onApplyAmounts, onRemove }: {
+  entry: PlannedItem; quantity: string; busy: boolean; onEditDate: (day: string) => void;
+  onEditAmount: (quantity: string) => void; onApplyAmounts: () => void; onRemove: () => void;
 }) {
   const { t } = useLanguage();
   const { meal } = entry;
   const ingredient = "food_id" in meal;
   const [day, setDay] = useState(meal.date);
-  const [quantity, setQuantity] = useState(String(plannedAmount(meal)));
-  const amount = Number(quantity);
-  const validAmount = Number.isFinite(amount) && amount > 0;
-  const dirty = day !== meal.date || amount !== plannedAmount(meal);
+  const dateChanged = day !== meal.date;
+  const invalidAmount = quantity !== "" && parsePortionAmount(quantity) === undefined;
   const name = entry.name ?? t(ingredient ? "foodEntryUnavailable" : "plannerDeletedRecipe");
   return <li><form className="diet-meal" onSubmit={event => {
     event.preventDefault();
-    if (validAmount) onEdit(ingredient ? { ...meal, date: day, grams: amount } : { ...meal, date: day, servings: amount });
+    if (dateChanged && day) onEditDate(day);
   }}>
     <div className="diet-meal-name">
       {entry.name ? <Link to={ingredient ? foodPath(meal.food_id) : "/recipes/" + meal.recipe_id}>{name}</Link> : <strong>{name}</strong>}
@@ -430,8 +432,14 @@ function MealRow({ entry, busy, onEdit, onRemove }: {
     </div>
     <label>{t("plannerMealDate")}<input type="date" value={day} onChange={event => setDay(event.target.value)} required /></label>
     <label>{t(ingredient ? "plannerIngredientGrams" : "plannerServings")}<input type="number" value={quantity}
-      onChange={event => setQuantity(event.target.value)} min={ingredient ? "0" : ".001"} step="any" required /></label>
-    {dirty && <button className="button" disabled={busy || !validAmount}>{t("save")}</button>}
+      aria-invalid={invalidAmount || undefined}
+      onChange={event => onEditAmount(event.target.value)} min="0" step="any" required onKeyDown={event => {
+        if (event.key === "Enter") {
+          event.preventDefault();
+          onApplyAmounts();
+        }
+      }} /></label>
+    {dateChanged && <button className="button" disabled={busy || !day}>{t("save")}</button>}
     <button className="icon-button remove" type="button" disabled={busy} onClick={onRemove}
       aria-label={t("plannerRemoveItem", { name })}><Trash2 size={17} aria-hidden="true" /></button>
   </form></li>;
@@ -531,43 +539,74 @@ function ReferenceBar({ amount, reference, upperLimit, basisDays, state, incompl
   </div>;
 }
 
-function NutritionOverview({ report, perDay, onInspect }: {
-  report: Report; perDay: boolean; onInspect: (group: NutrientGroup, key: string) => void;
-}) {
+function referenceShare(amount: CalorieAmount | null, reference: Reference | undefined, days: number) {
+  const dailyTarget = reference?.low || reference?.high;
+  if (!amount || !dailyTarget) return null;
+  return { min: amount.min / days / dailyTarget, max: amount.max / days / dailyTarget };
+}
+
+type NutritionOverviewProps = { fields: FoodFields } & (
+  { report: Report; perDay: boolean; breakdown: BreakdownSelection } | { recipe: RecipeNutrition }
+);
+
+export function NutritionOverview(props: NutritionOverviewProps) {
+  const { fields } = props;
+  const planner = "report" in props ? props : undefined;
+  const report = planner?.report;
+  const perDay = planner?.perDay ?? false;
+  const totals = "recipe" in props ? props.recipe.totals : props.report.totals;
+  const manualEnergy = "recipe" in props && props.recipe.manual_energy;
   const locale = useLanguage();
   const { t, number, language } = locale;
-  const days = perDay ? 1 : report.days;
-  const divisor = perDay ? report.days : 1;
+  const heading = useId();
+  const [group, setGroup] = useState<NutrientGroup>("composition");
+  const reportDays = report?.days ?? 1;
+  const days = perDay ? 1 : reportDays;
+  const divisor = perDay ? reportDays : 1;
+  const formatNumber = (value: number) => !planner && value > 0 && value < .01 ? `<${number(.01)}` : number(value);
+  const percent = useMemo(() => new Intl.NumberFormat(language, {
+    style: "percent", notation: "compact", maximumFractionDigits: 0,
+  }).format, [language]);
+  const percentText = (share: number) => share > 0 && share < .01 ? `<${percent(.01)}` : percent(share);
 
   function metric(group: NutrientGroup, key: string) {
     const fullKey = nutrientKey(group, key);
-    const total = report.totals[fullKey];
-    const reference = report.daily_references[fullKey];
-    const upperLimit = report.daily_upper_limits[fullKey];
+    const total = totals[fullKey];
+    const reference = report?.daily_references[fullKey];
+    const upperLimit = report?.daily_upper_limits[fullKey];
     const amount = total.amount && { min: total.amount.min / divisor, max: total.amount.max / divisor };
-    const state = progressState(total.amount, reference, report.days, upperLimit);
-    const label = progressLabels[state];
-    const status = !amount ? t("plannerOverviewNoData") : label ? t(label)
-      : reference ? referenceLabel(reference, t) : t("plannerOverviewNoReference");
-    return { amount, reference, state, status, incomplete: !!amount && total.missing_entries > 0 };
+    const state = progressState(total.amount, reference, reportDays, upperLimit);
+    const incomplete = !!amount && total.missing_entries > 0;
+    let status: string | undefined;
+    if (planner) {
+      const label = progressLabels[state];
+      status = !amount ? t("plannerOverviewNoData") : label ? t(label)
+        : reference ? referenceLabel(reference, t) : t("plannerOverviewNoReference");
+    } else if (manualEnergy && key === "energy_kcal") {
+      status = t("recipeNutritionManual");
+    } else if (incomplete) {
+      status = t("recipeNutritionPartial");
+    }
+    return { amount, totalAmount: total.amount, reference, state, status, incomplete };
   }
 
   const macros = overviewMacros.map(([key, Icon, label]) => ({
     ...metric("composition", key), key, Icon, name: label ? t(label) : nutrientLabel(key, language), unit: nutrientUnit(key),
   }));
-  const nutrients = overviewNutrients.map(([group, key, label]) => ({
-    ...metric(group, key), group, key, name: label ? t(label) : nutrientLabel(key, language),
-  }));
-  const hasIntake = report.entries.length > 0;
-  const showCoverage = report.days > 1 && report.planned_days < report.days;
-  const hasPartial = [...macros, ...nutrients].some(item => item.incomplete);
+  const nutrients = chartNutrients(fields, group)
+    .filter(key => key !== "caffeine_mg" && key !== "alcohol_g")
+    .filter(key => planner || !overviewMacros.some(([macro]) => key === macro))
+    .map(key => ({ ...metric(group, key), key, name: nutrientLabel(key, language) }));
+  const hasIntake = report ? report.entries.length > 0 : Object.values(totals).some(total => total.amount !== null);
+  const showNote = [...macros, ...nutrients].some(item => item.incomplete || (!planner && !item.amount));
 
-  return <section className="diet-overview" aria-labelledby="diet-overview-heading">
+  return <section className="diet-overview" data-recipe={!planner || undefined} aria-labelledby={heading}>
     <header className="diet-overview-header">
-      <h2 id="diet-overview-heading">{t("plannerOverview")}</h2>
+      <h2 id={heading}>{t("plannerOverview")}</h2>
       {hasIntake && <span className="diet-overview-period muted">
-        {t(perDay ? "plannerDailyAverage" : "plannerPeriodTotal")}
-        {showCoverage && <> · {t("plannerDaysPlanned", { planned: report.planned_days, days: report.days })}</>}
+        {t(report ? perDay ? "plannerDailyAverage" : "plannerPeriodTotal" : "recipeNutritionTotal")}
+        {report && reportDays > 1 && report.planned_days < reportDays &&
+          <> · {t("plannerDaysPlanned", { planned: report.planned_days, days: reportDays })}</>}
       </span>}
     </header>
     {hasIntake ? <>
@@ -579,34 +618,68 @@ function NutritionOverview({ report, perDay, onInspect }: {
             data-state={state} data-incomplete={incomplete || undefined}>
             <div className="diet-overview-card-title"><span><Icon size={18} aria-hidden="true" /></span><h3>{name}</h3></div>
             <p className="diet-overview-value">{amount ? <>
-              <strong>{calorieAmountText(amount, number)}</strong> <span>{unit}</span>
+              <strong>{calorieAmountText(amount, formatNumber)}</strong> <span>{unit}</span>
             </> : <strong>—</strong>}</p>
             {reference && amount && <ReferenceBar amount={amount} reference={reference} basisDays={days}
               state={state} incomplete={incomplete} unit={unit} />}
-            <div className="diet-overview-card-footer">
-              <span className="diet-overview-status"><StatusIcon size={15} aria-hidden="true" />{status}</span>
+            {(status || reference) && <div className="diet-overview-card-footer">
+              {status && <span className="diet-overview-status">{planner && <StatusIcon size={15} aria-hidden="true" />}{status}</span>}
               {reference && <span className="diet-overview-reference muted">
                 {t("plannerReference")} {dailyAmount(reference, unit, locale, days)}
               </span>}
-            </div>
+            </div>}
           </article>;
         })}
       </div>
-      <div className="diet-overview-highlights">
-        <h3>{t("plannerOverviewNutrients")}</h3>
+      <div className="diet-overview-progress">
+        <TabBar selected={group} tabs={groups} name="plannerOverviewNutrientGroups" onSelect={setGroup} />
         <ul className="diet-overview-nutrients">
-          {nutrients.map(({ group, key, name, state, status, incomplete }) => {
+          {nutrients.map(({ key, name, state, status, incomplete, amount, totalAmount, reference }) => {
+            if (!planner) return <li key={key} className="diet-overview-nutrient">
+              <strong>{name}</strong>
+              <span>{amount ? `${calorieAmountText(amount, formatNumber)} ${nutrientUnit(key)}` : "—"}</span>
+              {status && <small>{status}</small>}
+            </li>;
+            const { report, breakdown } = planner;
+            const share = referenceShare(totalAmount, reference, report.days);
+            const lower = share ? percentText(share.min) : "—";
+            const upper = share ? percentText(share.max) : lower;
+            const ranged = lower !== upper;
+            const value = ranged ? `${lower}–${upper}` : lower;
+            const arc = {
+              "--wheel-min": `${Math.min(share?.min ?? 0, 1) * 100}%`,
+              "--wheel-max": `${Math.min(share?.max ?? 0, 1) * 100}%`,
+            } as CSSProperties;
+            const caption = share && reference?.low === 0 ? t("plannerOverviewOfMaximum")
+              : reference?.kind === "benchmark" || reference?.kind === "avoid" ? referenceLabel(reference, t) : null;
+            const label = [name, share && value, caption === status ? null : caption, status].filter(Boolean).join(" · ");
+            const caution = state === "above" || state === "aboveLimit" || state === "crossesLimit";
             const StatusIcon = progressIcons[state];
-            return <li key={key}><button type="button" className="diet-overview-nutrient"
-              data-state={state} data-incomplete={incomplete || undefined} onClick={() => onInspect(group, key)}>
-              <span className="diet-overview-signal"><StatusIcon size={16} aria-hidden="true" /></span>
-              <span><strong>{name}</strong><small>{status}</small></span><ChevronRight size={15} aria-hidden="true" />
-            </button></li>;
+            return <li key={key}>
+              <NutrientBreakdown key={report.start + "/" + report.end} {...breakdown} name={name} nutrient={nutrientKey(group, key)}
+                formatPercentage={amount => {
+                  const dailyShare = referenceShare(amount, reference, 1);
+                  return dailyShare ? calorieAmountText(dailyShare, percentText) : "—";
+                }} trigger={{
+                  className: "diet-overview-nutrient", "aria-label": label,
+                  "data-state": state, "data-incomplete": incomplete || undefined,
+                  children: <>
+                    <span className="diet-overview-wheel" style={arc} aria-hidden="true">
+                      <span className="diet-overview-wheel-value" data-range={ranged || undefined}>{value}</span>
+                      {caution && <StatusIcon className="diet-overview-wheel-alert" size={14} />}
+                    </span>
+                    <strong>{name}</strong>
+                    {caption && <small>{caption}</small>}
+                  </>,
+                }} />
+            </li>;
           })}
         </ul>
       </div>
-      {hasPartial && <p className="diet-overview-partial muted">{t("plannerOverviewPartial")}</p>}
-    </> : <p className="muted">{t("plannerOverviewEmpty")}</p>}
+      {showNote && <p className="diet-overview-partial muted">
+        {t(planner ? "plannerOverviewPartial" : "recipeNutritionMissing")}
+      </p>}
+    </> : <p className="muted">{t(planner ? "plannerOverviewEmpty" : "recipeNutritionEmpty")}</p>}
   </section>;
 }
 
@@ -619,7 +692,6 @@ function NutritionChart({ fields, report, day, revision, onProfile }: {
   const [perDay, setPerDay] = useState(false);
   const [targetsOnly, setTargetsOnly] = useState(false);
   const [breakdownDay, setBreakdownDay] = useState("");
-  const chartHeading = useRef<HTMLHeadingElement>(null);
   const breakdownDays = useMemo(() => {
     const format = new Intl.DateTimeFormat(language, { dateStyle: "medium", timeZone: "UTC" });
     const start = Date.parse(report.start + "T00:00:00Z");
@@ -630,8 +702,9 @@ function NutritionChart({ fields, report, day, revision, onProfile }: {
   }, [language, report.start, report.days]);
   const detailDay = breakdownDays.some(option => option.date === breakdownDay) ? breakdownDay
     : breakdownDays.some(option => option.date === day) ? day : report.start;
+  const breakdown: BreakdownSelection = { days: breakdownDays, day: detailDay, onDay: setBreakdownDay, revision };
   const hasReferences = Object.keys(report.daily_references).length > 0;
-  const rows = plannerNutrients(fields, group).flatMap(key => {
+  const rows = chartNutrients(fields, group).flatMap(key => {
     const fullKey = nutrientKey(group, key);
     const reference = report.daily_references[fullKey];
     const upperLimit = report.daily_upper_limits[fullKey];
@@ -641,15 +714,10 @@ function NutritionChart({ fields, report, day, revision, onProfile }: {
   const days = perDay ? 1 : report.days;
   const divisor = perDay ? report.days : 1;
   return <div className="diet-nutrition-content">
-    <NutritionOverview report={report} perDay={perDay} onInspect={(group, key) => {
-      setGroup(group);
-      const fullKey = nutrientKey(group, key);
-      if (!report.daily_references[fullKey] && !report.daily_upper_limits[fullKey]) setTargetsOnly(false);
-      chartHeading.current?.focus();
-    }} />
+    <NutritionOverview fields={fields} report={report} perDay={perDay} breakdown={breakdown} />
     <section className="diet-chart" aria-labelledby="diet-chart-heading">
       <header className="diet-chart-header">
-        <h2 id="diet-chart-heading" tabIndex={-1} ref={chartHeading}>{t("plannerNutrition")}</h2>
+        <h2 id="diet-chart-heading">{t("plannerNutrition")}</h2>
         <div className="diet-chart-controls">
           <label>{t("plannerAmountView")}<select value={perDay ? "average" : "total"}
             onChange={event => setPerDay(event.target.value === "average")}>
@@ -686,8 +754,8 @@ function NutritionChart({ fields, report, day, revision, onProfile }: {
             const hasMark = reference || upperLimit?.scope === "total";
             return <tr key={key}>
               <th scope="row">{name}</th>
-              <td><NutrientBreakdown key={report.start + "/" + report.end} amount={amount} nutrient={fullKey} name={name}
-                unit={unit} days={breakdownDays} day={detailDay} onDay={setBreakdownDay} revision={revision} />
+              <td><NutrientBreakdown key={report.start + "/" + report.end} {...breakdown}
+                amount={amount} nutrient={fullKey} name={name} unit={unit} />
               {total.missing_entries > 0 && <small className="muted">{t("plannerPartialCount", { count: total.missing_entries })}</small>}</td>
               <td>
                 {reference && <>{dailyAmount(reference, unit, locale, days)} <small className="muted"><ReferenceCaption reference={reference} /></small></>}
@@ -714,28 +782,63 @@ export default function DietPlanner() {
   const [reload, setReload] = useState(0);
   const [saved, setSaved] = useState<SavedPlan>();
   const [busy, setBusy] = useState(false);
+  const saving = useRef(false);
   const [error, setError] = useState<unknown>();
+  const [portionDrafts, setPortionDrafts] = useState<Record<string, string>>({});
+  const settledPortions = useDebounced(portionDrafts, 300);
+  const attemptedPortions = useRef<typeof portionDrafts>(undefined);
   const [modal, setModal] = useState<"profile" | "targets" | "picker" | "ingredient" | "hotbar-recipes" | "hotbar-ingredient">();
   const current = useResource<SavedPlan>(endpoints, reload);
   const fields = useResource<FoodFields>("/nutrition/fields");
   const report = useResource<Report>(endpoints + "/report" + query({ date: day, period }), revision);
   const plan = saved ?? current.data;
+  const planEntries = plan?.record.entries;
+  const savedMeals = useMemo(() => new Map(planEntries?.map(meal => [meal.id, meal])), [planEntries]);
+  const displayedReport = report.lastDataForPath;
   const ingredientModal = modal === "ingredient" || modal === "hotbar-ingredient";
 
-  async function save(next: Plan) {
-    if (!plan || busy) return;
+  const save = useCallback(async (next: Plan, closeModal = true) => {
+    if (!plan || saving.current) return;
+    saving.current = true;
     setBusy(true);
     setError(undefined);
     try {
-      setSaved(await api<SavedPlan>(endpoints, json({ record: next, token: plan.token }, "PUT")));
+      const updated = await api<SavedPlan>(endpoints, json({ record: next, token: plan.token }, "PUT"));
+      setSaved(updated);
+      setPortionDrafts(drafts => {
+        const edits = Object.entries(drafts);
+        if (!edits.length) return drafts;
+        const amounts = new Map(updated.record.entries.map(meal => [meal.id, plannedAmount(meal)]));
+        // A draft may have changed after this request started.
+        const remaining = edits.filter(([id, value]) => amounts.has(id) && amounts.get(id) !== parsePortionAmount(value));
+        return remaining.length === edits.length ? drafts : Object.fromEntries(remaining);
+      });
       if (next.entries !== plan.record.entries || next.profile !== plan.record.profile) setRevision(value => value + 1);
-      setModal(undefined);
+      if (closeModal) setModal(undefined);
     } catch (reason) {
       setError(reason);
     } finally {
+      saving.current = false;
       setBusy(false);
     }
-  }
+  }, [plan]);
+
+  const savePortions = useCallback(() => {
+    if (!plan || saving.current || !Object.keys(portionDrafts).length) return;
+    const entries = plan.record.entries.map(meal => {
+      const draft = portionDrafts[meal.id];
+      const amount = draft === undefined ? undefined : parsePortionAmount(draft);
+      if (amount === undefined || amount === plannedAmount(meal)) return meal;
+      return "grams" in meal ? { ...meal, grams: amount } : { ...meal, servings: amount };
+    });
+    if (entries.every((meal, index) => meal === plan.record.entries[index])) return;
+    attemptedPortions.current = portionDrafts;
+    void save({ ...plan.record, entries }, false);
+  }, [plan, portionDrafts, save]);
+
+  useEffect(() => {
+    if (!busy && settledPortions === portionDrafts && attemptedPortions.current !== portionDrafts) savePortions();
+  }, [busy, portionDrafts, settledPortions, savePortions]);
 
   function addPortions(portions: Portion[]) {
     if (!plan || !portions.length) return;
@@ -771,9 +874,9 @@ export default function DietPlanner() {
     if (value.getUTCFullYear() >= 1 && value.getUTCFullYear() <= 9999) setDay(value.toISOString().slice(0, 10));
   }
 
-  function updateMeal(meal: Meal) {
+  function updateMealDate(id: string, date: string) {
     if (!plan) return;
-    void save({ ...plan.record, entries: plan.record.entries.map(entry => entry.id === meal.id ? meal : entry) });
+    void save({ ...plan.record, entries: plan.record.entries.map(entry => entry.id === id ? { ...entry, date } : entry) });
   }
 
   return <div className="diet-planner">
@@ -789,6 +892,7 @@ export default function DietPlanner() {
       setModal(undefined);
       setError(undefined);
       setSaved(undefined);
+      setPortionDrafts({});
       setReload(value => value + 1);
       setRevision(value => value + 1);
     }}>{t("plannerReload")}</button>}
@@ -820,15 +924,20 @@ export default function DietPlanner() {
           }}><Plus size={17} />{t("plannerAddIngredient")}</button>
         </div>
       </header>
-      {report.data?.entries.length === 0 && <p className="muted diet-empty">{t("plannerEmpty")}</p>}
-      {!!report.data?.entries.length && <ul>{report.data.entries.map(entry =>
-        <MealRow entry={entry} key={[entry.meal.id, entry.meal.date, plannedAmount(entry.meal)].join("/")} busy={busy} onEdit={updateMeal}
-          onRemove={() => plan && void save({ ...plan.record, entries: plan.record.entries.filter(meal => meal.id !== entry.meal.id) })} />,
-      )}</ul>}
+      {displayedReport?.entries.length === 0 && <p className="muted diet-empty">{t("plannerEmpty")}</p>}
+      {!!displayedReport?.entries.length && <ul>{displayedReport.entries.map(entry => {
+        const meal = savedMeals.get(entry.meal.id);
+        if (!meal || meal.date < displayedReport.start || meal.date > displayedReport.end) return null;
+        return <MealRow entry={{ ...entry, meal }} key={meal.id + "/" + meal.date} busy={busy}
+          quantity={portionDrafts[meal.id] ?? String(plannedAmount(meal))}
+          onEditAmount={value => setPortionDrafts(drafts => ({ ...drafts, [meal.id]: value }))}
+          onApplyAmounts={savePortions} onEditDate={date => updateMealDate(meal.id, date)}
+          onRemove={() => plan && void save({ ...plan.record, entries: plan.record.entries.filter(item => item.id !== meal.id) })} />;
+      })}</ul>}
     </section>
     {(report.pending || current.pending || fields.pending) && <p role="status" className="muted">{t("plannerLoading")}</p>}
-    {fields.data && report.lastData && <div hidden={!report.data}>
-      <NutritionChart fields={fields.data} report={report.data ?? report.lastData} day={day} revision={revision} onProfile={() => {
+    {fields.data && report.lastData && <div hidden={!displayedReport}>
+      <NutritionChart fields={fields.data} report={displayedReport ?? report.lastData} day={day} revision={revision} onProfile={() => {
         setError(undefined);
         setModal("profile");
       }} />

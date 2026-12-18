@@ -7,6 +7,8 @@ from pydantic import Field
 from src.models.nutrition import FoodBasis, FoodEntry, FoodInput, nutrient_groups
 from src.models.recipe import FoodId, Record
 from src.repositories.nutrition import JsonFoodRepository, food_token
+from src.repositories.recipes import JsonRecipeRepository
+from src.services.food_usage import recipe_food_usage
 
 type FoodToken = Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")]
 
@@ -33,7 +35,7 @@ def _summary(entry: FoodEntry) -> dict:
     }
 
 
-def nutrition_routes(foods: JsonFoodRepository) -> APIRouter:
+def nutrition_routes(foods: JsonFoodRepository, recipes: JsonRecipeRepository) -> APIRouter:
     router = APIRouter(prefix="/api/nutrition")
 
     @router.get("")
@@ -51,6 +53,11 @@ def nutrition_routes(foods: JsonFoodRepository) -> APIRouter:
     @router.get("/{food_id}")
     def open_food(food_id: FoodId):
         return _saved(foods.get(food_id))
+
+    @router.get("/{food_id}/recipes")
+    def food_recipes(food_id: FoodId):
+        foods.get(food_id)
+        return {"items": recipe_food_usage(food_id, recipes)}
 
     @router.put("/{food_id}")
     def edit_food(food_id: FoodId, change: FoodChange):

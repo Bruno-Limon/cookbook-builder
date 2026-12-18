@@ -1,5 +1,5 @@
 import { X } from "lucide-react";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type ComponentPropsWithoutRef } from "react";
 import { query, useResource } from "./api";
 import { useLanguage } from "./i18n";
 import { calorieAmountText, type CalorieAmount } from "./recipeCalories";
@@ -13,6 +13,15 @@ type Breakdown = {
     { servings: number; manual_energy: boolean; ingredients: IngredientContribution[] }
     | { grams: number }
   ))[];
+};
+export type BreakdownSelection = {
+  days: { date: string; label: string }[]; day: string; onDay: (day: string) => void; revision: number;
+};
+type BreakdownDisplay = { amount: CalorieAmount | null; unit: string } | {
+  trigger: Pick<ComponentPropsWithoutRef<"button">, "className" | "aria-label" | "children"> & {
+    "data-state"?: string; "data-incomplete"?: boolean;
+  };
+  formatPercentage: (amount: CalorieAmount) => string;
 };
 
 function maxContribution({ amount }: Contribution) {
@@ -35,31 +44,42 @@ function positionBreakdown(panel: HTMLDivElement, anchor: HTMLButtonElement) {
   panel.style.top = opensBelow ? box.bottom + 3 + "px" : "auto";
   panel.style.bottom = opensBelow ? "auto" : window.innerHeight - box.top + 3 + "px";
   panel.style.maxHeight = Math.min(480, opensBelow ? below : above) + "px";
+  return box;
 }
 
-export function NutrientBreakdown({ amount, nutrient, name, unit, days, day, onDay, revision }: {
-  amount: CalorieAmount | null; nutrient: string; name: string; unit: string;
-  days: { date: string; label: string }[]; day: string; onDay: (day: string) => void; revision: number;
-}) {
+export function NutrientBreakdown({ nutrient, name, days, day, onDay, revision, ...display }:
+  BreakdownSelection & BreakdownDisplay & { nutrient: string; name: string }) {
   const { t, number, quantity } = useLanguage();
   const id = useId();
   const anchor = useRef<HTMLButtonElement>(null);
+  const openedAt = useRef<DOMRect>(undefined);
   const panel = useRef<HTMLDivElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
   const timer = useRef<number>(undefined);
   const pinned = useRef(false);
   const [open, setOpen] = useState(false);
   const details = useResource<Breakdown>(open ? "/diet-planner/breakdown" + query({ date: day, nutrient }) : null, revision);
-  const format = (value: CalorieAmount | null) => value ? calorieAmountText(value, number) + " " + unit : "—";
   const detailNumber = (value: number) => value > 0 && value < .01 ? `<${number(.01)}` : number(value);
-  const formatDetail = (value: CalorieAmount | null, suffix = unit) =>
-    value ? `${calorieAmountText(value, detailNumber)} ${suffix}` : "—";
+  function formatNutrient(value: CalorieAmount | null, formatNumber = number) {
+    if (!value) return "—";
+    if ("formatPercentage" in display) return display.formatPercentage(value);
+    return `${calorieAmountText(value, formatNumber)} ${display.unit}`;
+  }
+  const trigger = "trigger" in display ? display.trigger : {
+    className: "text-button diet-total-trigger", children: formatNutrient(display.amount),
+  };
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
   useEffect(() => {
     if (!open) return;
     function dismiss(event: Event) {
       if (event.target instanceof Node && panel.current?.contains(event.target)) return;
+      if (event.type === "scroll") {
+        // The scroll that brought the trigger into view can be delivered after opening.
+        const origin = openedAt.current;
+        const bounds = anchor.current?.getBoundingClientRect();
+        if (origin && bounds && bounds.left === origin.left && bounds.top === origin.top) return;
+      }
       panel.current?.hidePopover();
     }
     window.addEventListener("scroll", dismiss, true);
@@ -74,7 +94,7 @@ export function NutrientBreakdown({ amount, nutrient, name, unit, days, day, onD
     window.clearTimeout(timer.current);
     if (!panel.current || !anchor.current) return;
     if (!panel.current.matches(":popover-open")) {
-      positionBreakdown(panel.current, anchor.current);
+      openedAt.current = positionBreakdown(panel.current, anchor.current);
       panel.current.showPopover();
       setOpen(true);
     }
@@ -90,13 +110,13 @@ export function NutrientBreakdown({ amount, nutrient, name, unit, days, day, onD
   }
 
   return <>
-    <button ref={anchor} type="button" className="text-button diet-total-trigger" aria-haspopup="dialog"
+    <button {...trigger} ref={anchor} type="button" aria-haspopup="dialog"
       aria-controls={id} aria-expanded={open} onClick={() => show(true)}
       onPointerEnter={event => {
         if (event.pointerType !== "mouse") return;
         window.clearTimeout(timer.current);
         timer.current = window.setTimeout(show, 140);
-      }} onPointerLeave={leave}>{format(amount)}</button>
+      }} onPointerLeave={leave} />
     <div ref={panel} id={id} popover="auto" className="diet-breakdown" role="dialog"
       aria-label={t("plannerBreakdownFor", { name })}
       onPointerEnter={() => window.clearTimeout(timer.current)} onPointerLeave={leave}
@@ -121,7 +141,7 @@ export function NutrientBreakdown({ amount, nutrient, name, unit, days, day, onD
         {details.pending && <p className="muted" role="status">{t("plannerLoadingBreakdown")}</p>}
         <ErrorBox error={details.error} />
         {details.data && <>
-          <div className="diet-breakdown-total"><span>{t("plannerDayTotal")}</span><strong>{format(details.data.total.amount)}</strong></div>
+          <div className="diet-breakdown-total"><span>{t("plannerDayTotal")}</span><strong>{formatNutrient(details.data.total.amount)}</strong></div>
           {details.data.total.missing_entries > 0 && <p className="muted">{t("plannerPartialCount", {
             count: details.data.total.missing_entries,
           })}</p>}
@@ -134,13 +154,13 @@ export function NutrientBreakdown({ amount, nutrient, name, unit, days, day, onD
               : [];
             return <section key={entry.meal_id} className="diet-breakdown-entry">
               <header><h3>{entry.name ?? t(ingredient ? "foodEntryUnavailable" : "plannerDeletedRecipe")}</h3>
-                <strong>{contributes ? formatDetail(entry.amount) : "—"}</strong></header>
+                <strong>{contributes ? formatNutrient(entry.amount, detailNumber) : "—"}</strong></header>
               {ingredient ? <p className="muted">{quantity(entry.grams)} g</p> : <>
                 <p className="muted">{t("plannerServings")} · {number(entry.servings)}</p>
                 {contributes && entry.manual_energy && <p className="muted">{t("plannerBreakdownOverride")}</p>}
                 {!!ingredients.length && <dl>{ingredients.map((row, index) => <div key={index}>
-                  <dt>{row.name}{row.grams && <> <span className="muted">{formatDetail(row.grams, "g")}</span></>}</dt>
-                  <dd>{formatDetail(row.amount)}</dd>
+                  <dt>{row.name}{row.grams && <> <span className="muted">{calorieAmountText(row.grams, detailNumber)} g</span></>}</dt>
+                  <dd>{formatNutrient(row.amount, detailNumber)}</dd>
                 </div>)}</dl>}
               </>}
             </section>;

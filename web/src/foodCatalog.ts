@@ -35,6 +35,7 @@ export const matchTitles = {
 
 export const foodName = ({ name, form }: Pick<FoodChoice, "name" | "form">) => form ? `${name} (${form})` : name;
 export const foodPath = (id: string) => "/nutrition/" + encodeURIComponent(id);
+export const foodFacetKey = (value: string | null) => value === null ? "missing" : "value:" + value;
 
 export const foodSearchKey = (text: string) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 export const foodSearchTerms = (query: string) => foodSearchKey(query).match(/[\p{L}\p{N}]+/gu) ?? [];

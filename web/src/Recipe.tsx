@@ -1,11 +1,12 @@
 import { Download, Save, Trash2 } from "lucide-react";
-import { useCallback, useEffect, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { api, apiUrl, json, saveRecord, useResource } from "./api";
 import { CardDesignControls, CourseColorsPage, defaultCardDesign } from "./CardDesign";
 import { hexColor } from "./ColorPicker";
 import { DeleteRecipesDialog } from "./DeleteRecipes";
 import { recipeStatusLabels } from "./display";
+import type { FoodFields } from "./foodCatalog";
 import { useLanguage } from "./i18n";
 import { CardPreview } from "./Preview";
 import { PrintButton } from "./Print";
@@ -14,7 +15,11 @@ import { useRecipeCalories } from "./recipeCalories";
 import type { ArtworkOptions, CardDesign, CourseColors, Library, LibraryRow, PhotoCrop, Recipe, Saved } from "./types";
 import { DiagnosticMessage, Dialog, ErrorBox, PageHeading, TabBar, useDirtyGuard } from "./ui";
 
-const tabs = [["details", "details"], ["ingredients", "ingredients"], ["method", "method"], ["artwork", "artwork"]] as const;
+const NutritionOverview = lazy(() => import("./DietPlanner").then(module => ({ default: module.NutritionOverview })));
+const tabs = [
+  ["details", "details"], ["ingredients", "ingredients"], ["method", "method"], ["artwork", "artwork"],
+  ["nutrition", "recipeNutrition"],
+] as const;
 type Tab = typeof tabs[number][0];
 
 function blankRecipe(): Recipe {
@@ -45,7 +50,9 @@ function RecipeWorkspace({ id }: { id: string }) {
   const designResource = useResource<Saved<CardDesign>>(isNew ? null : "/recipes/" + id + "/card-design", revision);
   const paletteResource = useResource<CourseColors>("/course-colors");
   const [recipe, setRecipe] = useState<Recipe | undefined>(() => isNew ? blankRecipe() : undefined);
-  const calories = useRecipeCalories(recipe, previewRevision);
+  const [tab, setTab] = useState<Tab>("details");
+  const calories = useRecipeCalories(recipe, previewRevision, tab === "nutrition");
+  const nutritionFields = useResource<FoodFields>(tab === "nutrition" ? "/nutrition/fields" : null);
   const [destination, setDestination] = useState("");
   const [token, setToken] = useState<string>();
   const [warnings, setWarnings] = useState<string[]>([]);
@@ -54,7 +61,6 @@ function RecipeWorkspace({ id }: { id: string }) {
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [error, setError] = useState<unknown>();
   const [expanded, setExpanded] = useState(false);
-  const [tab, setTab] = useState<Tab>("details");
   const [design, setDesign] = useState(defaultCardDesign);
   const [savedDesign, setSavedDesign] = useState<Saved<CardDesign>>();
   const [photoEdit, setPhotoEdit] = useState<{ id: string; crop: PhotoCrop }>();
@@ -154,6 +160,7 @@ function RecipeWorkspace({ id }: { id: string }) {
   }
   const course = recipe?.classification.course[0] ?? "";
   const standardColor = palette?.record[course] ?? palette?.fallback ?? "#FF9900";
+  const loadingNutrition = <p className="muted" role="status">{t("recipeNutritionLoading")}</p>;
 
   return <>
     <PageHeading title={recipe?.name || t(isNew ? "newRecipe" : "recipe")}
@@ -187,6 +194,12 @@ function RecipeWorkspace({ id }: { id: string }) {
             {tab === "method" && <RecipeMethod recipe={recipe} update={update} error={error} />}
             {tab === "artwork" && <RecipeArtwork recipe={recipe} update={update} error={error} artwork={artwork.data}
               onAssetsChanged={() => setPreviewRevision(current => current + 1)} />}
+            {tab === "nutrition" && <Suspense fallback={loadingNutrition}>
+              {calories.pending || nutritionFields.pending ? loadingNutrition
+                : calories.data?.nutrition && nutritionFields.data
+                  ? <NutritionOverview fields={nutritionFields.data} recipe={calories.data.nutrition} />
+                  : <p className="notice error" role="alert">{t("recipeNutritionUnavailable")}</p>}
+            </Suspense>}
           </fieldset>
           <footer className="editor-footer">
             <span className="muted" role="status">{t(hasChanges ? "unsaved" : token ? "saved" : "newDraft")}</span>

@@ -4,6 +4,7 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { api, query, useDebounced, useResource } from "./api";
 import { DeleteRecipesDialog, type RecipeRemoval, type RecipeToDelete } from "./DeleteRecipes";
 import { classificationLabel, dietaryFields, recipeCount, statuses } from "./display";
+import { foodFacetKey, foodName, type FoodChoice } from "./foodCatalog";
 import { useLanguage } from "./i18n";
 import type { BookRow, LibraryRow, Paged, Recipe, RecipeFilterOptions, RecipeRow, Saved } from "./types";
 import {
@@ -13,7 +14,7 @@ import {
 
 export type Filters = Record<string, string>;
 const filterKeys = ["q", "library", "status", "course", "country", "region", "category", "difficulty",
-  ...dietaryFields, "time_gt", "time_lt", "calories_gt", "calories_lt", "tag", "language", "ingredient"];
+  ...dietaryFields, "time_gt", "time_lt", "calories_gt", "calories_lt", "tag", "language", "ingredient", "food_group", "food_id"];
 const recipeColumns = [["name", "recipe"], ["course", "course"], ["origin", "origin"], ["time", "time"],
   ["calories", "calories"], ["difficulty", "difficulty"], ["status", "status"]] as const;
 type RecipeSortField = typeof recipeColumns[number][0];
@@ -70,6 +71,58 @@ function availableFilters(filters: Filters, options: RecipeFilterOptions): Filte
   return Object.keys(choices).every(field => next[field] === filters[field]) ? filters : next;
 }
 
+function RecipeFoodFilters({ filters, onChange, revision }: {
+  filters: Filters; onChange: (filters: Filters) => void; revision: number;
+}) {
+  const { t, language } = useLanguage();
+  const { data, error } = useResource<{ items: FoodChoice[] }>("/nutrition", revision);
+  const group = filters.food_group ?? "";
+  const ingredient = filters.food_id ?? "";
+  const uncategorized = t("uncategorizedFoodGroup");
+  const groupLabel = (key: string) => key === "missing" ? uncategorized : key.replace(/^value:/, "");
+  const collator = new Intl.Collator(language, { numeric: true, sensitivity: "base" });
+  const groups = [...new Set(data?.items.map(food => foodFacetKey(food.food_group)))];
+  groups.sort((a, b) => collator.compare(groupLabel(a), groupLabel(b)));
+  const foods = (data?.items ?? []).filter(food => foodFacetKey(food.food_group) === group)
+    .sort((a, b) => collator.compare(foodName(a), foodName(b)));
+
+  function changeGroup(value: string) {
+    const next = { ...filters };
+    delete next.food_id;
+    if (value) next.food_group = value;
+    else delete next.food_group;
+    onChange(next);
+  }
+
+  function changeIngredient(value: string) {
+    const next = { ...filters };
+    if (value) next.food_id = value;
+    else delete next.food_id;
+    onChange(next);
+  }
+
+  return <>
+    <div className="filter-toolbar recipe-food-filters">
+      <label className="compact-label">{t("foodGroup")}
+        <select value={group} disabled={!data} onChange={event => changeGroup(event.target.value)}>
+          <option value="">{t("allFoodGroups")}</option>
+          {group && !groups.includes(group) && <option value={group} disabled>{groupLabel(group)}</option>}
+          {groups.map(key => <option key={key} value={key}>{groupLabel(key)}</option>)}
+        </select>
+      </label>
+      <label className="compact-label recipe-food-filter-ingredient">{t("ingredient")}
+        <select value={ingredient} disabled={!data || !group} onChange={event => changeIngredient(event.target.value)}>
+          <option value="">{t("allIngredients")}</option>
+          {ingredient && !foods.some(food => food.id === ingredient) &&
+            <option value={ingredient} disabled>{t("unknown")}</option>}
+          {foods.map(food => <option key={food.id} value={food.id}>{foodName(food)}</option>)}
+        </select>
+      </label>
+    </div>
+    <ErrorBox error={error} />
+  </>;
+}
+
 export function FilterBar({ filters, onChange, onClear, analytics = false, revision = 0 }: {
   filters: Filters; onChange: (filters: Filters) => void; onClear: () => void; analytics?: boolean; revision?: number;
 }) {
@@ -87,7 +140,7 @@ export function FilterBar({ filters, onChange, onClear, analytics = false, revis
   );
   const options = choiceQuery === scopeQuery ? scope.data : recipeChoices.data;
   const choices = options ? filterValues(options) : undefined;
-  const visible = new Set(["q", "library", "status", "course"]);
+  const visible = new Set(["q", "library", "status", "course", "food_group", "food_id"]);
   const extra = Object.keys(filters).filter(key => !visible.has(key)).length;
   useEffect(() => {
     if (current !== filters) onChange(current);
@@ -141,6 +194,7 @@ export function FilterBar({ filters, onChange, onClear, analytics = false, revis
       {!!Object.keys(filters).length && <button type="button" className="button plain" onClick={onClear}>{t("clear")}</button>}
     </div>
     <ErrorBox error={scope.error ?? recipeChoices.error} />
+    {!analytics && <RecipeFoodFilters filters={current} onChange={onChange} revision={revision} />}
     {expanded && <div className="filter-grid">
       {dropdown("country", t("country"), t("anyCountry"), code =>
         country(code, scope.data?.countries.find(option => option.code === code)?.name))}

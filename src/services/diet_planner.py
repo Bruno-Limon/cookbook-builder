@@ -1,14 +1,14 @@
 """Total planned recipes and ingredients using the current food catalog and recipe records."""
 from calendar import monthrange
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import date
 from math import fsum, isfinite
 from uuid import UUID
 
 from src.models.diet_planner import DietPeriod, DietPlan, PlannedIngredient, PlannedMeal
-from src.models.nutrition import CalorieAmount, FoodBasis, FoodEntry, NUTRIENT_KEYS
-from src.models.recipe import InvalidField, QuantityRange, Recipe
+from src.models.nutrition import CalorieAmount, CaloriePortion, FoodBasis, FoodEntry, NUTRIENT_KEYS
+from src.models.recipe import Ingredient, InvalidField, QuantityRange, Recipe
 from src.services.diet_references import DailyReference, DailyUpperLimit, adult_upper_limits, profile_references
 from src.services.recipe_calories import ingredient_grams
 
@@ -72,8 +72,6 @@ class DietReport:
 
 @dataclass(frozen=True)
 class RecipeNutrition:
-    name: str
-    servings: int | float
     nutrients: dict[str, NutrientTotal]
     incomplete: bool
     ingredients: tuple[IngredientContribution, ...]
@@ -128,13 +126,15 @@ def _planned_food(
     return food.display_name, _food_amounts(food, CalorieAmount(meal.grams, meal.grams), nutrient)
 
 
-def _recipe_nutrition(
-    recipe: Recipe, foods: Mapping[str, FoodEntry], nutrient: str | None = None,
+def recipe_nutrition(
+    ingredients: Sequence[Ingredient | CaloriePortion], foods: Mapping[str, FoodEntry], *,
+    calories: int | float | None = None, nutrient: str | None = None,
 ) -> RecipeNutrition:
+    """Sum nutrients for the ingredient quantities in a saved or draft recipe."""
     amounts: dict[str, list[CalorieAmount]] = {key: [] for key in (_KEYS if nutrient is None else (nutrient,))}
     contributions = []
-    incomplete = not recipe.ingredients
-    for ingredient in recipe.ingredients:
+    incomplete = not ingredients
+    for ingredient in ingredients:
         food = foods.get(ingredient.food_id) if ingredient.food_id else None
         grams, _ = ingredient_grams(ingredient, food)
         if food is None or grams is None:
@@ -144,7 +144,7 @@ def _recipe_nutrition(
             values = _food_amounts(food, grams, nutrient)
         for key, amount in values.items():
             amounts[key].append(amount)
-        if nutrient is not None:
+        if nutrient is not None and isinstance(ingredient, Ingredient):
             weight = CalorieAmount(grams.min, grams.max) if grams is not None else None
             contributions.append(IngredientContribution(
                 ingredient.name or ingredient.original_text, values.get(nutrient), weight,
@@ -153,11 +153,11 @@ def _recipe_nutrition(
     totals = {}
     for key, values in amounts.items():
         amount = _sum_amounts(values)
-        missing = amount is None or len(values) < len(recipe.ingredients)
+        missing = amount is None or len(values) < len(ingredients)
         totals[key] = NutrientTotal(amount, int(missing))
-    if recipe.calories is not None and "energy_kcal" in totals:
-        totals["energy_kcal"] = NutrientTotal(CalorieAmount(recipe.calories, recipe.calories), 0)
-    return RecipeNutrition(recipe.name, recipe.servings or 1, totals, incomplete, tuple(contributions))
+    if calories is not None and "energy_kcal" in totals:
+        totals["energy_kcal"] = NutrientTotal(CalorieAmount(calories, calories), 0)
+    return RecipeNutrition(totals, incomplete, tuple(contributions))
 
 
 def _period_total(amounts: list[CalorieAmount], entries: int, complete_entries: int) -> NutrientTotal:
@@ -175,7 +175,10 @@ def report_nutrition(
     start, end = _period_dates(day, period)
     meals = sorted((meal for meal in plan.entries if start <= meal.date <= end), key=lambda meal: meal.date)
     recipes = load_recipes({meal.recipe_id for meal in meals if isinstance(meal, PlannedMeal)})
-    recipe_totals = {recipe_id: _recipe_nutrition(recipe, foods) for recipe_id, recipe in recipes.items()}
+    recipe_totals = {
+        recipe_id: recipe_nutrition(recipe.ingredients, foods, calories=recipe.calories)
+        for recipe_id, recipe in recipes.items()
+    }
     entries = []
     amounts: dict[str, list[CalorieAmount]] = {key: [] for key in _KEYS}
     complete_entries = dict.fromkeys(_KEYS, 0)
@@ -187,12 +190,14 @@ def report_nutrition(
                 amounts[key].append(amount)
                 complete_entries[key] += 1
             continue
-        recipe = recipe_totals.get(meal.recipe_id)
-        entries.append(ReportEntry(meal, recipe.name if recipe else None, recipe is None or recipe.incomplete))
+        recipe = recipes.get(meal.recipe_id)
         if recipe is None:
+            entries.append(ReportEntry(meal, None, True))
             continue
-        portions = meal.servings / recipe.servings
-        for key, total in recipe.nutrients.items():
+        nutrition = recipe_totals[meal.recipe_id]
+        entries.append(ReportEntry(meal, recipe.name, nutrition.incomplete))
+        portions = meal.servings / (recipe.servings or 1)
+        for key, total in nutrition.nutrients.items():
             if (scaled := _scale(total.amount, portions)) is not None:
                 amounts[key].append(scaled)
                 complete_entries[key] += int(total.missing_entries == 0)
@@ -215,7 +220,10 @@ def nutrient_breakdown(
         raise InvalidField("Choose a nutrient from the catalog.", ("nutrient",))
     meals = [meal for meal in plan.entries if meal.date == day]
     recipes = load_recipes({meal.recipe_id for meal in meals if isinstance(meal, PlannedMeal)})
-    recipe_totals = {key: _recipe_nutrition(recipe, foods, nutrient) for key, recipe in recipes.items()}
+    recipe_totals = {
+        key: recipe_nutrition(recipe.ingredients, foods, calories=recipe.calories, nutrient=nutrient)
+        for key, recipe in recipes.items()
+    }
     contributions = []
     amounts = []
     complete_entries = 0
@@ -228,12 +236,13 @@ def nutrient_breakdown(
                 complete_entries += 1
             contributions.append(FoodContribution(meal.id, name, meal.grams, amount))
             continue
-        recipe = recipe_totals.get(meal.recipe_id)
+        recipe = recipes.get(meal.recipe_id)
         if recipe is None:
             contributions.append(RecipeContribution(meal.id, None, meal.servings, None))
             continue
-        portions = meal.servings / recipe.servings
-        total = recipe.nutrients[nutrient]
+        nutrition = recipe_totals[meal.recipe_id]
+        portions = meal.servings / (recipe.servings or 1)
+        total = nutrition.nutrients[nutrient]
         amount = _scale(total.amount, portions)
         if amount is not None:
             amounts.append(amount)
@@ -241,7 +250,7 @@ def nutrient_breakdown(
         contributions.append(RecipeContribution(
             meal.id, recipe.name, meal.servings, amount,
             tuple(IngredientContribution(row.name, _scale(row.amount, portions), _scale(row.grams, portions))
-                  for row in recipe.ingredients),
-            manual_energy=nutrient == "energy_kcal" and recipes[meal.recipe_id].calories is not None,
+                  for row in nutrition.ingredients),
+            manual_energy=nutrient == "energy_kcal" and recipe.calories is not None,
         ))
     return NutrientBreakdown(_period_total(amounts, len(meals), complete_entries), tuple(contributions))

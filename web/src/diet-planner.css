@@ -54,6 +54,7 @@
 }
 .diet-meal label { width: 9.5rem }
 .diet-meal label:last-of-type { width: 6rem }
+.diet-meal input[aria-invalid="true"] { border-color: var(--danger) }
 .diet-meal .icon-button { min-height: 37px }
 .diet-plan .diet-empty { margin-top: .55rem }
 .diet-ingredient-form { display: flex; flex-wrap: wrap; align-items: end; gap: .55rem .7rem; width: 100% }
@@ -110,10 +111,11 @@
   display: grid; gap: .85rem; min-width: 0; padding: clamp(.8rem, 2vw, 1.15rem);
   background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
 }
+.diet-overview[data-recipe] { padding: 0; border: 0 }
 .diet-overview-header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .25rem .75rem }
 .diet-overview-header h2 { font-size: clamp(1.16rem, 2.2cqi, 1.5rem); letter-spacing: -.025em }
 .diet-overview-period { font-size: .79rem }
-.diet-overview-macros { display: grid; grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 1fr)); gap: .6rem }
+.diet-overview-macros { display: grid; grid-template-columns: minmax(0, 1.3fr) repeat(4, minmax(0, 1fr)); gap: .6rem }
 .diet-overview :is(.diet-overview-card, .diet-overview-nutrient) { --overview-tone: var(--muted) }
 .diet-overview [data-state="met"] { --overview-tone: var(--increase) }
 .diet-overview :is([data-state="below"], [data-state="overlaps"], [data-state="crossesLimit"]) { --overview-tone: var(--accent-ink) }
@@ -128,11 +130,11 @@
   background: linear-gradient(144deg, color-mix(in srgb, var(--overview-tone) 14%, var(--surface-raised)), var(--surface) 85%);
 }
 .diet-overview-card-title { display: flex; align-items: center; gap: .42rem }
-.diet-overview-card-title > span, .diet-overview-signal {
+.diet-overview-card-title > span {
   display: grid; place-items: center; flex: none; inline-size: 1.85rem; block-size: 1.85rem;
   border-radius: 7px; color: var(--overview-tone); background: color-mix(in srgb, var(--overview-tone) 12%, transparent);
 }
-.diet-overview-card-title h3, .diet-overview-highlights h3 { margin: 0; font-size: .88rem; font-weight: 650 }
+.diet-overview-card-title h3 { margin: 0; font-size: .88rem; font-weight: 650 }
 .diet-overview-card .diet-overview-value {
   display: flex; flex-wrap: wrap; align-items: baseline; align-content: end; gap: .1rem .26rem;
   min-block-size: clamp(1.75rem, 4.24cqi, 2.81rem);
@@ -148,32 +150,60 @@
 .diet-overview-status { display: flex; align-items: center; gap: .27rem; color: var(--overview-tone); font-size: .8rem; font-weight: 640 }
 .diet-overview-status svg { flex: none }
 .diet-overview-reference { font-size: .74rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere }
-.diet-overview-highlights { display: grid; gap: .44rem; border-block-start: 1px solid var(--line); padding-block-start: .72rem }
+.diet-overview-progress { display: grid; gap: .55rem }
 .diet-overview-nutrients {
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .35rem;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 6.35rem), 1fr)); gap: .45rem .3rem;
   margin: 0; padding: 0; list-style: none;
 }
 .diet-overview-nutrient {
-  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .38rem;
-  width: 100%; height: 100%; min-height: 2.65rem; padding: .33rem .45rem;
-  color: var(--ink); text-align: start; border: 1px solid var(--line); border-radius: 7px;
-  background: color-mix(in srgb, var(--overview-tone) 5%, var(--field));
+  display: flex; flex-direction: column; align-items: center; gap: .25rem;
+  width: 100%; height: 100%; padding: .35rem .2rem .45rem;
+  color: var(--ink); text-align: center; border: 1px solid transparent; border-radius: 8px; background: transparent;
 }
-.diet-overview-nutrient:hover { background: color-mix(in srgb, var(--overview-tone) 12%, var(--field)) }
-.diet-overview-nutrient > svg { color: var(--muted) }
-.diet-overview-signal { inline-size: 1.5rem; block-size: 1.5rem }
-.diet-overview-nutrient strong, .diet-overview-nutrient small { display: block; overflow-wrap: anywhere }
-.diet-overview-nutrient strong { font-size: .79rem; font-weight: 640 }
-.diet-overview-nutrient small { color: var(--overview-tone); font-size: .71rem }
-.diet-overview [data-incomplete="true"] :is(.diet-overview-card-title > span, .diet-overview-signal) {
+button.diet-overview-nutrient:hover { background: var(--selection); border-color: var(--line) }
+.diet-overview[data-recipe] .diet-overview-nutrients {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 8rem), 1fr)); gap: .45rem;
+}
+.diet-overview[data-recipe] .diet-overview-nutrient {
+  padding: .55rem .45rem; border-color: var(--line); background: var(--field); overflow-wrap: anywhere;
+}
+.diet-overview[data-recipe] .diet-overview-nutrient > span {
+  font-size: .92rem; font-weight: 650; font-variant-numeric: tabular-nums;
+}
+.diet-overview-wheel {
+  display: grid; place-items: center; position: relative; flex: none;
+  inline-size: clamp(4.35rem, 11cqi, 5.2rem); aspect-ratio: 1; border-radius: 50%;
+}
+.diet-overview-wheel::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  --wheel-arc: conic-gradient(var(--overview-tone) 0% var(--wheel-min),
+    color-mix(in srgb, var(--overview-tone) 45%, var(--line)) var(--wheel-min) var(--wheel-max),
+    var(--line) var(--wheel-max) 100%);
+  background-image: var(--wheel-arc);
+  mask-image: radial-gradient(farthest-side, transparent calc(100% - .34rem), #000 calc(100% - .28rem));
+}
+.diet-overview-nutrient[data-incomplete="true"] .diet-overview-wheel::before {
+  background-image: repeating-linear-gradient(135deg, transparent 0 3px, var(--surface) 3px 5px), var(--wheel-arc);
+}
+.diet-overview-wheel-value { font-size: 1.04rem; font-weight: 730; font-variant-numeric: tabular-nums; white-space: nowrap }
+.diet-overview-wheel-value[data-range] { font-size: .73rem }
+.diet-overview-wheel-alert {
+  position: absolute; inset-block-start: 0; inset-inline-end: 0; color: var(--overview-tone);
+  background: var(--surface); border-radius: 50%; outline: 2px solid var(--surface);
+}
+.diet-overview-nutrient strong, .diet-overview-nutrient small { line-height: 1.24; overflow-wrap: anywhere }
+.diet-overview-nutrient strong { font-size: .8rem; font-weight: 640 }
+.diet-overview-nutrient small { color: var(--muted); font-size: .71rem }
+.diet-overview-card[data-incomplete="true"] .diet-overview-card-title > span {
   background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--overview-tone) 17%, transparent) 0 3px, transparent 3px 6px);
 }
 .diet-overview-partial { font-size: .75rem }
-@container diet-overview (max-width: 740px) {
-  .diet-overview-macros { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+@container diet-overview (max-width: 855px) {
+  .diet-overview-macros { grid-template-columns: repeat(3, minmax(0, 1fr)) }
 }
-@container diet-overview (max-width: 610px) {
-  .diet-overview-nutrients { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+@container diet-overview (max-width: 585px) {
+  .diet-overview-macros { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .diet-overview[data-recipe] .diet-overview-energy { grid-column: 1 / -1 }
 }
 .diet-graph-cell small[data-state="met"] { color: var(--increase) }
 .diet-graph-cell small:is([data-state="above"], [data-state="aboveLimit"]) { color: var(--danger) }

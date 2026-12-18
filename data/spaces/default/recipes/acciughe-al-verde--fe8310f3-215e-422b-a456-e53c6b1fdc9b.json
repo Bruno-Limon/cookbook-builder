@@ -38,8 +38,8 @@
     {
       "name": "Anchovy",
       "food_id": "anchovy-cured",
-      "quantity": 80,
-      "original_text": "80 g Salted anchovies",
+      "quantity": 50,
+      "original_text": "50 g Salted anchovies",
       "preparation": null,
       "group": null,
       "optional": null,
@@ -188,5 +188,5 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-12-15T13:47:38.071773Z"
+  "updated_at": "2026-12-17T22:35:59.831142Z"
 }

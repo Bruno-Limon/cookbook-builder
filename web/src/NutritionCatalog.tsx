@@ -1,11 +1,12 @@
-import { Columns2, Plus, Search, Trash2, X } from "lucide-react";
+import { Columns2, NotebookPen, Plus, Search, Trash2, X } from "lucide-react";
 import { useId, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useResource } from "./api";
 import { DeleteFoodDialog } from "./DeleteFood";
 import { FoodComparison } from "./FoodComparison";
+import { FoodRecipeUsage } from "./FoodRecipeUsage";
 import {
-  foodName, foodPath, foodSearchKey, foodSearchTerms, matchTitles, nutrientColumns, type FoodRow, type Match,
+  foodFacetKey as facetKey, foodName, foodPath, foodSearchKey, foodSearchTerms, matchTitles, nutrientColumns, type FoodRow, type Match,
 } from "./foodCatalog";
 import { useLanguage } from "./i18n";
 import { nutrientUnit } from "./nutritionLabels";
@@ -18,7 +19,6 @@ const columns = [
 const matches = Object.keys(matchTitles) as Match[];
 const filters = ["q", "group", "form", "match", "nutrient", "min", "max"];
 const missing = "missing";
-const facetKey = (value: string | null) => value === null ? missing : "value:" + value;
 
 function amountBound(value: string) {
   const amount = Number(value);
@@ -47,8 +47,10 @@ export function NutritionPage() {
   const [rangeOpen, setRangeOpen] = useState(Boolean(params.get("nutrient")));
   const [picked, setPicked] = useState<FoodRow[]>([]);
   const [comparing, setComparing] = useState(false);
+  const [viewingUsage, setViewingUsage] = useState(false);
   const [toDelete, setToDelete] = useState<{ food: FoodRow; trigger: HTMLButtonElement }>();
   const compareButton = useRef<HTMLButtonElement>(null);
+  const usageButton = useRef<HTMLButtonElement>(null);
   const searchInput = useRef<HTMLInputElement>(null);
   const rangeId = useId();
   const search = params.get("q") ?? "";
@@ -121,6 +123,11 @@ export function NutritionPage() {
     requestAnimationFrame(() => compareButton.current?.focus({ preventScroll: true }));
   }
 
+  function closeUsage() {
+    setViewingUsage(false);
+    requestAnimationFrame(() => usageButton.current?.focus({ preventScroll: true }));
+  }
+
   function afterDelete(id: string) {
     setPicked(current => current.filter(item => item.id !== id));
     setToDelete(undefined);
@@ -172,23 +179,29 @@ export function NutritionPage() {
       </div>
     </div>
     <ErrorBox error={error} />
-    <div className="list-heading">
-      <div className="actions">
-        <PageSizeSelect size={size} onChange={next => updateList({ size: next === defaultPageSize ? "" : String(next) })} />
-        <button type="button" className="button small" ref={compareButton} aria-haspopup="dialog"
-          disabled={picked.length !== 2} onClick={() => setComparing(true)}><Columns2 size={16} aria-hidden="true" />
-          {t("compareIngredients")}
-        </button>
-        {picked.length === 0 && all.length >= 2 && <span className="muted">{t("selectTwoFoods")}</span>}
+    <div className="nutrition-list-toolbar">
+      <div className="list-heading">
+        <div className="actions">
+          <PageSizeSelect size={size} onChange={next => updateList({ size: next === defaultPageSize ? "" : String(next) })} />
+          <button type="button" className="button small" ref={compareButton} aria-haspopup="dialog"
+            disabled={picked.length !== 2} onClick={() => setComparing(true)}><Columns2 size={16} aria-hidden="true" />
+            {t("compareIngredients")}
+          </button>
+          <button type="button" className="button small" ref={usageButton} aria-haspopup="dialog"
+            disabled={!picked.length} onClick={() => setViewingUsage(true)}><NotebookPen size={16} aria-hidden="true" />
+            {t("foodRecipeReferences")}
+          </button>
+          {picked.length === 0 && all.length > 0 && <span className="muted">{t("selectFoodsForActions")}</span>}
+        </div>
+        {pagination}
       </div>
-      {pagination}
+      {picked.length > 0 && <div className="food-compare-picks">
+        {picked.map(item => <button key={item.id} type="button" className="button small" title={t("removeNamed", { name: foodName(item) })}
+          aria-label={t("removeNamed", { name: foodName(item) })} onClick={() => togglePick(item)}>
+          {foodName(item)}<X size={14} aria-hidden="true" />
+        </button>)}
+      </div>}
     </div>
-    {picked.length > 0 && <div className="food-compare-picks">
-      {picked.map(item => <button key={item.id} type="button" className="button small" title={t("removeNamed", { name: foodName(item) })}
-        aria-label={t("removeNamed", { name: foodName(item) })} onClick={() => togglePick(item)}>
-        {foodName(item)}<X size={14} aria-hidden="true" />
-      </button>)}
-    </div>}
     {pending && <p role="status">{t("loadingFoods")}</p>}
     {data && (items.length ? <>
       <div className="table-scroll" tabIndex={0} role="region" aria-label={t("foodBasisPerMass", { mass: 100 })}>
@@ -222,6 +235,7 @@ export function NutritionPage() {
       {pagination}
     </> : <p className="empty" role="status">{t(filtered ? "noMatchingFoods" : "noFoods")}</p>)}
     {comparing && picked.length === 2 && <FoodComparison firstId={picked[0].id} secondId={picked[1].id} onClose={closeComparison} />}
+    {viewingUsage && picked.length > 0 && <FoodRecipeUsage foods={picked} onClose={closeUsage} />}
     {toDelete && <DeleteFoodDialog food={toDelete.food} trigger={toDelete.trigger} onClose={() => setToDelete(undefined)}
       onDeleted={() => afterDelete(toDelete.food.id)} />}
   </>;

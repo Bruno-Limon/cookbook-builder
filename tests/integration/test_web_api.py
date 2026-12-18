@@ -78,9 +78,11 @@ def test_recipe_editor_round_trips_hidden_fields_and_detects_external_edit(clien
 
 
 def test_recipe_calories_use_the_catalog_in_drafts_and_saved_card_previews(client, sample):
-    grain = client.post("/api/nutrition", json={"name": "Grain", "nutrients": {"energy_kcal": 240}}).json()
+    grain = client.post("/api/nutrition", json={
+        "name": "Grain", "nutrients": {"energy_kcal": 240, "protein_g": 10, "minerals": {"iron_mg": 8}},
+    }).json()
     oil = client.post("/api/nutrition", json={
-        "name": "Oil", "grams_per_ml": .9, "nutrients": {"energy_kcal": 800},
+        "name": "Oil", "grams_per_ml": .9, "nutrients": {"energy_kcal": 800, "protein_g": 0},
     }).json()["record"]
     portions = [
         {"food_id": grain["record"]["id"], "quantity": {"min": 50, "max": 70}, "unit": "g"},
@@ -95,14 +97,29 @@ def test_recipe_calories_use_the_catalog_in_drafts_and_saved_card_previews(clien
             {"amount": {"min": 144, "max": 144}, "issue": None, "grams": {"min": 18, "max": 18}},
         ],
     }
+    nutrition_params = {"include_nutrition": True}
+    response = client.post(endpoint, params=nutrition_params, json={"ingredients": portions})
+    assert response.status_code == 200, response.text
+    preview = response.json()
+    overview = preview.pop("nutrition")
+    assert preview == draft
+    assert not overview["manual_energy"]
+    assert overview["totals"]["energy_kcal"] == {"amount": {"min": 264, "max": 312}, "missing_entries": 0}
+    assert overview["totals"]["protein_g"] == {"amount": {"min": 5, "max": 7}, "missing_entries": 0}
+    assert overview["totals"]["minerals.iron_mg"] == {"amount": {"min": 4, "max": 5.6}, "missing_entries": 1}
+    assert overview["totals"]["vitamins.vitamin_c_mg"] == {"amount": None, "missing_entries": 1}
     rounded = client.post(endpoint, json={"ingredients": [{**portions[0], "quantity": 3.4375}]}).json()
     assert rounded["total"] == rounded["ingredients"][0]["amount"] == {"min": 8.2, "max": 8.2}
     assert rounded["card_text"] == "8.2 kcal"
     incomplete = {**portions[0], "quantity": {"min": None, "max": 70}}
     assert client.post(endpoint, json={"ingredients": [incomplete, portions[1]]}).json()["card_text"] == "Calories pending"
-    assert client.post(endpoint, json={
+    override = client.post(endpoint, params=nutrition_params, json={
         "ingredients": [incomplete, portions[1]], "calories": 0,
-    }).json()["card_text"] == "0 kcal"
+    }).json()
+    assert override["card_text"] == "0 kcal"
+    assert override["nutrition"]["manual_energy"]
+    assert override["nutrition"]["totals"]["energy_kcal"] == {"amount": {"min": 0, "max": 0}, "missing_entries": 0}
+    assert override["nutrition"]["totals"]["protein_g"] == {"amount": {"min": 0, "max": 0}, "missing_entries": 1}
     sample.update(language="en", calories=None, ingredients=[
         {**sample["ingredients"][index], **portion} for index, portion in enumerate(portions)
     ])
@@ -534,6 +551,52 @@ def test_recipe_list_sorts_numeric_columns_before_paging(client, workspace, samp
     assert [row["difficulty"] for row in ratings] == [5, 2, 2]
     assert client.get(url, params={"sort": "nonexistent"}).status_code == 422
     assert client.get(url, params={"sort": "difficulty", "direction": "sideways"}).status_code == 422
+
+
+def test_recipe_list_filters_linked_food_groups_and_ingredients(client, workspace, sample):
+    raw = workspace.foods.create(FoodInput(name="Apple", form="Raw", food_group="Produce"))
+    cooked = workspace.foods.create(FoodInput(name="Apple", form="Cooked", food_group="Produce"))
+    milk = workspace.foods.create(FoodInput(name="Milk", food_group="Dairy"))
+    salt = workspace.foods.create(FoodInput(name="Salt"))
+
+    def add(name, food_ids, course):
+        record = {
+            **sample, "id": str(uuid4()), "name": name, "slug": None,
+            "classification": {**sample["classification"], "course": [course]},
+            "ingredients": [{**sample["ingredients"][0], "name": "Apple", "food_id": food_id} for food_id in food_ids],
+        }
+        return workspace.recipes.create(workspace.recipes.contracts.recipe(record))
+
+    a = add("Apple raw", [raw.id, raw.id, milk.id], "appetizer")
+    b = add("Apple cooked", [cooked.id], "dessert")
+    add("Dairy only", [milk.id], "main")
+    add("Salt only", [salt.id], "main")
+    add("Unlinked apple", [None], "main")
+
+    def names(**filters):
+        result = client.get("/api/recipes", params={"sort": "name", **filters})
+        assert result.status_code == 200, result.text
+        return [row["name"] for row in result.json()["items"]]
+
+    assert names() == ["Apple cooked", "Apple raw", "Dairy only", "Salt only", "Unlinked apple"]
+    assert names(food_group="value:Produce") == ["Apple cooked", "Apple raw"]
+    assert names(food_group="value:Produce", food_id=raw.id) == ["Apple raw"]
+    assert names(food_id=cooked.id) == ["Apple cooked"]
+    assert names(food_group="value:Dairy", food_id=raw.id) == []
+    assert names(food_group="missing") == ["Salt only"]
+    assert names(food_group="value:Produce", course="dessert") == ["Apple cooked"]
+    assert names(food_group="value:Produce", q="raw") == ["Apple raw"]
+    assert names(food_id=str(uuid4())) == []
+    assert client.get("/api/recipes", params={"food_id": "INVALID"}).status_code == 422
+
+    page = client.get("/api/recipes", params={"food_group": "value:Produce", "sort": "name", "limit": 1}).json()
+    assert page["total"] == 2 and [row["id"] for row in page["items"]] == [str(b.id)]
+    options = client.get("/api/options/recipes", params={"food_group": "value:Produce", "food_id": raw.id}).json()
+    assert options["courses"] == ["appetizer"]
+    library_id = str(uuid4())
+    assert client.post("/api/libraries", json={"id": library_id, "name": "Food filter library", "recipe_ids": [str(a.id)]}).status_code == 201
+    assert names(library=library_id, food_group="value:Produce") == ["Apple raw"]
+    assert names(library=library_id, food_group="value:Produce", food_id=cooked.id) == []
 
 
 def test_filter_choices_follow_the_library_and_other_filters(client, workspace, sample):

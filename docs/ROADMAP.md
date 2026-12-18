@@ -40,6 +40,8 @@ Recipe ingredient rows can search the catalog, browse food groups including Unca
 
 Recipe cards calculate calories from linked ingredient amounts. The editor previews the total and individual amounts as they change. A manual override can supply the printed value. When a calculation is incomplete, the card displays Calories pending. [Calorie workflow](web-app.md#write-and-edit-recipes)
 
+The recipe editor's Nutrition tab shares the Diet Planner's nutrition overview and ingredient totals for the current recipe.
+
 The Diet Planner combines dated recipe servings, shows nutrition totals and chart comparisons, and uses an optional adult profile for daily reference values. Daily, weekly, and monthly views account for missing ingredient data. [Diet Planner guide](web-app.md#plan-nutrition)
 
 ## Phase 5 — Cookbook builder (in progress)
@@ -58,7 +60,7 @@ Validate market and deployment requirements before choosing infrastructure. Add 
 
 ## Deferred features
 
-Serving scaling, shopping lists, recipe nutrient totals beyond calories, verified allergens, recipe variants, sharing, Schema.org Recipe interchange, AI-assisted imports, custom themes and cloud sync. Model for portability now; implement only against a validated use case.
+Serving scaling, shopping lists, verified allergens, recipe variants, sharing, Schema.org Recipe interchange, AI-assisted imports, custom themes and cloud sync. Model for portability now; implement only against a validated use case.
 
 ## First implementation ticket
 

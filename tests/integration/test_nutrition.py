@@ -1,4 +1,5 @@
 import json
+from uuid import uuid4
 
 import pytest
 from jsonschema import Draft202012Validator
@@ -93,6 +94,22 @@ def test_food_catalog_rejects_invalid_values_and_failed_save(workspace, monkeypa
         assert client.get(path).json() == entry
 
 
+def test_food_recipe_usage_api_returns_current_links(workspace, sample):
+    with TestClient(create_app(workspace.root), base_url="http://127.0.0.1") as client:
+        raw = client.post("/api/nutrition", json={"name": "Flour", "form": "Raw"}).json()
+        unused = client.post("/api/nutrition", json={"name": "Unused"}).json()
+        raw_id = raw["record"]["id"]
+        sample["ingredients"][0]["food_id"] = raw_id
+        recipe = workspace.recipes.create(workspace.recipes.contracts.recipe(sample))
+        usage = f"/api/nutrition/{raw_id}/recipes"
+        assert client.get(usage).json() == {"items": [{"id": str(recipe.id), "name": recipe.name}]}
+        assert client.get(f"/api/nutrition/{unused['record']['id']}/recipes").json() == {"items": []}
+        assert client.get(f"/api/nutrition/{uuid4()}/recipes").status_code == 404
+        assert client.get("/api/nutrition/INVALID/recipes").status_code == 422
+        workspace.recipes.delete(recipe.id)
+        assert client.get(usage).json() == {"items": []}
+
+
 def test_food_catalog_follows_default_space_and_stays_private_to_it(workspace):
     root = workspace.root
     with TestClient(create_app(root), base_url="http://127.0.0.1") as client:
@@ -103,3 +120,4 @@ def test_food_catalog_follows_default_space_and_stays_private_to_it(workspace):
     with TestClient(create_app(root), base_url="http://127.0.0.1") as client:
         assert client.get("/api/nutrition/" + saved["record"]["id"]).json() == saved
         assert client.get(f"/spaces/{separate.id}/api/nutrition").json() == {"items": []}
+        assert client.get(f"/spaces/{separate.id}/api/nutrition/{saved['record']['id']}/recipes").status_code == 404
