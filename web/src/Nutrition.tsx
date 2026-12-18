@@ -4,11 +4,10 @@ import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { api, json, useResource } from "./api";
 import { DeleteFoodDialog } from "./DeleteFood";
 import {
-  fieldAmount, foodName, foodPath, groupTitles, matchTitles,
+  fieldAmount, foodName, foodPath, groupTitles, matchTitles, nutrientDisplayValue, nutrientLabel, nutrientUnit,
   type Food, type FoodFields, type FoodInput, type FoodReference, type NutrientGroup,
 } from "./foodCatalog";
 import { useLanguage } from "./i18n";
-import { nutrientLabel, nutrientUnit } from "./nutritionLabels";
 import type { Saved } from "./types";
 import { ErrorBox, FieldError, PageHeading, useDirtyGuard } from "./ui";
 
@@ -171,14 +170,14 @@ function NutritionEditor({ back, fields, initial }: {
             const path = group === "composition" ? [key] : [group, key];
             const label = nutrientLabel(key, language);
             const amount = fieldAmount(draft.nutrients, group, key);
-            const isEnergy = key === "energy_kcal";
+            const unit = nutrientUnit(key);
             return <label className="nutrition-value" key={key}>
-              <span>{label} <small className="muted">({nutrientUnit(key)})</small></span>
-              <input aria-label={label} type="number" step={isEnergy ? 1 : "any"} min={0} disabled={busy}
-                value={amount === null ? "" : isEnergy ? Math.floor(amount) : amount}
+              <span>{label} <small className="muted">({unit})</small></span>
+              <input aria-label={label} type="number" step={unit === "kcal" ? 1 : "any"} min={0} disabled={busy}
+                value={amount === null ? "" : nutrientDisplayValue(amount, unit)}
                 onChange={event => {
                   const value = event.target.value === "" ? null : event.target.valueAsNumber;
-                  setAmount(group, key, value !== null && isEnergy ? Math.floor(value) : value);
+                  setAmount(group, key, value === null ? null : nutrientDisplayValue(value, unit));
                 }} />
               {edited.has(path.join(".")) && <small className="muted">{t("foodEditedLocally")}</small>}
               <FieldError error={error} path={["body", ...(saved ? ["record"] : []), "nutrients", ...path]} />

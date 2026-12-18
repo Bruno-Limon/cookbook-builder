@@ -408,7 +408,7 @@ The API description is at `/api/openapi.json`. The app uses the following resour
 | Resource | Operations |
 | --- | --- |
 | `/api/recipes` | `GET` finds and pages recipes with their calories and difficulty. Use `sort` with `name`, `course`, `origin`, `time`, `calories`, `difficulty`, or `status`, and `direction` with `asc` or `desc`. Supply a catalog `nutrient` key to order by whole-recipe nutrient totals and include `nutrient_total` in each row. `POST` creates a recipe. `/import` accepts a JSON file and `/assign-courses` checks or applies the default mapping. |
-| `/api/previews/calories` | `POST` calculates recipe and ingredient calories from a draft's food IDs and amounts. It accepts optional legacy units and partial ranges and returns resolved ingredient grams and card text. |
+| `/api/previews/calories` | `POST` calculates recipe and ingredient calories from a draft's food IDs and amounts. It accepts optional legacy units and partial ranges and returns resolved ingredient grams and card text. With `include_nutrition=true`, the same calculation supplies whole-recipe nutrient totals and the ingredient protein, fat and carbohydrate amounts. |
 | `/api/recipes/{id}` | `GET` reads the editor record, `PUT` saves it, and `DELETE` removes it and its references. `/json` downloads it and `/preview` returns the saved card HTML. |
 | `/api/recipes/{id}/card-design` | `GET` reads the photo side, size, and accent override. `PUT` saves them with a change token. |
 | `/api/course-colors` | `GET` reads the current palette and original colors. `PUT` sets workspace overrides with a change token. |

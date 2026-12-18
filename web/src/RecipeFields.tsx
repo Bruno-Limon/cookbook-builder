@@ -4,12 +4,11 @@ import { Link } from "react-router-dom";
 import { useResource } from "./api";
 import { AssetChooser, AssetImport } from "./Assets";
 import { classificationLabel, dietaryFields, sourceTypes, statuses } from "./display";
-import type { FoodRow } from "./foodCatalog";
+import { nutrientDisplayValue, nutrientText, nutrientUnit, type FoodRow } from "./foodCatalog";
 import { useLanguage } from "./i18n";
 import { RecipeFoodField } from "./IngredientPicker";
 import type { MessageKey } from "./messages";
-import { nutrientFormatter } from "./nutritionLabels";
-import { calorieAmountText, type CalorieState } from "./recipeCalories";
+import type { CalorieState } from "./recipeCalories";
 import type { ArtworkOptions, Asset, Dietary, Ingredient, Instruction, Options, Origin, Recipe, Source } from "./types";
 import { FieldError, MoveButtons, moved, numeric, optional, Thumbnail, truth } from "./ui";
 
@@ -99,12 +98,12 @@ export function RecipeDetails({ recipe, update, error, artwork, calories }: Artw
         <FieldError error={error} path={["time"]} /></label>
       <div className="recipe-calorie-field">
         <label>{t("caloriesKcal")}<input type="number" min="0" step="1" placeholder={t("automatic")}
-          value={recipe.calories == null ? "" : Math.floor(recipe.calories)} onChange={event => {
+          value={recipe.calories == null ? "" : nutrientDisplayValue(recipe.calories, "kcal")} onChange={event => {
             const value = numeric(event.target.value);
-            update({ ...recipe, calories: value === null ? null : Math.floor(value) });
+            update({ ...recipe, calories: value === null ? null : nutrientDisplayValue(value, "kcal") });
           }} /></label>
         <output className="muted" aria-label={t("calculatedCalories")}>{automaticCalories
-          ? t("calculatedCaloriesValue", { value: calorieAmountText(automaticCalories, nutrientFormatter("kcal", quantity)) })
+          ? t("calculatedCaloriesValue", { value: nutrientText(automaticCalories, "kcal", quantity) })
           : t(calories.pending ? "calculatingCalories" : calories.failed ? "calorieCalculationUnavailable" : "caloriesPending")}</output>
         <small className="muted">{t(recipe.calories == null ? "calorieOverrideHelp" : "calorieOverrideActive")}</small>
         <FieldError error={error} path={["calories"]} />
@@ -272,20 +271,17 @@ export function RecipeIngredients({ recipe, update, error, calories }: RecipeFie
 
   function rowCalories(index: number) {
     const amount = calories.data?.ingredients[index]?.amount;
-    return amount ? t("caloriesValue", { value: calorieAmountText(amount, nutrientFormatter("kcal", quantity)) })
+    return amount ? t("caloriesValue", { value: nutrientText(amount, "kcal", quantity) })
       : t(calories.pending ? "calculatingCalories" : calories.failed ? "calorieCalculationUnavailable" : "caloriesPending");
   }
   function rowNutrition(index: number) {
     const energy = rowCalories(index);
-    const grams = calories.data?.ingredients[index]?.grams;
-    const food = catalog.data?.items.find(item => item.id === recipe.ingredients[index].food_id);
-    if (!grams || !food) return energy;
+    const amounts = calories.data?.nutrition.ingredient_amounts[index];
+    if (!amounts) return energy;
     const macros = ingredientMacros.map(([field, label]) => {
-      const per100g = food[field];
-      if (per100g == null) return t(label) + " —";
-      const perGram = per100g / 100;
-      const amount = { min: grams.min * perGram, max: grams.max * perGram };
-      return t(label) + " " + (Number.isFinite(amount.max) ? calorieAmountText(amount, number) + " g" : "—");
+      const amount = amounts[field];
+      const unit = nutrientUnit(field);
+      return t(label) + " " + (amount ? `${nutrientText(amount, unit, number)} ${unit}` : "—");
     });
     return [energy, ...macros].join(" · ");
   }

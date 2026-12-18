@@ -97,6 +97,12 @@ class Nutrients(Record):
                 amounts[key] = value
         return amounts
 
+    def amount(self, key: str) -> float | None:
+        if key not in NUTRIENT_KEYS:
+            raise KeyError(key)
+        group, separator, field = key.partition(".")
+        return getattr(getattr(self, group), field) if separator else getattr(self, group)
+
 
 NUTRIENT_KEYS = frozenset(Nutrients().amounts())
 

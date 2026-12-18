@@ -2,14 +2,13 @@ import { X } from "lucide-react";
 import { useEffect, useId, useRef, useState, type ComponentPropsWithoutRef } from "react";
 import { query, useResource } from "./api";
 import { useLanguage } from "./i18n";
-import { nutrientFormatter } from "./nutritionLabels";
-import { calorieAmountText, type CalorieAmount } from "./recipeCalories";
+import { nutrientText, rangeText, type AmountRange, type NutrientTotal } from "./foodCatalog";
 import { ErrorBox } from "./ui";
 
-type Contribution = { amount: CalorieAmount | null };
-type IngredientContribution = Contribution & { name: string; grams: CalorieAmount | null };
+type Contribution = { amount: AmountRange | null };
+type IngredientContribution = Contribution & { name: string; grams: AmountRange | null };
 type Breakdown = {
-  total: { amount: CalorieAmount | null; missing_entries: number };
+  total: NutrientTotal;
   recipes: (Contribution & { meal_id: string; name: string | null } & (
     { servings: number; manual_energy: boolean; ingredients: IngredientContribution[] }
     | { grams: number }
@@ -18,11 +17,11 @@ type Breakdown = {
 export type BreakdownSelection = {
   days: { date: string; label: string }[]; day: string; onDay: (day: string) => void; revision: number;
 };
-type BreakdownDisplay = { amount: CalorieAmount | null; unit: string } | {
+type BreakdownDisplay = { amount: AmountRange | null; unit: string } | {
   trigger: Pick<ComponentPropsWithoutRef<"button">, "className" | "aria-label" | "children"> & {
     "data-state"?: string; "data-incomplete"?: boolean;
   };
-  formatPercentage: (amount: CalorieAmount) => string;
+  formatPercentage: (amount: AmountRange) => string;
 };
 
 function maxContribution({ amount }: Contribution) {
@@ -50,7 +49,7 @@ function positionBreakdown(panel: HTMLDivElement, anchor: HTMLButtonElement) {
 
 export function NutrientBreakdown({ nutrient, name, days, day, onDay, revision, hover = true, ...display }:
   BreakdownSelection & BreakdownDisplay & { nutrient: string; name: string; hover?: boolean }) {
-  const { t, number, quantity } = useLanguage();
+  const { t, number, smallNumber: detailNumber, quantity } = useLanguage();
   const id = useId();
   const anchor = useRef<HTMLButtonElement>(null);
   const openedAt = useRef<DOMRect>(undefined);
@@ -60,11 +59,10 @@ export function NutrientBreakdown({ nutrient, name, days, day, onDay, revision, 
   const pinned = useRef(false);
   const [open, setOpen] = useState(false);
   const details = useResource<Breakdown>(open ? "/diet-planner/breakdown" + query({ date: day, nutrient }) : null, revision);
-  const detailNumber = (value: number) => value > 0 && value < .01 ? `<${number(.01)}` : number(value);
-  function formatNutrient(value: CalorieAmount | null, formatNumber = number) {
+  function formatNutrient(value: AmountRange | null, formatNumber = number) {
     if (!value) return "—";
     if ("formatPercentage" in display) return display.formatPercentage(value);
-    return `${calorieAmountText(value, nutrientFormatter(display.unit, formatNumber))} ${display.unit}`;
+    return `${nutrientText(value, display.unit, formatNumber)} ${display.unit}`;
   }
   const trigger = "trigger" in display ? display.trigger : {
     className: "text-button diet-total-trigger", children: formatNutrient(display.amount),
@@ -165,7 +163,7 @@ export function NutrientBreakdown({ nutrient, name, days, day, onDay, revision, 
                 <p className="muted">{t("plannerServings")} · {number(entry.servings)}</p>
                 {contributes && entry.manual_energy && <p className="muted">{t("plannerBreakdownOverride")}</p>}
                 {!!ingredients.length && <dl>{ingredients.map((row, index) => <div key={index}>
-                  <dt>{row.name}{row.grams && <> <span className="muted">{calorieAmountText(row.grams, detailNumber)} g</span></>}</dt>
+                  <dt>{row.name}{row.grams && <> <span className="muted">{rangeText(row.grams, detailNumber)} g</span></>}</dt>
                   <dd>{formatNutrient(row.amount, detailNumber)}</dd>
                 </div>)}</dl>}
               </>}

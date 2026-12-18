@@ -1,15 +1,16 @@
 import { ChevronDown, ChevronRight } from "lucide-react";
 import { useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { foodName, foodPath, foodSearchKey, foodSearchTerms, type FoodChoice, type RankedFoodChoice } from "./foodCatalog";
+import {
+  foodFacetKey, foodName, foodPath, foodSearchTerms, matchesFoodSearch, nutrientLabel, nutrientText, nutrientUnit,
+  type FoodChoice, type RankedFoodChoice,
+} from "./foodCatalog";
 import { useLanguage } from "./i18n";
 import { NutrientOrder, type NutrientOrderProps } from "./NutrientOrder";
-import { nutrientFormatter, nutrientLabel, nutrientUnit } from "./nutritionLabels";
 import type { Ingredient } from "./types";
 import { Dialog, ErrorBox } from "./ui";
 
 export type PickerCatalog = { foods?: RankedFoodChoice[]; pending: boolean; error: unknown; refresh: () => void };
-const ingredientGroupKey = (food: FoodChoice) => food.food_group === null ? "uncategorized" : `group:${food.food_group}`;
 
 export function RecipeFoodField({ ingredient, catalog, onPick }: {
   ingredient: Ingredient; catalog: PickerCatalog; onPick: (food: FoodChoice) => void;
@@ -46,7 +47,7 @@ export function IngredientPicker({ catalog, selectedId, title, actions, onPick, 
   catalog: PickerCatalog; selectedId?: string | null; onPick: (food: FoodChoice) => void; onClose: () => void;
   title?: string; actions?: ReactNode; nutrientOrder?: NutrientOrderProps; suspended?: boolean;
 }) {
-  const { t, language, number } = useLanguage();
+  const { t, language, smallNumber } = useLanguage();
   const [search, setSearch] = useState("");
   const [foodGroup, setFoodGroup] = useState("");
   const searchInput = useRef<HTMLInputElement>(null);
@@ -55,30 +56,27 @@ export function IngredientPicker({ catalog, selectedId, title, actions, onPick, 
   const groups = useMemo(() => {
     const byName = new Map<string, { key: string; label: string; foods: FoodChoice[] }>();
     for (const food of catalog.foods ?? []) {
-      const key = ingredientGroupKey(food);
+      const key = foodFacetKey(food.food_group);
       const group = byName.get(key) ?? { key, label: food.food_group ?? t("uncategorizedFoodGroup"), foods: [] };
       group.foods.push(food);
       byName.set(key, group);
     }
     return [...byName.values()].sort((a, b) => {
-      if (a.key === "uncategorized") return 1;
-      if (b.key === "uncategorized") return -1;
+      if (a.key === "missing") return 1;
+      if (b.key === "missing") return -1;
       return a.label.localeCompare(b.label, language);
     });
   }, [catalog.foods, language, t]);
   const terms = foodSearchTerms(search);
   const nutrient = nutrientOrder?.value ?? "";
   const browseGroups = !nutrient && !foodGroup && terms.length === 0;
-  const matchesSearch = (food: FoodChoice) => {
-    const label = foodSearchKey(foodName(food));
-    return terms.every(term => label.includes(term));
-  };
+  const matchesSearch = (food: FoodChoice) => matchesFoodSearch(foodName(food), terms);
   const matches = browseGroups || nutrient ? [] : groups.filter(group => !foodGroup || group.key === foodGroup).map(group => ({
     ...group,
     foods: group.foods.filter(matchesSearch),
   })).filter(group => group.foods.length > 0);
   const ranked = nutrient ? (catalog.foods ?? []).filter(food =>
-    (!foodGroup || ingredientGroupKey(food) === foodGroup) && matchesSearch(food)) : [];
+    (!foodGroup || foodFacetKey(food.food_group) === foodGroup) && matchesSearch(food)) : [];
 
   function chooseGroup(group: string) {
     setFoodGroup(group);
@@ -140,8 +138,7 @@ export function IngredientPicker({ catalog, selectedId, title, actions, onPick, 
         <ul>{ranked.map(food => {
           const value = food.nutrient_amount;
           const unit = nutrientUnit(nutrient);
-          const format = nutrientFormatter(unit, value => value > 0 && value < .01 ? `<${number(.01)}` : number(value));
-          const amount = value == null ? "—" : `${format(value)} ${unit}`;
+          const amount = value == null ? "—" : `${nutrientText(value, unit, smallNumber)} ${unit}`;
           return <li key={food.id}>
             <button type="button" className="ingredient-option ingredient-ranked-option" aria-pressed={food.id === selectedId}
               aria-label={foodName(food)} aria-description={`${nutrientLabel(nutrient, language)}: ${amount}`} onClick={() => onPick(food)}>

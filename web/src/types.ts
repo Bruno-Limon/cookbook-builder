@@ -1,3 +1,5 @@
+import type { NutrientTotals } from "./foodCatalog";
+
 export type Status = "draft" | "reviewed" | "published" | "archived";
 export type Dietary = Record<"vegetarian" | "vegan" | "gluten_free" | "dairy_free", boolean | null>;
 export type Origin = { country: string | null; region: string | null };
@@ -102,3 +104,33 @@ export type CardDesign = {
 export type CourseColors = Saved<Record<string, string>> & { defaults: Record<string, string>; fallback: string };
 export type Preview = { html: string; height_mm?: number; photo_sources?: PhotoSources; warnings?: string[] };
 export type BookPreview = { html: string; sheet: number; sheet_count: number; placement_sheets: number[] };
+
+export type Period = "daily" | "weekly" | "monthly";
+export type Activity = "inactive" | "low_active" | "active" | "very_active";
+export type CustomReference = { low: number; high: number | null };
+export type Profile = {
+  age: number; height_cm: number; weight_kg: number; sex: "female" | "male"; activity: Activity;
+  smokes: boolean; vegetarian: boolean; custom_references: Record<string, CustomReference>;
+};
+export type RecipePortion = { recipe_id: string; servings: number };
+export type IngredientPortion = { food_id: string; grams: number };
+export type Portion = RecipePortion | IngredientPortion;
+export type Meal = { id: string; date: string } & Portion;
+export type Plan = { profile: Profile | null; entries: Meal[]; hotbar: Portion[] };
+export type SavedPlan = { record: Plan; token: string | null; names: Record<string, string | null> };
+export type Reference = CustomReference & {
+  kind: "rda" | "ai" | "macros" | "amdr" | "ai_cdrr" | "pri" | "limit" | "benchmark" | "avoid" | "approximate" | "custom";
+  source: { name: string; url: string } | null;
+};
+export type UpperLimit = {
+  amount: number;
+  source: NonNullable<Reference["source"]>;
+  scope: "total" | "preformed_vitamin_a" | "supplemental_alpha_tocopherol" | "synthetic_niacin" | "folic_acid" | "supplemental_magnesium";
+};
+export type PlannedItem = { meal: Meal; name: string | null; incomplete: boolean };
+export type DietReport = {
+  start: string; end: string; days: number; planned_days: number; entries: PlannedItem[];
+  totals: NutrientTotals; daily_references: Record<string, Reference>;
+  daily_upper_limits: Record<string, UpperLimit>;
+};
+export type PreviewNutrition = { current: NutrientTotals; added: NutrientTotals; projected: NutrientTotals };

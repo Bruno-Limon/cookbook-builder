@@ -37,13 +37,12 @@ from src.repositories.nutrition import JsonFoodRepository
 from src.repositories.recipes import JsonRecipeRepository
 from src.repositories.removal import RecipeRemoval, remove_asset, remove_recipes
 from src.repositories.workspaces import DEFAULT_SPACE, create_space, default_space, list_spaces, open_workspace
-from src.services.analytics import analyze_recipes, matches_analytics_text
+from src.services.analytics import analyze_recipes, matches_analytics_text, matches_classification
 from src.services.asset_catalog import flag_regions, recipe_asset_usage
 from src.services.cookbooks import CookbookBuilder
-from src.services.diet_planner import NutrientTotal, recipe_nutrition
 from src.services.food_usage import matching_food_ids
 from src.services.library import Library
-from src.services.recipe_calories import calculate_calories
+from src.services.recipe_calories import NutrientTotal, calculate_calories, recipe_nutrition
 from src.web.diet_planner import diet_planner_routes
 from src.web.exports import ExportQueue
 from src.web.nutrition import nutrition_routes
@@ -69,11 +68,7 @@ class Selection(RecipeFilters):
         return RecipeFilters(**self.model_dump(include=set(RecipeFilters.model_fields)))
 
     def matches_browse(self, row: RecipeBrowse) -> bool:
-        return (
-            (self.status is None or row.status == self.status)
-            and (not self.course or self.course in row.classification.course)
-            and (self.tag is None or self.tag in row.classification.tags)
-        )
+        return matches_classification(row, self.status, self.course or None, self.tag)
 
 
 class RecipeSelection(Selection):
@@ -482,7 +477,8 @@ def _create_space_app(
     @app.post("/api/previews/calories")
     def preview_calories(draft: RecipeCaloriePreview, include_nutrition: bool = False):
         catalog = foods.snapshot().entries if any(row.food_id for row in draft.ingredients) else {}
-        calculated = calculate_calories(draft.ingredients, catalog)
+        nutrition = recipe_nutrition(draft.ingredients, catalog, calories=draft.calories) if include_nutrition else None
+        calculated = nutrition.calorie_preview() if nutrition is not None else calculate_calories(draft.ingredients, catalog)
         preview = {
             "total": calculated.total.floored() if calculated.total is not None else None,
             "ingredients": [{"amount": row.amount.floored() if row.amount is not None else None,
@@ -490,10 +486,13 @@ def _create_space_app(
                             for row in calculated.ingredients],
             "card_text": card_calorie_text(draft.calories, calculated.total, draft.language),
         }
-        if include_nutrition:
+        if nutrition is not None:
             preview["nutrition"] = {
-                "totals": recipe_nutrition(draft.ingredients, catalog, calories=draft.calories).nutrients,
+                "totals": nutrition.nutrients,
                 "manual_energy": draft.calories is not None,
+                "ingredient_amounts": [None if row.incomplete else {
+                    key: row.amounts[key] for key in ("protein_g", "total_fat_g", "total_carbohydrate_g") if key in row.amounts
+                } for row in nutrition.ingredients],
             }
         return preview
 

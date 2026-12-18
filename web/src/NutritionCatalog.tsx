@@ -6,10 +6,10 @@ import { DeleteFoodDialog } from "./DeleteFood";
 import { FoodComparison } from "./FoodComparison";
 import { FoodRecipeUsage } from "./FoodRecipeUsage";
 import {
-  foodFacetKey as facetKey, foodName, foodPath, foodSearchKey, foodSearchTerms, matchTitles, nutrientColumns, type FoodRow, type Match,
+  foodFacetKey as facetKey, foodName, foodPath, foodSearchTerms, matchesFoodSearch, matchTitles, nutrientColumns,
+  nutrientText, nutrientUnit, type FoodRow, type Match,
 } from "./foodCatalog";
 import { useLanguage } from "./i18n";
-import { nutrientUnit } from "./nutritionLabels";
 import { defaultPageSize, ErrorBox, PageHeading, PageSizeSelect, Pagination, readPageSize, SortableHeader } from "./ui";
 
 const columns = [
@@ -73,8 +73,7 @@ export function NutritionPage() {
   const groupItems = all.filter(item => !group || facetKey(item.food_group) === group);
   const items = groupItems.filter(item => {
     if (form && facetKey(item.form) !== form || match && item.match !== match) return false;
-    const text = foodSearchKey([item.name, item.form, item.food_group ?? uncategorized].join(" "));
-    if (!terms.every(term => text.includes(term))) return false;
+    if (!matchesFoodSearch([item.name, item.form, item.food_group ?? uncategorized].join(" "), terms)) return false;
     if (!nutrient || !hasRange) return true;
     const amount = item[nutrient];
     return amount != null && (lower === null || amount >= lower) && (upper === null || amount <= upper);
@@ -224,9 +223,13 @@ export function NutritionPage() {
                 </button>
               </div></td>
               <td>{item.form ?? "—"}</td><td>{item.food_group ?? uncategorized}</td>
-              {nutrientColumns.map(([key]) => <td className="nutrition-amount" key={key}>
-                {item[key] == null ? "—" : key === "energy_kcal" ? quantity(Math.floor(item[key])) : `${quantity(item[key])} ${nutrientUnit(key)}`}
-              </td>)}
+              {nutrientColumns.map(([key]) => {
+                const unit = nutrientUnit(key);
+                const value = item[key];
+                return <td className="nutrition-amount" key={key}>
+                  {value == null ? "—" : nutrientText(value, unit, quantity) + (unit === "kcal" ? "" : ` ${unit}`)}
+                </td>;
+              })}
               <td><span className="status">{t(matchTitles[item.match])}</span></td>
             </tr>;
           })}</tbody>

@@ -1,6 +1,5 @@
-import { groupTitles, nutrientKey, type FoodFields, type NutrientGroup } from "./foodCatalog";
+import { groupTitles, nutrientKey, type FoodFields, type NutrientGroup, nutrientLabel } from "./foodCatalog";
 import { useLanguage } from "./i18n";
-import { nutrientLabel } from "./nutritionLabels";
 
 export type NutrientOrderProps = {
   fields: FoodFields; value: string; onChange: (nutrient: string) => void;

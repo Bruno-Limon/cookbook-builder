@@ -11,7 +11,7 @@ from src.models.analytics import (
     AnalyticsFilters, AnalyticsReport, Bucket, Coverage, CrossFrequency, DietaryCounts, Frequency, IngredientPair, Number,
     NumericSummary, RecipeAnalyticsRow, RegionFrequency,
 )
-from src.models.recipe import Conflict, CookbookError, Dietary, Recipe
+from src.models.recipe import Conflict, CookbookError, Dietary, Recipe, RecipeBrowse, RecipeStatus
 
 
 def _present(value: object) -> bool:
@@ -58,14 +58,18 @@ def matches_analytics_text(
     return any(name is not None and _ingredient_name(name) == expected for name in ingredient_names)
 
 
+def matches_classification(recipe: Recipe | RecipeBrowse, status: RecipeStatus | None, course: str | None, tag: str | None) -> bool:
+    return (
+        (status is None or recipe.status == status)
+        and (course is None or course in recipe.classification.course)
+        and (tag is None or tag in recipe.classification.tags)
+    )
+
+
 def _matches_analytics_filters(recipe: Recipe, filters: AnalyticsFilters) -> bool:
-    if (
-        (filters.status is not None and recipe.status != filters.status)
-        or (filters.course is not None and filters.course not in recipe.classification.course)
-        or (filters.tag is not None and filters.tag not in recipe.classification.tags)
-    ):
-        return False
-    return matches_analytics_text(recipe.language, (item.name for item in recipe.ingredients), filters)
+    return matches_classification(recipe, filters.status, filters.course, filters.tag) and matches_analytics_text(
+        recipe.language, (item.name for item in recipe.ingredients), filters,
+    )
 
 
 def _translation_languages(recipe: Recipe) -> tuple[str, ...]:

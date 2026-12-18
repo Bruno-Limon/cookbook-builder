@@ -4,11 +4,9 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { api, query, useDebounced, useResource } from "./api";
 import { DeleteRecipesDialog, type RecipeRemoval, type RecipeToDelete } from "./DeleteRecipes";
 import { classificationLabel, dietaryFields, recipeCount, statuses } from "./display";
-import { foodFacetKey, foodName, type FoodChoice, type FoodFields } from "./foodCatalog";
+import { foodFacetKey, foodName, nutrientLabel, nutrientText, nutrientUnit, type FoodChoice, type FoodFields, type NutrientTotal } from "./foodCatalog";
 import { useLanguage } from "./i18n";
 import { NutrientOrder } from "./NutrientOrder";
-import { nutrientFormatter, nutrientLabel, nutrientUnit } from "./nutritionLabels";
-import { calorieAmountText, type NutrientTotals } from "./recipeCalories";
 import type { BookRow, LibraryRow, Paged, Recipe, RecipeFilterOptions, RecipeRow, Saved } from "./types";
 import {
   defaultPageSize, Dialog, ErrorBox, PageHeading, PageSizeSelect, Pagination, readPageSize,
@@ -22,7 +20,7 @@ const recipeColumns = [["name", "recipe"], ["course", "course"], ["origin", "ori
   ["calories", "calories"], ["difficulty", "difficulty"], ["status", "status"]] as const;
 type RecipeSortField = typeof recipeColumns[number][0];
 type RecipeSortDirection = "asc" | "desc";
-type RankedRecipeRow = RecipeRow & { nutrient_total?: NutrientTotals[string] };
+type RankedRecipeRow = RecipeRow & { nutrient_total?: NutrientTotal };
 
 export function useFilters() {
   const [params, setParams] = useSearchParams();
@@ -225,8 +223,7 @@ function RecipeTable({ rows, picked, onPick, onPickPage, picker, onDelete, sortF
   onSort?: (field: RecipeSortField) => void;
   nutrient?: string;
 }) {
-  const { t, country, quantity, number, language } = useLanguage();
-  const nutrientNumber = nutrientFormatter(nutrientUnit(nutrient ?? ""), value => value > 0 && value < .01 ? `<${number(.01)}` : number(value));
+  const { t, country, quantity, smallNumber, language } = useLanguage();
   return <div className="table-scroll">
     <table className="recipe-table">
       <thead><tr><th scope="col"><SelectRecipePage total={rows.length}
@@ -248,7 +245,7 @@ function RecipeTable({ rows, picked, onPick, onPickPage, picker, onDelete, sortF
           {picker ? <button className="text-button" type="button" onClick={() => onPick(row)}>{row.name}</button>
             : <Link to={"/recipes/" + row.id}>{row.name}</Link>}</div></td>
         {nutrient && <td className="nowrap recipe-nutrient-order">
-          {row.nutrient_total?.amount ? `${calorieAmountText(row.nutrient_total.amount, nutrientNumber)} ${nutrientUnit(nutrient)}` : "—"}
+          {row.nutrient_total?.amount ? `${nutrientText(row.nutrient_total.amount, nutrientUnit(nutrient), smallNumber)} ${nutrientUnit(nutrient)}` : "—"}
           {!!row.nutrient_total?.amount && row.nutrient_total.missing_entries > 0 &&
             <small className="muted">{t("recipeNutritionPartial")}</small>}
         </td>}
@@ -256,7 +253,7 @@ function RecipeTable({ rows, picked, onPick, onPickPage, picker, onDelete, sortF
         <td>{row.origins.map(origin => [origin.region, origin.country && country(origin.country)]
           .filter(Boolean).join(", ")).filter(Boolean).join(" · ") || "—"}</td>
         <td className="nowrap">{row.time == null ? "—" : t("minutesValue", { value: quantity(row.time) })}</td>
-        <td className="nowrap">{row.calories == null ? "—" : t("caloriesValue", { value: quantity(Math.floor(row.calories)) })}</td>
+        <td className="nowrap">{row.calories == null ? "—" : t("caloriesValue", { value: nutrientText(row.calories, "kcal", quantity) })}</td>
         <td className="nowrap">{row.difficulty == null ? "—" : row.difficulty + " / 5"}</td>
         <td><span className={"status status-" + row.status}>{t(row.status)}</span></td>
         {onDelete && <td className="recipe-table-actions">

@@ -36,22 +36,33 @@ export function saveRecord<T extends { id: string }>(resource: string, record: T
     : api<Saved<T>>("/" + resource, json(record));
 }
 
-export function useResource<T>(path: string | null, revision = 0) {
-  const key = path === null ? null : path + "#" + revision;
-  const [result, setResult] = useState<{ key: string; path: string; data?: T; error?: unknown }>();
+export function useResource<T>(path: string | null, revision = 0, { body, context = path, delay = 0 }: {
+  body?: string; context?: string | null; delay?: number;
+} = {}) {
+  const key = path === null ? null : JSON.stringify([path, revision, body, context]);
+  const [result, setResult] = useState<{ key: string; context: string | null; data?: T; error?: unknown }>();
   useEffect(() => {
-    if (path === null || key === null) return;
+    if (path === null || key === null) {
+      setResult(undefined);
+      return;
+    }
     const controller = new AbortController();
-    api<T>(path, { signal: controller.signal }).then(
-      data => setResult({ key, path, data }),
-      error => { if (!controller.signal.aborted) setResult({ key, path, error }); },
-    );
-    return () => controller.abort();
-  }, [path, key]);
+    const fetchResource = () => {
+      const init: RequestInit = body === undefined ? { signal: controller.signal }
+        : { method: "POST", headers: { "Content-Type": "application/json" }, body, signal: controller.signal };
+      api<T>(path, init).then(
+        data => { if (!controller.signal.aborted) setResult({ key, context, data }); },
+        error => { if (!controller.signal.aborted) setResult({ key, context, error }); },
+      );
+    };
+    const timer = delay ? window.setTimeout(fetchResource, delay) : undefined;
+    if (!delay) fetchResource();
+    return () => { window.clearTimeout(timer); controller.abort(); };
+  }, [path, key, body, context, delay]);
   return {
     data: result?.key === key ? result.data : undefined,
     lastData: result?.data,
-    lastDataForPath: result?.path === path ? result.data : undefined,
+    lastDataForContext: result?.context === context ? result.data : undefined,
     error: result?.key === key ? result.error : undefined,
     pending: key !== null && result?.key !== key,
   };

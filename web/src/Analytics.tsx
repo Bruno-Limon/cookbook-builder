@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 import { query, useDebounced, useResource } from "./api";
 import { FilterBar, useFilters } from "./Catalog";
 import { classificationLabel, dietaryFields, humanize, recipeCount, sourceTypes, statuses } from "./display";
+import { nutrientDisplayValue, nutrientText } from "./foodCatalog";
 import { useLanguage, type Localizer, type Translate } from "./i18n";
 import { messages, type MessageKey } from "./messages";
 import { useTheme } from "./Theme";
@@ -168,7 +169,7 @@ function plotSpecification(report: Report, key: string, copy: Localizer): Spec {
   if (key === "scatter") {
     const rows = report.recipes.filter(row => row.time !== null && row.calories !== null);
     return {
-      data: rows.length ? [{ type: "scatter", mode: "markers", x: rows.map(row => row.time), y: rows.map(row => Math.floor(row.calories!)),
+      data: rows.length ? [{ type: "scatter", mode: "markers", x: rows.map(row => row.time), y: rows.map(row => nutrientDisplayValue(row.calories!, "kcal")),
         text: rows.map(row => row.name), customdata: rows.map((_, index) => index), marker: { opacity: .7 },
         hovertemplate: "%{text}<br>%{x} min · %{y:.0f} kcal<extra></extra>" }] : [],
       x: t("totalTimeMinutes"), y: t("recordedCaloriesKcal"), calorieAxis: "y", height: 360,
@@ -228,7 +229,7 @@ function plotSpecification(report: Report, key: string, copy: Localizer): Spec {
   } as const;
   if (Object.hasOwn(numericLabels, key)) {
     const field = key as keyof typeof numericLabels;
-    const values = report.recipes.flatMap(row => row[field] === null ? [] : [field === "calories" ? Math.floor(row[field]) : row[field]]);
+    const values = report.recipes.flatMap(row => row[field] === null ? [] : [field === "calories" ? nutrientDisplayValue(row[field], "kcal") : row[field]]);
     const counts = new Map<number, number>();
     for (const value of values) counts.set(value, (counts.get(value) ?? 0) + 1);
     const distinct = [...counts].sort(([first], [second]) => first - second);
@@ -316,7 +317,7 @@ function Chart({ spec, title, onSelect }: { spec: Spec; title: string; onSelect:
     {spec.numeric && <dl className="numeric-legend">
       {([["known", spec.numeric.known], ["missing", spec.numeric.missing], ["minimum", spec.numeric.minimum],
         ["median", spec.numeric.median], ["mean", spec.numeric.mean], ["maximum", spec.numeric.maximum]] as const).map(([field, value]) =>
-        <div key={field}><dt>{t(field)}</dt><dd>{value == null ? "—" : number(spec.calorieAxis === "x" ? Math.floor(value) : value)}</dd></div>)}
+        <div key={field}><dt>{t(field)}</dt><dd>{value == null ? "—" : spec.calorieAxis === "x" ? nutrientText(value, "kcal", number) : number(value)}</dd></div>)}
     </dl>}
     {spec.data.length ? <div ref={element} className="chart-plot" role="img" aria-label={t("namedChart", { name: title })} />
       : <p className="empty small-empty">{t("chartEmpty")}</p>}
@@ -362,7 +363,7 @@ function ReportView({ report }: { report: Report }) {
         {rows.slice(page * pageSize, (page + 1) * pageSize).map(row => <tr key={row.id}>
           <td><Link to={"/recipes/" + row.id}>{row.name}</Link></td>
           <td>{row.classification.course.map(value => classificationLabel(t, value)).join(", ") || "—"}</td>
-          <td>{row.time == null ? "—" : quantity(row.time)}</td><td>{row.calories == null ? "—" : quantity(Math.floor(row.calories))}</td>
+          <td>{row.time == null ? "—" : quantity(row.time)}</td><td>{row.calories == null ? "—" : nutrientText(row.calories, "kcal", quantity)}</td>
           <td>{number(row.ingredient_count)}</td><td>{number(row.instruction_count)}</td>
         </tr>)}
       </tbody></table>

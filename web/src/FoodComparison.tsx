@@ -1,7 +1,8 @@
 import { useResource } from "./api";
-import { fieldAmount, foodName, foodPath, groupTitles, type Food, type FoodFields, type NutrientGroup } from "./foodCatalog";
+import {
+  fieldAmount, foodName, foodPath, groupTitles, nutrientDisplayValue, nutrientLabel, nutrientUnit, type Food, type FoodFields, type NutrientGroup,
+} from "./foodCatalog";
 import { useLanguage } from "./i18n";
-import { nutrientLabel, nutrientUnit } from "./nutritionLabels";
 import type { Saved } from "./types";
 import { Dialog, ErrorBox } from "./ui";
 
@@ -31,11 +32,12 @@ export function FoodComparison({ firstId, secondId, onClose }: { firstId: string
             {keys.map(key => {
               const leftAmount = fieldAmount(left.nutrients, group, key);
               const rightAmount = fieldAmount(right.nutrients, group, key);
-              const a = key === "energy_kcal" && leftAmount !== null ? Math.floor(leftAmount) : leftAmount;
-              const b = key === "energy_kcal" && rightAmount !== null ? Math.floor(rightAmount) : rightAmount;
+              const unit = nutrientUnit(key);
+              const a = leftAmount === null ? null : nutrientDisplayValue(leftAmount, unit);
+              const b = rightAmount === null ? null : nutrientDisplayValue(rightAmount, unit);
               const difference = a === null || b === null ? null : b - a;
               return <tr key={key}>
-                <th scope="row">{nutrientLabel(key, language)} <small className="muted">({nutrientUnit(key)})</small></th>
+                <th scope="row">{nutrientLabel(key, language)} <small className="muted">({unit})</small></th>
                 <td>{a === null ? "—" : quantity(a)}</td><td>{b === null ? "—" : quantity(b)}</td>
                 <td data-change={difference === null || difference === 0 ? undefined : difference > 0 ? "higher" : "lower"}>
                   {difference === null ? "—" : signed.format(difference)}

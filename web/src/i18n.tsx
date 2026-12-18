@@ -32,6 +32,7 @@ function localizer(language: Language) {
     });
   return {
     language, t, number: numbers.format, quantity: quantities.format,
+    smallNumber: (value: number) => value > 0 && value < .01 ? `<${numbers.format(.01)}` : numbers.format(value),
     country: (code: string, fallback = code) =>
       language === "en" || !/^[A-Z]{2}$/.test(code) ? fallback : regions.of(code) ?? fallback,
   };

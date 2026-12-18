@@ -106,6 +106,9 @@ def test_recipe_calories_use_the_catalog_in_drafts_and_saved_card_previews(clien
     assert not overview["manual_energy"]
     assert overview["totals"]["energy_kcal"] == {"amount": {"min": 264, "max": 312}, "missing_entries": 0}
     assert overview["totals"]["protein_g"] == {"amount": {"min": 5, "max": 7}, "missing_entries": 0}
+    assert overview["ingredient_amounts"] == [
+        {"protein_g": {"min": 5, "max": 7}}, {"protein_g": {"min": 0, "max": 0}},
+    ]
     assert overview["totals"]["minerals.iron_mg"] == {"amount": {"min": 4, "max": 5.6}, "missing_entries": 1}
     assert overview["totals"]["vitamins.vitamin_c_mg"] == {"amount": None, "missing_entries": 1}
     fractional = client.post(endpoint, params=nutrition_params, json={
@@ -291,7 +294,17 @@ def test_diet_plan_tracks_standalone_ingredients_in_grams(client, workspace):
     assert client.put(url, json=saved).status_code == 200
 
 
-def test_diet_nutrition_preview_matches_confirmed_portions_and_never_saves(client, workspace, sample):
+def test_diet_nutrition_preview_matches_confirmed_portions_and_never_saves(client, workspace, sample, monkeypatch):
+    from src.services import diet_planner
+
+    calculate = diet_planner.recipe_nutrition
+    calls = []
+
+    def counted(*args, **kwargs):
+        calls.append(True)
+        return calculate(*args, **kwargs)
+
+    monkeypatch.setattr(diet_planner, "recipe_nutrition", counted)
     food = workspace.foods.create(FoodInput(name="Preview food", nutrients=Nutrients(
         energy_kcal=200, protein_g=10, vitamins=Vitamins(vitamin_k_phylloquinone_mcg=40),
     )))
@@ -306,6 +319,7 @@ def test_diet_nutrition_preview_matches_confirmed_portions_and_never_saves(clien
     portions = [{"recipe_id": recipe["id"], "servings": 1.5}, {"food_id": food.id, "grams": 25}]
     empty = client.post(url + "/preview", json={"date": day, "token": None, "portions": portions})
     assert empty.status_code == 200, empty.text
+    assert len(calls) == 1
     assert empty.json()["current"]["energy_kcal"] == {"amount": {"min": 0, "max": 0}, "missing_entries": 0}
     assert empty.json()["projected"] == empty.json()["added"]
     assert client.get(url).json()["token"] is None
@@ -315,8 +329,10 @@ def test_diet_nutrition_preview_matches_confirmed_portions_and_never_saves(clien
     assert response.status_code == 200, response.text
     saved = response.json()
     request = {"date": day, "period": "weekly", "token": saved["token"], "portions": portions}
+    calls.clear()
     response = client.post(url + "/preview", json=request)
     assert response.status_code == 200, response.text
+    assert len(calls) == 1
     preview = response.json()
     protein = "protein_g"
     vitamin = "vitamins.vitamin_k_phylloquinone_mcg"

@@ -44,7 +44,7 @@ def nutrition_routes(foods: JsonFoodRepository, recipes: JsonRecipeRepository) -
         for entry in foods.list():
             item = _summary(entry)
             if nutrient is not None:
-                item["nutrient_amount"] = entry.nutrients.amounts()[nutrient]
+                item["nutrient_amount"] = entry.nutrients.amount(nutrient)
             items.append(item)
         if nutrient is not None:
             items.sort(key=lambda item: item["nutrient_amount"] if item["nutrient_amount"] is not None else -1, reverse=True)

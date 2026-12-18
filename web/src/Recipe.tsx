@@ -15,7 +15,7 @@ import { useRecipeCalories, type CalorieState } from "./recipeCalories";
 import type { ArtworkOptions, CardDesign, CourseColors, Library, LibraryRow, PhotoCrop, Recipe, Saved } from "./types";
 import { DiagnosticMessage, Dialog, ErrorBox, PageHeading, TabBar, useDirtyGuard } from "./ui";
 
-const NutritionOverview = lazy(() => import("./DietPlanner").then(module => ({ default: module.NutritionOverview })));
+const NutritionOverview = lazy(() => import("./NutritionOverview").then(module => ({ default: module.NutritionOverview })));
 const tabs = [
   ["details", "details"], ["ingredients", "ingredients"], ["method", "method"], ["artwork", "artwork"],
 ] as const;
@@ -53,7 +53,7 @@ function RecipeWorkspace({ id }: { id: string }) {
   const [nutritionOpen, setNutritionOpen] = useState(false);
   const nutritionPanelId = useId();
   const nutritionButton = useRef<HTMLButtonElement>(null);
-  const calories = useRecipeCalories(recipe, previewRevision, nutritionOpen);
+  const calories = useRecipeCalories(recipe, previewRevision);
   const [destination, setDestination] = useState("");
   const [token, setToken] = useState<string>();
   const [warnings, setWarnings] = useState<string[]>([]);
