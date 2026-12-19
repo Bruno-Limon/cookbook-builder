@@ -1,0 +1,149 @@
+dialog.cooking-mode[open] {
+  position: fixed; inset: 0; display: flex; flex-direction: column; margin: 0;
+  width: 100%; max-width: none; height: 100dvh; max-height: none;
+  border: 0; border-radius: 0; background: var(--background); box-shadow: none; overflow: hidden;
+}
+.cooking-mode > .dialog-heading {
+  flex: none; padding: .5rem clamp(1rem, 3vw, 2rem); background: var(--sidebar);
+}
+.cooking-mode > .dialog-body { flex: 1; min-height: 0; padding: 0; overflow: hidden }
+.cooking-mode .button, .cooking-mode .icon-button { min-height: 46px; font-size: 1rem }
+.cooking-mode .icon-button { min-width: 46px }
+.cooking-mode input:not([type="checkbox"]) { min-height: 46px; font-size: 1.1rem }
+.cooking-layout {
+  display: flex; flex-direction: column; height: 100%; min-height: 0;
+  max-width: 1220px; margin-inline: auto; padding-inline: clamp(.85rem, 3vw, 2rem);
+}
+.cooking-intro {
+  display: flex; flex: none; align-items: center; flex-wrap: wrap; justify-content: space-between;
+  gap: .75rem 1rem; padding: 1.2rem .25rem .95rem;
+}
+.cooking-intro > div:first-child { flex: 1 1 16rem; min-width: 0 }
+.cooking-intro h1 { font-size: clamp(1.7rem, 3vw, 2.45rem) }
+.cooking-summary { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-top: .45rem }
+.cooking-summary:empty { display: none }
+.cooking-summary p { display: flex; align-items: center; gap: .35rem; font-size: .95rem }
+.cooking-desktop-countdown { color: var(--accent-ink); font-weight: 650; font-variant-numeric: tabular-nums }
+.cooking-wake-control { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; min-width: 0 }
+.cooking-wake-control .button[aria-pressed="true"] { background: var(--selection); color: var(--accent-ink) }
+.cooking-wake-control [data-active="true"] { color: var(--increase); font-weight: 650 }
+.cooking-mode .cooking-tabs { display: none }
+.cooking-timer-alert { flex: none }
+.cooking-timer-alert:not(:empty) {
+  display: flex; align-items: center; gap: .55rem; margin: .25rem .25rem .75rem; padding: .6rem .8rem;
+  max-height: 5rem; overflow: auto; overflow-wrap: anywhere;
+  color: var(--on-primary); background: var(--primary); border-radius: 7px; font-weight: 650;
+}
+.cooking-columns {
+  display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  flex: 1; min-height: 0; align-items: start; gap: 1.05rem;
+  overflow: auto; overscroll-behavior: contain; padding: .25rem .25rem 1rem;
+}
+.cooking-right { display: grid; gap: 1.05rem; min-width: 0 }
+.cooking-panel {
+  display: grid; gap: .9rem; min-width: 0; padding: clamp(.85rem, 2vw, 1.35rem);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+}
+.cooking-panel-heading { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: .3rem .6rem }
+.cooking-panel-heading h2 { font-size: 1.3rem }
+.cooking-panel-heading .muted { font-size: .94rem }
+.cooking-progress {
+  width: 100%; height: 7px; appearance: none; border: 0; border-radius: 6px;
+  background: var(--field); accent-color: var(--primary); overflow: hidden;
+}
+.cooking-progress::-webkit-progress-bar { background: var(--field); border-radius: 6px }
+.cooking-progress::-webkit-progress-value { background: var(--primary); border-radius: 6px }
+.cooking-progress::-moz-progress-bar { background: var(--primary); border-radius: 6px }
+.cooking-serving-control {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem .8rem;
+  font-size: 1.1rem; font-weight: 650;
+}
+.cooking-serving-input { display: grid; grid-template-columns: 46px minmax(0, 5rem) 46px; gap: .3rem }
+.cooking-serving-input input { text-align: center; font-variant-numeric: tabular-nums; appearance: textfield }
+.cooking-serving-input input[aria-invalid="true"] { border-color: var(--danger) }
+.cooking-serving-input input::-webkit-inner-spin-button { appearance: none }
+.cooking-checklist, .cooking-timer-list { display: grid; gap: .45rem; min-width: 0; padding: 0; list-style: none }
+.cooking-ingredient-group { padding: .5rem .3rem 0; color: var(--accent-ink); overflow-wrap: anywhere }
+.cooking-ingredient-group h3 { font-size: 1.05rem }
+.cooking-ingredient {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .7rem;
+  min-height: 64px; padding: .65rem .7rem; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--field); cursor: pointer; font-size: 1.08rem; line-height: 1.4; font-weight: 500;
+}
+.cooking-ingredient input[type="checkbox"] { width: 25px; height: 25px; margin: 0; cursor: pointer }
+.cooking-ingredient-copy { display: grid; gap: .2rem; min-width: 0; overflow-wrap: anywhere }
+.cooking-ingredient-copy small { color: var(--muted); font-size: .93rem; font-weight: 400 }
+.cooking-amount {
+  max-width: 8.5rem; color: var(--accent-ink); text-align: end; overflow-wrap: anywhere;
+  font-size: 1.15rem; line-height: 1.2; font-weight: 650; font-variant-numeric: tabular-nums;
+}
+.cooking-ingredient[data-checked="true"] { background: var(--selection); border-color: var(--selection-edge) }
+.cooking-ingredient[data-checked="true"] .cooking-ingredient-copy > span,
+.cooking-ingredient[data-checked="true"] .cooking-amount { text-decoration: line-through; color: var(--muted) }
+.cooking-instruction {
+  display: grid; align-content: center; gap: .65rem; min-height: 13rem;
+  padding: clamp(1rem, 2.5vw, 1.75rem); background: var(--field); border-radius: 9px;
+  overflow-wrap: anywhere;
+}
+.cooking-instruction h3 { color: var(--accent-ink); font-size: 1.05rem }
+.cooking-instruction p {
+  font-size: clamp(1.45rem, 2.5vw, 1.95rem); line-height: 1.5; font-weight: 550; white-space: pre-wrap;
+}
+.cooking-complete { display: grid; justify-items: center; gap: .75rem; text-align: center; color: var(--accent-ink) }
+.cooking-step-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem }
+.cooking-step-actions .button { min-height: 52px }
+.cooking-mode .cooking-to-method, .cooking-mode .cooking-to-timers { display: none }
+.cooking-timer-form {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: .6rem; align-items: end;
+}
+.cooking-timer-form label { font-size: .95rem }
+.cooking-timer-name { grid-column: 1 / -1 }
+.cooking-timer-card {
+  display: grid; gap: .75rem; min-width: 0; padding: .85rem;
+  background: var(--field); border: 1px solid var(--line); border-radius: 8px;
+}
+.cooking-timer-card[data-finished="true"] { border-color: var(--primary) }
+.cooking-timer-info { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .25rem .7rem }
+.cooking-timer-info > div { flex: 1 1 8rem; min-width: 0; overflow-wrap: anywhere }
+.cooking-timer-info h3 { font-size: 1.08rem }
+.cooking-countdown {
+  color: var(--accent-ink); font-size: clamp(1.7rem, 3.5vw, 2.35rem); line-height: 1.1;
+  font-variant-numeric: tabular-nums; font-weight: 650; overflow-wrap: anywhere; max-width: 100%;
+}
+.cooking-timer-actions { display: flex; flex-wrap: wrap; gap: .45rem }
+.cooking-timer-actions .button { flex: 1 1 6rem }
+
+@media (max-width: 780px) {
+  .cooking-intro { padding-top: .8rem; padding-bottom: .6rem; gap: .6rem }
+  .cooking-intro h1 { font-size: clamp(1.55rem, 5vw, 2rem) }
+  .cooking-summary .cooking-desktop-countdown { display: none }
+  .cooking-wake-control .button { min-height: 44px; font-size: .9rem }
+  .cooking-mode .cooking-tabs {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); flex: none;
+    align-items: stretch; margin: 0 .25rem .5rem; gap: .3rem;
+  }
+  .cooking-mode .cooking-tabs button { padding: .25rem .1rem; min-height: 49px; font-size: .97rem; overflow-wrap: anywhere }
+  .cooking-tabs button > span { display: block; font-size: .78rem; font-variant-numeric: tabular-nums; color: var(--accent-ink) }
+  .cooking-columns { display: block }
+  .cooking-columns[data-pane="ingredients"] .cooking-right,
+  .cooking-columns:not([data-pane="ingredients"]) .cooking-ingredients,
+  .cooking-columns[data-pane="method"] .cooking-timers,
+  .cooking-columns[data-pane="timers"] .cooking-method { display: none }
+  .cooking-panel { gap: .78rem }
+  .cooking-mode .cooking-to-method, .cooking-mode .cooking-to-timers { display: inline-flex }
+  .cooking-instruction { min-height: 12rem }
+  .cooking-instruction p { font-size: clamp(1.65rem, 6.6vw, 1.9rem) }
+  .cooking-amount { max-width: 30vw }
+}
+@media (max-width: 420px) {
+  .cooking-layout { padding-inline: .5rem }
+  .cooking-panel { padding: .7rem }
+  .cooking-ingredient { gap: .5rem; padding: .55rem }
+  .cooking-timer-form { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .cooking-timer-form .button { grid-column: 1 / -1 }
+}
+@media (max-height: 520px) {
+  .cooking-intro { padding-block: .4rem }
+  .cooking-intro h1 { font-size: 1.5rem }
+  .cooking-summary { margin-top: .2rem }
+}

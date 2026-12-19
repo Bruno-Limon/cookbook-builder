@@ -129,8 +129,10 @@ export type ShoppingList = {
   sources: ShoppingSource[]; items: ShoppingItem[];
 };
 export type ShoppingSummary = Pick<ShoppingList, "id" | "name" | "created_at" | "start" | "end"> & {
-  item_count: number; checked_count: number;
+  item_count: number; checked_count: number; token: string;
 };
+export type PantryStaple = { name: string; food_id: string | null };
+export type SavedPantry = { record: { items: PantryStaple[] }; token: string | null };
 export type Reference = CustomReference & {
   kind: "rda" | "ai" | "macros" | "amdr" | "ai_cdrr" | "pri" | "limit" | "benchmark" | "avoid" | "approximate" | "custom";
   source: { name: string; url: string } | null;

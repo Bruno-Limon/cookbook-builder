@@ -48,6 +48,8 @@ The planner's add pickers rank filtered recipes and ingredients by a selected nu
 
 Shopping lists generate saved, food-grouped ingredient checklists from measured recipe servings, standalone ingredients, or the planner's selected day or seven-date window. The web app supports editable portions and mobile-friendly checkoffs. [Shopping list guide](web-app.md#make-a-shopping-list)
 
+Cooking mode provides adjustable servings, an ingredient checklist, sequential method steps, simultaneous timers and screen wake lock support in a fullscreen kitchen interface. [Cooking mode guide](web-app.md#cook-a-recipe)
+
 ## Phase 5 — Cookbook builder (in progress)
 
 The book contract stores an ordered list of recipe UUIDs and uses the current recipe for each entry when building. It supports repeated placements and paginates single- and double-height cards across A4 sheets in one PDF. Chapters, covers and contents remain planned.
@@ -64,7 +66,7 @@ Validate market and deployment requirements before choosing infrastructure. Add 
 
 ## Deferred features
 
-Serving scaling, verified allergens, recipe variants, sharing, Schema.org Recipe interchange, AI-assisted imports, custom themes and cloud sync. Model for portability now; implement only against a validated use case.
+Serving scaling for print exports, verified allergens, recipe variants, sharing, Schema.org Recipe interchange, AI-assisted imports, custom themes and cloud sync. Model for portability now; implement only against a validated use case.
 
 ## First implementation ticket
 

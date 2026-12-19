@@ -1,9 +1,10 @@
-import { Download, Save, Trash2, X } from "lucide-react";
+import { CookingPot, Download, Save, ShoppingCart, Trash2, X } from "lucide-react";
 import { lazy, Suspense, useCallback, useEffect, useId, useRef, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { api, apiUrl, json, saveRecord, useResource } from "./api";
 import { CardDesignControls, CourseColorsPage, defaultCardDesign } from "./CardDesign";
 import { hexColor } from "./ColorPicker";
+import { CookingMode } from "./CookingMode";
 import { DeleteRecipesDialog } from "./DeleteRecipes";
 import { recipeStatusLabels } from "./display";
 import type { FoodFields } from "./foodCatalog";
@@ -11,6 +12,7 @@ import { useLanguage } from "./i18n";
 import { CardPreview } from "./Preview";
 import { PrintButton } from "./Print";
 import { RecipeArtwork, RecipeDetails, RecipeIngredients, RecipeMethod } from "./RecipeFields";
+import { RecipeShoppingDialog } from "./RecipeShopping";
 import { useRecipeCalories, type CalorieState } from "./recipeCalories";
 import type { ArtworkOptions, CardDesign, CourseColors, Ingredient, Library, LibraryRow, PhotoCrop, Recipe, Saved } from "./types";
 import { DiagnosticMessage, Dialog, ErrorBox, PageHeading, TabBar, useDirtyGuard } from "./ui";
@@ -62,6 +64,8 @@ function RecipeWorkspace({ id, initialIngredients }: { id: string; initialIngred
   const [dirty, setDirty] = useState(!!initialIngredients?.length);
   const [busy, setBusy] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [shoppingOpen, setShoppingOpen] = useState(false);
+  const [cookingRecipe, setCookingRecipe] = useState<Recipe>();
   const [error, setError] = useState<unknown>();
   const [expanded, setExpanded] = useState(false);
   const [design, setDesign] = useState(defaultCardDesign);
@@ -115,7 +119,7 @@ function RecipeWorkspace({ id, initialIngredients }: { id: string; initialIngred
     setError(undefined);
   }
 
-  async function save(): Promise<string | null> {
+  async function save(navigateAfterCreate = true): Promise<string | null> {
     if (!recipe || !recipe.name.trim() || invalidColor || designSavePending) return null;
     if (!canSave) return recipe.id;
     setBusy(true);
@@ -144,7 +148,7 @@ function RecipeWorkspace({ id, initialIngredients }: { id: string; initialIngred
         setPhotoEdit(undefined);
       }
       if (designDirty || crop || saveRecipe) setPreviewRevision(current => current + 1);
-      if (isNew) {
+      if (isNew && navigateAfterCreate) {
         allowNavigation();
         void navigate("/recipes/" + recipe.id, { replace: true });
       }
@@ -168,8 +172,14 @@ function RecipeWorkspace({ id, initialIngredients }: { id: string; initialIngred
     <PageHeading title={recipe?.name || t(isNew ? "newRecipe" : "recipe")}
       context={recipe ? t(recipeStatusLabels[recipe.status]) : undefined} back={{ to: "/recipes", label: t("recipes") }}
       actions={recipe && <>
+        <button type="button" className="button" aria-haspopup="dialog"
+          disabled={busy || (!recipe.ingredients.length && !recipe.instructions.length)}
+          onClick={() => setCookingRecipe(recipe)}><CookingPot size={17} aria-hidden="true" />{t("cookingMode")}</button>
         <PrintButton kind="card" ready={!busy && !invalidColor && !!recipe.name.trim() && !!recipe.images.length && !designSavePending}
           dirty={canSave} prepare={save} />
+        <button type="button" className="button" aria-haspopup="dialog"
+          disabled={busy || invalidColor || !recipe.name.trim() || !recipe.ingredients.length || designSavePending}
+          onClick={() => { setError(undefined); setShoppingOpen(true); }}><ShoppingCart size={16} aria-hidden="true" />{t("shoppingGenerate")}</button>
         {!!token && <button type="button" className="button remove" disabled={busy}
           onClick={() => setConfirmDelete(true)}><Trash2 size={16} />{t("deleteRecipe")}</button>}
         <button type="button" className="button primary" disabled={busy || invalidColor || !recipe.name.trim() || !canSave || designSavePending}
@@ -230,6 +240,18 @@ function RecipeWorkspace({ id, initialIngredients }: { id: string; initialIngred
       onClose={() => setConfirmDelete(false)} onDeleted={() => {
         allowNavigation();
         void navigate("/recipes", { replace: true });
+      }} />}
+    {cookingRecipe && <CookingMode recipe={cookingRecipe} onClose={() => setCookingRecipe(undefined)} />}
+    {shoppingOpen && recipe && <RecipeShoppingDialog recipeName={recipe.name} servings={recipe.servings || 1} dirty={canSave} saveError={error}
+      prepare={() => save(false)} onClose={() => {
+        setShoppingOpen(false);
+        if (isNew && token && !hasChanges) {
+          allowNavigation();
+          void navigate("/recipes/" + recipe.id, { replace: true });
+        }
+      }} onSaved={listId => {
+        allowNavigation();
+        void navigate("/shopping-lists/" + listId);
       }} />}
   </>;
 }

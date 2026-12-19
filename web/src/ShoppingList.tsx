@@ -1,25 +1,18 @@
-import { Pencil, Plus, Trash2, X } from "lucide-react";
+import { ArrowDownWideNarrow, ArrowUpNarrowWide, Pencil, Plus, Trash2, X } from "lucide-react";
 import { useRef, useState, type FormEvent } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { api, ApiError, json, request, useResource } from "./api";
 import { RecipePicker } from "./Catalog";
+import { shoppingListDate } from "./display";
 import { foodName, rangeText } from "./foodCatalog";
 import { useLanguage, type Localizer } from "./i18n";
+import { PantryStaplesDialog } from "./PantryStaples";
 import { IngredientPortionDialog, parsePortionAmount, portionAmount } from "./PortionPicker";
 import type { Portion, Saved, ShoppingItem, ShoppingList, ShoppingSource, ShoppingSummary } from "./types";
 import { Dialog, ErrorBox, PageHeading, useDirtyGuard } from "./ui";
 import "./shopping-list.css";
 
 const endpoint = "/shopping-lists";
-
-function listDate(record: Pick<ShoppingList, "start" | "end" | "created_at">, language: Localizer["language"]) {
-  if (record.start && record.end) {
-    const format = new Intl.DateTimeFormat(language, { dateStyle: "medium", timeZone: "UTC" });
-    const start = format.format(new Date(record.start + "T00:00:00Z"));
-    return record.start === record.end ? start : start + " – " + format.format(new Date(record.end + "T00:00:00Z"));
-  }
-  return new Intl.DateTimeFormat(language, { dateStyle: "medium" }).format(new Date(record.created_at));
-}
 
 function ShoppingProgress({ checked, total }: { checked: number; total: number }) {
   const { t } = useLanguage();
@@ -30,20 +23,107 @@ function ShoppingProgress({ checked, total }: { checked: number; total: number }
   </div>;
 }
 
+type DeleteTarget = Pick<ShoppingSummary, "id" | "name" | "token">;
+
+function ShoppingDeleteDialog({ list, onClose, onDeleted, onReload }: {
+  list: DeleteTarget; onClose: () => void; onDeleted: () => void; onReload: () => void;
+}) {
+  const { t } = useLanguage();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<unknown>();
+  const deleting = useRef(false);
+
+  async function remove() {
+    if (deleting.current) return;
+    deleting.current = true;
+    setBusy(true);
+    setError(undefined);
+    try {
+      await request(endpoint + "/" + list.id, json({ token: list.token }, "DELETE"));
+      onDeleted();
+    } catch (reason) {
+      setError(reason);
+    } finally {
+      deleting.current = false;
+      setBusy(false);
+    }
+  }
+
+  return <Dialog title={t("shoppingDelete")} className="shopping-dialog" onClose={() => { if (!busy) onClose(); }} actions={<>
+    <button type="button" className="button" disabled={busy} onClick={onClose}>{t("cancel")}</button>
+    {error instanceof ApiError && (error.status === 409 || error.status === 404) &&
+      <button type="button" className="button" onClick={onReload}>{t("shoppingReload")}</button>}
+    <button type="button" className="button danger" disabled={busy} onClick={() => void remove()}>{t("shoppingDelete")}</button>
+  </>}>
+    <p>{t("shoppingDeletePrompt", { name: list.name })}</p>
+    <ErrorBox error={error} />
+  </Dialog>;
+}
+
+type ShoppingOrder = "date" | "items" | "remaining" | "name";
+
 function ShoppingListsIndex() {
   const { t, language } = useLanguage();
-  const lists = useResource<{ items: ShoppingSummary[] }>(endpoint);
+  const [revision, setRevision] = useState(0);
+  const lists = useResource<{ items: ShoppingSummary[] }>(endpoint, revision);
+  const [order, setOrder] = useState<ShoppingOrder>("date");
+  const [descending, setDescending] = useState(true);
+  const [deleting, setDeleting] = useState<ShoppingSummary>();
+  const [pantryOpen, setPantryOpen] = useState(false);
+  const Icon = descending ? ArrowDownWideNarrow : ArrowUpNarrowWide;
+  const directionLabel = t(descending ? "sortLowToHigh" : "sortHighToLow");
+  const rows = [...(lists.data?.items ?? [])].sort((left, right) => {
+    let comparison: number;
+    switch (order) {
+      case "items": comparison = left.item_count - right.item_count; break;
+      case "remaining": comparison = (left.item_count - left.checked_count) - (right.item_count - right.checked_count); break;
+      case "name": comparison = left.name.localeCompare(right.name, language); break;
+      case "date":
+        comparison = (left.start ?? left.created_at.slice(0, 10)).localeCompare(right.start ?? right.created_at.slice(0, 10)) ||
+          left.created_at.localeCompare(right.created_at);
+        break;
+    }
+    return (descending ? -comparison : comparison) || right.created_at.localeCompare(left.created_at) || left.id.localeCompare(right.id);
+  });
+
+  function reload() {
+    setDeleting(undefined);
+    setRevision(value => value + 1);
+  }
+
   return <div className="shopping-page">
-    <PageHeading title={t("shoppingLists")} actions={<Link className="button primary" to={endpoint + "/new"}>
-      <Plus size={19} aria-hidden="true" />{t("shoppingNew")}</Link>} />
+    <PageHeading title={t("shoppingLists")} actions={<>
+      <button type="button" className="button" onClick={() => setPantryOpen(true)}>{t("shoppingPantry")}</button>
+      <Link className="button primary" to={endpoint + "/new"}><Plus size={19} aria-hidden="true" />{t("shoppingNew")}</Link>
+    </>} />
     <ErrorBox error={lists.error} />
     {lists.pending && <p role="status" className="muted">{t("shoppingLoading")}</p>}
-    {lists.data && (lists.data.items.length ? <ul className="shopping-list-cards">
-      {lists.data.items.map(list => <li key={list.id}><Link to={endpoint + "/" + list.id} className="shopping-list-card">
-        <h2>{list.name}</h2><span className="muted">{listDate(list, language)}</span>
-        <ShoppingProgress checked={list.checked_count} total={list.item_count} />
-      </Link></li>)}
-    </ul> : <p className="notice">{t("shoppingEmpty")}</p>)}
+    {lists.data && (rows.length ? <>
+      <div className="shopping-list-order">
+        <label>{t("plannerOrderBy")}<select aria-label={t("plannerOrderBy")} value={order} onChange={event => {
+          const next = event.target.value as ShoppingOrder;
+          setOrder(next);
+          setDescending(next !== "name");
+        }}>
+          <option value="date">{t("shoppingSortDate")}</option>
+          <option value="items">{t("shoppingSortItems")}</option>
+          <option value="remaining">{t("shoppingSortRemaining")}</option>
+          <option value="name">{t("name")}</option>
+        </select></label>
+        <button type="button" className="icon-button" aria-label={directionLabel} title={directionLabel}
+          onClick={() => setDescending(value => !value)}><Icon size={18} aria-hidden="true" /></button>
+      </div>
+      <ul className="shopping-list-rows">{rows.map(list => <li key={list.id} className="shopping-list-row">
+        <Link to={endpoint + "/" + list.id} className="shopping-list-link">
+          <h2>{list.name}</h2><span className="muted">{shoppingListDate(list, language)}</span>
+          <ShoppingProgress checked={list.checked_count} total={list.item_count} />
+        </Link>
+        <button type="button" className="icon-button remove" aria-label={t("deleteNamed", { name: list.name })}
+          onClick={() => setDeleting(list)}><Trash2 size={17} aria-hidden="true" /></button>
+      </li>)}</ul>
+    </> : <p className="notice">{t("shoppingEmpty")}</p>)}
+    {deleting && <ShoppingDeleteDialog list={deleting} onClose={() => setDeleting(undefined)} onDeleted={reload} onReload={reload} />}
+    {pantryOpen && <PantryStaplesDialog onClose={() => setPantryOpen(false)} />}
   </div>;
 }
 
@@ -244,33 +324,17 @@ function ShoppingListDetail({ id }: { id: string }) {
     }
   }
 
-  async function remove() {
-    if (!loaded || applying.current) return;
-    applying.current = true;
-    setBusy(true);
-    setError(undefined);
-    try {
-      await request(endpoint + "/" + id, json({ token: loaded.token }, "DELETE"));
-      void navigate(endpoint, { replace: true });
-    } catch (reason) {
-      setError(reason);
-    } finally {
-      applying.current = false;
-      setBusy(false);
-    }
-  }
-
   return <div className="shopping-page">
     <PageHeading title={list?.name ?? t(creating ? "shoppingNew" : "shoppingLists")}
-      back={{ to: endpoint, label: t("shoppingBack") }} context={list ? listDate(list, language) : undefined}
+      back={{ to: endpoint, label: t("shoppingBack") }} context={list ? shoppingListDate(list, language) : undefined}
       actions={list && !editing && <>
         <button className="button" type="button" disabled={busy} onClick={() => { setError(undefined); setEditing(true); }}>
           <Pencil size={17} aria-hidden="true" />{t("shoppingEdit")}</button>
         <button className="button remove" type="button" disabled={busy} onClick={() => { setError(undefined); setConfirmDelete(true); }}>
           <Trash2 size={17} aria-hidden="true" />{t("shoppingDelete")}</button>
       </>} />
-    <ErrorBox error={current.error ?? (confirmDelete ? undefined : error)} />
-    {error instanceof ApiError && error.status === 409 && !confirmDelete &&
+    <ErrorBox error={current.error ?? error} />
+    {error instanceof ApiError && error.status === 409 &&
       <button className="button" type="button" onClick={reload}>{t("shoppingReload")}</button>}
     {current.pending && !creating && <p role="status" className="muted">{t("shoppingLoading")}</p>}
     {(creating || editing && loaded) ? <ShoppingBuilder existing={loaded} onReload={reload}
@@ -279,14 +343,9 @@ function ShoppingListDetail({ id }: { id: string }) {
         if (creating) void navigate(endpoint + "/" + result.record.id, { replace: true });
         else { setSaved(result); setEditing(false); }
       }} /> : list && <ShoppingChecklist list={list} busy={busy} onCheck={check} />}
-    {confirmDelete && list && <Dialog title={t("shoppingDelete")} onClose={() => { if (!busy) setConfirmDelete(false); }}
-      actions={<>
-        <button type="button" className="button" disabled={busy} onClick={() => setConfirmDelete(false)}>{t("cancel")}</button>
-        <button type="button" className="button danger" disabled={busy} onClick={() => void remove()}>{t("shoppingDelete")}</button>
-      </>}>
-      <p>{t("shoppingDeletePrompt", { name: list.name })}</p>
-      <ErrorBox error={error} />
-    </Dialog>}
+    {confirmDelete && loaded && <ShoppingDeleteDialog list={{ id, name: loaded.record.name, token: loaded.token }}
+      onClose={() => setConfirmDelete(false)} onDeleted={() => void navigate(endpoint, { replace: true })}
+      onReload={() => { setConfirmDelete(false); reload(); }} />}
   </div>;
 }
 

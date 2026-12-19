@@ -144,6 +144,14 @@ def test_created_space_scopes_api_records_assets_settings_and_exports(workspace,
         assert client.get(scoped + f"/shopping-lists/{shopping_id}").json() == shopping.json()
         assert client.get(default + f"/shopping-lists/{shopping_id}").status_code == 404
         assert client.get(default + "/shopping-lists").json() == {"items": []}
+        pantry_url = "/shopping-lists/pantry-staples"
+        default_pantry = client.get(default + pantry_url).json()
+        scoped_pantry = client.get(scoped + pantry_url).json()
+        assert scoped_pantry == default_pantry
+        edited_pantry = client.put(scoped + pantry_url, json={"record": {"items": []}, "token": scoped_pantry["token"]})
+        assert edited_pantry.status_code == 200 and not edited_pantry.json()["record"]["items"]
+        assert client.get(scoped + pantry_url).json() == edited_pantry.json()
+        assert client.get(default + pantry_url).json() == default_pantry
 
         colors = client.get(scoped + "/course-colors").json()
         change = {"record": {**colors["record"], "main": "#654321"}, "token": colors["token"]}

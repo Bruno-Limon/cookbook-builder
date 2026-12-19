@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "FoodId": {
+      "maxLength": 120,
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "type": "string"
+    },
+    "PantryStaple": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 512,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Name",
+          "type": "string"
+        },
+        "food_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FoodId"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "PantryStaple",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "items": {
+      "default": [
+        {
+          "name": "Salt",
+          "food_id": null
+        },
+        {
+          "name": "Pepper",
+          "food_id": null
+        },
+        {
+          "name": "Olive oil",
+          "food_id": null
+        }
+      ],
+      "items": {
+        "$ref": "#/$defs/PantryStaple"
+      },
+      "title": "Items",
+      "type": "array"
+    }
+  },
+  "title": "PantryStaples",
+  "type": "object"
+}

@@ -3,14 +3,22 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from datetime import date, datetime, timezone
 from sys import float_info
-from unicodedata import normalize
 from uuid import UUID, uuid4, uuid5
 
 from src.models.diet_planner import IngredientPortion, Portion, portion_id
 from src.models.nutrition import CalorieAmount, FoodEntry
 from src.models.recipe import Ingredient, InvalidField, QuantityRange, Recipe
-from src.models.shopping_list import ShoppingAmount, ShoppingItem, ShoppingList, ShoppingSource
+from src.models.shopping_list import PantryStaples, ShoppingAmount, ShoppingItem, ShoppingList, ShoppingSource, ingredient_name_key
 from src.services.recipe_calories import ingredient_grams, scale_amount, sum_amounts
+
+
+_STAPLE_NAMES = {
+    "salt": {"salt", "table salt", "sea salt", "coarse salt", "fine salt", "kosher salt", "iodized salt"},
+    "pepper": {"pepper", "black pepper", "ground pepper", "ground black pepper", "black peppercorns",
+               "freshly ground black pepper", "white pepper", "ground white pepper", "white peppercorns", "peppercorns"},
+    "olive oil": {"olive oil", "virgin olive oil", "extra virgin olive oil", "extra-virgin olive oil",
+                  "olive oil (for frying)", "extra virgin olive oil (for frying)"},
+}
 
 
 @dataclass
@@ -48,22 +56,54 @@ def _ingredient_key(recipe_id: UUID, index: int, ingredient: Ingredient) -> str:
     if ingredient.food_id:
         return f"food:{ingredient.food_id}"
     if ingredient.name and ingredient.name.strip():
-        name = normalize("NFC", " ".join(ingredient.name.split()).casefold())
-        return f"name:{name}"
+        return f"name:{ingredient_name_key(ingredient.name)}"
     return f"line:{recipe_id}:{index}"
 
 
 def build_shopping_list(
     name: str, portions: Sequence[Portion], recipes: Mapping[UUID, Recipe], foods: Mapping[str, FoodEntry],
     *, start: date | None = None, end: date | None = None, previous: ShoppingList | None = None,
+    pantry: PantryStaples = PantryStaples(), append: bool = False,
 ) -> ShoppingList:
     if not portions:
         raise InvalidField("Add at least one recipe or ingredient to the shopping list.", ("portions",))
     list_id = previous.id if previous else uuid4()
     old_items = {item.id: item for item in previous.items} if previous else {}
     old_sources = {portion_id(source.portion): source for source in previous.sources} if previous else {}
-    groups: dict[str, _IngredientGroup] = {}
+    groups: dict[UUID, _IngredientGroup] = {}
     sources = []
+    if append and previous:
+        sources.extend(previous.sources)
+        for item in previous.items:
+            group = _IngredientGroup(item.name, item.food_id, item.food_group, item.missing_recipe,
+                                     unmeasured=list(item.unmeasured))
+            for amount in item.amounts:
+                group.amounts.setdefault(amount.unit, []).append(CalorieAmount(amount.quantity.min, amount.quantity.max))
+            groups[item.id] = group
+
+    staple_ids = {item.food_id for item in pantry.items if item.food_id}
+    staple_names: set[str] = set()
+    unlinked_names: set[str] = set()
+    for item in pantry.items:
+        key = ingredient_name_key(item.name)
+        if item.food_id:
+            unlinked_names.add(key)
+            if food := foods.get(item.food_id):
+                unlinked_names.add(ingredient_name_key(food.display_name))
+        else:
+            staple_names.update(_STAPLE_NAMES.get(key, {key}))
+    unlinked_names.update(staple_names)
+
+    def is_staple(food_id: str | None, food: FoodEntry | None, name: str | None) -> bool:
+        if food_id in staple_ids:
+            return True
+        if food is None:
+            return bool(name and ingredient_name_key(name) in unlinked_names)
+        keys = {ingredient_name_key(food.name), ingredient_name_key(food.display_name)}
+        # A catalog vegetable called Pepper is distinct from the seasoning.
+        if food.food_group and ingredient_name_key(food.food_group) == "vegetables":
+            keys.discard("pepper")
+        return bool(keys & staple_names)
 
     for portion in portions:
         prior_source = old_sources.get(portion_id(portion))
@@ -72,7 +112,10 @@ def build_shopping_list(
             display_name = food.display_name if food else prior_source.name if prior_source else None
             food_group = food.food_group if food else prior_source.food_group if prior_source else None
             sources.append(ShoppingSource(portion=portion, name=display_name, food_group=food_group))
-            group = groups.setdefault(f"food:{portion.food_id}", _IngredientGroup(display_name, portion.food_id, food_group))
+            if is_staple(portion.food_id, food, display_name):
+                continue
+            group = groups.setdefault(uuid5(list_id, f"food:{portion.food_id}"),
+                                      _IngredientGroup(display_name, portion.food_id, food_group))
             group.amounts.setdefault("g", []).append(CalorieAmount(portion.grams, portion.grams))
             continue
 
@@ -80,14 +123,17 @@ def build_shopping_list(
         display_name = recipe.name if recipe else prior_source.name if prior_source else None
         sources.append(ShoppingSource(portion=portion, name=display_name))
         if recipe is None:
-            groups.setdefault(f"missing-recipe:{portion.recipe_id}", _IngredientGroup(display_name, missing_recipe=True))
+            groups.setdefault(uuid5(list_id, f"missing-recipe:{portion.recipe_id}"),
+                              _IngredientGroup(display_name, missing_recipe=True))
             continue
         servings = portion.servings / (recipe.servings or 1)
         for index, ingredient in enumerate(recipe.ingredients):
             food = foods.get(ingredient.food_id) if ingredient.food_id else None
             display_name = food.display_name if food else ingredient.name or ingredient.original_text or None
+            if is_staple(ingredient.food_id, food, display_name):
+                continue
             group = groups.setdefault(
-                _ingredient_key(recipe.id, index, ingredient),
+                uuid5(list_id, _ingredient_key(recipe.id, index, ingredient)),
                 _IngredientGroup(display_name, ingredient.food_id, food.food_group if food else None),
             )
             if not group.name:
@@ -100,8 +146,7 @@ def build_shopping_list(
                 group.amounts.setdefault(unit, []).append(amount)
 
     items = []
-    for key, group in groups.items():
-        item_id = uuid5(list_id, key)
+    for item_id, group in groups.items():
         old = old_items.get(item_id)
         amounts = []
         for unit, values in sorted(group.amounts.items(), key=lambda entry: (entry[0] != "g", entry[0])):

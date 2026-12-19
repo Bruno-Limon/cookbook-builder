@@ -328,6 +328,262 @@ def test_recipe_calories_update_before_save_and_manual_override_can_be_cleared(l
         browser.close()
 
 
+def test_cooking_mode_scales_ingredients_and_guides_steps_on_mobile(local_app, workspace, sample):
+    flour, milk, egg, salt = sample["ingredients"]
+    egg = {**egg, "name": None, "group": "Batter"}
+    egg.pop("unit")
+    recipe = workspace.recipes.create(workspace.recipes.contracts.recipe({
+        **sample, "servings": 2, "ingredients": [
+            {**flour, "group": "Batter"}, {**milk, "quantity": {"min": 75, "max": 90}, "group": "Batter"},
+            egg, {**salt, "optional": True},
+        ],
+        "instructions": [
+            {"text": "Whisk ingredients until smooth.", "group": "Batter"},
+            {"text": "Cook small portions until golden on both sides.", "group": "Cooking"},
+        ],
+    }))
+    legacy = workspace.recipes.create(workspace.recipes.contracts.recipe({
+        **sample, "id": str(uuid4()), "slug": None, "name": "Legacy cooking recipe", "servings": None, "instructions": [],
+    }))
+    before = workspace.recipes.get(recipe.id).document()
+    url, channel = local_app
+    with sync_playwright() as playwright:
+        try:
+            browser = playwright.chromium.launch(channel=channel, timeout=10000)
+        except BrowserError as exc:
+            pytest.skip(f"Install the browser used by Playwright or set COOKBOOK_TEST_BROWSER. {exc}")
+        page = browser.new_page(viewport={"width": 360, "height": 720}, is_mobile=True, has_touch=True)
+        page.goto(f"{url}/recipes/{recipe.id}")
+        start = page.get_by_role("button", name="Cooking mode", exact=True)
+        start.click()
+        dialog = page.get_by_role("dialog", name="Cooking mode", exact=True)
+        ingredients = dialog.get_by_role("region", name="Ingredients", exact=True)
+        method = dialog.get_by_role("region", name="Method", exact=True)
+        servings = ingredients.get_by_role("spinbutton", name="Servings", exact=True)
+        expect(servings).to_have_value("2")
+        expect(ingredients.get_by_role("heading", name="Batter", exact=True)).to_be_visible()
+        expect(ingredients.get_by_text("50 g flour", exact=True)).to_be_visible()
+        expect(ingredients.get_by_text("75–90 ml", exact=True)).to_be_visible()
+        expect(ingredients.get_by_text("25 g", exact=True)).to_be_visible()
+        expect(method).to_be_hidden()
+        servings.fill("4")
+        expect(ingredients.get_by_text("100 g", exact=True)).to_be_visible()
+        expect(ingredients.get_by_text("150–180 ml", exact=True)).to_be_visible()
+        expect(ingredients.get_by_text("50 g", exact=True)).to_be_visible()
+        expect(ingredients.get_by_text("As written · 1/2 large egg", exact=True)).to_be_visible()
+        expect(ingredients.get_by_text("A pinch of salt", exact=True)).to_be_visible()
+        expect(ingredients.get_by_text("Amount as written, no measured quantity", exact=True)).to_be_visible()
+        expect(ingredients.get_by_text("Optional", exact=True)).to_be_visible()
+        line = ingredients.locator(".cooking-ingredient").first
+        line.tap()
+        expect(line.get_by_role("checkbox")).to_be_checked()
+        expect(ingredients.get_by_text("1 of 4 checked", exact=True)).to_be_visible()
+        assert line.bounding_box()["height"] >= 44
+
+        servings.fill("0.5")
+        expect(ingredients.get_by_text("12.5 g", exact=True)).to_be_visible()
+        expect(ingredients.get_by_text("18.75–22.5 ml", exact=True)).to_be_visible()
+        servings.fill("0")
+        expect(servings).to_have_attribute("aria-invalid", "true")
+        expect(ingredients.get_by_text("12.5 g", exact=True)).to_be_visible()
+        ingredients.get_by_role("button", name="Increase servings", exact=True).tap()
+        expect(servings).to_have_value("1.5")
+        ingredients.get_by_role("button", name="Decrease servings", exact=True).tap()
+        expect(servings).to_have_value("0.5")
+        assert dialog.locator(".cooking-columns").evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+        expect(dialog.get_by_role("button", name="Method", exact=True)).to_be_in_viewport()
+
+        dialog.get_by_role("button", name="Method", exact=True).tap()
+        expect(ingredients).to_be_hidden()
+        expect(method.get_by_text("Step 1 of 2", exact=True)).to_be_visible()
+        expect(method.get_by_text(recipe.instructions[0].text, exact=True)).to_be_visible()
+        expect(method.get_by_role("button", name="Previous step", exact=True)).to_be_disabled()
+        assert method.locator(".cooking-instruction p").evaluate("el => parseFloat(getComputedStyle(el).fontSize)") >= 21
+        method.get_by_role("button", name="Next step", exact=True).tap()
+        expect(method.get_by_text("Step 2 of 2", exact=True)).to_be_visible()
+        expect(method.get_by_text(recipe.instructions[1].text, exact=True)).to_be_visible()
+        dialog.get_by_role("button", name="Ingredients", exact=True).tap()
+        expect(ingredients.get_by_role("checkbox").first).to_be_checked()
+        expect(servings).to_have_value("0.5")
+        dialog.get_by_role("button", name="Method", exact=True).tap()
+        expect(method.get_by_text("Step 2 of 2", exact=True)).to_be_visible()
+        method.get_by_role("button", name="Previous step", exact=True).tap()
+        expect(method.get_by_text(recipe.instructions[0].text, exact=True)).to_be_visible()
+        method.get_by_role("button", name="Next step", exact=True).tap()
+        method.get_by_role("button", name="Finish cooking", exact=True).tap()
+        expect(method.get_by_text("Recipe complete!", exact=True)).to_be_visible()
+        method.get_by_role("button", name="Done", exact=True).tap()
+        expect(dialog).to_be_hidden()
+        assert workspace.recipes.get(recipe.id).document() == before
+
+        page.get_by_label("Recipe name", exact=True).fill("An edited recipe")
+        start.click()
+        expect(dialog.get_by_role("heading", name="An edited recipe", exact=True)).to_be_visible()
+        expect(servings).to_have_value("2")
+        expect(ingredients.get_by_role("checkbox").first).not_to_be_checked()
+        dialog.get_by_role("button", name="Close dialog", exact=True).tap()
+        expect(page.get_by_label("Recipe name", exact=True)).to_have_value("An edited recipe")
+        expect(page.get_by_text("Unsaved changes", exact=True)).to_be_visible()
+        assert workspace.recipes.get(recipe.id).document() == before
+
+        old_recipe = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
+        old_recipe.goto(f"{url}/recipes/{legacy.id}")
+        old_recipe.get_by_role("button", name="Cooking mode", exact=True).click()
+        old_dialog = old_recipe.get_by_role("dialog", name="Cooking mode", exact=True)
+        expect(old_dialog.get_by_label("Servings", exact=True)).to_have_value("1")
+        expect(old_dialog.get_by_text("No serving count recorded. Recipe amounts treated as 1 serving.", exact=True)).to_be_visible()
+        old_dialog.get_by_role("button", name="Increase servings", exact=True).click()
+        expect(old_dialog.get_by_text("100 g", exact=True)).to_be_visible()
+        old_dialog.get_by_role("button", name="Method", exact=True).click()
+        expect(old_dialog.get_by_text("No instructions recorded.", exact=True)).to_be_visible()
+        expect(old_dialog.get_by_role("button", name="Next step", exact=True)).to_have_count(0)
+        browser.close()
+
+
+def test_cooking_mode_timers_and_screen_wake_lock(local_app, workspace, sample):
+    recipe = workspace.recipes.create(workspace.recipes.contracts.recipe(sample))
+    url, channel = local_app
+    with sync_playwright() as playwright:
+        try:
+            browser = playwright.chromium.launch(channel=channel, timeout=10000)
+        except BrowserError as exc:
+            pytest.skip(f"Install the browser used by Playwright or set COOKBOOK_TEST_BROWSER. {exc}")
+        page = browser.new_page(viewport={"width": 1280, "height": 850})
+        page.add_init_script("""
+            window.cookingWake = { requests: 0, releases: 0, denied: false };
+            Object.defineProperty(navigator, "wakeLock", { configurable: true, value: {
+                request: async type => {
+                    if (type !== "screen") throw new Error("Unexpected wake lock type");
+                    window.cookingWake.requests++;
+                    if (window.cookingWake.denied) throw new DOMException("Denied", "NotAllowedError");
+                    const lock = new EventTarget();
+                    lock.released = false;
+                    lock.release = async () => {
+                        if (lock.released) return;
+                        lock.released = true;
+                        window.cookingWake.releases++;
+                        lock.dispatchEvent(new Event("release"));
+                    };
+                    return lock;
+                }
+            } });
+            let visibility = "visible";
+            Object.defineProperty(document, "visibilityState", { get: () => visibility });
+            window.cookingWake.setVisibility = value => {
+                visibility = value;
+                document.dispatchEvent(new Event("visibilitychange"));
+            };
+            window.cookingAudio = { tones: 0, closed: false };
+            window.AudioContext = class {
+                state = "suspended";
+                currentTime = 0;
+                destination = {};
+                async resume() { this.state = "running"; }
+                async close() { this.state = "closed"; window.cookingAudio.closed = true; }
+                createOscillator() {
+                    return { frequency: {}, connect: node => node,
+                        start: () => window.cookingAudio.tones++, stop() {} };
+                }
+                createGain() {
+                    return { gain: { setValueAtTime() {}, exponentialRampToValueAtTime() {} }, connect() {} };
+                }
+            };
+        """)
+        page.goto(f"{url}/recipes/{recipe.id}")
+        page.get_by_role("button", name="Cooking mode", exact=True).click()
+        dialog = page.get_by_role("dialog", name="Cooking mode", exact=True)
+        wake = dialog.get_by_role("button", name="Keep screen awake", exact=True)
+        expect(dialog.get_by_text("Screen stays on", exact=True)).to_be_visible()
+        assert page.evaluate("window.cookingWake.requests") == 1
+        wake.click()
+        expect(dialog.get_by_text("Off", exact=True)).to_be_visible()
+        assert page.evaluate("window.cookingWake.releases") == 1
+        page.evaluate("window.cookingWake.denied = true")
+        wake.click()
+        expect(dialog.get_by_text("Screen may sleep", exact=True)).to_be_visible()
+        page.evaluate("""() => {
+            window.cookingWake.denied = false;
+            window.cookingWake.setVisibility("hidden");
+            window.cookingWake.setVisibility("visible");
+        }""")
+        expect(dialog.get_by_text("Screen stays on", exact=True)).to_be_visible()
+        page.evaluate('window.cookingWake.setVisibility("hidden")')
+        assert page.evaluate("window.cookingWake.releases") == 2
+        page.evaluate('window.cookingWake.setVisibility("visible")')
+        expect(dialog.get_by_text("Screen stays on", exact=True)).to_be_visible()
+        assert page.evaluate("window.cookingWake.requests") == 4
+
+        method = dialog.get_by_role("region", name="Method", exact=True)
+        timers = dialog.get_by_role("region", name="Timers", exact=True)
+        expect(dialog.get_by_role("region", name="Ingredients", exact=True)).to_be_visible()
+        expect(method).to_be_visible()
+        expect(timers).to_be_visible()
+        page.clock.install()
+        timer_form = timers.locator("form")
+        timer_form.get_by_label("Timer name", exact=True).fill("Oven")
+        timer_form.get_by_label("Minutes", exact=True).fill("2")
+        timer_form.get_by_role("button", name="Start timer", exact=True).click()
+        oven = timers.get_by_role("listitem").filter(has_text="Oven")
+        expect(oven.get_by_text("Step 1 ·", exact=True)).to_be_visible()
+        oven.get_by_role("button", name="Pause", exact=True).click()
+        paused = oven.get_by_role("timer").inner_text()
+        page.clock.fast_forward(5000)
+        expect(oven.get_by_role("timer")).to_have_text(paused)
+        expect(oven.get_by_text("Paused", exact=True)).to_be_visible()
+        method.get_by_role("button", name="Next step", exact=True).click()
+        timer_form.get_by_label("Timer name", exact=True).fill("Pan")
+        timer_form.get_by_label("Minutes", exact=True).fill("0")
+        timer_form.get_by_label("Seconds", exact=True).fill("0")
+        expect(timer_form.get_by_role("button", name="Start timer", exact=True)).to_be_disabled()
+        timer_form.get_by_label("Seconds", exact=True).fill("15")
+        timer_form.get_by_role("button", name="Start timer", exact=True).click()
+        pan = timers.get_by_role("listitem").filter(has_text="Pan")
+        expect(pan.get_by_text("Step 2 ·", exact=True)).to_be_visible()
+        oven.get_by_role("button", name="Resume", exact=True).click()
+        expect(oven.get_by_text("Running", exact=True)).to_be_visible()
+
+        page.set_viewport_size({"width": 390, "height": 844})
+        dialog.get_by_role("button", name="Method", exact=True).click()
+        expect(timers).to_be_hidden()
+        page.clock.fast_forward(20000)
+        expect(dialog.get_by_text("Time’s up · Pan", exact=True)).to_be_visible()
+        assert page.evaluate("window.cookingAudio.tones") == 3
+        page.clock.fast_forward(3000)
+        assert page.evaluate("window.cookingAudio.tones") == 3
+        dialog.get_by_role("button", name="Timers", exact=True).click()
+        expect(pan.get_by_role("timer")).to_have_text("00:00")
+        expect(pan.get_by_text("Time’s up!", exact=True)).to_be_visible()
+        expect(oven.get_by_text("Running", exact=True)).to_be_visible()
+        pan.get_by_role("button", name="Reset", exact=True).click()
+        expect(pan.get_by_role("timer")).to_have_text("00:15")
+        expect(dialog.get_by_text("Time’s up · Pan", exact=True)).to_have_count(0)
+        pan.get_by_role("button", name="Start timer", exact=True).click()
+        pan.get_by_role("button", name="Remove Pan", exact=True).click()
+        expect(pan).to_have_count(0)
+        oven.get_by_role("button", name="Reset", exact=True).click()
+        expect(oven.get_by_role("timer")).to_have_text("02:00")
+        oven.get_by_role("button", name="Start timer", exact=True).click()
+        page.once("dialog", lambda prompt: prompt.dismiss())
+        dialog.get_by_role("button", name="Close dialog", exact=True).click()
+        expect(dialog).to_be_visible()
+        page.once("dialog", lambda prompt: prompt.accept())
+        dialog.get_by_role("button", name="Close dialog", exact=True).click()
+        expect(dialog).to_be_hidden()
+        assert page.evaluate("window.cookingWake.releases") == 3
+        assert page.evaluate("window.cookingAudio.closed")
+        page.evaluate('Object.defineProperty(navigator, "wakeLock", { value: undefined })')
+        pick_sidebar_option(page, "Language", "Italiano")
+        page.get_by_role("button", name="Modalità cucina", exact=True).click()
+        localized = page.get_by_role("dialog", name="Modalità cucina", exact=True)
+        expect(localized.get_by_role("button", name="Mantieni lo schermo acceso", exact=True)).to_be_disabled()
+        expect(localized.get_by_text("Lo schermo potrebbe spegnersi", exact=True)).to_be_visible()
+        expect(localized.get_by_text(sample["ingredients"][0]["original_text"], exact=True)).to_be_visible()
+        localized.get_by_role("button", name="Procedimento", exact=True).click()
+        expect(localized.get_by_text("Passaggio 1 di 2", exact=True)).to_be_visible()
+        expect(localized.get_by_text(sample["instructions"][0]["text"], exact=True)).to_be_visible()
+        browser.close()
+
+
 def test_shopping_lists_build_edit_and_check_off_on_mobile(local_app, workspace, sample):
     grain = workspace.foods.create(FoodInput(name="Shopping grain", form="Dry", food_group="Grains"))
     oil = workspace.foods.create(FoodInput(name="Shopping oil", food_group="Oils"))
@@ -411,6 +667,146 @@ def test_shopping_lists_build_edit_and_check_off_on_mobile(local_app, workspace,
         browser.close()
 
 
+def test_shopping_list_overview_pantry_and_recipe_editor_generation(local_app, workspace, sample):
+    grain = workspace.foods.create(FoodInput(name="Shopping grain", food_group="Grains"))
+    tomato = workspace.foods.create(FoodInput(name="Tomato", food_group="Vegetables"))
+    salt = workspace.foods.create(FoodInput(name="Salt", food_group="Spices and Herbs"))
+    pepper = workspace.foods.create(FoodInput(name="Black Pepper", food_group="Spices and Herbs"))
+    oil = workspace.foods.create(FoodInput(name="Extra Virgin Olive Oil", food_group="Fats and Oils"))
+    cumin = workspace.foods.create(FoodInput(name="Cumin", food_group="Spices and Herbs"))
+    line = sample["ingredients"][0]
+    ingredients = [{**line, "name": food.name, "food_id": food.id, "quantity": quantity, "unit": "g",
+                    "original_text": f"{quantity} g {food.name}"} for food, quantity in (
+        (grain, 50), (salt, 2), (pepper, 1), (oil, 5), (cumin, 1),
+    )]
+    ingredients.append({**line, "name": "Oregano", "food_id": None, "quantity": 1, "unit": "g", "original_text": "1 g Oregano"})
+    recipe = workspace.recipes.create(workspace.recipes.contracts.recipe({
+        **sample, "servings": 1, "ingredients": ingredients,
+    }))
+    url, channel = local_app
+    api_url = url + "/api/shopping-lists"
+    with sync_playwright() as playwright:
+        try:
+            browser = playwright.chromium.launch(channel=channel, timeout=10000)
+        except BrowserError as exc:
+            pytest.skip(f"Install the browser used by Playwright or set COOKBOOK_TEST_BROWSER. {exc}")
+        page = browser.new_page(viewport={"width": 1440, "height": 900})
+        page.goto(url + "/shopping-lists")
+        page.get_by_role("button", name="Pantry staples", exact=True).click()
+        pantry = page.get_by_role("dialog", name="Pantry staples", exact=True)
+        expect(pantry.locator(".shopping-pantry-items li")).to_have_count(3)
+        pantry.get_by_role("button", name="Remove Pepper", exact=True).click()
+        pantry.get_by_role("button", name="Add ingredient", exact=True).click()
+        picker = page.get_by_role("dialog", name="Choose ingredient", exact=True)
+        picker.get_by_label("Search ingredients").fill("Cumin")
+        picker.get_by_role("button", name=cumin.name, exact=True).click()
+        pantry.get_by_label("Ingredient name", exact=True).fill("Oregano")
+        pantry.get_by_role("button", name="Add by name", exact=True).click()
+        pantry.get_by_role("button", name="Save", exact=True).click()
+        expect(pantry).to_be_hidden()
+        page.reload()
+        page.get_by_role("button", name="Pantry staples", exact=True).click()
+        expect(pantry.locator(".shopping-pantry-items li span")).to_have_text(["Salt", "Olive oil", "Cumin", "Oregano"])
+        pantry.get_by_role("button", name="Close dialog", exact=True).click()
+
+        quick = page.request.post(api_url, data={"name": "A quick trip", "portions": [
+            {"food_id": tomato.id, "grams": 10},
+        ]}).json()
+        market = page.request.post(api_url, data={"name": "Weekend market", "portions": [
+            {"food_id": grain.id, "grams": 10}, {"food_id": tomato.id, "grams": 20},
+        ]}).json()
+        for saved_list in (quick, market):
+            item = next(item for item in saved_list["record"]["items"] if item["food_id"] == tomato.id)
+            assert page.request.patch(api_url + "/" + saved_list["record"]["id"] + "/items/" + item["id"],
+                                      data={"token": saved_list["token"], "checked": True}).ok
+
+        recipe_url = url + "/recipes/" + str(recipe.id)
+        page.goto(recipe_url)
+        generate = page.get_by_role("button", name="Generate shopping list", exact=True)
+        expect(page.get_by_role("button", name="Print PDF", exact=True)).to_be_visible()
+        expect(generate).to_be_enabled()
+        generate.click()
+        dialog = page.get_by_role("dialog", name="Generate shopping list", exact=True)
+        dialog.get_by_label("Servings", exact=True).fill("2")
+        dialog.get_by_label("List name", exact=True).fill("Dinner groceries")
+        dialog.get_by_role("button", name="Generate shopping list", exact=True).click()
+        expect(page).to_have_url(re.compile(r"/shopping-lists/[a-f0-9-]+$"))
+        expect(page.get_by_role("heading", name="Dinner groceries", exact=True)).to_be_visible()
+        expect(page.locator(".shopping-item-name strong")).to_have_text([grain.name, pepper.name])
+        expect(page.locator(".shopping-item-amount")).to_have_text(["100 g", "2 g"])
+
+        page.goto(recipe_url)
+        page.get_by_role("button", name="Ingredients", exact=True).click()
+        row = page.locator(".recipe-edit-row").first
+        row.get_by_role("button", name="50 g Shopping grain", exact=True).click()
+        row.get_by_label("Amount (g)", exact=True).fill("55")
+        generate.click()
+        dialog.get_by_label("Shopping list", exact=True).select_option(market["record"]["id"])
+        dialog.get_by_label("Servings", exact=True).fill("3")
+        dialog.get_by_role("button", name="Save & add to list", exact=True).click()
+        expect(page).to_have_url(url + "/shopping-lists/" + market["record"]["id"])
+        expect(page.get_by_role("heading", name="Weekend market", exact=True)).to_be_visible()
+        expect(page.locator(".shopping-item-amount")).to_have_text(["175 g", "3 g", "20 g"])
+        expect(page.get_by_role("checkbox", name=tomato.name, exact=True)).to_be_checked()
+        assert workspace.recipes.get(recipe.id).ingredients[0].quantity == 55
+        page.get_by_role("link", name="Back to shopping lists", exact=True).click()
+        rows = page.locator(".shopping-list-row")
+        expect(rows.locator("h2")).to_have_text(["Dinner groceries", "Weekend market", "A quick trip"])
+        order = page.get_by_label("Order by", exact=True)
+        page.get_by_role("button", name="Sort low to high", exact=True).click()
+        expect(rows.locator("h2")).to_have_text(["A quick trip", "Weekend market", "Dinner groceries"])
+        order.select_option("items")
+        expect(rows.locator("h2")).to_have_text(["Weekend market", "Dinner groceries", "A quick trip"])
+        page.get_by_role("button", name="Sort low to high", exact=True).click()
+        expect(rows.locator("h2")).to_have_text(["A quick trip", "Dinner groceries", "Weekend market"])
+        order.select_option("remaining")
+        expect(rows.locator("h2")).to_have_text(["Dinner groceries", "Weekend market", "A quick trip"])
+        order.select_option("name")
+        expect(rows.locator("h2")).to_have_text(["A quick trip", "Dinner groceries", "Weekend market"])
+        assert len(set(rows.evaluate_all("els => els.map(el => el.getBoundingClientRect().top)"))) == 3
+        page.set_viewport_size({"width": 390, "height": 844})
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+        page.get_by_role("button", name="Delete A quick trip", exact=True).click()
+        deletion = page.get_by_role("dialog", name="Delete list", exact=True)
+        deletion.get_by_role("button", name="Cancel", exact=True).click()
+        expect(rows).to_have_count(3)
+        page.get_by_role("button", name="Delete A quick trip", exact=True).click()
+        deletion.get_by_role("button", name="Delete list", exact=True).click()
+        expect(rows).to_have_count(2)
+        expect(page).to_have_url(url + "/shopping-lists")
+        assert page.request.get(api_url + "/" + quick["record"]["id"]).status == 404
+        browser.close()
+
+
+def test_new_recipe_saves_before_generating_shopping_list(local_app, workspace):
+    food = workspace.foods.create(FoodInput(name="Draft grain", food_group="Grains"))
+    url, channel = local_app
+    with sync_playwright() as playwright:
+        try:
+            browser = playwright.chromium.launch(channel=channel, timeout=10000)
+        except BrowserError as exc:
+            pytest.skip(f"Install the browser used by Playwright or set COOKBOOK_TEST_BROWSER. {exc}")
+        page = browser.new_page(viewport={"width": 1440, "height": 900})
+        page.goto(url + "/recipes/new")
+        page.get_by_label("Recipe name", exact=True).fill("Draft shopping recipe")
+        page.get_by_role("button", name="Ingredients", exact=True).click()
+        page.get_by_role("button", name="Add ingredient", exact=True).click()
+        row = page.locator(".recipe-edit-row").first
+        row.get_by_role("button", name="Choose ingredient", exact=True).click()
+        picker = page.get_by_role("dialog", name="Choose ingredient", exact=True)
+        picker.get_by_label("Search ingredients").fill(food.name)
+        picker.get_by_role("button", name=food.name, exact=True).click()
+        row.get_by_label("Amount (g)", exact=True).fill("40")
+        row.get_by_label("Line that prints", exact=True).fill("40 g grain")
+        page.get_by_role("button", name="Generate shopping list", exact=True).click()
+        dialog = page.get_by_role("dialog", name="Generate shopping list", exact=True)
+        dialog.get_by_role("button", name="Save & generate list", exact=True).click()
+        expect(page).to_have_url(re.compile(r"/shopping-lists/[a-f0-9-]+$"))
+        expect(page.locator(".shopping-item-amount")).to_have_text("40 g")
+        assert [(recipe.name, recipe.ingredients[0].quantity) for recipe in workspace.recipes.list()] == [("Draft shopping recipe", 40)]
+        browser.close()
+
+
 def test_diet_planner_generates_shopping_lists_for_day_and_visible_week(local_app, workspace, sample):
     food = workspace.foods.create(FoodInput(name="Planned shopping grain", food_group="Grains"))
     recipe = workspace.recipes.create(workspace.recipes.contracts.recipe({
@@ -461,7 +857,7 @@ def test_diet_planner_generates_shopping_lists_for_day_and_visible_week(local_ap
         assert (week["start"], week["end"]) == ("2026-12-16", "2026-12-22")
         assert len(week["sources"]) == 4
         page.get_by_role("link", name="Back to shopping lists", exact=True).click()
-        expect(page.locator(".shopping-list-card")).to_have_count(2)
+        expect(page.locator(".shopping-list-row")).to_have_count(2)
         assert len(page.request.get(plan_url).json()["record"]["entries"]) == len(entries)
         browser.close()
 

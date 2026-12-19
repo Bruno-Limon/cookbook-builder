@@ -240,6 +240,12 @@ Fatty acid categories overlap, and each reference applies to its own measure. Ch
 
 Open **Shopping list** and choose **New shopping list**. Give the list a name, add as many recipes and individual ingredients as needed, and set each recipe's servings or each ingredient's gram amount. Click **Generate shopping list** to save the grocery checklist. You can also generate a named list directly from the Diet Planner for the chosen day or seven-day calendar window.
 
+The Shopping list overview shows one row per saved list, with its date and progress. Sort the rows by date, number of items, items remaining or name, and use the direction button to reverse the sort. Select a list name to open it or use the trash button to delete it after confirmation.
+
+Choose **Pantry staples** on the overview to manage ingredients you normally keep at home. Salt, pepper and olive oil start as exclusions, including common varieties such as sea salt, black pepper and extra-virgin olive oil. Use **Add ingredient** to choose a catalog entry or **Add by name** for an ingredient name used in older recipes. Remove entries with the × button and save the exclusions. The preferences apply per local user space when generating lists or adding and changing portions.
+
+In the recipe editor, select **Generate shopping list** beside **Print PDF**, enter the servings, and choose a new or existing shopping list. If the recipe has unsaved changes, the confirmation button saves them before adding the ingredients. Adding to an existing list combines quantities with the previously saved groceries, keeps their date range, and clears the checks for items that need additional amounts.
+
 Each list combines matching catalog ingredients and groups them by food group. Recipe quantities scale from the recipe's recorded servings to the requested servings. Linked food forms retain their separate identities. Grid and touch-friendly checklist rows show the ingredient name and combined amounts, including ranges. Unlinked foods appear under **Uncategorized**. Legacy measured units stay visible when a weight conversion is unavailable. An amount needing review carries the original ingredient wording.
 
 Tap an ingredient's checkbox or row to mark it as purchased, and tap again to uncheck it. Progress is saved for each list, including when you reopen it on a phone. Choose **Edit list** to rename the list, add or remove sources, or change quantities. Updating the portions refreshes the ingredient totals and keeps the checks on matching items whose amounts and unresolved quantities are the same. Items with changed amounts become unchecked. A saved list captures the portions and ingredient amounts at creation or update, so later diet plan edits do not change a grocery trip in progress.
@@ -281,6 +287,18 @@ The preview loads when you open a recipe. It refreshes after a short pause while
 Use **More → Import recipe JSON** on the recipe list to add a JSON file with its own UUID. **Recipe JSON** in the saved recipe editor downloads the current record. To apply the project's category-to-course mapping, open **More → Assign default courses**, run **Check changes**, and use **Apply mapping** when the count matches your intent. This operates on the whole workspace.
 
 Recipe names are unique across the workspace, including named library folders. Cookbook titles are unique in the cookbook folder. Creating or renaming through the app or CLI checks for conflicts, ignoring case, extra whitespace, and equivalent Unicode spellings. Open either record to rename a duplicate that predates this rule.
+
+### Cook a recipe
+
+Open a recipe and choose **Cooking mode** at the top of the editor. The screen uses the current recipe, including any edits you have open. Change **Servings** with the plus and minus buttons or enter a positive amount directly. The measured ingredient quantities and ranges update relative to the original recipe's servings, using grams or the recorded legacy unit. A recipe with no recorded servings starts at one, with a message identifying that assumption. The original ingredient wording remains available and entries without a measured quantity are shown as written.
+
+Tap the ingredient rows to check them off. Choose **View method** to read the instructions one at a time in large text, and use **Previous step** and **Next step** to navigate. On a phone, the **Ingredients**, **Method** and **Timers** tabs remain accessible while you scroll.
+
+Enter minutes and seconds and choose **Start timer**. You can optionally name a timer and run several at once. Each timer shows the method step it was started on and can be paused, resumed, reset or removed. When the countdown finishes, the screen shows an alert and plays a chime if browser audio is available. Timers keep counting while you switch steps and tabs.
+
+Cooking mode requests **Keep screen awake** when you open it. Toggle the control if you want to allow the display to sleep. It reacquires the screen wake lock when you return to the tab when the browser permits it. If the status says **Screen may sleep**, the browser or device has denied or does not support the request. The wake lock typically requires localhost or a secure HTTPS address.
+
+The serving changes, checkmarks, step position and timers belong to the current cooking session. Closing cooking mode or reloading the page ends the session and releases its wake lock. The recipe editor and its current edits are available again when you close cooking mode.
 
 ### Design a recipe card
 
@@ -448,9 +466,11 @@ The API description is at `/api/openapi.json`. The app uses the following resour
 | `/api/diet-planner/report` | `GET` accepts `date` and `period`. For `weekly`, the optional `week_start` gives the first of exactly seven consecutive dates containing `date`. With it omitted, weekly reports follow Monday through Sunday. The response includes nutrient totals, entry names and food groups, coverage, daily references, any `daily_upper_limits` with their sources and intake scopes, per-entry nutrient totals in `contributions` keyed by planned entry UUID, and `daily_totals` keyed by ISO date. Days with no planned entries have zero totals. `/api/diet-planner/sources` gives the general reference links. |
 | `/api/diet-planner/preview` | `POST` accepts `date`, `period`, the current plan `token`, and a list of proposed `portions` with recipe servings or food grams. It returns `current`, `added`, and `projected` nutrient totals and one nutrient-total map per portion in `contributions`, in request order, without saving the portions. |
 | `/api/diet-planner/breakdown` | `GET` accepts a `date` and catalog `nutrient` key and returns that day's total and its recipe and ingredient contributions, including any known weight bounds in grams. |
-| `/api/shopping-lists` | `GET` lists saved checklists and progress. `POST` takes a `name` and recipe or ingredient `portions` and saves a generated shopping list. |
+| `/api/shopping-lists` | `GET` lists saved checklists, progress and content tokens. `POST` takes a `name` and recipe or ingredient `portions` and saves a generated shopping list. |
+| `/api/shopping-lists/pantry-staples` | `GET` reads the per-space staple entries and token. `PUT` takes the updated `record` with its `items` and current token, which is null before the first save. |
 | `/api/shopping-lists/from-plan` | `POST` takes a list name, `date`, daily or weekly `period`, optional explicit `week_start`, and the diet plan token. It generates and saves the groceries for that date range. |
 | `/api/shopping-lists/{id}` | `GET` returns the saved list and token. `PUT` takes a name, portions and token to update the list. `DELETE` takes its token. |
+| `/api/shopping-lists/{id}/portions` | `POST` takes additional portions and the current list token. It combines new grocery quantities with the saved snapshot and returns the updated list and token. |
 | `/api/shopping-lists/{id}/items/{item_id}` | `PATCH` takes `checked` and the current list token and returns the updated list and token. |
 | `/api/exports/{kind}/{id}` | `POST` starts a card or book export. Read its status at `/api/exports/{job_id}` and the finished PDF at its `/file` URL. |
 

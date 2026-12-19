@@ -32,6 +32,8 @@ test-results/
 /data/spaces/*/.diet-planner.lock
 /data/shopping-lists/
 /data/spaces/*/shopping-lists/
+/data/pantry-staples.json
+/data/spaces/*/pantry-staples.json
 /tmp/
 /assets/.manifest.lock
 /assets/.spaces.lock

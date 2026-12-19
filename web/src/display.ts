@@ -1,6 +1,6 @@
-import type { Translate } from "./i18n";
+import type { Localizer, Translate } from "./i18n";
 import type { MessageKey } from "./messages";
-import type { AssetKind, Dietary, Source, Status } from "./types";
+import type { AssetKind, Dietary, ShoppingList, Source, Status } from "./types";
 
 export const statuses = ["draft", "reviewed", "published", "archived"] as const;
 export const dietaryFields = ["vegetarian", "vegan", "gluten_free", "dairy_free"] as const satisfies readonly (keyof Dietary)[];
@@ -36,4 +36,13 @@ export function recipeCount(t: Translate, count: number) {
 
 export function cardCount(t: Translate, count: number) {
   return t(count === 1 ? "oneCard" : "manyCards", { count });
+}
+
+export function shoppingListDate(record: Pick<ShoppingList, "start" | "end" | "created_at">, language: Localizer["language"]) {
+  if (record.start && record.end) {
+    const format = new Intl.DateTimeFormat(language, { dateStyle: "medium", timeZone: "UTC" });
+    const start = format.format(new Date(record.start + "T00:00:00Z"));
+    return record.start === record.end ? start : start + " – " + format.format(new Date(record.end + "T00:00:00Z"));
+  }
+  return new Intl.DateTimeFormat(language, { dateStyle: "medium" }).format(new Date(record.created_at));
 }

@@ -236,6 +236,88 @@ def test_shopping_lists_saved_checkoffs_and_plan_generation(client, workspace, s
     assert client.get(manual_url).json() == edited
 
 
+def test_shopping_pantry_preferences_and_appended_recipe_snapshots(client, workspace, sample):
+    grain = workspace.foods.create(FoodInput(name="Shopping grain", food_group="Grains"))
+    tomato = workspace.foods.create(FoodInput(name="Tomato", food_group="Vegetables"))
+    salt = workspace.foods.create(FoodInput(name="Sea Salt", food_group="Spices and Herbs"))
+    oil = workspace.foods.create(FoodInput(name="Extra Virgin Olive Oil", food_group="Fats and Oils"))
+    cumin = workspace.foods.create(FoodInput(name="Cumin", food_group="Spices and Herbs"))
+    line = sample["ingredients"][0]
+
+    def ingredient(food, quantity):
+        return {**line, "name": food.name, "food_id": food.id, "quantity": quantity, "unit": "g"}
+
+    first = workspace.recipes.create(workspace.recipes.contracts.recipe({
+        **sample, "servings": 1, "ingredients": [ingredient(grain, 80), ingredient(tomato, 20), ingredient(salt, 2)],
+    }))
+    second = workspace.recipes.create(workspace.recipes.contracts.recipe({
+        **sample, "id": str(uuid4()), "slug": None, "name": "Second list recipe", "servings": 1,
+        "ingredients": [ingredient(grain, 30), ingredient(oil, 5), ingredient(cumin, 1)],
+    }))
+    url = "/api/shopping-lists"
+    pantry_url = url + "/pantry-staples"
+    initial = client.get(pantry_url).json()
+    assert initial["token"] is None
+    assert [item["name"] for item in initial["record"]["items"]] == ["Salt", "Pepper", "Olive oil"]
+    change = {**initial, "record": {"items": [*initial["record"]["items"], {"food_id": cumin.id, "name": cumin.name}]}}
+    response = client.put(pantry_url, json=change)
+    assert response.status_code == 200, response.text
+    pantry = response.json()
+    assert client.get(pantry_url).json() == pantry
+    assert read_json(workspace.root / "data/pantry-staples.json") == pantry["record"]
+    assert client.put(pantry_url, json=change).status_code == 409
+    assert client.put(pantry_url, json={**pantry, "record": {"items": [{"food_id": "missing", "name": "Missing food"}]}}).status_code == 422
+
+    response = client.post(url, json={"name": "Groceries", "portions": [
+        {"recipe_id": str(first.id), "servings": 1}, {"food_id": salt.id, "grams": 10},
+    ]})
+    assert response.status_code == 201, response.text
+    saved = response.json()
+    list_url = url + "/" + saved["record"]["id"]
+    assert {item["food_id"] for item in saved["record"]["items"]} == {grain.id, tomato.id}
+    for item in saved["record"]["items"]:
+        response = client.patch(list_url + "/items/" + item["id"], json={"token": saved["token"], "checked": True})
+        assert response.status_code == 200, response.text
+        saved = response.json()
+    summary = client.get(url).json()["items"][0]
+    assert summary["token"] == saved["token"] and summary["checked_count"] == 2
+
+    # Appending adds the new recipe without recalculating the previously saved quantities.
+    workspace.recipes.update(workspace.recipes.contracts.recipe({
+        **first.document(), "ingredients": [ingredient(grain, 999), ingredient(tomato, 999)],
+    }))
+    append = {"token": summary["token"], "portions": [{"recipe_id": str(second.id), "servings": 2}]}
+    response = client.post(list_url + "/portions", json=append)
+    assert response.status_code == 200, response.text
+    appended = response.json()
+    by_food = {item["food_id"]: item for item in appended["record"]["items"]}
+    assert set(by_food) == {grain.id, tomato.id}
+    assert by_food[grain.id]["amounts"][0]["quantity"] == {"min": 140, "max": 140}
+    assert by_food[tomato.id]["amounts"][0]["quantity"] == {"min": 20, "max": 20}
+    assert not by_food[grain.id]["checked"] and by_food[tomato.id]["checked"]
+    assert appended["record"]["sources"][:2] == saved["record"]["sources"]
+    assert len(appended["record"]["sources"]) == 3
+    assert client.post(list_url + "/portions", json=append).status_code == 409
+    assert client.get(list_url).json() == appended
+
+    plan = client.put("/api/diet-planner", json={"token": None, "record": {"entries": [
+        {"id": str(uuid4()), "date": "2026-12-19", "recipe_id": str(second.id), "servings": 2},
+        {"id": str(uuid4()), "date": "2026-12-20", "food_id": salt.id, "grams": 10},
+    ]}}).json()
+    generated = client.post(url + "/from-plan", json={
+        "name": "Week with staples", "date": "2026-12-19", "period": "weekly",
+        "week_start": "2026-12-16", "token": plan["token"],
+    })
+    assert generated.status_code == 201, generated.text
+    assert [item["food_id"] for item in generated.json()["record"]["items"]] == [grain.id]
+    cleared = client.put(pantry_url, json={**pantry, "record": {"items": []}})
+    assert cleared.status_code == 200, cleared.text
+    assert cleared.json()["record"]["items"] == []
+    assert client.get(list_url).json() == appended
+    new_list = client.post(url, json={"name": "Buy salt", "portions": [{"food_id": salt.id, "grams": 10}]}).json()
+    assert [item["food_id"] for item in new_list["record"]["items"]] == [salt.id]
+
+
 def test_diet_plan_profiles_entries_periods_and_concurrent_saves(client, workspace, sample):
     food = client.post("/api/nutrition", json={
         "name": "Planning grain", "nutrients": {"energy_kcal": 300, "protein_g": 10, "total_fat_g": 0},

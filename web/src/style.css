@@ -397,6 +397,7 @@ dialog {
   border-radius: 10px; background: var(--surface); color: var(--ink); box-shadow: var(--shadow); overflow: auto;
 }
 dialog::backdrop { background: var(--scrim) }
+.shopping-dialog { width: min(540px, calc(100vw - 32px)) }
 .dialog-heading {
   position: sticky; top: 0; z-index: 2; background: var(--surface); border-bottom: 1px solid var(--line);
   padding: .75rem .95rem; display: flex; justify-content: space-between; align-items: center; gap: .75rem;

@@ -7,8 +7,8 @@ from fastapi import APIRouter, Response
 from pydantic import Field
 
 from src.models.diet_planner import Portion, RecipePortion
-from src.models.recipe import Conflict, Record
-from src.models.shopping_list import ShoppingList, ShoppingName
+from src.models.recipe import Conflict, InvalidField, Record
+from src.models.shopping_list import PantryStaple, PantryStaples, ShoppingList, ShoppingName
 from src.repositories.diet_planner import DietPlannerRepository
 from src.repositories.nutrition import JsonFoodRepository
 from src.repositories.recipes import JsonRecipeRepository
@@ -44,6 +44,15 @@ class ShoppingCheck(ShoppingToken):
     checked: bool
 
 
+class ShoppingAppend(ShoppingToken):
+    portions: tuple[Portion, ...] = Field(min_length=1)
+
+
+class PantryChange(Record):
+    record: PantryStaples
+    token: Token | None
+
+
 def _saved(record: ShoppingList, token: str) -> dict:
     return {"record": record, "token": token}
 
@@ -56,11 +65,11 @@ def shopping_list_routes(
 
     def generate(
         name: str, portions: tuple[Portion, ...], *, start: date | None = None, end: date | None = None,
-        previous: ShoppingList | None = None,
+        previous: ShoppingList | None = None, append: bool = False,
     ) -> ShoppingList:
         recipe_ids = {portion.recipe_id for portion in portions if isinstance(portion, RecipePortion)}
         return build_shopping_list(name, portions, recipes.get_many(recipe_ids), foods.snapshot().entries,
-                                   start=start, end=end, previous=previous)
+                                   start=start, end=end, previous=previous, pantry=lists.read_pantry()[0], append=append)
 
     @router.get("")
     def browse():
@@ -68,7 +77,29 @@ def shopping_list_routes(
             "id": record.id, "name": record.name, "created_at": record.created_at,
             "start": record.start, "end": record.end,
             "item_count": len(record.items), "checked_count": sum(item.checked for item in record.items),
-        } for record in lists.list()]}
+            "token": token,
+        } for record, token in lists.list()]}
+
+    @router.get("/pantry-staples")
+    def pantry_staples():
+        record, token = lists.read_pantry()
+        return {"record": record, "token": token}
+
+    @router.put("/pantry-staples")
+    def update_pantry(change: PantryChange):
+        previous, token = lists.read_pantry()
+        if token != change.token:
+            raise Conflict("The pantry staples changed since they were opened. Reload them before saving.")
+        known_ids = {item.food_id for item in previous.items}
+        catalog = foods.snapshot().entries
+        items = []
+        for index, item in enumerate(change.record.items):
+            food = catalog.get(item.food_id) if item.food_id else None
+            if item.food_id and food is None and item.food_id not in known_ids:
+                raise InvalidField("Choose an existing food entry.", ("record", "items", index, "food_id"))
+            items.append(PantryStaple(name=food.display_name if food else item.name.strip(), food_id=item.food_id))
+        record = PantryStaples(items=tuple(items))
+        return {"record": record, "token": lists.save_pantry(record, change.token)}
 
     @router.post("", status_code=201)
     def create(change: ShoppingInput):
@@ -97,6 +128,15 @@ def shopping_list_routes(
             record = previous.model_copy(update={"name": change.name.strip()})
         else:
             record = generate(change.name, change.portions, start=previous.start, end=previous.end, previous=previous)
+        return _saved(record, lists.save(record, change.token))
+
+    @router.post("/{list_id}/portions")
+    def append_portions(list_id: UUID, change: ShoppingAppend):
+        previous, token = lists.get(list_id)
+        if token != change.token:
+            raise Conflict("The shopping list changed since it was opened. Reload it before adding ingredients.")
+        record = generate(previous.name, change.portions, start=previous.start, end=previous.end,
+                          previous=previous, append=True)
         return _saved(record, lists.save(record, change.token))
 
     @router.patch("/{list_id}/items/{item_id}")
