@@ -1,0 +1,285 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "FoodId": {
+      "maxLength": 120,
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "type": "string"
+    },
+    "IngredientPortion": {
+      "additionalProperties": false,
+      "properties": {
+        "food_id": {
+          "$ref": "#/$defs/FoodId"
+        },
+        "grams": {
+          "$ref": "#/$defs/PositiveNumber"
+        }
+      },
+      "required": [
+        "food_id",
+        "grams"
+      ],
+      "title": "IngredientPortion",
+      "type": "object"
+    },
+    "Portion": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RecipePortion"
+        },
+        {
+          "$ref": "#/$defs/IngredientPortion"
+        }
+      ]
+    },
+    "PositiveNumber": {
+      "exclusiveMinimum": 0,
+      "type": "number"
+    },
+    "QuantityRange": {
+      "additionalProperties": false,
+      "properties": {
+        "min": {
+          "exclusiveMinimum": 0,
+          "title": "Min",
+          "type": "number"
+        },
+        "max": {
+          "exclusiveMinimum": 0,
+          "title": "Max",
+          "type": "number"
+        }
+      },
+      "required": [
+        "min",
+        "max"
+      ],
+      "title": "QuantityRange",
+      "type": "object"
+    },
+    "RecipePortion": {
+      "additionalProperties": false,
+      "properties": {
+        "recipe_id": {
+          "format": "uuid",
+          "title": "Recipe Id",
+          "type": "string"
+        },
+        "servings": {
+          "$ref": "#/$defs/PositiveNumber"
+        }
+      },
+      "required": [
+        "recipe_id",
+        "servings"
+      ],
+      "title": "RecipePortion",
+      "type": "object"
+    },
+    "ShoppingAmount": {
+      "additionalProperties": false,
+      "properties": {
+        "unit": {
+          "minLength": 1,
+          "title": "Unit",
+          "type": "string"
+        },
+        "quantity": {
+          "$ref": "#/$defs/QuantityRange"
+        }
+      },
+      "required": [
+        "unit",
+        "quantity"
+      ],
+      "title": "ShoppingAmount",
+      "type": "object"
+    },
+    "ShoppingItem": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "format": "uuid",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Name"
+        },
+        "food_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FoodId"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "food_group": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Food Group"
+        },
+        "amounts": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ShoppingAmount"
+          },
+          "title": "Amounts",
+          "type": "array"
+        },
+        "unmeasured": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Unmeasured",
+          "type": "array"
+        },
+        "missing_recipe": {
+          "default": false,
+          "title": "Missing Recipe",
+          "type": "boolean"
+        },
+        "checked": {
+          "default": false,
+          "title": "Checked",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ],
+      "title": "ShoppingItem",
+      "type": "object"
+    },
+    "ShoppingName": {
+      "maxLength": 160,
+      "minLength": 1,
+      "pattern": "\\S",
+      "type": "string"
+    },
+    "ShoppingSource": {
+      "additionalProperties": false,
+      "properties": {
+        "portion": {
+          "$ref": "#/$defs/Portion"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Name"
+        },
+        "food_group": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Food Group"
+        }
+      },
+      "required": [
+        "portion",
+        "name"
+      ],
+      "title": "ShoppingSource",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+    },
+    "name": {
+      "$ref": "#/$defs/ShoppingName"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "start": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Start"
+    },
+    "end": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "End"
+    },
+    "sources": {
+      "items": {
+        "$ref": "#/$defs/ShoppingSource"
+      },
+      "minItems": 1,
+      "title": "Sources",
+      "type": "array"
+    },
+    "items": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/ShoppingItem"
+      },
+      "title": "Items",
+      "type": "array"
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "created_at",
+    "sources"
+  ],
+  "title": "ShoppingList",
+  "type": "object"
+}

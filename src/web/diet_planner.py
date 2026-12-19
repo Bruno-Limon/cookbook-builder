@@ -82,9 +82,12 @@ def diet_planner_routes(
         return {"record": record, "token": token, "names": names}
 
     @router.get("/report")
-    def plan_report(day: Annotated[date, Query(alias="date")], period: DietPeriod = "daily") -> DietReport:
+    def plan_report(
+        day: Annotated[date, Query(alias="date")], period: DietPeriod = "daily",
+        week_start: Annotated[date | None, Query(description="First date of an explicit seven-day weekly report.")] = None,
+    ) -> DietReport:
         plan, _ = plans.read()
-        return report_nutrition(plan, day, period, recipes.get_many, foods.snapshot().entries)
+        return report_nutrition(plan, day, period, recipes.get_many, foods.snapshot().entries, week_start=week_start)
 
     @router.post("/preview")
     def plan_preview(change: PlanPreview) -> DietNutritionPreview:

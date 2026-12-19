@@ -1,10 +1,10 @@
 """HTTP endpoints for the workspace food catalog."""
-from typing import Annotated
+from typing import Annotated, Literal
 
 from fastapi import APIRouter
 from pydantic import Field
 
-from src.models.nutrition import FoodBasis, FoodEntry, FoodInput, NutrientKey, nutrient_groups
+from src.models.nutrition import FoodBasis, FoodEntry, FoodInput, NutrientKey, nutrient_groups, nutrient_sort_key
 from src.models.recipe import FoodId, Record
 from src.repositories.nutrition import JsonFoodRepository, food_token
 from src.repositories.recipes import JsonRecipeRepository
@@ -39,7 +39,7 @@ def nutrition_routes(foods: JsonFoodRepository, recipes: JsonRecipeRepository) -
     router = APIRouter(prefix="/api/nutrition")
 
     @router.get("")
-    def list_foods(nutrient: NutrientKey | None = None):
+    def list_foods(nutrient: NutrientKey | None = None, direction: Literal["asc", "desc"] = "desc"):
         items = []
         for entry in foods.list():
             item = _summary(entry)
@@ -47,7 +47,7 @@ def nutrition_routes(foods: JsonFoodRepository, recipes: JsonRecipeRepository) -
                 item["nutrient_amount"] = entry.nutrients.amount(nutrient)
             items.append(item)
         if nutrient is not None:
-            items.sort(key=lambda item: item["nutrient_amount"] if item["nutrient_amount"] is not None else -1, reverse=True)
+            items.sort(key=lambda item: nutrient_sort_key(item["nutrient_amount"], descending=direction == "desc"))
         return {"items": items}
 
     @router.get("/fields")

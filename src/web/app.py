@@ -20,7 +20,7 @@ from starlette.types import Receive, Scope, Send
 from src.course_settings import COURSE_BY_CATEGORY, COURSE_COLORS, DEFAULT_CARD_ACCENT
 from src.models.analytics import AnalyticsFilters
 from src.models.card_design import CardAppearance, PhotoCrop
-from src.models.nutrition import CaloriePortion, NutrientKey
+from src.models.nutrition import CaloriePortion, NutrientKey, nutrient_sort_key
 from src.models.recipe import (
     Book, Conflict, CookbookError, Dietary, FoodId, InvalidField, NotFound, Origin, PrintableRecipe, Recipe, RecipeBrowse,
     RecipeFilters, RecipeStatus, Record,
@@ -36,6 +36,7 @@ from src.repositories.files import MAX_JSON_BYTES, digest, filename_slug, json_b
 from src.repositories.nutrition import JsonFoodRepository
 from src.repositories.recipes import JsonRecipeRepository
 from src.repositories.removal import RecipeRemoval, remove_asset, remove_recipes
+from src.repositories.shopping_lists import ShoppingListRepository
 from src.repositories.workspaces import DEFAULT_SPACE, create_space, default_space, list_spaces, open_workspace
 from src.services.analytics import analyze_recipes, matches_analytics_text, matches_classification
 from src.services.asset_catalog import flag_regions, recipe_asset_usage
@@ -46,6 +47,7 @@ from src.services.recipe_calories import NutrientTotal, calculate_calories, reci
 from src.web.diet_planner import diet_planner_routes
 from src.web.exports import ExportQueue
 from src.web.nutrition import nutrition_routes
+from src.web.shopping_lists import shopping_list_routes
 
 PROJECT = Path(__file__).resolve().parents[2]
 RecipeSortField = Literal["name", "course", "origin", "time", "calories", "difficulty", "status"]
@@ -75,7 +77,7 @@ class RecipeSelection(Selection):
     offset: int = Field(default=0, ge=0)
     limit: int | None = Field(default=None, ge=1, le=200)
     sort: RecipeSortField | None = None
-    direction: Literal["asc", "desc"] = "asc"
+    direction: Literal["asc", "desc"] | None = None
     nutrient: NutrientKey | None = None
 
 
@@ -226,7 +228,9 @@ def _create_space_app(
 
     app = FastAPI(title="Cookbook", docs_url=None, redoc_url=None, openapi_url="/api/openapi.json")
     app.include_router(nutrition_routes(foods, recipes))
-    app.include_router(diet_planner_routes(DietPlannerRepository(paths.data), recipes, foods))
+    diet_plans = DietPlannerRepository(paths.data)
+    app.include_router(diet_planner_routes(diet_plans, recipes, foods))
+    app.include_router(shopping_list_routes(ShoppingListRepository(paths.data), diet_plans, recipes, foods))
 
     @app.middleware("http")
     async def local_requests(request: Request, call_next):
@@ -375,11 +379,11 @@ def _create_space_app(
                     candidate.nutrition_portions(), catalog, calories=row.calories, nutrient=selection.nutrient,
                 ).nutrients[selection.nutrient]
         if selection.nutrient is not None:
-            def rank(row: RecipeBrowse) -> float:
+            def rank(row: RecipeBrowse) -> tuple[bool, float]:
                 amount = nutrient_totals[row.id].amount
-                return amount.max if amount is not None else -1
+                return nutrient_sort_key(amount.max if amount is not None else None, descending=selection.direction != "asc")
 
-            rows.sort(key=rank, reverse=True)
+            rows.sort(key=rank)
         elif selection.sort:
             rows = _sort_recipe_rows(rows, selection.sort, descending=selection.direction == "desc")
         end = None if selection.limit is None else selection.offset + selection.limit

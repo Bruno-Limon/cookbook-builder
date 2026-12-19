@@ -30,6 +30,8 @@ test-results/
 /data/.diet-planner.lock
 /data/spaces/*/diet-planner.json
 /data/spaces/*/.diet-planner.lock
+/data/shopping-lists/
+/data/spaces/*/shopping-lists/
 /tmp/
 /assets/.manifest.lock
 /assets/.spaces.lock

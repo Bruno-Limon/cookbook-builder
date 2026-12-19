@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from datetime import date
 from uuid import UUID, uuid4
 
-from src.models.diet_planner import DietPeriod, DietPlan, PlannedIngredient, PlannedMeal, Portion, RecipePortion
+from src.models.diet_planner import DietPeriod, DietPlan, IngredientPortion, PlannedIngredient, PlannedMeal, Portion, RecipePortion
 from src.models.nutrition import CalorieAmount, FoodEntry, NUTRIENT_KEYS
 from src.models.recipe import InvalidField, NotFound, Recipe
 from src.services.diet_references import DailyReference, DailyUpperLimit, adult_upper_limits, profile_references
@@ -49,6 +49,8 @@ class ReportEntry:
     meal: PlannedMeal | PlannedIngredient
     name: str | None
     incomplete: bool
+    food_name: str | None = None
+    food_group: str | None = None
 
 
 @dataclass(frozen=True)
@@ -61,6 +63,8 @@ class DietReport:
     totals: dict[str, NutrientTotal]
     daily_references: dict[str, DailyReference]
     daily_upper_limits: dict[str, DailyUpperLimit]
+    contributions: dict[UUID, dict[str, NutrientTotal]]
+    daily_totals: dict[date, dict[str, NutrientTotal]]
 
 
 @dataclass(frozen=True)
@@ -68,6 +72,7 @@ class DietNutritionPreview:
     current: dict[str, NutrientTotal]
     added: dict[str, NutrientTotal]
     projected: dict[str, NutrientTotal]
+    contributions: tuple[dict[str, NutrientTotal], ...]
 
 
 @dataclass(frozen=True)
@@ -81,7 +86,14 @@ class _MealNutrition:
 _KEYS = tuple(sorted(NUTRIENT_KEYS))
 
 
-def _period_dates(day: date, period: DietPeriod) -> tuple[date, date]:
+def period_dates(day: date, period: DietPeriod, week_start: date | None = None) -> tuple[date, date]:
+    if week_start is not None:
+        if period != "weekly":
+            raise InvalidField("A week start requires the weekly period.", ("week_start",))
+        end = week_start.toordinal() + 6
+        if end > date.max.toordinal() or not week_start.toordinal() <= day.toordinal() <= end:
+            raise InvalidField("Choose a seven-day interval containing the report date.", ("week_start",))
+        return week_start, date.fromordinal(end)
     if period == "weekly":
         monday = day.toordinal() - day.weekday()
         return date.fromordinal(monday), date.fromordinal(min(monday + 6, date.max.toordinal()))
@@ -92,6 +104,14 @@ def _period_dates(day: date, period: DietPeriod) -> tuple[date, date]:
 
 def _period_meals(plan: DietPlan, start: date, end: date) -> tuple[PlannedMeal | PlannedIngredient, ...]:
     return tuple(sorted((meal for meal in plan.entries if start <= meal.date <= end), key=lambda meal: meal.date))
+
+
+def planned_portions(plan: DietPlan, start: date, end: date) -> tuple[Portion, ...]:
+    return tuple(
+        RecipePortion(recipe_id=meal.recipe_id, servings=meal.servings) if isinstance(meal, PlannedMeal)
+        else IngredientPortion(food_id=meal.food_id, grams=meal.grams)
+        for meal in _period_meals(plan, start, end)
+    )
 
 
 def _recipes_for(
@@ -113,7 +133,8 @@ def _evaluate_meals(
         if isinstance(meal, PlannedIngredient):
             food = foods.get(meal.food_id)
             values = food_amounts(food, CalorieAmount(meal.grams, meal.grams), nutrient) if food is not None else {}
-            entry = ReportEntry(meal, food.display_name if food is not None else None, food is None)
+            entry = ReportEntry(meal, food.display_name if food is not None else None, food is None,
+                                food.name if food is not None else None, food.food_group if food is not None else None)
             evaluated.append(_MealNutrition(entry, {key: NutrientTotal(amount, 0) for key, amount in values.items()}))
             continue
         recipe = recipes.get(meal.recipe_id)
@@ -157,14 +178,23 @@ def report_nutrition(
     period: DietPeriod,
     load_recipes: Callable[[set[UUID]], Mapping[UUID, Recipe]],
     foods: Mapping[str, FoodEntry],
+    *,
+    week_start: date | None = None,
 ) -> DietReport:
-    start, end = _period_dates(day, period)
+    start, end = period_dates(day, period, week_start)
     meals = _period_meals(plan, start, end)
     evaluated = _evaluate_meals(meals, _recipes_for(meals, load_recipes), foods)
+    by_day: dict[date, list[_MealNutrition]] = {
+        date.fromordinal(ordinal): [] for ordinal in range(start.toordinal(), end.toordinal() + 1)
+    }
+    for row in evaluated:
+        by_day[row.entry.meal.date].append(row)
     return DietReport(
         start, end, (end - start).days + 1, len({meal.date for meal in meals}),
         tuple(meal.entry for meal in evaluated), _meal_totals(evaluated),
         profile_references(plan.profile), adult_upper_limits(plan.profile),
+        {row.entry.meal.id: _meal_totals((row,)) for row in evaluated},
+        {meal_date: _meal_totals(rows) for meal_date, rows in by_day.items()},
     )
 
 
@@ -183,7 +213,7 @@ def preview_nutrition(
         else PlannedIngredient(id=uuid4(), date=day, food_id=portion.food_id, grams=portion.grams)
         for portion in portions
     )
-    start, end = _period_dates(day, period)
+    start, end = period_dates(day, period)
     current = _period_meals(plan, start, end)
     meals = current + added
     recipes = _recipes_for(meals, load_recipes)
@@ -194,9 +224,13 @@ def preview_nutrition(
             raise NotFound(f"food {meal.food_id} not found")
 
     evaluated = _evaluate_meals(meals, recipes, foods)
+    proposed = evaluated[len(current):]
     # Sum the original contributions for both totals so the projected value matches a confirmed report.
     projected = sorted(evaluated, key=lambda row: row.entry.meal.date)
-    return DietNutritionPreview(_meal_totals(evaluated[:len(current)]), _meal_totals(evaluated[len(current):]), _meal_totals(projected))
+    return DietNutritionPreview(
+        _meal_totals(evaluated[:len(current)]), _meal_totals(proposed), _meal_totals(projected),
+        tuple(_meal_totals((row,)) for row in proposed),
+    )
 
 
 def nutrient_breakdown(

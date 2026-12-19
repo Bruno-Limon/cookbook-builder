@@ -152,6 +152,90 @@ def test_recipe_calories_use_the_catalog_in_drafts_and_saved_card_previews(clien
     assert '<span class="calories">Calories pending</span>' in client.get(url + "/preview").json()["html"]
 
 
+def test_shopping_lists_saved_checkoffs_and_plan_generation(client, workspace, sample):
+    grain = workspace.foods.create(FoodInput(name="Shopping grain", form="Dry", food_group="Grains"))
+    oil = workspace.foods.create(FoodInput(name="Shopping oil", food_group="Oils"))
+    line = sample["ingredients"][0]
+    recipe = workspace.recipes.create(workspace.recipes.contracts.recipe({
+        **sample, "servings": 2, "ingredients": [
+            {**line, "name": grain.name, "food_id": grain.id, "quantity": 100},
+            {**line, "name": oil.name, "food_id": oil.id, "quantity": 40},
+        ],
+    }))
+    url = "/api/shopping-lists"
+    recipe_portion = {"recipe_id": str(recipe.id), "servings": 3}
+    grain_portion = {"food_id": grain.id, "grams": 25}
+
+    def totals(saved):
+        return {item["food_id"]: item["amounts"][0]["quantity"]["min"] for item in saved["record"]["items"]}
+
+    assert client.get(url).json() == {"items": []}
+    assert client.post(url, json={"name": "Empty", "portions": []}).status_code == 422
+    response = client.post(url, json={"name": "Manual groceries", "portions": [recipe_portion, grain_portion]})
+    assert response.status_code == 201, response.text
+    manual = response.json()
+    manual_url = url + "/" + manual["record"]["id"]
+    assert totals(manual) == {grain.id: 175, oil.id: 60}
+    assert [item["food_group"] for item in manual["record"]["items"]] == ["Grains", "Oils"]
+    assert client.get(manual_url).json() == manual
+    assert read_json(workspace.root / "data/shopping-lists" / (manual["record"]["id"] + ".json")) == manual["record"]
+    grain_item, oil_item = manual["record"]["items"]
+
+    def check(saved, item):
+        response = client.patch(manual_url + "/items/" + item["id"], json={"checked": True, "token": saved["token"]})
+        assert response.status_code == 200, response.text
+        return response.json()
+
+    checked = check(manual, grain_item)
+    assert client.patch(manual_url + "/items/" + oil_item["id"],
+                        json={"checked": True, "token": manual["token"]}).status_code == 409
+    checked = check(checked, oil_item)
+    assert client.get(manual_url).json() == checked
+    assert client.get(url).json()["items"][0]["checked_count"] == 2
+    edited = client.put(manual_url, json={
+        "name": "Updated groceries", "portions": [recipe_portion, {**grain_portion, "grams": 35}], "token": checked["token"],
+    }).json()
+    assert totals(edited) == {grain.id: 185, oil.id: 60}
+    assert [item["checked"] for item in edited["record"]["items"]] == [False, True]
+    assert [item["id"] for item in edited["record"]["items"]] == [grain_item["id"], oil_item["id"]]
+
+    entries = [
+        {"id": str(uuid4()), "date": day, **portion} for day, portion in (
+            ("2026-12-15", {"food_id": grain.id, "grams": 99}),
+            ("2026-12-16", {"recipe_id": str(recipe.id), "servings": 1}),
+            ("2026-12-19", {"recipe_id": str(recipe.id), "servings": 2}),
+            ("2026-12-19", grain_portion),
+            ("2026-12-22", {"food_id": oil.id, "grams": 60}),
+            ("2026-12-23", {"food_id": grain.id, "grams": 999}),
+        )
+    ]
+    plan_url = "/api/diet-planner"
+    saved_plan = client.put(plan_url, json={"record": {"entries": entries}, "token": None}).json()
+    query = {"name": "Day groceries", "date": "2026-12-19", "period": "daily", "token": saved_plan["token"]}
+    assert client.post(url + "/from-plan", json={**query, "token": None}).status_code == 409
+    assert client.post(url + "/from-plan", json={**query, "date": "2026-12-24"}).status_code == 422
+    response = client.post(url + "/from-plan", json=query)
+    assert response.status_code == 201, response.text
+    day = response.json()
+    assert day["record"]["start"] == day["record"]["end"] == "2026-12-19"
+    assert totals(day) == {grain.id: 125, oil.id: 40}
+    response = client.post(url + "/from-plan", json={**query, "name": "Week groceries", "period": "weekly",
+                                                      "week_start": "2026-12-16"})
+    assert response.status_code == 201, response.text
+    week = response.json()
+    assert (week["record"]["start"], week["record"]["end"]) == ("2026-12-16", "2026-12-22")
+    assert len(week["record"]["sources"]) == 4
+    assert totals(week) == {grain.id: 175, oil.id: 120}
+    assert all(not item["checked"] for item in week["record"]["items"])
+    assert client.get(plan_url).json() == saved_plan
+    assert len(client.get(url).json()["items"]) == 3
+    week_url = url + "/" + week["record"]["id"]
+    assert client.request("DELETE", week_url, json={"token": manual["token"]}).status_code == 409
+    assert client.request("DELETE", week_url, json={"token": week["token"]}).status_code == 204
+    assert client.get(week_url).status_code == 404
+    assert client.get(manual_url).json() == edited
+
+
 def test_diet_plan_profiles_entries_periods_and_concurrent_saves(client, workspace, sample):
     food = client.post("/api/nutrition", json={
         "name": "Planning grain", "nutrients": {"energy_kcal": 300, "protein_g": 10, "total_fat_g": 0},
@@ -196,6 +280,7 @@ def test_diet_plan_profiles_entries_periods_and_concurrent_saves(client, workspa
     assert report["totals"]["protein_g"] == {"amount": {"min": 9, "max": 9}, "missing_entries": 0}
     assert report["totals"]["total_fat_g"] == {"amount": {"min": 0, "max": 0}, "missing_entries": 0}
     assert report["totals"]["dietary_fiber_g"] == {"amount": None, "missing_entries": 1}
+    assert report["contributions"] == {meal["id"]: report["totals"]}
     for nutrient in custom.keys() - {"energy_kcal"}:
         assert report["daily_references"][nutrient] == {**custom[nutrient], "kind": "custom", "source": None}
     assert report["daily_references"]["energy_kcal"] == {"low": 1355, "high": 1780, "kind": "macros", "source": None}
@@ -216,6 +301,28 @@ def test_diet_plan_profiles_entries_periods_and_concurrent_saves(client, workspa
     assert limits["minerals.calcium_mg"]["scope"] == "total"
     assert client.get(url + "/report", params={"date": "2024-02-30"}).status_code == 422
     assert client.get(url + "/report", params={"date": "2024-02-28"}).json()["entries"] == []
+    # An explicit weekly range can start on any day, including across month boundaries.
+    params = {"date": "2024-02-29", "period": "weekly", "week_start": "2024-02-27"}
+    rolling = client.get(url + "/report", params=params)
+    assert rolling.status_code == 200, rolling.text
+    result = rolling.json()
+    assert (result["start"], result["end"], result["days"]) == ("2024-02-27", "2024-03-04", 7)
+    assert result["totals"] == report["totals"]
+    assert list(result["daily_totals"]) == [
+        "2024-02-27", "2024-02-28", "2024-02-29", "2024-03-01", "2024-03-02", "2024-03-03", "2024-03-04",
+    ]
+    assert result["daily_totals"]["2024-02-29"] == report["totals"]
+    assert result["daily_totals"]["2024-03-04"]["protein_g"] == {"amount": {"min": 0, "max": 0}, "missing_entries": 0}
+    shifted = client.get(url + "/report", params={**params, "date": "2024-03-01", "week_start": "2024-03-01"}).json()
+    assert shifted["end"] == "2024-03-07" and shifted["entries"] == []
+    for invalid in (
+        {**params, "period": "daily"},
+        {**params, "week_start": "2024-02-22"},
+        {**params, "date": "9999-12-31", "week_start": "9999-12-30"},
+    ):
+        response = client.get(url + "/report", params=invalid)
+        assert response.status_code == 422
+        assert response.json()["issues"][0]["path"] == ["week_start"]
 
     breakdown_url = url + "/breakdown"
     response = client.get(breakdown_url, params={"date": meal["date"], "nutrient": "protein_g"})
@@ -233,8 +340,9 @@ def test_diet_plan_profiles_entries_periods_and_concurrent_saves(client, workspa
 
     workspace.recipes.delete(sample["id"])
     report = client.get(url + "/report", params={"date": meal["date"]}).json()
-    assert report["entries"] == [{"meal": meal, "name": None, "incomplete": True}]
+    assert report["entries"] == [{"meal": meal, "name": None, "incomplete": True, "food_name": None, "food_group": None}]
     assert report["totals"]["energy_kcal"] == {"amount": None, "missing_entries": 1}
+    assert report["contributions"] == {meal["id"]: report["totals"]}
     deleted = client.get(breakdown_url, params={"date": meal["date"], "nutrient": "energy_kcal"}).json()
     assert deleted["total"] == report["totals"]["energy_kcal"]
     assert deleted["recipes"][0]["ingredients"] == []
@@ -244,7 +352,7 @@ def test_diet_plan_profiles_entries_periods_and_concurrent_saves(client, workspa
 
 def test_diet_plan_tracks_standalone_ingredients_in_grams(client, workspace):
     created = client.post("/api/nutrition", json={
-        "name": "Planning beans", "form": "Cooked",
+        "name": "Planning beans", "form": "Cooked", "food_group": "Legumes",
         "nutrients": {"energy_kcal": 120, "protein_g": 8, "total_fat_g": 0},
     }).json()
     food_id = created["record"]["id"]
@@ -261,10 +369,12 @@ def test_diet_plan_tracks_standalone_ingredients_in_grams(client, workspace):
     assert client.get(url).json() == saved
     assert read_json(workspace.root / "data/diet-planner.json")["entries"] == [ingredient]
     report = client.get(url + "/report", params={"date": ingredient["date"]}).json()
-    assert report["entries"] == [{"meal": ingredient, "name": "Planning beans (Cooked)", "incomplete": False}]
+    assert report["entries"] == [{"meal": ingredient, "name": "Planning beans (Cooked)", "incomplete": False,
+                                  "food_name": "Planning beans", "food_group": "Legumes"}]
     assert report["totals"]["energy_kcal"] == {"amount": {"min": 75, "max": 75}, "missing_entries": 0}
     assert report["totals"]["total_fat_g"] == {"amount": {"min": 0, "max": 0}, "missing_entries": 0}
     assert report["totals"]["dietary_fiber_g"] == {"amount": None, "missing_entries": 1}
+    assert report["contributions"] == {ingredient["id"]: report["totals"]}
     assert not report["daily_upper_limits"]
     breakdown = client.get(url + "/breakdown", params={"date": ingredient["date"], "nutrient": "protein_g"}).json()
     assert breakdown["total"] == report["totals"]["protein_g"]
@@ -284,7 +394,7 @@ def test_diet_plan_tracks_standalone_ingredients_in_grams(client, workspace):
 
     workspace.foods.delete(food_id, token=created["token"])
     report = client.get(url + "/report", params={"date": ingredient["date"]}).json()
-    assert report["entries"] == [{"meal": ingredient, "name": None, "incomplete": True}]
+    assert report["entries"] == [{"meal": ingredient, "name": None, "incomplete": True, "food_name": None, "food_group": None}]
     assert report["totals"]["energy_kcal"] == {"amount": None, "missing_entries": 1}
     saved["record"]["entries"][0]["grams"] = 50
     response = client.put(url, json=saved)
@@ -342,6 +452,19 @@ def test_diet_nutrition_preview_matches_confirmed_portions_and_never_saves(clien
     assert preview["projected"][vitamin] == {"amount": {"min": 85, "max": 100}, "missing_entries": 1}
     assert preview["projected"]["energy_kcal"] == {"amount": {"min": 575, "max": 575}, "missing_entries": 0}
     assert preview["added"]["dietary_fiber_g"] == {"amount": None, "missing_entries": 2}
+    recipe_part, food_part = preview["contributions"]
+    assert recipe_part[protein] == {"amount": {"min": 3.75, "max": 7.5}, "missing_entries": 1}
+    assert recipe_part["energy_kcal"] == {"amount": {"min": 225, "max": 225}, "missing_entries": 0}
+    assert food_part[protein] == {"amount": {"min": 2.5, "max": 2.5}, "missing_entries": 0}
+    assert food_part["dietary_fiber_g"] == {"amount": None, "missing_entries": 1}
+    assert recipe_part.keys() == food_part.keys() == preview["added"].keys()
+    repeated = client.post(url + "/preview", json={**request, "portions": [
+        portions[1], portions[0], {"food_id": food.id, "grams": 75},
+    ]})
+    assert repeated.status_code == 200, repeated.text
+    contributions = repeated.json()["contributions"]
+    assert contributions[:2] == [food_part, recipe_part]
+    assert contributions[2]["energy_kcal"] == {"amount": {"min": 150, "max": 150}, "missing_entries": 0}
     for changes, status in (
         ({"token": None}, 409), ({"portions": []}, 422),
         ({"portions": [{"food_id": food.id, "grams": 0}]}, 422),
@@ -664,11 +787,16 @@ def test_nutrient_order_uses_recipe_amounts_and_preserves_filters(client, worksp
     assert [row["name"] for row in page["items"]] == ["Zero appetizer", "Unknown appetizer"]
     assert page["items"][0]["nutrient_total"] == {"amount": {"min": 0, "max": 0}, "missing_entries": 0}
     assert page["items"][1]["nutrient_total"] == {"amount": None, "missing_entries": 1}
+    ascending = {**params, "direction": "asc"}
+    assert [row["name"] for row in client.get("/api/recipes", params=ascending).json()["items"]] == ["Zero appetizer", "Large appetizer"]
+    assert [row["name"] for row in client.get("/api/recipes", params={**ascending, "offset": 2}).json()["items"]] == ["Range appetizer", "Unknown appetizer"]
     assert client.get("/api/recipes", params={"nutrient": "unknown"}).status_code == 422
     ranked = client.get("/api/nutrition", params={"nutrient": nutrient}).json()["items"]
     assert [(row["name"], row["nutrient_amount"]) for row in ranked] == [
         ("Rich food", 40), ("Lower food", 10), ("Zero food", 0), ("Unknown food", None),
     ]
+    ascending_food = client.get("/api/nutrition", params={"nutrient": nutrient, "direction": "asc"}).json()["items"]
+    assert [row["name"] for row in ascending_food] == ["Zero food", "Lower food", "Rich food", "Unknown food"]
     assert client.get("/api/nutrition", params={"nutrient": "unknown"}).status_code == 422
     lower = foods["Lower food"]
     workspace.foods.update(lower.id, FoodInput(name=lower.name, nutrients=Nutrients(

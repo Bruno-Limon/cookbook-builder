@@ -136,6 +136,15 @@ def test_created_space_scopes_api_records_assets_settings_and_exports(workspace,
         assert client.get(f"{default}/cookbooks/{cookbook['id']}").status_code == 404
         assert client.get(f"{default}/recipes/{saved.id}").json()["record"]["name"] == saved.name
 
+        shopping = client.post(scoped + "/shopping-lists", json={
+            "name": "Private groceries", "portions": [{"recipe_id": str(saved.id), "servings": 2}],
+        })
+        assert shopping.status_code == 201, shopping.text
+        shopping_id = shopping.json()["record"]["id"]
+        assert client.get(scoped + f"/shopping-lists/{shopping_id}").json() == shopping.json()
+        assert client.get(default + f"/shopping-lists/{shopping_id}").status_code == 404
+        assert client.get(default + "/shopping-lists").json() == {"items": []}
+
         colors = client.get(scoped + "/course-colors").json()
         change = {"record": {**colors["record"], "main": "#654321"}, "token": colors["token"]}
         assert client.put(scoped + "/course-colors", json=change).status_code == 200

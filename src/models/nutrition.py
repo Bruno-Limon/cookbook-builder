@@ -116,6 +116,12 @@ def _known_nutrient(key: str) -> str:
 type NutrientKey = Annotated[str, AfterValidator(_known_nutrient)]
 
 
+def nutrient_sort_key(value: float | None, *, descending: bool) -> tuple[bool, float]:
+    if value is None:
+        return True, 0
+    return False, -value if descending else value
+
+
 def nutrient_groups() -> dict[str, list[str]]:
     return {
         "composition": [key for key in Nutrients.model_fields if key not in {"fatty_acids", "minerals", "vitamins"}],

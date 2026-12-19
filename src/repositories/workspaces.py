@@ -141,7 +141,7 @@ def _copy_tree(source: Path, target: Path) -> None:
 
 
 def _import_default(root: Path, paths: WorkspacePaths, source: AssetStore) -> None:
-    for directory in ("recipes", "cookbooks", "libraries"):
+    for directory in ("recipes", "cookbooks", "libraries", "shopping-lists"):
         _copy_tree(root / "data" / directory, paths.data / directory)
     for name in ("card-settings.json", "nutrition-catalog.json"):
         record = _unlinked(root / "data" / name)
@@ -182,6 +182,9 @@ def initialize_space(root: Path, space: str, *, name: str | None = None) -> Work
                 locks.enter_context(FileLock(_unlinked(path), timeout=10))
             locks.enter_context(legacy.write_lock())
             locks.enter_context(FileLock(_unlinked(root / "data/card-settings.lock"), timeout=10))
+            shopping = _unlinked(root / "data/shopping-lists")
+            if shopping.is_dir():
+                locks.enter_context(FileLock(_unlinked(shopping / ".write.lock"), timeout=10))
         for directory in _directories(paths):
             directory.mkdir(parents=True, exist_ok=True)
         if import_existing:
