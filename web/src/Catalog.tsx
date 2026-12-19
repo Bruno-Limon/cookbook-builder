@@ -233,7 +233,7 @@ function RecipeTable({ rows, picked, onPick, onPickPage, picker, onDelete, sortF
           <SortableHeader title={t(title)}
             order={sortField === field ? (direction === "desc" ? "descending" : "ascending") : undefined}
             onSort={onSort && (() => onSort(field))} />
-          {field === "name" && nutrient && <th scope="col" aria-sort="descending" className="recipe-nutrient-order">
+          {field === "name" && nutrient && <th scope="col" aria-sort={direction === "asc" ? "ascending" : "descending"} className="recipe-nutrient-order">
             {nutrientLabel(nutrient, language)}<small className="muted">{t("recipeNutritionTotal")}</small>
           </th>}
         </Fragment>)}
@@ -274,9 +274,9 @@ function selectRows(current: Map<string, RecipeRow>, rows: RecipeRow[], selected
   return result;
 }
 
-export function RecipePicker({ onClose, onAdd, initialLibrary, title, nutrientFields, onPreview, suspended }: {
+export function RecipePicker({ onClose, onAdd, initialLibrary, title, nutrientFields, busy = false, saveError }: {
   onClose: () => void; onAdd: (rows: RecipeRow[]) => void; initialLibrary?: string; title?: string;
-  nutrientFields?: FoodFields; onPreview?: (rows: RecipeRow[]) => void; suspended?: boolean;
+  nutrientFields?: FoodFields; busy?: boolean; saveError?: unknown;
 }) {
   const { t } = useLanguage();
   const [filters, setFilters] = useState<Filters>(initialLibrary ? { library: initialLibrary } : {});
@@ -286,8 +286,9 @@ export function RecipePicker({ onClose, onAdd, initialLibrary, title, nutrientFi
   const [error, setError] = useState<unknown>();
   const [adding, setAdding] = useState(false);
   const [nutrient, setNutrient] = useState("");
+  const [direction, setDirection] = useState<RecipeSortDirection>("desc");
   const selection = useDebounced(query(filters), 180);
-  const criteria = { ...Object.fromEntries(new URLSearchParams(selection)), nutrient };
+  const criteria = { ...Object.fromEntries(new URLSearchParams(selection)), nutrient, direction: nutrient ? direction : undefined };
   const results = useResource<Paged<RankedRecipeRow>>("/recipes" + query({ ...criteria, offset: page * pageSize, limit: pageSize }));
   const lastPage = results.data ? Math.max(0, Math.ceil(results.data.total / pageSize) - 1) : page;
   useEffect(() => { if (page > lastPage) setPage(lastPage); }, [page, lastPage]);
@@ -304,29 +305,27 @@ export function RecipePicker({ onClose, onAdd, initialLibrary, title, nutrientFi
       setAdding(false);
     }
   }
-  if (suspended) return null;
   return <Dialog title={title ?? t("chooseRecipes")} onClose={onClose} actions={<>
     <Pagination page={page} size={pageSize} total={results.lastData?.total} onPage={setPage} />
-    <button className="button" type="button" disabled={adding || results.pending || !results.data?.total}
+    <button className="button" type="button" disabled={busy || adding || results.pending || !results.data?.total}
       onClick={() => void allMatches()}>{t("addAllMatches")}</button>
-    {onPreview && <button className="button" type="button" disabled={adding || !picked.size}
-      onClick={() => onPreview([...picked.values()])}>{t("seePreview")}</button>}
-    <button className="button primary" type="button" disabled={adding || !picked.size}
+    <button className="button primary" type="button" disabled={busy || adding || !picked.size}
       onClick={() => onAdd([...picked.values()])}>{t("addSelectedRecipes", { count: picked.size })}</button>
   </>}>
     <FilterBar filters={filters} onChange={next => {
       setFilters(next);
       setPage(0);
     }} onClear={() => { setFilters({}); setPage(0); }} />
-    <ErrorBox error={results.error ?? error} />
+    <ErrorBox error={results.error ?? error ?? saveError} />
     <div className="list-heading">
       <p className="muted" role="status">{results.pending ? t("findingRecipes") : results.data ? recipeCount(t, results.data.total) : ""}</p>
-      {nutrientFields && <NutrientOrder fields={nutrientFields} value={nutrient}
-        onChange={value => { setNutrient(value); setPage(0); }} />}
+      {nutrientFields && <NutrientOrder fields={nutrientFields} value={nutrient} direction={direction}
+        onChange={value => { setNutrient(value); setPage(0); }}
+        onDirectionChange={value => { setDirection(value); setPage(0); }} />}
       <PageSizeSelect size={pageSize} onChange={size => { setPageSize(size); setPage(0); }} />
     </div>
     {results.data?.total === 0 && <p className="empty small-empty">{t("noMatchingFilters")}</p>}
-    {!!results.data?.items.length && <RecipeTable picker rows={results.data.items} picked={picked} nutrient={nutrient}
+    {!!results.data?.items.length && <RecipeTable picker rows={results.data.items} picked={picked} nutrient={nutrient} direction={direction}
       onPick={row => setPicked(current => selectRows(current, [row], !current.has(row.id)))}
       onPickPage={(rows, selected) => setPicked(current => selectRows(current, rows, selected))} />}
   </Dialog>;

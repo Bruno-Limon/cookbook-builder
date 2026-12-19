@@ -177,7 +177,8 @@ td { overflow-wrap: anywhere }
 .recipe-table td:nth-child(2) { min-width: 170px }
 .recipe-nutrient-order small { display: block; font-size: .75rem; font-weight: normal }
 .recipe-nutrient-order { font-variant-numeric: tabular-nums }
-.nutrient-order { min-width: 10rem; max-width: min(100%, 19rem) }
+.nutrient-order { display: flex; align-items: flex-end; gap: .35rem; min-width: 10rem; max-width: min(100%, 19rem) }
+.nutrient-order label { flex: 1; min-width: 0 }
 .recipe-table-actions { width: 52px; text-align: center }
 .sort-header { padding: 0 }
 .sort-button {
@@ -409,6 +410,10 @@ dialog::backdrop { background: var(--scrim) }
 .dialog-with-actions > .dialog-body { min-height: 0; overflow: auto }
 .dialog-with-actions > .dialog-actions { margin: 0; padding: .65rem .95rem; border-top: 1px solid var(--line) }
 .dialog-actions > .pagination { margin-inline-end: auto; padding-top: 0 }
+.portion-ingredient-form { display: flex; flex-wrap: wrap; align-items: end; gap: .55rem .7rem; width: 100% }
+.portion-ingredient-form > .notice { flex: 0 0 100% }
+.portion-ingredient-form > strong { flex: 1 1 11rem; align-self: center; min-width: 0; overflow-wrap: anywhere }
+.portion-ingredient-form label { width: 7rem }
 .food-comparison[open] { display: flex; flex-direction: column; width: min(840px, calc(100vw - 32px)); overflow: hidden }
 .food-comparison > .dialog-heading { flex: none }
 .food-comparison > .dialog-body { display: flex; flex-direction: column; gap: .65rem; min-height: 0 }

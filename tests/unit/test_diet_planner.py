@@ -46,12 +46,37 @@ def test_weekly_report_scales_ranges_and_keeps_known_subtotals(contracts, sample
     assert result.totals["protein_g"] == NutrientTotal(CalorieAmount(18, 25.5), 2)
     assert result.totals["dietary_fiber_g"] == NutrientTotal(CalorieAmount(0, 0), 2)
     assert result.totals["water_g"] == NutrientTotal(None, 2)
+    assert list(result.contributions) == [meal.id for meal in meals[:2]]
+    first, second = (result.contributions[meal.id] for meal in meals[:2])
+    assert first["protein_g"] == NutrientTotal(CalorieAmount(6, 8.5), 1)
+    assert second["protein_g"] == NutrientTotal(CalorieAmount(12, 17), 1)
+    assert first["water_g"] == NutrientTotal(None, 1)
+    assert list(result.daily_totals) == [date(2026, 12, day) for day in range(14, 21)]
+    assert result.daily_totals[monday] == first
+    assert result.daily_totals[sunday] == second
+    assert result.daily_totals[date(2026, 12, 16)]["protein_g"] == NutrientTotal(CalorieAmount(0, 0), 0)
+    assert result.daily_totals[date(2026, 12, 16)]["water_g"] == NutrientTotal(CalorieAmount(0, 0), 0)
     assert result.totals["minerals.iron_mg"].amount.max == pytest.approx(5.1)
     assert result.totals["fatty_acids.ala_g"].amount.min == pytest.approx(1.8)
     assert not result.daily_references
     assert not result.daily_upper_limits
 
+    def available(ids):
+        assert ids == {meal.recipe_id for meal in meals[1:]}
+        return {recipe.id: recipe}
+
+    tuesday = date(2026, 12, 15)
+    rolling = report_nutrition(plan, sunday, "weekly", available, foods, week_start=tuesday)
+    assert (rolling.start, rolling.end, rolling.days, rolling.planned_days) == (tuesday, date(2026, 12, 21), 7, 2)
+    assert [entry.meal.id for entry in rolling.entries] == [meal.id for meal in meals[1:]]
+    assert rolling.totals["energy_kcal"] == NutrientTotal(CalorieAmount(250, 250), 1)
+    assert rolling.totals["protein_g"] == NutrientTotal(CalorieAmount(12, 17), 2)
+    assert rolling.contributions[meals[2].id]["protein_g"] == NutrientTotal(None, 1)
+    assert rolling.daily_totals[sunday]["protein_g"] == NutrientTotal(CalorieAmount(12, 17), 1)
+    assert rolling.daily_totals[date(2026, 12, 21)]["protein_g"] == NutrientTotal(None, 1)
+
     daily = report_nutrition(plan, sunday, "daily", selected, foods)
+    assert daily.daily_totals == {sunday: daily.totals}
     protein = nutrient_breakdown(plan, sunday, "protein_g", selected, foods)
     assert protein.total == daily.totals["protein_g"]
     assert [entry.meal_id for entry in protein.recipes] == [meals[1].id]

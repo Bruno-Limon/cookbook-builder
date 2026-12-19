@@ -1,6 +1,6 @@
 import { Download, Save, Trash2, X } from "lucide-react";
 import { lazy, Suspense, useCallback, useEffect, useId, useRef, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { api, apiUrl, json, saveRecord, useResource } from "./api";
 import { CardDesignControls, CourseColorsPage, defaultCardDesign } from "./CardDesign";
 import { hexColor } from "./ColorPicker";
@@ -12,7 +12,7 @@ import { CardPreview } from "./Preview";
 import { PrintButton } from "./Print";
 import { RecipeArtwork, RecipeDetails, RecipeIngredients, RecipeMethod } from "./RecipeFields";
 import { useRecipeCalories, type CalorieState } from "./recipeCalories";
-import type { ArtworkOptions, CardDesign, CourseColors, Library, LibraryRow, PhotoCrop, Recipe, Saved } from "./types";
+import type { ArtworkOptions, CardDesign, CourseColors, Ingredient, Library, LibraryRow, PhotoCrop, Recipe, Saved } from "./types";
 import { DiagnosticMessage, Dialog, ErrorBox, PageHeading, TabBar, useDirtyGuard } from "./ui";
 
 const NutritionOverview = lazy(() => import("./NutritionOverview").then(module => ({ default: module.NutritionOverview })));
@@ -34,10 +34,12 @@ function blankRecipe(): Recipe {
 
 export function RecipePage() {
   const { id = "new" } = useParams();
-  return <RecipeWorkspace key={id} id={id} />;
+  const location = useLocation();
+  const ingredients = id === "new" ? (location.state as { ingredients?: Ingredient[] } | null)?.ingredients : undefined;
+  return <RecipeWorkspace key={id === "new" ? location.key : id} id={id} initialIngredients={ingredients} />;
 }
 
-function RecipeWorkspace({ id }: { id: string }) {
+function RecipeWorkspace({ id, initialIngredients }: { id: string; initialIngredients?: Ingredient[] }) {
   const { t } = useLanguage();
   const isNew = id === "new";
   const navigate = useNavigate();
@@ -48,8 +50,8 @@ function RecipeWorkspace({ id }: { id: string }) {
   const resource = useResource<Saved<Recipe>>(isNew ? null : "/recipes/" + id, revision);
   const designResource = useResource<Saved<CardDesign>>(isNew ? null : "/recipes/" + id + "/card-design", revision);
   const paletteResource = useResource<CourseColors>("/course-colors");
-  const [recipe, setRecipe] = useState<Recipe | undefined>(() => isNew ? blankRecipe() : undefined);
-  const [tab, setTab] = useState<Tab>("details");
+  const [recipe, setRecipe] = useState<Recipe | undefined>(() => isNew ? { ...blankRecipe(), ingredients: initialIngredients ?? [] } : undefined);
+  const [tab, setTab] = useState<Tab>(initialIngredients?.length ? "ingredients" : "details");
   const [nutritionOpen, setNutritionOpen] = useState(false);
   const nutritionPanelId = useId();
   const nutritionButton = useRef<HTMLButtonElement>(null);
@@ -57,7 +59,7 @@ function RecipeWorkspace({ id }: { id: string }) {
   const [destination, setDestination] = useState("");
   const [token, setToken] = useState<string>();
   const [warnings, setWarnings] = useState<string[]>([]);
-  const [dirty, setDirty] = useState(false);
+  const [dirty, setDirty] = useState(!!initialIngredients?.length);
   const [busy, setBusy] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [error, setError] = useState<unknown>();

@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { useResource } from "./api";
 import { AssetChooser, AssetImport } from "./Assets";
 import { classificationLabel, dietaryFields, sourceTypes, statuses } from "./display";
-import { nutrientDisplayValue, nutrientText, nutrientUnit, type FoodRow } from "./foodCatalog";
+import { macroAmountText, nutrientDisplayValue, nutrientText, type FoodRow } from "./foodCatalog";
 import { useLanguage } from "./i18n";
 import { RecipeFoodField } from "./IngredientPicker";
 import type { MessageKey } from "./messages";
@@ -255,9 +255,7 @@ const calorieIssues = {
   quantity: "calorieNeedsAmount", unit: "calorieNeedsMass", density: "calorieNeedsDensity",
 } as const;
 
-const ingredientMacros = [
-  ["protein_g", "foodProtein"], ["total_fat_g", "foodFat"], ["total_carbohydrate_g", "foodCarbs"],
-] as const;
+const ingredientMacros = ["protein_g", "total_fat_g", "total_carbohydrate_g"] as const;
 
 export function RecipeIngredients({ recipe, update, error, calories }: RecipeFieldsProps & { calories: CalorieState }) {
   const { t, quantity, number } = useLanguage();
@@ -278,11 +276,7 @@ export function RecipeIngredients({ recipe, update, error, calories }: RecipeFie
     const energy = rowCalories(index);
     const amounts = calories.data?.nutrition.ingredient_amounts[index];
     if (!amounts) return energy;
-    const macros = ingredientMacros.map(([field, label]) => {
-      const amount = amounts[field];
-      const unit = nutrientUnit(field);
-      return t(label) + " " + (amount ? `${nutrientText(amount, unit, number)} ${unit}` : "—");
-    });
+    const macros = ingredientMacros.map(field => macroAmountText(field, amounts[field], { t, number }));
     return [energy, ...macros].join(" · ");
   }
   return <RecipeRows title="ingredients" addLabel="addIngredient" rowLabel="ingredientNumber" field="ingredients" rows={recipe.ingredients} blank={blankIngredient}

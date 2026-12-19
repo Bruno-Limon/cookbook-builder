@@ -1,23 +1,73 @@
-import { GripVertical, Info, Plus, SlidersHorizontal, Trash2, X } from "lucide-react";
-import { useCallback, useEffect, useId, useMemo, useRef, useState, type FormEvent } from "react";
-import { Link } from "react-router-dom";
+import { GripVertical, Info, Plus, ShoppingCart, SlidersHorizontal, Trash2, X } from "lucide-react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties, type FormEvent } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import { api, ApiError, json, query, useDebounced, useResource } from "./api";
 import { RecipePicker } from "./Catalog";
 import {
-  foodName, foodPath, nutrientKey, nutrientLabel, nutrientUnit, type FoodChoice, type FoodFields, type RankedFoodChoice,
+  foodPath, macroAmountText, nutrientKey, nutrientLabel, nutrientText, nutrientUnit,
+  type FoodFields, type NutrientTotals,
 } from "./foodCatalog";
 import { useLanguage, type Localizer } from "./i18n";
-import { IngredientPicker } from "./IngredientPicker";
+import { IngredientPortionDialog, parsePortionAmount, portionAmount } from "./PortionPicker";
 import { NutritionChart, ReferenceCaption, UpperLimitCaption, dailyAmount, groups, hiddenPlannerNutrients, msPerDay, plannerNutrients } from "./NutritionOverview";
-import type { Activity, DietReport, IngredientPortion, Meal, Period, Plan, PlannedItem, Portion, PreviewNutrition, Profile, RecipePortion, RecipeRow, SavedPlan } from "./types";
-import { Dialog, ErrorBox, moved, PageHeading, TabBar } from "./ui";
+import type { Activity, DietReport, Ingredient, Meal, Period, Plan, PlannedItem, Portion, Profile, RecipePortion, RecipeRow, Saved, SavedPlan, ShoppingList } from "./types";
+import { Dialog, ErrorBox, moved, PageHeading } from "./ui";
 
 type ReferenceDraft = { low: string; high: string };
-type PreviewDraft = { name: string; amount: string } & ({ recipe_id: string } | { food_id: string });
-type PreviewRequest = { date: string; period: Period; portions: Portion[]; token: string | null };
-type PlannerModal = "profile" | "targets" | "picker" | "ingredient" | "hotbar-recipes" | "hotbar-ingredient";
+type PlannerModal = "profile" | "targets" | "add-kind" | "picker" | "ingredient" | "hotbar-recipes" | "hotbar-ingredient" | "clear-day" | "shopping";
 
-const periods = [["daily", "plannerDaily"], ["weekly", "plannerWeekly"], ["monthly", "plannerMonthly"]] as const;
+// Tailwind palette swatches ordered to alternate hue families and lightness.
+const planColors = [
+  "light-dark(#0284c7, #38bdf8)", "light-dark(#be185d, #f472b6)",
+  "light-dark(#eab308, #fde047)", "light-dark(#1d4ed8, #2563eb)",
+  "light-dark(#475569, #cbd5e1)", "light-dark(#6b21a8, #a855f7)",
+  "light-dark(#0891b2, #67e8f9)", "#71717a",
+  "light-dark(#a21caf, #d946ef)", "light-dark(#155e75, #0e7490)",
+  "light-dark(#9ca3af, #f8fafc)", "light-dark(#4338ca, #818cf8)",
+] as const;
+
+// Sunday through Saturday. Keep a weekday's color when the calendar slides.
+const weekdayColors = [planColors[7], planColors[0], planColors[1], planColors[2], planColors[3], planColors[4], planColors[5]];
+
+function entryColor(slot: number) {
+  const color = planColors[slot % planColors.length];
+  const cycle = Math.floor(slot / planColors.length);
+  if (!cycle) return color;
+  // Longer plans can contain more than twelve entries. Alternate lighter and darker shades.
+  const blend = 20 + 55 * (1 - 1 / Math.ceil(cycle / 2));
+  return `color-mix(in srgb, ${color} ${100 - blend}%, var(--${cycle % 2 ? "ink" : "field"}))`;
+}
+
+function firstFreeSlot(used: Set<number>) {
+  let slot = 0;
+  while (used.has(slot)) slot++;
+  return slot;
+}
+
+function usePlanColors(entries: PlannedItem[] | undefined) {
+  const [previous, setPrevious] = useState<Record<string, number>>({});
+  const slots = useMemo(() => {
+    if (!entries) return previous;
+    const assigned: Record<string, number> = {};
+    for (const { meal } of entries) {
+      if (meal.id in previous) assigned[meal.id] = previous[meal.id];
+    }
+    const used = new Set(Object.values(assigned));
+    for (const { meal } of entries) {
+      if (meal.id in assigned) continue;
+      const slot = firstFreeSlot(used);
+      assigned[meal.id] = slot;
+      used.add(slot);
+    }
+    const unchanged = Object.keys(previous).length === entries.length &&
+      entries.every(({ meal }) => previous[meal.id] === assigned[meal.id]);
+    return unchanged ? previous : assigned;
+  }, [entries, previous]);
+  useEffect(() => { if (slots !== previous) setPrevious(slots); }, [slots, previous]);
+  const colors = Object.fromEntries(Object.entries(slots).map(([id, slot]) => [id, entryColor(slot)]));
+  return { colors, nextColor: entryColor(firstFreeSlot(new Set(Object.values(slots)))) };
+}
+
 const activities = [
   ["inactive", "plannerInactive"], ["low_active", "plannerLowActive"],
   ["active", "plannerActive"], ["very_active", "plannerVeryActive"],
@@ -34,9 +84,24 @@ function displayDate(value: string, language: Localizer["language"]) {
     .format(new Date(value + "T00:00:00Z"));
 }
 
-function periodLabel(report: DietReport, language: Localizer["language"]) {
-  const start = displayDate(report.start, language);
-  return report.start === report.end ? start : start + " – " + displayDate(report.end, language);
+function dateTime(day: string) {
+  return Date.parse(day + "T00:00:00Z");
+}
+
+function calendarDate(timestamp: number) {
+  return new Date(timestamp).toISOString().slice(0, 10);
+}
+
+const firstDate = dateTime("0001-01-01");
+const lastDate = dateTime("9999-12-31");
+const lastWeekStart = lastDate - 6 * msPerDay;
+
+function clampWeekStart(timestamp: number) {
+  return Math.max(firstDate, Math.min(lastWeekStart, timestamp));
+}
+
+function centeredWeekStart(day: string) {
+  return clampWeekStart(dateTime(day) - 3 * msPerDay);
 }
 
 function CustomReferences({ fields, references, onChange }: {
@@ -175,38 +240,6 @@ function TargetInfo({ report, fields, onClose }: { report?: DietReport; fields?:
   </Dialog>;
 }
 
-function IngredientPlanDialog({ label, busy, error, onAdd, onClose, nutrientFields, onPreview, suspended }: {
-  label: string; busy: boolean; error: unknown; onAdd: (portion: IngredientPortion) => void; onClose: () => void;
-  nutrientFields?: FoodFields; onPreview?: (food: FoodChoice, amount: string) => void; suspended?: boolean;
-}) {
-  const { t } = useLanguage();
-  const [picked, setPicked] = useState<FoodChoice>();
-  const [grams, setGrams] = useState("");
-  const [revision, setRevision] = useState(0);
-  const [nutrient, setNutrient] = useState("");
-  const gramsInput = useRef<HTMLInputElement>(null);
-  const catalog = useResource<{ items: RankedFoodChoice[] }>("/nutrition" + query({ nutrient }), revision);
-  const amount = Number(grams);
-  const validAmount = Number.isFinite(amount) && amount > 0;
-  return <IngredientPicker title={label} selectedId={picked?.id} onClose={onClose} suspended={suspended}
-    catalog={{ foods: (catalog.data ?? catalog.lastData)?.items, pending: catalog.pending, error: catalog.error, refresh: () => setRevision(value => value + 1) }}
-    nutrientOrder={nutrientFields && { fields: nutrientFields, value: nutrient, onChange: setNutrient }}
-    onPick={food => { setPicked(food); gramsInput.current?.focus(); }} actions={
-      <form className="diet-ingredient-form" onSubmit={event => {
-        event.preventDefault();
-        if (picked && validAmount) onAdd({ food_id: picked.id, grams: amount });
-      }}>
-        <ErrorBox error={error} />
-        <strong>{picked ? foodName(picked) : t("chooseIngredient")}</strong>
-        <label>{t("plannerIngredientGrams")}<input type="number" ref={gramsInput} min="0" step="any" required
-          value={grams} onChange={event => setGrams(event.target.value)} /></label>
-        {onPreview && <button type="button" className="button" disabled={!picked || busy}
-          onClick={() => picked && onPreview(picked, grams || "100")}>{t("seePreview")}</button>}
-        <button type="submit" className="button primary" disabled={!picked || !validAmount || busy}>{label}</button>
-      </form>
-    } />;
-}
-
 function portionKey(portion: Portion) {
   return "food_id" in portion ? `food:${portion.food_id}` : `recipe:${portion.recipe_id}`;
 }
@@ -299,99 +332,32 @@ function Hotbar({ plan, busy, onPinRecipes, onPinIngredient, onAdd, onRemove, on
   </section>;
 }
 
-function plannedAmount(meal: Meal) {
-  return "grams" in meal ? meal.grams : meal.servings;
-}
+const rowMacros = ["protein_g", "total_carbohydrate_g", "total_fat_g"] as const;
 
-function parsePortionAmount(value: string) {
-  const amount = Number(value);
-  return Number.isFinite(amount) && amount > 0 ? amount : undefined;
-}
-
-function previewPortions(drafts: PreviewDraft[] | undefined): Portion[] | undefined {
-  if (!drafts?.length) return undefined;
-  const portions: Portion[] = [];
-  for (const draft of drafts) {
-    const amount = parsePortionAmount(draft.amount);
-    if (amount === undefined) return undefined;
-    portions.push("food_id" in draft ? { food_id: draft.food_id, grams: amount } : { recipe_id: draft.recipe_id, servings: amount });
-  }
-  return portions;
-}
-
-function useNutritionPreview(request: PreviewRequest | undefined) {
-  const body = request ? JSON.stringify(request) : null;
-  const context = request ? JSON.stringify([request.date, request.period, request.token, request.portions.map(portionKey)]) : null;
-  const preview = useResource<PreviewNutrition>(body === null ? null : endpoints + "/preview", 0,
-    { body: body ?? undefined, context, delay: 180 });
-  const displayed = preview.data ?? (preview.pending ? preview.lastDataForContext : undefined);
-  return { ...preview, displayed };
-}
-
-function AdditionPreview({ drafts, day, pending, valid, ready, busy, error, onChange, onAdd, onBack, onClose, onReload }: {
-  drafts: PreviewDraft[]; day: string; pending: boolean; valid: boolean; ready: boolean; busy: boolean;
-  error: unknown; onChange: (index: number, amount: string) => void; onAdd: () => void;
-  onBack: () => void; onClose: () => void; onReload: () => void;
+function MealRow({ entry, color, nutrition, quantity, selected, busy, onSelect, onEditAmount, onApplyAmounts, onRemove }: {
+  entry: PlannedItem; color: string; nutrition: NutrientTotals | undefined; quantity: string; selected: boolean; busy: boolean;
+  onSelect: () => void; onEditAmount: (quantity: string) => void; onApplyAmounts: () => void; onRemove: () => void;
 }) {
-  const { t, language } = useLanguage();
-  const panel = useRef<HTMLElement>(null);
-  const firstInput = useRef<HTMLInputElement>(null);
-  useEffect(() => {
-    panel.current?.scrollIntoView({ block: "start" });
-    firstInput.current?.focus({ preventScroll: true });
-  }, []);
-  const conflict = error instanceof ApiError && error.status === 409;
-  return <section ref={panel} className="diet-add-preview" aria-label={t("plannerPreviewHeading")}>
-    <header className="diet-preview-heading">
-      <h2>{t("plannerPreviewHeading")}</h2><span className="muted">{displayDate(day, language)}</span>
-    </header>
-    <div className="diet-preview-choices">
-      {drafts.map((draft, index) => {
-        const ingredient = "food_id" in draft;
-        return <div key={ingredient ? draft.food_id : draft.recipe_id} className="diet-preview-choice">
-          <strong>{draft.name}</strong>
-          <label>{t(ingredient ? "plannerIngredientGrams" : "plannerServings")}
-            <input ref={index === 0 ? firstInput : undefined} type="number" min="0" step="any" required
-              value={draft.amount} disabled={busy} aria-invalid={parsePortionAmount(draft.amount) === undefined || undefined}
-              onChange={event => onChange(index, event.target.value)} />
-          </label>
-        </div>;
-      })}
-    </div>
-    <div className="diet-plan-actions diet-preview-actions">
-      <button type="button" className="button small" disabled={busy} onClick={onBack}>{t("plannerBackToChoices")}</button>
-      <button type="button" className="button primary small" disabled={busy || !ready || conflict} onClick={onAdd}>
-        <Plus size={15} aria-hidden="true" />{t("plannerAddPreview")}</button>
-      <button type="button" className="icon-button" aria-label={t("plannerClosePreview")} disabled={busy} onClick={onClose}>
-        <X size={18} aria-hidden="true" /></button>
-    </div>
-    {!valid && <p className="muted" role="status">{t("plannerPreviewAmountRequired")}</p>}
-    {pending && <p className="muted" role="status">{t("updatingPreview")}</p>}
-    <ErrorBox error={error} />
-    {conflict && <button className="button small" type="button" onClick={onReload}>{t("plannerReload")}</button>}
-  </section>;
-}
-
-function MealRow({ entry, quantity, busy, onEditDate, onEditAmount, onApplyAmounts, onRemove }: {
-  entry: PlannedItem; quantity: string; busy: boolean; onEditDate: (day: string) => void;
-  onEditAmount: (quantity: string) => void; onApplyAmounts: () => void; onRemove: () => void;
-}) {
-  const { t } = useLanguage();
+  const locale = useLanguage();
+  const { t, number } = locale;
   const { meal } = entry;
   const ingredient = "food_id" in meal;
-  const [day, setDay] = useState(meal.date);
-  const dateChanged = day !== meal.date;
-  const invalidAmount = quantity !== "" && parsePortionAmount(quantity) === undefined;
+  const invalidAmount = parsePortionAmount(quantity) === undefined;
   const name = entry.name ?? t(ingredient ? "foodEntryUnavailable" : "plannerDeletedRecipe");
-  return <li><form className="diet-meal" onSubmit={event => {
-    event.preventDefault();
-    if (dateChanged && day) onEditDate(day);
-  }}>
+  const energy = nutrition?.energy_kcal?.amount;
+  const summary = [
+    t("caloriesValue", { value: energy ? nutrientText(energy, "kcal", number) : "—" }),
+    ...rowMacros.map(field => macroAmountText(field, nutrition?.[field]?.amount, locale)),
+  ].join(" · ");
+  return <li className="diet-plan-row" data-meal-id={meal.id} data-selected={selected || undefined}
+    style={{ "--entry-color": color } as CSSProperties}><div className="diet-meal">
+    <input type="checkbox" checked={selected} onChange={onSelect} aria-label={t("selectNamed", { name })} />
     <div className="diet-meal-name">
       {entry.name ? <Link to={ingredient ? foodPath(meal.food_id) : "/recipes/" + meal.recipe_id}>{name}</Link> : <strong>{name}</strong>}
-      {entry.incomplete && <span className="muted">{t("plannerIncompleteRecipe")}</span>}
+      {ingredient && entry.name && <small className="muted">{entry.food_group ?? t("uncategorizedFoodGroup")}</small>}
+      {entry.incomplete && <small className="muted">{t("plannerIncompleteRecipe")}</small>}
     </div>
-    <label>{t("plannerMealDate")}<input type="date" value={day} onChange={event => setDay(event.target.value)} required /></label>
+    <span className="muted diet-meal-nutrition">{summary}</span>
     <label>{t(ingredient ? "plannerIngredientGrams" : "plannerServings")}<input type="number" value={quantity}
       aria-invalid={invalidAmount || undefined}
       onChange={event => onEditAmount(event.target.value)} min="0" step="any" required onKeyDown={event => {
@@ -400,16 +366,18 @@ function MealRow({ entry, quantity, busy, onEditDate, onEditAmount, onApplyAmoun
           onApplyAmounts();
         }
       }} /></label>
-    {dateChanged && <button className="button" disabled={busy || !day}>{t("save")}</button>}
-    <button className="icon-button remove" type="button" disabled={busy} onClick={onRemove}
-      aria-label={t("plannerRemoveItem", { name })}><Trash2 size={17} aria-hidden="true" /></button>
-  </form></li>;
+    <button className="icon-button" type="button" disabled={busy} onClick={onRemove}
+      aria-label={t("plannerRemoveItem", { name })}><X size={17} aria-hidden="true" /></button>
+  </div></li>;
 }
 
 export default function DietPlanner() {
   const { t, language } = useLanguage();
+  const navigate = useNavigate();
   const [period, setPeriod] = useState<Period>("daily");
   const [day, setDay] = useState(() => localDate(new Date()));
+  const [weekStart, setWeekStart] = useState(() => centeredWeekStart(day));
+  const [selected, setSelected] = useState<Set<string>>(() => new Set());
   const [revision, setRevision] = useState(0);
   const [reload, setReload] = useState(0);
   const [saved, setSaved] = useState<SavedPlan>();
@@ -419,24 +387,79 @@ export default function DietPlanner() {
   const [portionDrafts, setPortionDrafts] = useState<Record<string, string>>({});
   const settledPortions = useDebounced(portionDrafts, 300);
   const attemptedPortions = useRef<typeof portionDrafts>(undefined);
-  const [modal, setActiveModal] = useState<PlannerModal>();
-  const [previewDrafts, setPreviewDrafts] = useState<PreviewDraft[]>();
-  const setModal = useCallback((next: PlannerModal | undefined) => {
-    setPreviewDrafts(undefined);
-    setActiveModal(next);
-  }, []);
+  const [modal, setModal] = useState<PlannerModal>();
+  const rows = useRef<HTMLUListElement>(null);
+  const focusEntry = useRef<string | undefined>(undefined);
   const current = useResource<SavedPlan>(endpoints, reload);
   const fields = useResource<FoodFields>("/nutrition/fields");
-  const report = useResource<DietReport>(endpoints + "/report" + query({ date: day, period }), revision);
+  const weekDays = Array.from({ length: 7 }, (_, index) => calendarDate(weekStart + index * msPerDay));
+  const dayColors = Object.fromEntries(weekDays.map(date => [date, weekdayColors[new Date(dateTime(date)).getUTCDay()]]));
+  const reportStart = period === "weekly" ? weekDays[0] : day;
+  const reportEnd = period === "weekly" ? weekDays[6] : day;
+  const report = useResource<DietReport>(endpoints + "/report" + query({
+    date: reportStart, period, week_start: period === "weekly" ? reportStart : undefined,
+  }), revision);
   const plan = saved ?? current.data;
   const planEntries = plan?.record.entries;
+  const plannedDates = new Set(planEntries?.map(meal => meal.date));
+  const plannedDays = weekDays.filter(date => plannedDates.has(date)).length;
+  const canClearDay = plannedDates.has(day);
   const savedMeals = useMemo(() => new Map(planEntries?.map(meal => [meal.id, meal])), [planEntries]);
-  const displayedReport = report.lastDataForContext;
+  const lastReport = report.lastData;
+  const rowReport = lastReport && lastReport.start <= day && day <= lastReport.end ? lastReport : undefined;
+  const currentReport = report.lastDataForContext;
+  const chartReport = currentReport?.start === reportStart && currentReport.end === reportEnd &&
+    (period === "daily" || currentReport.daily_totals) ? currentReport : undefined;
   const ingredientModal = modal === "ingredient" || modal === "hotbar-ingredient";
-  const previewing = previewDrafts !== undefined;
-  const portions = previewPortions(previewDrafts);
-  const preview = useNutritionPreview(portions && plan ? { date: day, period, portions, token: plan.token } : undefined);
-  const previewError = preview.error ?? (previewing ? error : undefined);
+  const recipeModal = modal === "picker" || modal === "hotbar-recipes";
+  const dayEntries = useMemo(() => rowReport?.entries.filter(({ meal }) => meal.date === day), [rowReport?.entries, day]);
+  const { colors, nextColor } = usePlanColors(dayEntries);
+  const entries = dayEntries?.flatMap(entry => {
+    const meal = savedMeals.get(entry.meal.id);
+    return meal?.date === day ? [{ ...entry, meal }] : [];
+  }) ?? [];
+  const allSelected = entries.length > 0 && entries.every(({ meal }) => selected.has(meal.id));
+  const ingredients: Ingredient[] = entries.flatMap(({ meal, name, food_name }) => {
+    if (!selected.has(meal.id) || !("food_id" in meal)) return [];
+    return [{
+      name: food_name ?? name, food_id: meal.food_id, quantity: meal.grams,
+      original_text: name ? `${meal.grams} g ${name}` : "", group: null, optional: null,
+    }];
+  });
+  const canBuild = !!report.data && ingredients.length > 0 &&
+    Object.entries(portionDrafts).every(([id, value]) => {
+      const meal = savedMeals.get(id);
+      if (!meal) return true;
+      const amount = parsePortionAmount(value);
+      if (amount === undefined) return !selected.has(id) || !("food_id" in meal);
+      return amount === portionAmount(meal);
+    });
+  const shoppingWeekEntries = planEntries?.filter(meal => meal.date >= weekDays[0] && meal.date <= weekDays[6]) ?? [];
+  const shoppingDayEntries = shoppingWeekEntries.filter(meal => meal.date === day);
+  const pendingPortions = Object.entries(portionDrafts).some(([id, value]) => {
+    const meal = savedMeals.get(id);
+    const amount = parsePortionAmount(value);
+    return !!meal && amount !== undefined && amount !== portionAmount(meal);
+  });
+  function shoppingAmountsReady(scope: Meal[]) {
+    return !pendingPortions && scope.every(meal =>
+      portionDrafts[meal.id] === undefined || parsePortionAmount(portionDrafts[meal.id]) === portionAmount(meal));
+  }
+  const canShopDay = !!plan && !busy && !!shoppingDayEntries.length && shoppingAmountsReady(shoppingDayEntries);
+  const canShopWeek = !!plan && !busy && !!shoppingWeekEntries.length && shoppingAmountsReady(shoppingWeekEntries);
+  const today = localDate(new Date());
+  const weekDayLabel = new Intl.DateTimeFormat(language, { weekday: "short", timeZone: "UTC" });
+  const weekDateLabel = new Intl.DateTimeFormat(language, { month: "short", day: "numeric", timeZone: "UTC" });
+  const fullDateLabel = new Intl.DateTimeFormat(language, { dateStyle: "full", timeZone: "UTC" });
+
+  useEffect(() => {
+    const id = focusEntry.current;
+    if (!id || !report.data) return;
+    const row = rows.current?.querySelector<HTMLElement>(`[data-meal-id="${id}"]`);
+    focusEntry.current = undefined;
+    row?.scrollIntoView({ block: "nearest" });
+    row?.querySelector<HTMLInputElement>('input[type="number"]')?.focus({ preventScroll: true });
+  }, [report.data]);
 
   const save = useCallback(async (next: Plan, closeModal = true) => {
     if (!plan || saving.current) return;
@@ -446,10 +469,14 @@ export default function DietPlanner() {
     try {
       const updated = await api<SavedPlan>(endpoints, json({ record: next, token: plan.token }, "PUT"));
       setSaved(updated);
+      const amounts = new Map(updated.record.entries.map(meal => [meal.id, portionAmount(meal)]));
+      setSelected(ids => {
+        const remaining = new Set([...ids].filter(id => amounts.has(id)));
+        return remaining.size === ids.size ? ids : remaining;
+      });
       setPortionDrafts(drafts => {
         const edits = Object.entries(drafts);
         if (!edits.length) return drafts;
-        const amounts = new Map(updated.record.entries.map(meal => [meal.id, plannedAmount(meal)]));
         // A draft may have changed after this request started.
         const remaining = edits.filter(([id, value]) => amounts.has(id) && amounts.get(id) !== parsePortionAmount(value));
         return remaining.length === edits.length ? drafts : Object.fromEntries(remaining);
@@ -469,7 +496,7 @@ export default function DietPlanner() {
     const entries = plan.record.entries.map(meal => {
       const draft = portionDrafts[meal.id];
       const amount = draft === undefined ? undefined : parsePortionAmount(draft);
-      if (amount === undefined || amount === plannedAmount(meal)) return meal;
+      if (amount === undefined || amount === portionAmount(meal)) return meal;
       return "grams" in meal ? { ...meal, grams: amount } : { ...meal, servings: amount };
     });
     if (entries.every((meal, index) => meal === plan.record.entries[index])) return;
@@ -482,8 +509,9 @@ export default function DietPlanner() {
   }, [busy, portionDrafts, settledPortions, savePortions]);
 
   function addPortions(portions: Portion[], closeModal = true) {
-    if (!plan || !portions.length) return;
+    if (!plan || !portions.length || saving.current) return;
     const entries = portions.map(portion => ({ ...portion, id: crypto.randomUUID(), date: day }));
+    focusEntry.current = entries.at(-1)?.id;
     void save({ ...plan.record, entries: [...plan.record.entries, ...entries] }, closeModal);
   }
 
@@ -504,20 +532,53 @@ export default function DietPlanner() {
     saveHotbar(plan.record.hotbar.filter(item => portionKey(item) !== key));
   }
 
-  function stepPeriod(direction: -1 | 1) {
-    const value = new Date(day + "T00:00:00Z");
-    if (period === "monthly") {
-      value.setUTCDate(1);
-      value.setUTCMonth(value.getUTCMonth() + direction);
-    } else {
-      value.setTime(value.getTime() + direction * (period === "weekly" ? 7 : 1) * msPerDay);
+  async function generateShoppingList(scope: Period) {
+    if (!plan || saving.current || !(scope === "daily" ? canShopDay : canShopWeek)) return;
+    saving.current = true;
+    setBusy(true);
+    setError(undefined);
+    try {
+      const name = scope === "daily" ? t("shoppingDayName", { date: displayDate(day, language) })
+        : t("shoppingWeekName", { start: displayDate(weekDays[0], language), end: displayDate(weekDays[6], language) });
+      const created = await api<Saved<ShoppingList>>("/shopping-lists/from-plan", json({
+        name, date: day, period: scope, week_start: scope === "weekly" ? weekDays[0] : undefined, token: plan.token,
+      }));
+      setModal(undefined);
+      void navigate("/shopping-lists/" + created.record.id);
+    } catch (reason) {
+      setError(reason);
+    } finally {
+      saving.current = false;
+      setBusy(false);
     }
-    if (value.getUTCFullYear() >= 1 && value.getUTCFullYear() <= 9999) setDay(value.toISOString().slice(0, 10));
   }
 
-  function updateMealDate(id: string, date: string) {
-    if (!plan) return;
-    void save({ ...plan.record, entries: plan.record.entries.map(entry => entry.id === id ? { ...entry, date } : entry) }, false);
+  function chooseDay(next: string) {
+    if (next === day) return;
+    savePortions();
+    setDay(next);
+    setSelected(new Set());
+    focusEntry.current = undefined;
+  }
+
+  function stepCalendar(direction: -1 | 1) {
+    const start = clampWeekStart(weekStart + direction * msPerDay);
+    setWeekStart(start);
+    chooseDay(calendarDate(start + dateTime(day) - weekStart));
+  }
+
+  function chooseCalendarDate(date: string) {
+    setWeekStart(centeredWeekStart(date));
+    chooseDay(date);
+  }
+
+  function toggleSelection(id: string) {
+    setSelected(ids => {
+      const next = new Set(ids);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
   }
 
   function reloadPlan() {
@@ -525,13 +586,9 @@ export default function DietPlanner() {
     setError(undefined);
     setSaved(undefined);
     setPortionDrafts({});
+    setSelected(new Set());
     setReload(value => value + 1);
     setRevision(value => value + 1);
-  }
-
-  function startPreview(drafts: PreviewDraft[]) {
-    setError(undefined);
-    setPreviewDrafts(drafts);
   }
 
   return <div className="diet-planner">
@@ -542,79 +599,137 @@ export default function DietPlanner() {
         setModal("profile");
       }}><SlidersHorizontal size={17} />{t("plannerProfile")}</button>
     </>} />
-    <ErrorBox error={current.error ?? fields.error ?? report.error ?? (modal === "profile" || ingredientModal || previewing ? undefined : error)} />
-    {!previewing && error instanceof ApiError && error.status === 409 &&
+    <ErrorBox error={current.error ?? fields.error ?? report.error ?? (modal === "profile" || modal === "clear-day" || modal === "shopping" || ingredientModal || recipeModal ? undefined : error)} />
+    {error instanceof ApiError && error.status === 409 &&
       <button className="button" type="button" onClick={reloadPlan}>{t("plannerReload")}</button>}
-    <section className="diet-period" aria-label={t("plannerPeriod")}>
-      <TabBar selected={period} tabs={periods} name="plannerPeriod" onSelect={setPeriod} />
-      <div className="diet-date-navigation">
-        <button className="button" type="button" aria-label={t("plannerPrevious")} onClick={() => stepPeriod(-1)}>‹</button>
-        <input type="date" aria-label={t("plannerSelectDate")} min="0001-01-01" max="9999-12-31" value={day}
-          onChange={event => { if (event.target.validity.valid && event.target.value) setDay(event.target.value); }} />
-        <button className="button" type="button" aria-label={t("plannerNext")} onClick={() => stepPeriod(1)}>›</button>
-        <button className="text-button" type="button" onClick={() => setDay(localDate(new Date()))}>{t("plannerToday")}</button>
-      </div>
-      <div className="diet-period-label" aria-live="polite">
-        {report.data && <><strong>{periodLabel(report.data, language)}</strong>
-          <span className="muted">{t("plannerDaysPlanned", { planned: report.data.planned_days, days: report.data.days })}</span></>}
-      </div>
-    </section>
-    <Hotbar plan={plan} busy={busy} onPinRecipes={() => setModal("hotbar-recipes")}
+    <Hotbar plan={plan} busy={busy} onPinRecipes={() => { setError(undefined); setModal("hotbar-recipes"); }}
       onPinIngredient={() => { setError(undefined); setModal("hotbar-ingredient"); }}
       onAdd={portion => addPortions([portion], false)} onRemove={removePin} onReorder={saveHotbar} />
     <section aria-labelledby="diet-plan-heading" className="diet-plan">
-      <header><h2 id="diet-plan-heading">{t("plannerPlannedItems")}</h2>
+      <header>
+        <div>
+          <h2 id="diet-plan-heading">{t("plannerPlannedItems")}</h2>
+          <div className="diet-period-label muted" aria-live="polite">
+            <span>{displayDate(day, language)}</span>
+            {plan && <span>{t("plannerDaysPlanned", { planned: plannedDays, days: weekDays.length })}</span>}
+          </div>
+          <button type="button" className="button small diet-generate-shopping" disabled={!plan || !shoppingWeekEntries.length}
+            onClick={() => { setError(undefined); setModal("shopping"); savePortions(); }} aria-haspopup="dialog">
+            <ShoppingCart size={16} aria-hidden="true" />{t("shoppingGenerate")}
+          </button>
+        </div>
+        <div className="diet-period">
+          <div className="diet-date-navigation">
+            <button className="button small" type="button" aria-label={t("plannerPrevious")}
+              disabled={weekStart === firstDate} onClick={() => stepCalendar(-1)}>‹</button>
+            <div className="diet-week-days" role="group" aria-label={t("plannerWeekDays")}>
+              {weekDays.map(date => {
+                const value = new Date(dateTime(date));
+                return <button key={date} type="button" className="diet-calendar-day" data-date={date}
+                  data-week-color={period === "weekly" || undefined}
+                  style={period === "weekly" ? { "--day-color": dayColors[date] } as CSSProperties : undefined}
+                  aria-label={fullDateLabel.format(value)} aria-current={date === today ? "date" : undefined}
+                  aria-pressed={date === day} onClick={() => chooseDay(date)}>
+                  <span>{weekDayLabel.format(value)}</span><strong>{weekDateLabel.format(value)}</strong>
+                </button>;
+              })}
+            </div>
+            <button className="button small" type="button" aria-label={t("plannerNext")}
+              disabled={weekStart === lastWeekStart} onClick={() => stepCalendar(1)}>›</button>
+            <input type="date" aria-label={t("plannerSelectDate")} title={t("plannerSelectDate")}
+              min="0001-01-01" max="9999-12-31" value={day}
+              onChange={event => {
+                if (event.target.validity.valid && event.target.value) chooseCalendarDate(event.target.value);
+              }} />
+          </div>
+        </div>
         <div className="diet-plan-actions">
-          <button type="button" className="button primary" disabled={!plan || busy} onClick={() => setModal("picker")}>
-            <Plus size={17} />{t("plannerAddRecipes")}</button>
-          <button type="button" className="button" disabled={!plan || busy} onClick={() => {
+          <button type="button" className="button small" disabled={!entries.length}
+            onClick={() => setSelected(new Set(allSelected ? [] : entries.map(({ meal }) => meal.id)))}>
+            {t(allSelected ? "clearSelection" : "plannerSelectAll")}
+          </button>
+          <button type="button" className="button small" disabled={busy || !canBuild} onClick={() =>
+            void navigate("/recipes/new", { state: { ingredients } })}>{t("plannerBuildRecipe")}</button>
+          <button type="button" className="button small remove" disabled={busy || !canClearDay} onClick={() => {
             setError(undefined);
-            setModal("ingredient");
-          }}><Plus size={17} />{t("plannerAddIngredient")}</button>
+            setModal("clear-day");
+          }}><Trash2 size={15} aria-hidden="true" />{t("plannerClearDay")}</button>
         </div>
       </header>
-      {displayedReport?.entries.length === 0 && <p className="muted diet-empty">{t("plannerEmpty")}</p>}
-      {!!displayedReport?.entries.length && <ul>{displayedReport.entries.map(entry => {
-        const meal = savedMeals.get(entry.meal.id);
-        if (!meal || meal.date < displayedReport.start || meal.date > displayedReport.end) return null;
-        return <MealRow entry={{ ...entry, meal }} key={meal.id + "/" + meal.date} busy={busy}
-          quantity={portionDrafts[meal.id] ?? String(plannedAmount(meal))}
+      {!!entries.length && <ul ref={rows}>{entries.map(entry => {
+        const { meal } = entry;
+        return <MealRow entry={entry} key={meal.id} busy={busy} color={colors[meal.id]}
+          nutrition={rowReport?.contributions?.[meal.id]} selected={selected.has(meal.id)} onSelect={() => toggleSelection(meal.id)}
+          quantity={portionDrafts[meal.id] ?? String(portionAmount(meal))}
           onEditAmount={value => setPortionDrafts(drafts => ({ ...drafts, [meal.id]: value }))}
-          onApplyAmounts={savePortions} onEditDate={date => updateMealDate(meal.id, date)}
+          onApplyAmounts={savePortions}
           onRemove={() => plan && void save({ ...plan.record, entries: plan.record.entries.filter(item => item.id !== meal.id) }, false)} />;
       })}</ul>}
+      <div className="diet-plan-add">
+        <button type="button" className="diet-plan-new" style={{ "--entry-color": nextColor } as CSSProperties}
+          disabled={!plan || busy || report.pending} onClick={() => {
+            setError(undefined);
+            setModal("add-kind");
+            savePortions();
+          }} aria-haspopup="dialog">
+          <Plus size={29} aria-hidden="true" />{t("plannerAddChoice")}
+        </button>
+      </div>
+      {report.data && (!report.data.contributions || !chartReport) && <p className="notice error" role="alert">{t("plannerServerUpdate")}</p>}
     </section>
     {(report.pending || current.pending || fields.pending) && <p role="status" className="muted">{t("plannerLoading")}</p>}
-    {previewDrafts && <AdditionPreview drafts={previewDrafts} day={day} pending={preview.pending} valid={!!portions}
-      busy={busy} ready={!!preview.data && !!report.data && !!fields.data} error={previewError} onReload={reloadPlan}
-      onChange={(index, amount) => setPreviewDrafts(drafts => drafts?.map((draft, position) =>
-        position === index ? { ...draft, amount } : draft))}
-      onAdd={() => { if (portions) addPortions(portions); }}
-      onBack={() => { setError(undefined); setPreviewDrafts(undefined); }}
-      onClose={() => { setError(undefined); setModal(undefined); }} />}
-    {fields.data && report.lastData && <div hidden={!displayedReport}>
-      <NutritionChart fields={fields.data} report={displayedReport ?? report.lastData} day={day} revision={revision}
-        preview={report.data && preview.displayed} previewing={previewing} onProfile={() => {
+    <NutritionChart fields={fields.data} report={chartReport} revision={revision}
+      period={period} onPeriod={setPeriod} colors={colors} dayColors={dayColors} onProfile={() => {
         setError(undefined);
         setModal("profile");
       }} />
-    </div>}
-    {(modal === "picker" || modal === "hotbar-recipes") && <RecipePicker
-      nutrientFields={modal === "picker" ? fields.data : undefined}
-      suspended={previewing} onPreview={modal === "picker" ? rows => startPreview(rows.map(row => ({
-        name: row.name, recipe_id: row.id, amount: "1",
-      }))) : undefined}
-      title={modal === "hotbar-recipes" ? t("plannerPinRecipes") : undefined} onClose={() => setModal(undefined)} onAdd={rows => {
-        setModal(undefined);
+    {modal === "add-kind" && <Dialog title={t("plannerAddChoice")} onClose={() => setModal(undefined)}>
+      <div className="diet-plan-kind">
+        <button type="button" className="button" onClick={() => setModal("picker")}>{t("recipe")}</button>
+        <button type="button" className="button" onClick={() => setModal("ingredient")}>{t("ingredient")}</button>
+      </div>
+    </Dialog>}
+    {modal === "shopping" && <Dialog title={t("shoppingGenerate")} onClose={() => { if (!busy) setModal(undefined); }}>
+      <div className="form-stack">
+        <p>{t("shoppingChoosePeriod")}</p>
+        <div className="diet-plan-kind diet-shopping-options">
+          <button type="button" className="button" disabled={!canShopDay} onClick={() => void generateShoppingList("daily")}
+            aria-label={t("shoppingDay")}>
+            <strong>{t("shoppingDay")}</strong><span>{displayDate(day, language)}</span>
+            <small>{t("shoppingPlanCount", { count: shoppingDayEntries.length })}</small>
+          </button>
+          <button type="button" className="button" disabled={!canShopWeek} onClick={() => void generateShoppingList("weekly")}
+            aria-label={t("shoppingWeek")}>
+            <strong>{t("shoppingWeek")}</strong><span>{displayDate(weekDays[0], language)} – {displayDate(weekDays[6], language)}</span>
+            <small>{t("shoppingPlanCount", { count: shoppingWeekEntries.length })}</small>
+          </button>
+        </div>
+        {busy && <p className="muted" role="status">{t("plannerSaving")}</p>}
+        {!busy && !shoppingAmountsReady(shoppingWeekEntries) && <p className="muted">{t("shoppingFinishAmounts")}</p>}
+        <ErrorBox error={error} />
+      </div>
+    </Dialog>}
+    {modal === "clear-day" && plan && <Dialog title={t("plannerClearDay")} onClose={() => { if (!busy) setModal(undefined); }}
+      actions={<>
+        <button type="button" className="button" disabled={busy} onClick={() => setModal(undefined)}>{t("cancel")}</button>
+        <button type="button" className="button danger" disabled={busy || !canClearDay} onClick={() =>
+          void save({ ...plan.record, entries: plan.record.entries.filter(meal => meal.date !== day) })}>{t("plannerClearDay")}</button>
+      </>}>
+      <p>{t("plannerClearDayPrompt", { date: displayDate(day, language) })}</p>
+      <ErrorBox error={error} />
+    </Dialog>}
+    {recipeModal && <RecipePicker
+      nutrientFields={modal === "picker" ? fields.data : undefined} busy={busy} saveError={error}
+      title={modal === "hotbar-recipes" ? t("plannerPinRecipes") : undefined}
+      onClose={() => setModal(undefined)} onAdd={rows => {
         const portions = recipePortions(rows);
         if (modal === "hotbar-recipes") pinPortions(portions);
         else addPortions(portions);
       }} />}
-    {ingredientModal && <IngredientPlanDialog label={t(modal === "hotbar-ingredient" ? "plannerPinIngredient" : "plannerAddIngredient")}
+    {ingredientModal && <IngredientPortionDialog
+      label={t(modal === "hotbar-ingredient" ? "plannerPinIngredient" : "plannerAddIngredient")}
+      initialGrams={modal === "ingredient" ? "100" : ""}
       nutrientFields={modal === "ingredient" ? fields.data : undefined}
-      suspended={previewing} onPreview={modal === "ingredient" ? (food, amount) => startPreview([
-        { name: foodName(food), food_id: food.id, amount },
-      ]) : undefined}
       busy={busy} error={error} onClose={() => setModal(undefined)} onAdd={portion => {
         if (modal === "hotbar-ingredient") pinPortions([portion]);
         else addPortions([portion]);

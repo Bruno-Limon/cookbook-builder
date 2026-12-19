@@ -152,3 +152,13 @@ export function nutrientText(amount: number | AmountRange, unit: string, format:
   const number = (value: number) => format(nutrientDisplayValue(value, unit));
   return typeof amount === "number" ? number(amount) : rangeText(amount, number);
 }
+
+const macroLabels = {
+  protein_g: "foodProtein", total_carbohydrate_g: "foodCarbs", total_fat_g: "foodFat",
+} as const;
+
+export function macroAmountText(field: keyof typeof macroLabels, amount: AmountRange | null | undefined,
+  { t, number }: Pick<Localizer, "t" | "number">): string {
+  const unit = nutrientUnit(field);
+  return t(macroLabels[field]) + " " + (amount ? `${nutrientText(amount, unit, number)} ${unit}` : "—");
+}

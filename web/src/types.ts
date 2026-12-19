@@ -1,4 +1,4 @@
-import type { NutrientTotals } from "./foodCatalog";
+import type { AmountRange, NutrientTotals } from "./foodCatalog";
 
 export type Status = "draft" | "reviewed" | "published" | "archived";
 export type Dietary = Record<"vegetarian" | "vegan" | "gluten_free" | "dairy_free", boolean | null>;
@@ -105,7 +105,7 @@ export type CourseColors = Saved<Record<string, string>> & { defaults: Record<st
 export type Preview = { html: string; height_mm?: number; photo_sources?: PhotoSources; warnings?: string[] };
 export type BookPreview = { html: string; sheet: number; sheet_count: number; placement_sheets: number[] };
 
-export type Period = "daily" | "weekly" | "monthly";
+export type Period = "daily" | "weekly";
 export type Activity = "inactive" | "low_active" | "active" | "very_active";
 export type CustomReference = { low: number; high: number | null };
 export type Profile = {
@@ -118,6 +118,19 @@ export type Portion = RecipePortion | IngredientPortion;
 export type Meal = { id: string; date: string } & Portion;
 export type Plan = { profile: Profile | null; entries: Meal[]; hotbar: Portion[] };
 export type SavedPlan = { record: Plan; token: string | null; names: Record<string, string | null> };
+export type ShoppingSource = { portion: Portion; name: string | null; food_group: string | null };
+export type ShoppingAmount = { unit: string; quantity: AmountRange };
+export type ShoppingItem = {
+  id: string; name: string | null; food_id: string | null; food_group: string | null;
+  amounts: ShoppingAmount[]; unmeasured: string[]; missing_recipe: boolean; checked: boolean;
+};
+export type ShoppingList = {
+  id: string; name: string; created_at: string; start: string | null; end: string | null;
+  sources: ShoppingSource[]; items: ShoppingItem[];
+};
+export type ShoppingSummary = Pick<ShoppingList, "id" | "name" | "created_at" | "start" | "end"> & {
+  item_count: number; checked_count: number;
+};
 export type Reference = CustomReference & {
   kind: "rda" | "ai" | "macros" | "amdr" | "ai_cdrr" | "pri" | "limit" | "benchmark" | "avoid" | "approximate" | "custom";
   source: { name: string; url: string } | null;
@@ -127,10 +140,11 @@ export type UpperLimit = {
   source: NonNullable<Reference["source"]>;
   scope: "total" | "preformed_vitamin_a" | "supplemental_alpha_tocopherol" | "synthetic_niacin" | "folic_acid" | "supplemental_magnesium";
 };
-export type PlannedItem = { meal: Meal; name: string | null; incomplete: boolean };
+export type PlannedItem = { meal: Meal; name: string | null; incomplete: boolean; food_name: string | null; food_group: string | null };
 export type DietReport = {
   start: string; end: string; days: number; planned_days: number; entries: PlannedItem[];
   totals: NutrientTotals; daily_references: Record<string, Reference>;
   daily_upper_limits: Record<string, UpperLimit>;
+  contributions: Record<string, NutrientTotals>;
+  daily_totals: Record<string, NutrientTotals>;
 };
-export type PreviewNutrition = { current: NutrientTotals; added: NutrientTotals; projected: NutrientTotals };

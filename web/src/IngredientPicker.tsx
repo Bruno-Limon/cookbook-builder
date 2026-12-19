@@ -43,9 +43,9 @@ export function RecipeFoodField({ ingredient, catalog, onPick }: {
   </div>;
 }
 
-export function IngredientPicker({ catalog, selectedId, title, actions, onPick, onClose, nutrientOrder, suspended }: {
+export function IngredientPicker({ catalog, selectedId, title, actions, onPick, onClose, nutrientOrder }: {
   catalog: PickerCatalog; selectedId?: string | null; onPick: (food: FoodChoice) => void; onClose: () => void;
-  title?: string; actions?: ReactNode; nutrientOrder?: NutrientOrderProps; suspended?: boolean;
+  title?: string; actions?: ReactNode; nutrientOrder?: NutrientOrderProps;
 }) {
   const { t, language, smallNumber } = useLanguage();
   const [search, setSearch] = useState("");
@@ -92,7 +92,6 @@ export function IngredientPicker({ catalog, selectedId, title, actions, onPick, 
     next?.focus();
   }
 
-  if (suspended) return null;
   return <Dialog title={title ?? t("chooseIngredient")} onClose={onClose} className="ingredient-picker"
     initialFocus={searchInput} actions={actions}>
     <div className="ingredient-picker-controls form-grid">
@@ -109,6 +108,9 @@ export function IngredientPicker({ catalog, selectedId, title, actions, onPick, 
       </select></label>
       {nutrientOrder && <NutrientOrder {...nutrientOrder} onChange={value => {
         nutrientOrder.onChange(value);
+        results.current?.scrollTo(0, 0);
+      }} onDirectionChange={value => {
+        nutrientOrder.onDirectionChange(value);
         results.current?.scrollTo(0, 0);
       }} />}
     </div>

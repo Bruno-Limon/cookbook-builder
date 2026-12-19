@@ -1,4 +1,4 @@
-import { Apple, BookCopy, BookOpen, CalendarDays, ChartNoAxesColumn, Image, LibraryBig, NotebookPen } from "lucide-react";
+import { Apple, BookCopy, BookOpen, CalendarDays, ChartNoAxesColumn, Image, LibraryBig, ListChecks, NotebookPen } from "lucide-react";
 import { lazy, Suspense } from "react";
 import { createRoot } from "react-dom/client";
 import { createBrowserRouter, Link, Navigate, NavLink, Outlet, RouterProvider, useRouteError } from "react-router-dom";
@@ -19,6 +19,7 @@ const VisualizationsPage = lazy(() => import("./Analytics"));
 const NutritionPage = lazy(() => import("./NutritionCatalog").then(module => ({ default: module.NutritionPage })));
 const NutritionEditorPage = lazy(() => import("./Nutrition").then(module => ({ default: module.NutritionEditorPage })));
 const DietPlannerPage = lazy(() => import("./DietPlanner"));
+const ShoppingListPage = lazy(() => import("./ShoppingList"));
 const navigation = [
   ["/recipes", "recipes", NotebookPen],
   ["/cookbooks", "cookbooks", BookCopy],
@@ -27,6 +28,7 @@ const navigation = [
   ["/visualizations", "visualizations", ChartNoAxesColumn],
   ["/nutrition", "nutrition", Apple],
   ["/diet-planner", "dietPlanner", CalendarDays],
+  ["/shopping-lists", "shoppingLists", ListChecks],
 ] as const;
 
 function Shell() {
@@ -74,6 +76,11 @@ function DietPlannerRoute() {
   return <Suspense fallback={<p role="status">{t("plannerLoading")}</p>}><DietPlannerPage /></Suspense>;
 }
 
+function ShoppingListRoute() {
+  const { t } = useLanguage();
+  return <Suspense fallback={<p role="status">{t("shoppingLoading")}</p>}><ShoppingListPage /></Suspense>;
+}
+
 const router = createBrowserRouter([{
   path: "/", element: <Shell />, errorElement: <RouteError />,
   children: [
@@ -90,6 +97,8 @@ const router = createBrowserRouter([{
     { path: "nutrition/new", element: <NutritionRoute editor /> },
     { path: "nutrition/:id", element: <NutritionRoute editor /> },
     { path: "diet-planner", element: <DietPlannerRoute /> },
+    { path: "shopping-lists", element: <ShoppingListRoute /> },
+    { path: "shopping-lists/:id", element: <ShoppingListRoute /> },
     { path: "*", element: <MissingPage /> },
   ],
 }], { basename: spaceBase || "/" });
