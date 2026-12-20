@@ -141,10 +141,12 @@ class Contracts:
         if isinstance(source_language, str) and source_language.lower() == language:
             language = None
 
-        def for_language(record: dict) -> dict:
-            if "translations" not in record:
-                return record
+        def for_print(record: dict, *, instruction: bool = False) -> dict:
             selected = record.copy()
+            if instruction:
+                selected.pop("timers", None)
+            if "translations" not in selected:
+                return selected
             translations = selected.pop("translations")
             if language is not None:
                 if not isinstance(translations, dict):
@@ -153,13 +155,16 @@ class Contracts:
                     selected["translations"] = {language: translations[language]}
             return selected
 
-        projected = for_language(self._artwork(data, existing=existing)).copy()
+        projected = for_print(self._artwork(data, existing=existing))
         if not isinstance(projected.get("classification"), dict):
             projected.pop("classification", None)
         for field in ("ingredients", "instructions"):
             rows = projected.get(field)
             if isinstance(rows, list):
-                projected[field] = [for_language(row) if isinstance(row, dict) else row for row in rows]
+                projected[field] = [
+                    for_print(row, instruction=field == "instructions") if isinstance(row, dict) else row
+                    for row in rows
+                ]
         return self._recipe_view("print recipe", PrintableRecipe, projected)
 
     def book(self, data: dict) -> Book:

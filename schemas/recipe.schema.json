@@ -192,6 +192,23 @@
         "optional"
       ]
     },
+    "instruction_timer": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": ["string", "null"],
+          "pattern": "\\S"
+        },
+        "duration_seconds": {
+          "description": "Preset cooking timer duration in whole seconds.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        }
+      },
+      "required": ["duration_seconds"]
+    },
     "instruction": {
       "type": "object",
       "additionalProperties": false,
@@ -210,6 +227,11 @@
               "type": "null"
             }
           ]
+        },
+        "timers": {
+          "description": "Optional cooking-mode timer presets attached to this step.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/instruction_timer" }
         },
         "translations": {
           "type": "object",

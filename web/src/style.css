@@ -272,6 +272,7 @@ td { overflow-wrap: anywhere }
 .tabs button[aria-pressed="true"] { border-color: var(--accent-ink); color: var(--accent-ink); font-weight: 650 }
 .repeat-row { display: grid; gap: .65rem; padding: .68rem; border: 1px solid var(--line); border-radius: 6px }
 .recipe-row-list { display: grid; gap: .3rem }
+.recipe-row-list[data-field="instructions"] { gap: .12rem }
 .recipe-row-toolbar { position: sticky; top: 0; z-index: 1; background: var(--surface); padding: .3rem 0 }
 .recipe-edit-row { border: 1px solid var(--line); border-radius: 6px; min-width: 0 }
 .recipe-row-header { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: .25rem; padding: .25rem }
@@ -287,6 +288,45 @@ td { overflow-wrap: anywhere }
 .recipe-row-fields[hidden] { display: none }
 .recipe-row-summary .recipe-row-nutrition {
   margin-inline-start: .55rem; color: var(--muted); font-size: .79rem; font-variant-numeric: tabular-nums; white-space: normal;
+}
+.recipe-row-summary .recipe-row-timer-summary {
+  display: inline-flex; align-items: center; gap: .25rem; margin-inline-start: .55rem;
+  color: var(--accent-ink); font-size: .79rem; font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.recipe-row-timer-summary svg { margin: 0; color: inherit }
+.recipe-step-insert {
+  display: grid; place-items: center; justify-self: center; width: min(7rem, 100%); min-height: 16px;
+}
+.recipe-step-insert-button {
+  display: grid; place-items: center; width: 100%; height: 100%; padding: 0;
+  color: var(--muted); border: 0; border-radius: 5px; background: transparent;
+}
+.recipe-step-insert-button:hover { color: var(--accent-ink) }
+@media (hover: hover) and (pointer: fine) {
+  .recipe-step-insert-button { opacity: 0 }
+  .recipe-step-insert:hover .recipe-step-insert-button,
+  .recipe-step-insert:focus-within .recipe-step-insert-button { opacity: 1 }
+}
+@media (hover: none), (pointer: coarse) {
+  .recipe-step-insert { min-height: 44px }
+}
+.recipe-step-timers { display: grid; gap: .4rem; min-width: 0 }
+.recipe-step-timers h4 { font-size: .86rem }
+.recipe-step-timer-row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .65rem; min-width: 0;
+  padding: .3rem .5rem; border: 1px solid var(--line); border-radius: 6px; background: var(--field);
+}
+.recipe-step-timer-row > span { display: flex; align-items: center; gap: .35rem; flex: 1 1 6rem; min-width: 0; overflow-wrap: anywhere }
+.recipe-step-timer-row > strong { color: var(--accent-ink); font-variant-numeric: tabular-nums }
+.recipe-step-timer-row .row-actions { margin-inline-start: auto }
+.timer-form {
+  display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(0, 1fr)); gap: .55rem;
+  align-items: end; padding: .65rem; border: 1px solid var(--line); border-radius: 7px;
+}
+.timer-form-actions { grid-column: 1 / -1; display: flex; justify-content: flex-end; flex-wrap: wrap; gap: .4rem }
+@media (max-width: 660px) {
+  .timer-form { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .timer-form-name { grid-column: 1 / -1 }
 }
 .recipe-calorie-field { display: grid; align-content: start; gap: .25rem }
 .recipe-row-calories {

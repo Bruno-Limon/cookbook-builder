@@ -520,25 +520,34 @@ def test_cooking_mode_timers_and_screen_wake_lock(local_app, workspace, sample):
         expect(timers).to_be_visible()
         page.clock.install()
         timer_form = timers.locator("form")
+        expect(timer_form).to_have_count(0)
+        timers.get_by_role("button", name="Add timer", exact=True).click()
         timer_form.get_by_label("Timer name", exact=True).fill("Oven")
         timer_form.get_by_label("Minutes", exact=True).fill("2")
-        timer_form.get_by_role("button", name="Start timer", exact=True).click()
+        timer_form.get_by_role("button", name="Add", exact=True).click()
+        expect(timer_form).to_have_count(0)
         oven = timers.get_by_role("listitem").filter(has_text="Oven")
         expect(oven.get_by_text("Step 1 ·", exact=True)).to_be_visible()
+        expect(oven.get_by_text("Ready", exact=True)).to_be_visible()
+        page.clock.fast_forward(5000)
+        expect(oven.get_by_role("timer")).to_have_text("02:00")
+        oven.get_by_role("button", name="Start timer", exact=True).click()
         oven.get_by_role("button", name="Pause", exact=True).click()
         paused = oven.get_by_role("timer").inner_text()
         page.clock.fast_forward(5000)
         expect(oven.get_by_role("timer")).to_have_text(paused)
         expect(oven.get_by_text("Paused", exact=True)).to_be_visible()
         method.get_by_role("button", name="Next step", exact=True).click()
+        timers.get_by_role("button", name="Add timer", exact=True).click()
         timer_form.get_by_label("Timer name", exact=True).fill("Pan")
         timer_form.get_by_label("Minutes", exact=True).fill("0")
         timer_form.get_by_label("Seconds", exact=True).fill("0")
-        expect(timer_form.get_by_role("button", name="Start timer", exact=True)).to_be_disabled()
+        expect(timer_form.get_by_role("button", name="Add", exact=True)).to_be_disabled()
         timer_form.get_by_label("Seconds", exact=True).fill("15")
-        timer_form.get_by_role("button", name="Start timer", exact=True).click()
+        timer_form.get_by_role("button", name="Add", exact=True).click()
         pan = timers.get_by_role("listitem").filter(has_text="Pan")
         expect(pan.get_by_text("Step 2 ·", exact=True)).to_be_visible()
+        pan.get_by_role("button", name="Start timer", exact=True).click()
         oven.get_by_role("button", name="Resume", exact=True).click()
         expect(oven.get_by_text("Running", exact=True)).to_be_visible()
 
@@ -581,6 +590,132 @@ def test_cooking_mode_timers_and_screen_wake_lock(local_app, workspace, sample):
         localized.get_by_role("button", name="Procedimento", exact=True).click()
         expect(localized.get_by_text("Passaggio 1 di 2", exact=True)).to_be_visible()
         expect(localized.get_by_text(sample["instructions"][0]["text"], exact=True)).to_be_visible()
+        browser.close()
+
+
+def test_cooking_mode_preloads_compact_step_timers_and_extends_them(local_app, workspace, sample):
+    sample["instructions"][0]["timers"] = [
+        {"name": "Pasta", "duration_seconds": 120},
+        {"name": "Garlic", "duration_seconds": 180},
+        {"name": "Oil", "duration_seconds": 90},
+        {"name": "Sauce", "duration_seconds": 60},
+    ]
+    sample["instructions"][1]["timers"] = [
+        {"name": "Rest", "duration_seconds": 15},
+        {"name": "Bake", "duration_seconds": 120},
+    ]
+    recipe = workspace.recipes.create(workspace.recipes.contracts.recipe(sample))
+    before = workspace.recipes.get(recipe.id).document()
+    url, channel = local_app
+
+    def seconds(row):
+        minutes, seconds = row.get_by_role("timer").inner_text().split(":")
+        return int(minutes) * 60 + int(seconds)
+
+    with sync_playwright() as playwright:
+        try:
+            browser = playwright.chromium.launch(channel=channel, timeout=10000)
+        except BrowserError as exc:
+            pytest.skip(f"Install the browser used by Playwright or set COOKBOOK_TEST_BROWSER. {exc}")
+        page = browser.new_page(viewport={"width": 1280, "height": 850})
+        page.goto(f"{url}/recipes/{recipe.id}")
+        start = page.get_by_role("button", name="Cooking mode", exact=True)
+        start.click()
+        dialog = page.get_by_role("dialog", name="Cooking mode", exact=True)
+        method = dialog.get_by_role("region", name="Method", exact=True)
+        timers = dialog.get_by_role("region", name="Timers", exact=True)
+        visible = timers.locator(".cooking-timer-row:visible")
+        expect(visible.locator("h3")).to_have_text(["Pasta", "Garlic", "Oil", "Sauce"])
+        expect(timers.locator("form")).to_have_count(0)
+        assert all(row.bounding_box()["height"] <= 60 for row in visible.all())
+        future = timers.get_by_role("button", name="Upcoming timers (2)", exact=True)
+        expect(future).to_have_attribute("aria-expanded", "false")
+        future.click()
+        expect(visible).to_have_count(6)
+        future.click()
+        expect(visible).to_have_count(4)
+
+        pasta = timers.get_by_role("listitem").filter(has_text="Pasta")
+        garlic = timers.get_by_role("listitem").filter(has_text="Garlic")
+        expect(pasta.get_by_text("Ready", exact=True)).to_be_visible()
+        expect(pasta.get_by_role("timer")).to_have_text("02:00")
+        page.clock.install()
+        page.clock.fast_forward(10000)
+        expect(pasta.get_by_role("timer")).to_have_text("02:00")
+        pasta.get_by_role("button", name="Start timer", exact=True).click()
+        garlic.get_by_role("button", name="Start timer", exact=True).click()
+        garlic.get_by_role("button", name="Pause", exact=True).click()
+        paused = seconds(garlic)
+        garlic.get_by_role("button", name="Add 1 minute", exact=True).click()
+        assert seconds(garlic) == paused + 60
+        page.clock.fast_forward(5000)
+        assert seconds(garlic) == paused + 60
+        expect(garlic.get_by_text("Paused", exact=True)).to_be_visible()
+        running = seconds(pasta)
+        pasta.get_by_role("button", name="Add 1 minute", exact=True).click()
+        assert running + 58 <= seconds(pasta) <= running + 60
+        expect(pasta.get_by_text("Running", exact=True)).to_be_visible()
+
+        method.get_by_role("button", name="Next step", exact=True).click()
+        expect(visible.locator("h3")).to_have_text(["Pasta", "Garlic", "Rest", "Bake"])
+        expect(timers.get_by_role("button", name="Other step timers (2)", exact=True)).to_have_attribute("aria-expanded", "false")
+        rest = timers.get_by_role("listitem").filter(has_text="Rest")
+        expect(rest).to_have_attribute("data-current", "true")
+        expect(pasta).to_have_attribute("data-current", "false")
+
+        page.set_viewport_size({"width": 390, "height": 844})
+        dialog.get_by_role("button", name="Method", exact=True).click()
+        method.get_by_role("button", name="Start timer · Rest", exact=True).click()
+        expect(method.get_by_role("button", name="Pause · Rest", exact=True)).to_be_visible()
+        method.get_by_role("button", name="Add 1 minute · Rest", exact=True).click()
+        expect(method.get_by_role("button", name="Pause · Rest", exact=True)).to_contain_text(re.compile(r"01:1[45]"))
+        page.clock.fast_forward(80000)
+        expect(dialog.get_by_text("Time’s up · Rest", exact=True)).to_be_visible()
+        dialog.get_by_role("button", name="Timers", exact=True).click()
+        completed = timers.get_by_role("button", name="Completed timers (1)", exact=True)
+        expect(completed).to_have_attribute("aria-expanded", "true")
+        expect(rest.get_by_role("timer")).to_have_text("00:00")
+        completed.click()
+        expect(rest).to_be_hidden()
+        completed.click()
+        extend = rest.get_by_role("button", name="Add 1 minute", exact=True)
+        assert extend.bounding_box()["height"] >= 44
+        extend.click()
+        expect(rest.get_by_text("Running", exact=True)).to_be_visible()
+        assert 59 <= seconds(rest) <= 60
+        expect(completed).to_have_count(0)
+        page.clock.fast_forward(61000)
+        expect(rest.get_by_text("Time’s up!", exact=True)).to_be_visible()
+        rest.get_by_role("button", name="Reset", exact=True).click()
+        expect(rest.get_by_role("timer")).to_have_text("00:15")
+        expect(rest.get_by_text("Ready", exact=True)).to_be_visible()
+        bake = timers.get_by_role("listitem").filter(has_text="Bake")
+        bake.get_by_role("button", name="Add 1 minute", exact=True).click()
+        expect(bake.get_by_role("timer")).to_have_text("03:00")
+        expect(bake.get_by_text("Ready", exact=True)).to_be_visible()
+        bake.get_by_role("button", name="Reset", exact=True).click()
+        expect(bake.get_by_role("timer")).to_have_text("02:00")
+        assert dialog.locator(".cooking-columns").evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+        expect(dialog.get_by_role("button", name="Timers", exact=True)).to_be_in_viewport()
+
+        timers.get_by_role("button", name="Add timer", exact=True).click()
+        form = timers.locator("form")
+        form.get_by_label("Timer name", exact=True).fill("Extra")
+        form.get_by_label("Minutes", exact=True).fill("1")
+        form.get_by_role("button", name="Add", exact=True).click()
+        expect(form).to_have_count(0)
+        extra = timers.get_by_role("listitem").filter(has_text="Extra")
+        expect(extra.get_by_text("Ready", exact=True)).to_be_visible()
+        page.clock.fast_forward(5000)
+        expect(extra.get_by_role("timer")).to_have_text("01:00")
+        page.once("dialog", lambda prompt: prompt.accept())
+        dialog.get_by_role("button", name="Close dialog", exact=True).click()
+        assert workspace.recipes.get(recipe.id).document() == before
+        start.click()
+        dialog.get_by_role("button", name="Timers", exact=True).click()
+        expect(pasta.get_by_role("timer")).to_have_text("02:00")
+        expect(pasta.get_by_text("Ready", exact=True)).to_be_visible()
+        expect(timers.get_by_text("Extra", exact=True)).to_have_count(0)
         browser.close()
 
 
@@ -2853,6 +2988,104 @@ def test_recipe_rows_keep_their_controls_and_expand_independently(local_app, wor
         page.get_by_role("button", name="Reload saved recipe", exact=True).click()
         expect(summaries).to_have_text([steps[0], "Cool before serving.", "Garnish the plate."])
         expect(page.get_by_label("Instruction", exact=True)).to_have_count(0)
+        browser.close()
+
+
+def test_method_timer_presets_and_insert_step_at_position(local_app, workspace, sample):
+    sample["instructions"] = [
+        {"text": "First step.", "group": None, "timers": [{"name": "First timer", "duration_seconds": 120}]},
+        {"text": "Second step.", "group": None},
+        {"text": "Third step.", "group": None},
+    ]
+    recipe = workspace.recipes.create(workspace.recipes.contracts.recipe(sample))
+    url, channel = local_app
+    with sync_playwright() as playwright:
+        try:
+            browser = playwright.chromium.launch(channel=channel, timeout=10000)
+        except BrowserError as exc:
+            pytest.skip(f"Install the browser used by Playwright or set COOKBOOK_TEST_BROWSER. {exc}")
+        page = browser.new_page(viewport={"width": 1280, "height": 850})
+        page.goto(f"{url}/recipes/{recipe.id}")
+        page.get_by_role("button", name="Method", exact=True).click()
+        summaries = page.locator(".recipe-row-text")
+        rows = page.locator(".recipe-edit-row")
+        expect(rows.first.locator(".recipe-row-timer-summary")).to_have_text("02:00")
+        insert = page.get_by_role("button", name="Insert step at position 2", exact=True)
+        expect(insert).to_have_css("opacity", "0")
+        insert.hover()
+        expect(insert).to_have_css("opacity", "1")
+        insert.click()
+        expect(summaries).to_have_text(["First step.", "Step 2", "Second step.", "Third step."])
+        inserted = rows.nth(1)
+        instruction = inserted.get_by_label("Instruction", exact=True)
+        expect(instruction).to_be_focused()
+        instruction.fill("Inserted step.")
+        timer_section = inserted.get_by_role("region", name="Timers", exact=True)
+        group = inserted.get_by_label("Group", exact=True)
+        assert timer_section.bounding_box()["y"] < group.bounding_box()["y"]
+        group.fill("Cooking")
+
+        def add_timer(name, minutes, seconds):
+            timer_section.get_by_role("button", name="Add timer", exact=True).click()
+            form = timer_section.locator("form")
+            expect(form.get_by_role("button", name="Add timer", exact=True)).to_be_disabled()
+            form.get_by_label("Timer name", exact=True).fill(name)
+            form.get_by_label("Minutes", exact=True).fill(str(minutes))
+            form.get_by_label("Seconds", exact=True).fill(str(seconds))
+            form.get_by_role("button", name="Add timer", exact=True).click()
+            expect(form).to_have_count(0)
+
+        add_timer("Sauce", 1, 30)
+        add_timer("", 0, 45)
+        add_timer("Discard", 0, 10)
+        timer_section.get_by_role("button", name="Remove Discard", exact=True).click()
+        timer_section.get_by_role("button", name="Edit Sauce", exact=True).click()
+        form = timer_section.locator("form")
+        form.get_by_label("Seconds", exact=True).fill("45")
+        form.get_by_role("button", name="Apply timer", exact=True).click()
+        expect(timer_section.locator(".recipe-step-timer-row strong")).to_have_text(["01:45", "00:45"])
+        inserted.get_by_role("button", name="Inserted step.", exact=True).click()
+        expect(inserted.locator(".recipe-row-timer-summary")).to_have_text("2 timers")
+        page.get_by_role("button", name="Move step 2 down", exact=True).click()
+        expect(summaries).to_have_text(["First step.", "Second step.", "Inserted step.", "Third step."])
+        expect(rows.nth(2).locator(".recipe-row-timer-summary")).to_have_text("2 timers")
+        page.get_by_role("button", name="Save", exact=True).click()
+        expect(page.get_by_text("Saved", exact=True)).to_be_visible()
+        saved = workspace.recipes.get(recipe.id).document()["instructions"]
+        assert saved == [
+            sample["instructions"][0], sample["instructions"][1],
+            {"text": "Inserted step.", "group": "Cooking", "timers": [
+                {"name": "Sauce", "duration_seconds": 105}, {"duration_seconds": 45},
+            ]},
+            sample["instructions"][2],
+        ]
+        page.reload()
+        page.get_by_role("button", name="Method", exact=True).click()
+        expect(rows.nth(2).locator(".recipe-row-timer-summary")).to_have_text("2 timers")
+
+        mobile = browser.new_page(viewport={"width": 360, "height": 720}, is_mobile=True, has_touch=True)
+        mobile.goto(f"{url}/recipes/{recipe.id}")
+        mobile.get_by_role("button", name="Method", exact=True).tap()
+        mobile_insert = mobile.get_by_role("button", name="Insert step at position 3", exact=True)
+        expect(mobile_insert).to_have_css("opacity", "1")
+        assert mobile_insert.bounding_box()["height"] >= 44
+        mobile_insert.tap()
+        mobile_rows = mobile.locator(".recipe-edit-row")
+        new_row = mobile_rows.nth(2)
+        new_instruction = new_row.get_by_label("Instruction", exact=True)
+        expect(new_instruction).to_be_focused()
+        new_instruction.fill("Mobile step.")
+        mobile_timers = new_row.get_by_role("region", name="Timers", exact=True)
+        mobile_timers.get_by_role("button", name="Add timer", exact=True).tap()
+        mobile_form = mobile_timers.locator("form")
+        mobile_form.get_by_label("Seconds", exact=True).fill("30")
+        mobile_form.get_by_role("button", name="Add timer", exact=True).tap()
+        assert mobile.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        mobile.get_by_role("button", name="Save", exact=True).tap()
+        expect(mobile.get_by_text("Saved", exact=True)).to_be_visible()
+        assert workspace.recipes.get(recipe.id).document()["instructions"] == [
+            *saved[:2], {"text": "Mobile step.", "group": None, "timers": [{"duration_seconds": 30}]}, *saved[2:],
+        ]
         browser.close()
 
 

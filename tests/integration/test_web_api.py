@@ -45,6 +45,7 @@ def test_legacy_photo_thumbnails_skip_the_flag_and_icon_catalog(client, workspac
 def test_recipe_editor_round_trips_hidden_fields_and_detects_external_edit(client, workspace, sample):
     sample["translations"] = {"it": {"name": "Frittelle"}}
     sample["ingredients"][0]["translations"] = {"it": {"display_text": "50 g di farina"}}
+    sample["instructions"][0]["timers"] = [{"name": "Cooking session timer", "duration_seconds": 90}]
     sample["notes"] = ["Private note for the editor"]
     response = client.post("/api/recipes", json=sample)
     assert response.status_code == 201, response.text
@@ -54,10 +55,12 @@ def test_recipe_editor_round_trips_hidden_fields_and_detects_external_edit(clien
     changed = deepcopy(initial["record"])
     changed["name"] = "Pancakes & café"
     changed["ingredients"].reverse()
+    changed["instructions"].reverse()
     response = client.put(url, json={"record": changed, "token": initial["token"]})
     assert response.status_code == 200, response.text
     saved = response.json()
     assert saved["record"]["ingredients"][-1]["translations"] == sample["ingredients"][0]["translations"]
+    assert saved["record"]["instructions"][-1]["timers"] == sample["instructions"][0]["timers"]
     assert saved["record"]["translations"] == sample["translations"]
     assert saved["record"]["notes"] == sample["notes"]
 
@@ -68,7 +71,15 @@ def test_recipe_editor_round_trips_hidden_fields_and_detects_external_edit(clien
     preview = client.get(url + "/preview").json()
     assert "Pancakes" in preview["html"] and "&amp; café" in preview["html"]
     assert "Private note for the editor" not in preview["html"]
+    assert "Cooking session timer" not in preview["html"]
     assert preview["warnings"]
+
+    invalid = deepcopy(content)
+    invalid["instructions"][-1]["timers"][0]["duration_seconds"] = 0
+    rejected = client.put(url, json={"record": invalid, "token": saved["token"]})
+    assert rejected.status_code == 422
+    assert rejected.json()["issues"][0]["path"] == ["instructions", 1, "timers", 0, "duration_seconds"]
+    assert client.get(url).json() == saved
 
     # Simulate a manual JSON edit that preserves the on-disk timestamp field.
     atomic_write(workspace.recipes.path(sample["id"]), json_bytes({**content, "name": "External edit"}))

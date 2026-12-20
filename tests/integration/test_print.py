@@ -45,8 +45,10 @@ def long_recipe(workspace, contracts, saved):
 def test_prints_vector_text_markers_portraits_and_stable_pdf(workspace, contracts, saved, monkeypatch):
     monkeypatch.setattr(classic, "MAX_BATCH_CARDS", 4)
     notes = ["https://example.com/" + "a" * 140, "A short editorial note."]
+    record = saved.document()
+    record["instructions"][0]["timers"] = [{"name": "Cooking session timer", "duration_seconds": 90}]
     workspace.recipes.update(contracts.recipe({
-        **saved.document(), "notes": notes, "time": 20, "calories": 650,
+        **record, "notes": notes, "time": 20, "calories": 650,
         "origins": [{"country": "FR", "region": "Occitania"}],
     }))
     book = workspace.builder.define("Synthetic proof", [str(saved.id)], 7)
@@ -68,6 +70,7 @@ def test_prints_vector_text_markers_portraits_and_stable_pdf(workspace, contract
             text = page.extract_text()
             assert "https://example.com/" not in text
             assert "A short editorial note." not in text
+            assert "Cooking session timer" not in text
     assert all(p.extract_text().count("Café leaves") == n for p, n in zip(full.pages, (3, 3, 1), strict=True))
     with pdfplumber.open(BytesIO(output)) as pdf:
         for page, photo_x in zip(pdf.pages, ((0, 150, 0), (150, 0, 150), (0,)), strict=True):

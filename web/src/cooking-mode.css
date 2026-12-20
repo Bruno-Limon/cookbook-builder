@@ -39,7 +39,7 @@ dialog.cooking-mode[open] {
   flex: 1; min-height: 0; align-items: start; gap: 1.05rem;
   overflow: auto; overscroll-behavior: contain; padding: .25rem .25rem 1rem;
 }
-.cooking-right { display: grid; gap: 1.05rem; min-width: 0 }
+.cooking-right { display: grid; gap: .85rem; min-width: 0 }
 .cooking-panel {
   display: grid; gap: .9rem; min-width: 0; padding: clamp(.85rem, 2vw, 1.35rem);
   background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
@@ -80,8 +80,9 @@ dialog.cooking-mode[open] {
 .cooking-ingredient[data-checked="true"] { background: var(--selection); border-color: var(--selection-edge) }
 .cooking-ingredient[data-checked="true"] .cooking-ingredient-copy > span,
 .cooking-ingredient[data-checked="true"] .cooking-amount { text-decoration: line-through; color: var(--muted) }
+.cooking-method { gap: .65rem }
 .cooking-instruction {
-  display: grid; align-content: center; gap: .65rem; min-height: 13rem;
+  display: grid; align-content: center; gap: .65rem; min-height: 10rem;
   padding: clamp(1rem, 2.5vw, 1.75rem); background: var(--field); border-radius: 9px;
   overflow-wrap: anywhere;
 }
@@ -93,25 +94,40 @@ dialog.cooking-mode[open] {
 .cooking-step-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem }
 .cooking-step-actions .button { min-height: 52px }
 .cooking-mode .cooking-to-method, .cooking-mode .cooking-to-timers { display: none }
-.cooking-timer-form {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: .6rem; align-items: end;
+.cooking-timers { gap: .5rem }
+.cooking-timer-heading-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem }
+.cooking-mode .cooking-timer-heading-actions .button,
+.cooking-mode .cooking-timer-actions .button, .cooking-mode .cooking-timer-actions .icon-button {
+  min-height: 34px; font-size: .86rem; padding: .2rem .4rem;
 }
-.cooking-timer-form label { font-size: .95rem }
-.cooking-timer-name { grid-column: 1 / -1 }
-.cooking-timer-card {
-  display: grid; gap: .75rem; min-width: 0; padding: .85rem;
-  background: var(--field); border: 1px solid var(--line); border-radius: 8px;
+.cooking-mode .cooking-timer-actions .icon-button { min-width: 34px }
+.cooking-timer-list { gap: .3rem }
+.cooking-timer-row {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-areas: "name countdown actions" "meta countdown actions";
+  align-items: center; column-gap: .55rem;
+  min-width: 0; min-height: 46px; padding: .25rem .45rem;
+  background: var(--field); border: 1px solid var(--line); border-radius: 7px;
 }
-.cooking-timer-card[data-finished="true"] { border-color: var(--primary) }
-.cooking-timer-info { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .25rem .7rem }
-.cooking-timer-info > div { flex: 1 1 8rem; min-width: 0; overflow-wrap: anywhere }
-.cooking-timer-info h3 { font-size: 1.08rem }
+.cooking-timer-row[data-current="true"] { border-color: var(--selection-edge); box-shadow: inset 3px 0 var(--accent-ink) }
+.cooking-timer-row[data-status="finished"] { border-color: var(--primary) }
+.cooking-timer-name { grid-area: name; min-width: 0; overflow-wrap: anywhere; font-size: .98rem; line-height: 1.25 }
+.cooking-timer-meta { grid-area: meta; min-width: 0; overflow-wrap: anywhere; line-height: 1.15 }
+.cooking-timer-meta small { font-size: .79rem }
 .cooking-countdown {
-  color: var(--accent-ink); font-size: clamp(1.7rem, 3.5vw, 2.35rem); line-height: 1.1;
+  grid-area: countdown; justify-self: end; color: var(--accent-ink); font-size: 1.38rem; line-height: 1.1;
   font-variant-numeric: tabular-nums; font-weight: 650; overflow-wrap: anywhere; max-width: 100%;
 }
-.cooking-timer-actions { display: flex; flex-wrap: wrap; gap: .45rem }
-.cooking-timer-actions .button { flex: 1 1 6rem }
+.cooking-timer-actions { grid-area: actions; display: flex; flex-wrap: wrap; gap: .25rem; justify-content: flex-end; min-width: 0 }
+.cooking-timer-group { display: grid; gap: .25rem; min-width: 0 }
+.cooking-timer-group-toggle {
+  display: flex; align-items: center; gap: .3rem; min-height: 34px; width: 100%;
+  padding: .3rem .4rem; border: 0; border-top: 1px solid var(--line); border-radius: 4px;
+  background: transparent; color: var(--muted); font-weight: 600; text-align: start;
+}
+.cooking-timer-group-toggle:hover { background: var(--selection); color: var(--ink) }
+.cooking-timer-group-toggle[aria-expanded="true"] svg { transform: rotate(90deg) }
+.cooking-step-timer-shortcuts { display: none }
 
 @media (max-width: 780px) {
   .cooking-intro { padding-top: .8rem; padding-bottom: .6rem; gap: .6rem }
@@ -131,6 +147,11 @@ dialog.cooking-mode[open] {
   .cooking-columns[data-pane="timers"] .cooking-method { display: none }
   .cooking-panel { gap: .78rem }
   .cooking-mode .cooking-to-method, .cooking-mode .cooking-to-timers { display: inline-flex }
+  .cooking-step-timer-shortcuts { display: grid; gap: .4rem }
+  .cooking-step-timer-shortcut { display: flex; gap: .35rem; min-width: 0 }
+  .cooking-step-timer-shortcut .button:first-child { flex: 1; justify-content: flex-start; text-align: start; min-width: 0 }
+  .cooking-step-timer-shortcuts .button span { flex: 1; min-width: 0; overflow-wrap: anywhere }
+  .cooking-step-timer-shortcuts .button strong { color: var(--accent-ink); font-variant-numeric: tabular-nums }
   .cooking-instruction { min-height: 12rem }
   .cooking-instruction p { font-size: clamp(1.65rem, 6.6vw, 1.9rem) }
   .cooking-amount { max-width: 30vw }
@@ -139,8 +160,22 @@ dialog.cooking-mode[open] {
   .cooking-layout { padding-inline: .5rem }
   .cooking-panel { padding: .7rem }
   .cooking-ingredient { gap: .5rem; padding: .55rem }
-  .cooking-timer-form { grid-template-columns: repeat(2, minmax(0, 1fr)) }
-  .cooking-timer-form .button { grid-column: 1 / -1 }
+}
+@media (max-width: 600px), (pointer: coarse) {
+  .cooking-mode .cooking-timer-heading-actions .button, .cooking-timer-group-toggle,
+  .cooking-mode .cooking-timer-actions .button, .cooking-mode .cooking-timer-actions .icon-button { min-height: 44px }
+  .cooking-mode .cooking-timer-actions .icon-button { min-width: 44px }
+  .cooking-timer-actions { gap: .2rem }
+}
+@media (max-width: 600px) {
+  .cooking-timer-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "name countdown" "meta actions";
+    gap: .15rem .4rem;
+  }
+}
+@media (max-width: 320px) {
+  .cooking-timer-row { grid-template-areas: "name countdown" "meta meta" "actions actions" }
 }
 @media (max-height: 520px) {
   .cooking-intro { padding-block: .4rem }

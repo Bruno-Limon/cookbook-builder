@@ -75,6 +75,8 @@ To edit a saved recipe, export it with `get UUID --out NEW_FILE`, edit the copy,
 
 Optional translation maps use two lowercase letters as keys. Recipe-level entries provide a title, description, and any group or origin-region labels. Ingredient entries provide `display_text` and instruction entries provide `text`. Supplied translations are checked by full recipe validation, which accepts incomplete translations while they are being written. See the [README examples](../README.md#print-in-another-language).
 
+Each method step can also have an optional `timers` array for cooking mode. An entry has a positive whole-number `duration_seconds` (up to 2,147,483,647) and an optional `name`. For example, `"timers": [{"name": "Boil the pasta", "duration_seconds": 600}]` supplies a ten-minute preset. An omitted or empty array means the step has no presets. Existing recipe JSON files validate as written. Print projection uses the step's authored text and group.
+
 ## Records, storage and recovery
 
 The [recipe contract](../schemas/recipe.schema.json) uses JSON Schema Draft 2020-12. Interchange enters through `Contracts.recipe`, which runs the portable schema with format checking before constructing an immutable Pydantic domain record. Semantic checks include quantity range ordering, UTC timestamp ordering, language and country codes, publication photo requirements and duplicate references. Application services resolve the referenced optimized media. Publication requires a saved reviewed recipe with the same editorial content.

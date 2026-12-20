@@ -82,7 +82,13 @@
   "instructions": [
     {
       "text": "Cook the spaghetti in salted water until al dente, for about 10 min. Reserve a little of the cooking water.",
-      "group": null
+      "group": null,
+      "timers": [
+        {
+          "name": "Cook pasta",
+          "duration_seconds": 600
+        }
+      ]
     },
     {
       "text": "Thinly slice the garlic and crush the chili pepper if needed",
@@ -135,5 +141,5 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-12-20T15:32:11.801427Z"
+  "updated_at": "2026-12-20T16:18:20.300747Z"
 }

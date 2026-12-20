@@ -15,7 +15,8 @@ export type Ingredient = {
   optional: boolean | null;
   translations?: Record<string, unknown>;
 };
-export type Instruction = { text: string; group: string | null; translations?: Record<string, unknown> };
+export type InstructionTimer = { name?: string | null; duration_seconds: number };
+export type Instruction = { text: string; group: string | null; timers?: InstructionTimer[]; translations?: Record<string, unknown> };
 export type ImageRef = { asset_id: string; alt_text?: string | null };
 export type Source = {
   type: "presentation" | "manual" | "website" | "book" | "file" | "other";

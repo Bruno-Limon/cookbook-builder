@@ -1,5 +1,5 @@
-import { ChevronRight, Plus, X } from "lucide-react";
-import { useCallback, useEffect, useId, useState, type ReactNode } from "react";
+import { ChevronRight, Pencil, Plus, Timer, X } from "lucide-react";
+import { Fragment, useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { useResource } from "./api";
 import { AssetChooser, AssetImport } from "./Assets";
@@ -9,7 +9,8 @@ import { useLanguage } from "./i18n";
 import { RecipeFoodField } from "./IngredientPicker";
 import type { MessageKey } from "./messages";
 import type { CalorieState } from "./recipeCalories";
-import type { ArtworkOptions, Asset, Dietary, Ingredient, Instruction, Options, Origin, Recipe, Source } from "./types";
+import { formatTimerDuration, TimerForm } from "./TimerForm";
+import type { ArtworkOptions, Asset, Dietary, Ingredient, Instruction, InstructionTimer, Options, Origin, Recipe, Source } from "./types";
 import { FieldError, MoveButtons, moved, numeric, optional, Thumbnail, truth } from "./ui";
 
 type RecipeFieldsProps = { recipe: Recipe; update: (next: Recipe) => void; error: unknown };
@@ -194,10 +195,10 @@ function RecipeRows<Row>({ title, addLabel, rowLabel, field, rows, blank, printe
     key: crypto.randomUUID(), open: false, autoFocus: false,
   })));
 
-  function addRow() {
+  function addRow(index = rows.length) {
     const key = crypto.randomUUID();
-    setEditors(current => [...current, { key, open: true, autoFocus: true }]);
-    onChange([...rows, blank]);
+    setEditors(current => [...current.slice(0, index), { key, open: true, autoFocus: true }, ...current.slice(index)]);
+    onChange([...rows.slice(0, index), blank, ...rows.slice(index)]);
   }
 
   function toggleRow(index: number) {
@@ -216,10 +217,10 @@ function RecipeRows<Row>({ title, addLabel, rowLabel, field, rows, blank, printe
     onChange(rows.filter((_, position) => position !== index));
   }
 
-  return <div className="recipe-row-list">
+  return <div className="recipe-row-list" data-field={field}>
     <div className="section-heading recipe-row-toolbar">
       <h3>{t(title)}</h3>
-      <button type="button" className="button small" onClick={addRow}><Plus size={15} />{t(addLabel)}</button>
+      <button type="button" className="button small" onClick={() => addRow()}><Plus size={15} />{t(addLabel)}</button>
     </div>
     {rows.map((row, index) => {
       const { key, open, autoFocus } = editors[index];
@@ -227,25 +228,36 @@ function RecipeRows<Row>({ title, addLabel, rowLabel, field, rows, blank, printe
       const panel = "recipe-row-" + key;
       const summaryValue = !open ? collapsedValue?.(index) : undefined;
       const change = (patch: Partial<Row>) => onChange(rows.map((item, position) => position === index ? { ...item, ...patch } : item));
-      return <div className="recipe-edit-row" key={key}>
-        <div className="recipe-row-header">
-          <button type="button" className="recipe-row-summary" aria-expanded={open} aria-controls={panel}
-            aria-labelledby={panel + "-label"}
-            aria-describedby={summaryValue ? panel + "-value" : undefined}
-            onClick={() => toggleRow(index)}>
-            <ChevronRight size={16} aria-hidden="true" />
-            <span><span id={panel + "-label"} className="recipe-row-text">{printedText(row) || name}</span>
-              {summaryValue && <> <span id={panel + "-value"} className="recipe-row-nutrition">{summaryValue}</span></>}
-            </span>
+      return <Fragment key={key}>
+        {field === "instructions" && <div className="recipe-step-insert">
+          <button type="button" className="recipe-step-insert-button" aria-label={t("insertStep", { index: index + 1 })}
+            title={t("insertStep", { index: index + 1 })} onClick={() => addRow(index)}>
+            <Plus size={16} aria-hidden="true" />
           </button>
-          <MoveButtons index={index} total={rows.length} name={name.toLocaleLowerCase(language)}
-            onMove={moveRow} onRemove={() => removeRow(index)} />
+        </div>}
+        <div className="recipe-edit-row">
+          <div className="recipe-row-header">
+            <button type="button" className="recipe-row-summary" aria-expanded={open} aria-controls={panel}
+              aria-labelledby={panel + "-label"}
+              aria-describedby={summaryValue ? panel + "-value" : undefined}
+              onClick={() => toggleRow(index)}>
+              <ChevronRight size={16} aria-hidden="true" />
+              <span><span id={panel + "-label"} className="recipe-row-text">{printedText(row) || name}</span>
+                {summaryValue && <> <span id={panel + "-value"}
+                  className={field === "instructions" ? "recipe-row-timer-summary" : "recipe-row-nutrition"}>
+                  {field === "instructions" && <Timer size={14} aria-hidden="true" />}{summaryValue}
+                </span></>}
+              </span>
+            </button>
+            <MoveButtons index={index} total={rows.length} name={name.toLocaleLowerCase(language)}
+              onMove={moveRow} onRemove={() => removeRow(index)} />
+          </div>
+          <div id={panel} className="recipe-row-fields" hidden={!open}>
+            {open && children(row, change, autoFocus, index)}
+          </div>
+          <FieldError error={error} path={[field, index]} />
         </div>
-        <div id={panel} className="recipe-row-fields" hidden={!open}>
-          {open && children(row, change, autoFocus, index)}
-        </div>
-        <FieldError error={error} path={[field, index]} />
-      </div>;
+      </Fragment>;
     })}
   </div>;
 }
@@ -328,13 +340,64 @@ export function RecipeIngredients({ recipe, update, error, calories }: RecipeFie
     </RecipeRows>;
 }
 
+function RecipeStepTimers({ timers, onChange }: { timers: InstructionTimer[]; onChange: (timers: InstructionTimer[]) => void }) {
+  const { t } = useLanguage();
+  const [editing, setEditing] = useState<number | "new">();
+  const addButton = useRef<HTMLButtonElement>(null);
+
+  function closeForm() {
+    setEditing(undefined);
+    requestAnimationFrame(() => addButton.current?.focus());
+  }
+
+  const form = editing !== undefined && <TimerForm key={editing}
+    initial={editing === "new" ? undefined : timers[editing]}
+    action={editing === "new" ? "cookingAddTimer" : "cookingApplyTimer"}
+    onSubmit={timer => {
+      onChange(editing === "new" ? [...timers, timer] : timers.map((item, index) => index === editing ? timer : item));
+      closeForm();
+    }} onCancel={closeForm} />;
+
+  return <section className="recipe-step-timers" aria-label={t("cookingTimers")}>
+    <div className="section-heading">
+      <h4>{t("cookingTimers")}</h4>
+      <button type="button" className="button small" ref={addButton} disabled={editing !== undefined}
+        onClick={() => setEditing("new")}><Plus size={15} aria-hidden="true" />{t("cookingAddTimer")}</button>
+    </div>
+    {timers.map((timer, index) => {
+      const name = timer.name || t("cookingTimerNumber", { index: index + 1 });
+      return <Fragment key={index}>
+        <div className="recipe-step-timer-row">
+          <span><Timer size={16} aria-hidden="true" />{name}</span>
+          <strong>{formatTimerDuration(timer.duration_seconds)}</strong>
+          <div className="row-actions">
+            <button type="button" className="icon-button" disabled={editing !== undefined}
+              aria-label={t("cookingEditTimer", { name })} title={t("cookingEditTimer", { name })}
+              onClick={() => setEditing(index)}><Pencil size={15} aria-hidden="true" /></button>
+            <button type="button" className="icon-button remove" disabled={editing !== undefined}
+              aria-label={t("removeNamed", { name })} title={t("removeNamed", { name })}
+              onClick={() => onChange(timers.filter((_, position) => position !== index))}><X size={16} aria-hidden="true" /></button>
+          </div>
+        </div>
+        {editing === index && form}
+      </Fragment>;
+    })}
+    {editing === "new" && form}
+  </section>;
+}
+
 export function RecipeMethod({ recipe, update, error }: RecipeFieldsProps) {
   const { t } = useLanguage();
   return <RecipeRows title="method" addLabel="addStep" rowLabel="stepNumber" field="instructions" rows={recipe.instructions} blank={blankInstruction}
-    printedText={row => row.text} onChange={instructions => update({ ...recipe, instructions })} error={error}>
+    printedText={row => row.text} collapsedValue={index => {
+      const timers = recipe.instructions[index].timers ?? [];
+      return timers.length === 1 ? formatTimerDuration(timers[0].duration_seconds) :
+        timers.length > 1 ? t("cookingTimerCount", { count: timers.length }) : "";
+    }} onChange={instructions => update({ ...recipe, instructions })} error={error}>
     {(row, change, autoFocus) => <>
       <label>{t("instruction")}<textarea aria-label={t("instruction")} rows={3} autoFocus={autoFocus} value={row.text}
         onChange={event => change({ text: event.target.value })} /></label>
+      <RecipeStepTimers timers={row.timers ?? []} onChange={timers => change({ timers: timers.length ? timers : undefined })} />
       <label>{t("group")}<input value={row.group ?? ""} onChange={event => change({ group: optional(event.target.value) })} /></label>
     </>}
   </RecipeRows>;

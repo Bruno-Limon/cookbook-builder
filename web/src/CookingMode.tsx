@@ -1,6 +1,6 @@
 import { CheckCircle2, ChevronLeft, ChevronRight, Clock3, Minus, Plus, Sun, Timer } from "lucide-react";
 import { Fragment, useEffect, useRef, useState } from "react";
-import { CookingTimers, timerName, useCookingTimers } from "./CookingTimers";
+import { CookingStepTimers, CookingTimers, timerName, useCookingTimers } from "./CookingTimers";
 import { rangeText } from "./foodCatalog";
 import { useLanguage } from "./i18n";
 import { parsePortionAmount } from "./PortionPicker";
@@ -99,7 +99,7 @@ export function CookingMode({ recipe, onClose }: { recipe: Recipe; onClose: () =
   const [step, setStep] = useState(0);
   const [keepAwake, setKeepAwake] = useState(true);
   const wakeStatus = useScreenWakeLock(keepAwake);
-  const timers = useCookingTimers();
+  const timers = useCookingTimers(recipe.instructions);
   const tabs = useRef<HTMLDivElement>(null);
   const scroll = useRef<HTMLDivElement>(null);
   const factor = servings / baseServings;
@@ -251,6 +251,7 @@ export function CookingMode({ recipe, onClose }: { recipe: Recipe; onClose: () =
                 <CheckCircle2 size={54} strokeWidth={1.6} aria-hidden="true" /><p>{t("cookingComplete")}</p>
               </div> : <p>{t("cookingNoSteps")}</p>}
             </div>
+            {instruction && <CookingStepTimers timers={timers} step={step + 1} />}
             {stepCount > 0 && <div className="cooking-step-actions">
               <button type="button" className="button" disabled={step === 0} onClick={() => selectStep(step - 1)}>
                 <ChevronLeft size={22} aria-hidden="true" />{t("cookingPreviousStep")}
@@ -261,7 +262,7 @@ export function CookingMode({ recipe, onClose }: { recipe: Recipe; onClose: () =
               </button>
             </div>}
             <button type="button" className="button cooking-to-timers" onClick={() => selectPane("timers")}>
-              <Timer size={20} aria-hidden="true" />{t("cookingSetTimer")}
+              <Timer size={20} aria-hidden="true" />{t(timers.items.length ? "cookingViewTimers" : "cookingSetTimer")}
             </button>
           </section>
           <CookingTimers timers={timers} step={instruction ? step + 1 : undefined} />

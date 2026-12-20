@@ -7,7 +7,7 @@ from uuid import UUID
 
 import langcodes
 import pycountry
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, model_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, field_validator, model_validator
 
 
 class CookbookError(ValueError):
@@ -89,9 +89,22 @@ class Ingredient(Record):
     translations: dict[LanguageCode, IngredientTranslation] = Field(default_factory=dict)
 
 
+class InstructionTimer(Record):
+    name: str | None = Field(default=None, pattern=r"\S")
+    duration_seconds: int = Field(gt=0, le=2_147_483_647)
+
+    @field_validator("duration_seconds", mode="before")
+    @classmethod
+    def numeric_duration(cls, value: object) -> object:
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            raise ValueError("timer duration must be a whole number of seconds")
+        return value
+
+
 class Instruction(Record):
     text: str
     group: str | None
+    timers: tuple[InstructionTimer, ...] = ()
     translations: dict[LanguageCode, InstructionTranslation] = Field(default_factory=dict)
 
 

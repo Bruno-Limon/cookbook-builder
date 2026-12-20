@@ -140,6 +140,38 @@ def test_ingredient_food_link_accepts_catalog_ids_and_legacy_rows(contracts, sam
             Recipe.model_validate(sample)
 
 
+def test_instruction_timer_presets_are_optional_and_round_trip(contracts, sample):
+    assert contracts.recipe(sample).document() == sample
+    assert contracts.recipe(sample).instructions[0].timers == ()
+    original_print = contracts.printable_recipe(sample).print_text()
+    sample["instructions"][0]["timers"] = [
+        {"name": "Boil the water", "duration_seconds": 600},
+        {"duration_seconds": 45},
+        {"name": None, "duration_seconds": 2_147_483_647},
+    ]
+    assert contracts.recipe(sample).document() == sample
+    assert Recipe.model_validate(sample).instructions[0].timers[0].duration_seconds == 600
+    assert contracts.printable_recipe(sample).print_text() == original_print
+    sample["instructions"][0]["timers"] = []
+    assert contracts.recipe(sample).document() == sample
+
+
+@pytest.mark.parametrize("timers", [
+    None, {"duration_seconds": 60}, [{}],
+    [{"duration_seconds": 0}], [{"duration_seconds": -1}], [{"duration_seconds": 1.5}],
+    [{"duration_seconds": True}], [{"duration_seconds": "60"}], [{"duration_seconds": 2_147_483_648}],
+    [{"name": " ", "duration_seconds": 60}], [{"name": 1, "duration_seconds": 60}],
+    [{"duration_seconds": 60, "remaining": 30}],
+])
+def test_instruction_timer_presets_reject_invalid_values(contracts, sample, timers):
+    sample["instructions"][0]["timers"] = timers
+    with pytest.raises(CookbookError, match=r"\$\.instructions\[0\]\.timers"):
+        contracts.recipe(sample)
+    with pytest.raises(ValidationError, match="timers"):
+        Recipe.model_validate(sample)
+    assert contracts.printable_recipe(sample).print_text().instructions[0][1] == sample["instructions"][0]["text"]
+
+
 @pytest.mark.parametrize("translations", [
     {"it-IT": {"name": "Frittelle"}},
     {"IT": {"name": "Frittelle"}},
