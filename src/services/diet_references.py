@@ -186,10 +186,9 @@ def profile_references(profile: DietProfile | None) -> dict[str, DailyReference]
     references.update({
         key: DailyReference(amount.low, "custom", amount.high)
         for key, amount in profile.custom_references.items()
-        if key != "energy_kcal"
     })
     kcal_per_gram = {"protein_g": 4, "total_carbohydrate_g": 4, "total_fat_g": 9}
-    if kcal_per_gram.keys() <= references.keys():
+    if "energy_kcal" not in profile.custom_references and kcal_per_gram.keys() <= references.keys():
         macros = [(references[key], factor) for key, factor in kcal_per_gram.items()]
         low = sum(reference.low * factor for reference, factor in macros)
         high = sum((reference.low if reference.high is None else reference.high) * factor for reference, factor in macros)

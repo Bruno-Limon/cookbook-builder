@@ -4,21 +4,16 @@ import { api, ApiError, json, useResource } from "./api";
 import { foodName, type FoodChoice } from "./foodCatalog";
 import { useLanguage } from "./i18n";
 import { IngredientPicker } from "./IngredientPicker";
-import type { PantryStaple, SavedPantry } from "./types";
+import type { SavedPantry } from "./types";
 import { Dialog, ErrorBox } from "./ui";
 
 const endpoint = "/shopping-lists/pantry-staples";
-
-function nameKey(name: string) {
-  return name.normalize("NFC").trim().replace(/\s+/g, " ").toLowerCase();
-}
 
 function PantryEditor({ saved, onClose, onReload }: {
   saved: SavedPantry; onClose: () => void; onReload: () => void;
 }) {
   const { t } = useLanguage();
   const [items, setItems] = useState(saved.record.items);
-  const [name, setName] = useState("");
   const [picking, setPicking] = useState(false);
   const [catalogRevision, setCatalogRevision] = useState(0);
   const catalog = useResource<{ items: FoodChoice[] }>(picking ? "/nutrition" : null, catalogRevision);
@@ -27,12 +22,6 @@ function PantryEditor({ saved, onClose, onReload }: {
   const saving = useRef(false);
   const dirty = JSON.stringify(items) !== JSON.stringify(saved.record.items);
   const ids = new Set(items.flatMap(item => item.food_id ? [item.food_id] : []));
-  const canAddName = !!name.trim() && !items.some(item => !item.food_id && nameKey(item.name) === nameKey(name));
-
-  function add(item: PantryStaple) {
-    setItems(current => [...current, item]);
-    setError(undefined);
-  }
 
   async function save() {
     if (!dirty || saving.current) return;
@@ -62,17 +51,8 @@ function PantryEditor({ saved, onClose, onReload }: {
         <button type="button" className="button shopping-pantry-picker" disabled={busy} onClick={() => setPicking(true)}>
           <Plus size={16} aria-hidden="true" />{t("addIngredient")}
         </button>
-        <form className="shopping-pantry-add-name" onSubmit={event => {
-          event.preventDefault();
-          if (!canAddName || busy) return;
-          add({ name: name.trim(), food_id: null });
-          setName("");
-        }}>
-          <label>{t("ingredientName")}<input value={name} onChange={event => setName(event.target.value)} maxLength={512} disabled={busy} /></label>
-          <button type="submit" className="button" disabled={!canAddName || busy}>{t("shoppingPantryAddByName")}</button>
-        </form>
         {items.length > 0 ? <ul className="shopping-pantry-items">{items.map((item, index) =>
-          <li key={item.food_id ? "food:" + item.food_id : "name:" + nameKey(item.name)}>
+          <li key={item.food_id ? "food:" + item.food_id : "name:" + item.name}>
             <span>{item.name}</span>
             <button type="button" className="icon-button remove" aria-label={t("removeNamed", { name: item.name })} disabled={busy}
               onClick={() => setItems(current => current.filter((_, position) => position !== index))}><X size={17} aria-hidden="true" /></button>
@@ -84,7 +64,11 @@ function PantryEditor({ saved, onClose, onReload }: {
     {picking && <IngredientPicker onClose={() => setPicking(false)} title={t("chooseIngredient")}
       catalog={{ foods: catalog.data?.items.filter(food => !ids.has(food.id)), pending: catalog.pending, error: catalog.error,
         refresh: () => setCatalogRevision(value => value + 1) }}
-      onPick={food => { add({ name: foodName(food), food_id: food.id }); setPicking(false); }} />}
+      onPick={food => {
+        setItems(current => [...current, { name: foodName(food), food_id: food.id }]);
+        setError(undefined);
+        setPicking(false);
+      }} />}
   </>;
 }
 

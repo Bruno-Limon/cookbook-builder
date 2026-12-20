@@ -113,6 +113,25 @@ def test_adult_references_match_documented_bases_and_age_groups():
     assert values["vitamins.vitamin_d_total_mcg"] == DailyReference(20, "rda")
 
 
+def test_custom_calories_override_the_macro_derived_energy_reference():
+    macros = {
+        "protein_g": CustomReference(low=100),
+        "total_carbohydrate_g": CustomReference(low=120, high=144),
+        "total_fat_g": CustomReference(low=80, high=100),
+        "dietary_fiber_g": CustomReference(low=38),
+    }
+    profile = DietProfile(age=40, height_cm=170, weight_kg=60, sex="female", activity="low_active",
+                          custom_references=macros)
+    assert profile_references(profile)["energy_kcal"] == DailyReference(1600, "macros", 1876)
+    for calories in (CustomReference(low=1700), CustomReference(low=1700, high=1900), CustomReference(low=0, high=2000)):
+        custom = profile.model_copy(update={"custom_references": {**macros, "energy_kcal": calories}})
+        references = profile_references(custom)
+        assert references["energy_kcal"] == DailyReference(calories.low, "custom", calories.high)
+        assert references["protein_g"] == DailyReference(100, "custom")
+        assert references["dietary_fiber_g"] == DailyReference(38, "custom")
+        assert profile_references(custom.model_copy(update={"custom_references": macros}))["energy_kcal"] == DailyReference(1600, "macros", 1876)
+
+
 def test_adult_upper_limits_follow_the_published_age_groups_and_intake_scopes():
     profile = DietProfile(age=50, height_cm=170, weight_kg=60, sex="female", activity="low_active")
     limits = adult_upper_limits(profile)

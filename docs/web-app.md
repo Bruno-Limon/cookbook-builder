@@ -165,9 +165,11 @@ The **Hotbar** above the plan keeps frequently used items for the active local u
 
 Choose **Nutrition profile** to enter age, sex for the reference equations, height, weight, and activity level. The smoking and vegetarian options adjust vitamin C and iron. References apply to adults 19 and older outside pregnancy and breastfeeding. The profile and schedule live in the active local user space.
 
-Open **Custom references** in your nutrition profile to choose a nutrient target. Enter a daily minimum, maximum, or both, then save the profile. The planner labels the value **custom**. Clear both amounts or remove the custom reference to restore the default value when one is available.
+Choose **Set macros** at the top right of the planner to edit daily calorie, protein, carbohydrate, fat and fiber targets together. Enter a minimum, maximum, or both, then choose **Save macros**. Existing custom macro amounts appear in their corresponding fields. Set up your nutrition profile first if you have not created one.
 
-The **Energy** reference updates from the protein, carbohydrate, and fat targets at 4, 4, and 9 kcal per gram, respectively. If the targets include a range, the planner calculates each end of the energy range using the corresponding daily amounts. A single target counts toward both ends.
+Open **Custom references** in your nutrition profile to choose other nutrient targets. The planner labels your overrides **custom**. Clear both amounts or remove the custom reference to restore the default value when one is available.
+
+A custom calorie target is used for the **Energy** reference. When you clear both calorie amounts, Energy updates from the protein, carbohydrate, and fat targets at 4, 4, and 9 kcal per gram, respectively. If the targets include a range, the planner calculates each end of the energy range using the corresponding daily amounts. A single target counts toward both ends.
 
 **Nutritional values** shows energy, protein, carbs, fat, and fiber at the top, followed by nutrient wheels and the detailed comparison bars. Find caffeine and alcohol in the detailed **Energy and composition** chart. When a reference has a minimum and a maximum, 100% means you reached the minimum. A wheel labeled **Of maximum** shows how much of a maximum-only reference has been used. Intake ranges show percentages for both ends of the range. Stripes identify totals based on partial catalog data.
 
@@ -242,7 +244,7 @@ Open **Shopping list** and choose **New shopping list**. Give the list a name, a
 
 The Shopping list overview shows one row per saved list, with its date and progress. Sort the rows by date, number of items, items remaining or name, and use the direction button to reverse the sort. Select a list name to open it or use the trash button to delete it after confirmation.
 
-Choose **Pantry staples** on the overview to manage ingredients you normally keep at home. Salt, pepper and olive oil start as exclusions, including common varieties such as sea salt, black pepper and extra-virgin olive oil. Use **Add ingredient** to choose a catalog entry or **Add by name** for an ingredient name used in older recipes. Remove entries with the × button and save the exclusions. The preferences apply per local user space when generating lists or adding and changing portions.
+Choose **Pantry staples** on the overview to manage ingredients you normally keep at home. Salt, pepper and olive oil start as exclusions, including common varieties such as sea salt, black pepper and extra-virgin olive oil. Use **Add ingredient** to choose a catalog entry. Remove entries with the × button and save the exclusions. The preferences apply per local user space when generating lists or adding and changing portions.
 
 In the recipe editor, select **Generate shopping list** beside **Print PDF**, enter the servings, and choose a new or existing shopping list. If the recipe has unsaved changes, the confirmation button saves them before adding the ingredients. Adding to an existing list combines quantities with the previously saved groceries, keeps their date range, and clears the checks for items that need additional amounts.
 

@@ -15,7 +15,6 @@
 .shopping-list-link h2 { font-size: 1rem; color: var(--link) }
 .shopping-list-link:hover h2 { text-decoration: underline }
 .shopping-pantry-picker { justify-self: start }
-.shopping-pantry-add-name { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: .5rem }
 .shopping-pantry-items { display: grid; gap: .35rem }
 .shopping-pantry-items li {
   display: flex; align-items: center; justify-content: space-between; gap: .6rem; padding: .35rem .5rem .35rem .8rem;
@@ -70,8 +69,6 @@
 @media (max-width: 560px) {
   .shopping-list-link { grid-template-columns: minmax(0, 1fr); gap: .35rem; padding: .75rem }
   .shopping-list-order { justify-content: flex-start }
-  .shopping-pantry-add-name { grid-template-columns: minmax(0, 1fr) }
-  .shopping-pantry-add-name button { justify-self: start }
   .shopping-categories { grid-template-columns: minmax(0, 1fr) }
   .shopping-item { min-height: 58px; padding: .7rem .75rem; gap: .6rem; font-size: .95rem }
   .shopping-item input[type="checkbox"] { width: 24px; height: 24px }

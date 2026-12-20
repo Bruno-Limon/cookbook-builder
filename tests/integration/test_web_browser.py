@@ -674,12 +674,13 @@ def test_shopping_list_overview_pantry_and_recipe_editor_generation(local_app, w
     pepper = workspace.foods.create(FoodInput(name="Black Pepper", food_group="Spices and Herbs"))
     oil = workspace.foods.create(FoodInput(name="Extra Virgin Olive Oil", food_group="Fats and Oils"))
     cumin = workspace.foods.create(FoodInput(name="Cumin", food_group="Spices and Herbs"))
+    oregano = workspace.foods.create(FoodInput(name="Oregano", food_group="Spices and Herbs"))
     line = sample["ingredients"][0]
     ingredients = [{**line, "name": food.name, "food_id": food.id, "quantity": quantity, "unit": "g",
                     "original_text": f"{quantity} g {food.name}"} for food, quantity in (
         (grain, 50), (salt, 2), (pepper, 1), (oil, 5), (cumin, 1),
     )]
-    ingredients.append({**line, "name": "Oregano", "food_id": None, "quantity": 1, "unit": "g", "original_text": "1 g Oregano"})
+    ingredients.append({**line, "name": oregano.name, "food_id": None, "quantity": 1, "unit": "g", "original_text": "1 g Oregano"})
     recipe = workspace.recipes.create(workspace.recipes.contracts.recipe({
         **sample, "servings": 1, "ingredients": ingredients,
     }))
@@ -695,15 +696,18 @@ def test_shopping_list_overview_pantry_and_recipe_editor_generation(local_app, w
         page.get_by_role("button", name="Pantry staples", exact=True).click()
         pantry = page.get_by_role("dialog", name="Pantry staples", exact=True)
         expect(pantry.locator(".shopping-pantry-items li")).to_have_count(3)
+        expect(pantry.get_by_role("button", name="Add by name", exact=True)).to_have_count(0)
+        expect(pantry.get_by_role("textbox")).to_have_count(0)
         pantry.get_by_role("button", name="Remove Pepper", exact=True).click()
-        pantry.get_by_role("button", name="Add ingredient", exact=True).click()
-        picker = page.get_by_role("dialog", name="Choose ingredient", exact=True)
-        picker.get_by_label("Search ingredients").fill("Cumin")
-        picker.get_by_role("button", name=cumin.name, exact=True).click()
-        pantry.get_by_label("Ingredient name", exact=True).fill("Oregano")
-        pantry.get_by_role("button", name="Add by name", exact=True).click()
+        for staple in (cumin, oregano):
+            pantry.get_by_role("button", name="Add ingredient", exact=True).click()
+            picker = page.get_by_role("dialog", name="Choose ingredient", exact=True)
+            picker.get_by_label("Search ingredients").fill(staple.name)
+            picker.get_by_role("button", name=staple.name, exact=True).click()
         pantry.get_by_role("button", name="Save", exact=True).click()
         expect(pantry).to_be_hidden()
+        saved_staples = page.request.get(api_url + "/pantry-staples").json()["record"]["items"]
+        assert {item["food_id"] for item in saved_staples if item["food_id"]} == {cumin.id, oregano.id}
         page.reload()
         page.get_by_role("button", name="Pantry staples", exact=True).click()
         expect(pantry.locator(".shopping-pantry-items li span")).to_have_text(["Salt", "Olive oil", "Cumin", "Oregano"])
@@ -943,7 +947,7 @@ def test_diet_planner_reuses_recipe_picker_and_compares_calendar_totals(local_ap
         breakdown.get_by_role("button", name="Close dialog", exact=True).click()
         expect(breakdown).to_be_hidden()
 
-        page.get_by_role("button", name="Nutrition profile", exact=True).first.click()
+        page.get_by_role("button", name="Set macros", exact=True).click()
         profile = page.get_by_role("dialog", name="Nutrition profile")
         profile.get_by_label("Age (years)").fill("40")
         profile.get_by_label("Sex for reference equations").select_option("female")
@@ -951,6 +955,9 @@ def test_diet_planner_reuses_recipe_picker_and_compares_calendar_totals(local_ap
         profile.get_by_label("Weight (kg)").fill("60")
         profile.get_by_label("Activity level").select_option("low_active")
         profile.get_by_role("button", name="Save profile").click()
+        macros = page.get_by_role("dialog", name="Set macros", exact=True)
+        expect(macros.get_by_role("group", name="Calories (kcal)", exact=True)).to_be_visible()
+        macros.get_by_role("button", name="Cancel", exact=True).click()
         expect(protein_card).to_have_attribute("data-state", "below")
         expect(protein_card.get_by_text("30", exact=True)).to_be_visible()
         expect(overview.get_by_role("article", name="Fat", exact=True)).to_have_attribute("data-state", "met")
@@ -1061,16 +1068,19 @@ def test_diet_planner_reuses_recipe_picker_and_compares_calendar_totals(local_ap
         energy = page.get_by_role("row").filter(has=page.get_by_role("rowheader", name="Energy", exact=True))
         expect(energy.get_by_text("From macros", exact=True)).to_be_visible()
         expect(energy.get_by_role("cell").nth(1)).to_contain_text("1,586–2,337 kcal")
+        page.get_by_role("button", name="Set macros", exact=True).click()
+        fat_inputs = macros.get_by_role("group", name="Fat (g)", exact=True)
+        fat_inputs.get_by_label("Daily minimum").fill("50")
+        fat_inputs.get_by_label("Daily maximum").fill("60")
+        macros.get_by_role("button", name="Save macros", exact=True).click()
+        expect(energy.get_by_role("cell").nth(1)).to_contain_text("1,607–2,126 kcal")
         page.get_by_role("button", name="Nutrition profile", exact=True).click()
         profile.get_by_text("Custom references", exact=True).click()
         add_nutrient = profile.get_by_label("Add a nutrient")
-        for field in ("energy_kcal", "starch_g", "soluble_fiber_g", "insoluble_fiber_g", "fatty_acids.arachidonic_acid_g",
+        for field in ("energy_kcal", "protein_g", "total_carbohydrate_g", "total_fat_g", "dietary_fiber_g",
+                      "starch_g", "soluble_fiber_g", "insoluble_fiber_g", "fatty_acids.arachidonic_acid_g",
                       "vitamins.vitamin_d2_mcg", "vitamins.vitamin_d3_mcg"):
             expect(add_nutrient.locator(f'option[value="{field}"]')).to_have_count(0)
-        add_nutrient.select_option("total_fat_g")
-        fat_inputs = profile.get_by_role("group", name="Total fat (g)", exact=True)
-        fat_inputs.get_by_label("Daily minimum").fill("50")
-        fat_inputs.get_by_label("Daily maximum").fill("60")
         add_nutrient.select_option("total_sugars_g")
         profile.get_by_role("group", name="Total sugars (g)", exact=True).get_by_label("Daily maximum").fill("25")
         profile.get_by_role("button", name="Save profile").click()
@@ -1178,11 +1188,10 @@ def test_diet_planner_reuses_recipe_picker_and_compares_calendar_totals(local_ap
         expect(meals.get_by_role("link", name=saved.name)).to_be_visible()
         expect(protein.get_by_role("cell").nth(1)).to_contain_text("48 g")
         expect(energy.get_by_role("cell").nth(1)).to_contain_text("1,607–2,126 kcal")
-        page.get_by_role("button", name="Nutrition profile", exact=True).click()
-        profile.get_by_text("Custom references", exact=True).click()
+        page.get_by_role("button", name="Set macros", exact=True).click()
         expect(fat_inputs.get_by_label("Daily maximum")).to_have_value("60")
-        profile.get_by_role("button", name="Remove custom reference for Total fat", exact=True).click()
-        profile.get_by_role("button", name="Save profile").click()
+        macros.get_by_role("button", name="Remove custom reference for Fat", exact=True).click()
+        macros.get_by_role("button", name="Save macros", exact=True).click()
         expect(energy.get_by_role("cell").nth(1)).to_contain_text("1,586–2,337 kcal")
         expect(sugars.get_by_text("custom", exact=True)).to_be_visible()
 
@@ -1220,6 +1229,91 @@ def test_diet_planner_reuses_recipe_picker_and_compares_calendar_totals(local_ap
         expect(protein.get_by_role("button", name="10 g", exact=True)).to_be_visible()
         standalone.get_by_role("button", name=f"Remove {ingredient_name} from plan", exact=True).click()
         expect(standalone).to_have_count(0)
+        browser.close()
+
+
+def test_diet_planner_sets_macro_targets_separately_and_preserves_other_references(local_app):
+    url, channel = local_app
+    plan_url = url + "/api/diet-planner"
+    initial = {
+        "energy_kcal": {"low": 1750, "high": 1900},
+        "protein_g": {"low": 100, "high": None},
+        "total_carbohydrate_g": {"low": 120, "high": 144},
+        "total_fat_g": {"low": 80, "high": 100},
+        "dietary_fiber_g": {"low": 38, "high": None},
+        "minerals.iron_mg": {"low": 10, "high": 20},
+    }
+    profile = {"age": 40, "sex": "female", "height_cm": 170, "weight_kg": 60, "activity": "low_active",
+               "custom_references": initial}
+    with sync_playwright() as playwright:
+        try:
+            browser = playwright.chromium.launch(channel=channel, timeout=10000)
+        except BrowserError as exc:
+            pytest.skip(f"Install the browser used by Playwright or set COOKBOOK_TEST_BROWSER. {exc}")
+        page = browser.new_page(viewport={"width": 1440, "height": 900})
+        assert page.request.put(plan_url, data={"record": {"profile": profile}, "token": None}).ok
+        page.goto(url + "/diet-planner")
+        energy = page.get_by_role("row").filter(has=page.get_by_role("rowheader", name="Energy", exact=True))
+        protein = page.get_by_role("row").filter(has=page.get_by_role("rowheader", name="Protein", exact=True))
+        fiber = page.get_by_role("row").filter(has=page.get_by_role("rowheader", name="Dietary fiber", exact=True))
+        expect(energy.get_by_role("cell").nth(1)).to_contain_text("1,750–1,900 kcal")
+        expect(energy.get_by_text("custom", exact=True)).to_be_visible()
+        page.get_by_role("button", name="Set macros", exact=True).click()
+        dialog = page.get_by_role("dialog", name="Set macros", exact=True)
+        fields = (
+            ("Calories (kcal)", "energy_kcal", "1800", "2000"),
+            ("Protein (g)", "protein_g", "110", ""),
+            ("Carbs (g)", "total_carbohydrate_g", "120", "140"),
+            ("Fat (g)", "total_fat_g", "75", "90"),
+            ("Fiber (g)", "dietary_fiber_g", "35", ""),
+        )
+        expect(dialog.get_by_role("group")).to_have_count(5)
+        for label, key, low, high in fields:
+            group = dialog.get_by_role("group", name=label, exact=True)
+            minimum = group.get_by_label("Daily minimum")
+            maximum = group.get_by_label("Daily maximum")
+            expect(minimum).to_have_value(str(initial[key]["low"]))
+            expect(maximum).to_have_value("" if initial[key]["high"] is None else str(initial[key]["high"]))
+            minimum.fill(low)
+            maximum.fill(high)
+        dialog.get_by_role("button", name="Save macros", exact=True).click()
+        expect(dialog).to_be_hidden()
+        expect(energy.get_by_role("cell").nth(1)).to_contain_text("1,800–2,000 kcal")
+        expect(protein.get_by_role("cell").nth(1)).to_contain_text("110 g")
+        expect(fiber.get_by_role("cell").nth(1)).to_contain_text("35 g")
+        expected = {key: {"low": int(low), "high": int(high) if high else None} for _, key, low, high in fields}
+        assert page.request.get(plan_url).json()["record"]["profile"]["custom_references"] == {
+            **expected, "minerals.iron_mg": initial["minerals.iron_mg"],
+        }
+
+        page.get_by_role("button", name="Nutrition profile", exact=True).click()
+        editor = page.get_by_role("dialog", name="Nutrition profile", exact=True)
+        editor.get_by_text("Custom references", exact=True).click()
+        for _, key, _, _ in fields:
+            expect(editor.locator(f'option[value="{key}"]')).to_have_count(0)
+        iron = editor.get_by_role("group", name="Iron (mg)", exact=True)
+        expect(iron.get_by_label("Daily maximum")).to_have_value("20")
+        iron.get_by_label("Daily maximum").fill("25")
+        editor.get_by_role("button", name="Save profile", exact=True).click()
+        expect(editor).to_be_hidden()
+        assert page.request.get(plan_url).json()["record"]["profile"]["custom_references"] == {
+            **expected, "minerals.iron_mg": {"low": 10, "high": 25},
+        }
+        page.get_by_label("Period").select_option("weekly")
+        expect(energy.get_by_role("cell").nth(1)).to_contain_text("12,600–14,000 kcal")
+        expect(protein.get_by_role("cell").nth(1)).to_contain_text("770 g")
+        expect(fiber.get_by_role("cell").nth(1)).to_contain_text("245 g")
+        page.reload()
+        page.set_viewport_size({"width": 390, "height": 844})
+        page.get_by_role("button", name="Set macros", exact=True).click()
+        expect(dialog.get_by_role("group", name="Calories (kcal)", exact=True).get_by_label("Daily minimum")).to_have_value("1800")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+        dialog.get_by_role("button", name="Remove custom reference for Calories", exact=True).click()
+        dialog.get_by_role("button", name="Remove custom reference for Fiber", exact=True).click()
+        dialog.get_by_role("button", name="Save macros", exact=True).click()
+        expect(energy.get_by_role("cell").nth(1)).to_contain_text("1,595–1,810 kcal")
+        expect(energy.get_by_text("From macros", exact=True)).to_be_visible()
+        expect(fiber.get_by_role("cell").nth(1)).to_contain_text("25 g")
         browser.close()
 
 

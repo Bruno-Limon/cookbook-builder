@@ -1,4 +1,4 @@
-import { GripVertical, Info, Plus, ShoppingCart, SlidersHorizontal, Trash2, X } from "lucide-react";
+import { GripVertical, Info, Plus, ShoppingCart, SlidersHorizontal, Target, Trash2, X } from "lucide-react";
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { api, ApiError, json, query, useDebounced, useResource } from "./api";
@@ -9,12 +9,12 @@ import {
 } from "./foodCatalog";
 import { useLanguage, type Localizer } from "./i18n";
 import { IngredientPortionDialog, parsePortionAmount, portionAmount } from "./PortionPicker";
-import { NutritionChart, ReferenceCaption, UpperLimitCaption, dailyAmount, groups, hiddenPlannerNutrients, msPerDay, plannerNutrients } from "./NutritionOverview";
+import { NutritionChart, ReferenceCaption, UpperLimitCaption, dailyAmount, groups, hiddenPlannerNutrients, msPerDay, overviewMacros, plannerNutrients } from "./NutritionOverview";
 import type { Activity, DietReport, Ingredient, Meal, Period, Plan, PlannedItem, Portion, Profile, RecipePortion, RecipeRow, Saved, SavedPlan, ShoppingList } from "./types";
 import { Dialog, ErrorBox, moved, PageHeading } from "./ui";
 
 type ReferenceDraft = { low: string; high: string };
-type PlannerModal = "profile" | "targets" | "add-kind" | "picker" | "ingredient" | "hotbar-recipes" | "hotbar-ingredient" | "clear-day" | "shopping";
+type PlannerModal = "profile" | "macro-profile" | "macros" | "targets" | "add-kind" | "picker" | "ingredient" | "hotbar-recipes" | "hotbar-ingredient" | "clear-day" | "shopping";
 
 // Tailwind palette swatches ordered to alternate hue families and lightness.
 const planColors = [
@@ -73,6 +73,7 @@ const activities = [
   ["active", "plannerActive"], ["very_active", "plannerVeryActive"],
 ] as const;
 const endpoints = "/diet-planner";
+const macroFields = new Set<string>(overviewMacros.map(([field]) => field));
 
 function localDate(day: Date) {
   const pad = (value: number) => String(value).padStart(2, "0");
@@ -104,12 +105,40 @@ function centeredWeekStart(day: string) {
   return clampWeekStart(dateTime(day) - 3 * msPerDay);
 }
 
+function referenceDrafts(profile: Profile | null): Record<string, ReferenceDraft> {
+  return Object.fromEntries(Object.entries(profile?.custom_references ?? {}).map(([key, { low, high }]) =>
+    [key, { low: low === 0 && high !== null ? "" : String(low), high: high === null ? "" : String(high) }]));
+}
+
+function referenceValues(references: Record<string, ReferenceDraft>): Profile["custom_references"] {
+  return Object.fromEntries(Object.entries(references)
+    .filter(([, { low, high }]) => low !== "" || high !== "")
+    .map(([key, { low, high }]) => [key, { low: Number(low), high: high === "" ? null : Number(high) }]));
+}
+
+function ReferenceFields({ field, name, reference, onChange, onRemove, disabled = false, canRemove = true, compact = false }: {
+  field: string; name: string; reference: ReferenceDraft; onChange: (reference: ReferenceDraft) => void; onRemove: () => void;
+  disabled?: boolean; canRemove?: boolean; compact?: boolean;
+}) {
+  const { t } = useLanguage();
+  const title = `${name} (${nutrientUnit(field)})`;
+  return <fieldset className="diet-reference-fields" disabled={disabled} aria-label={compact ? title : undefined}>
+    {compact ? <strong className="diet-macro-name">{title}</strong> : <legend>{title}</legend>}
+    <label><span className={compact ? "sr-only" : undefined}>{t("plannerDailyMinimum")}</span><input type="number" min="0" step="any" value={reference.low}
+      onChange={event => onChange({ ...reference, low: event.target.value })} /></label>
+    <label><span className={compact ? "sr-only" : undefined}>{t("plannerDailyMaximum")}</span><input type="number" min={reference.low || "0"} step="any" value={reference.high}
+      onChange={event => onChange({ ...reference, high: event.target.value })} /></label>
+    <button type="button" className="icon-button remove" disabled={!canRemove} aria-label={t("plannerRemoveReference", { name })}
+      onClick={onRemove}><Trash2 size={17} aria-hidden="true" /></button>
+  </fieldset>;
+}
+
 function CustomReferences({ fields, references, onChange }: {
   fields: FoodFields; references: Record<string, ReferenceDraft>; onChange: (references: Record<string, ReferenceDraft>) => void;
 }) {
   const { t, language } = useLanguage();
   const editableReferences = Object.entries(references)
-    .filter(([field]) => field !== "energy_kcal" && !hiddenPlannerNutrients.has(field));
+    .filter(([field]) => !macroFields.has(field) && !hiddenPlannerNutrients.has(field));
   return <details className="diet-custom-references" onInvalid={event => { event.currentTarget.open = true; }}>
     <summary>{t("plannerCustomReferences")}</summary>
     <div className="form-stack">
@@ -119,57 +148,45 @@ function CustomReferences({ fields, references, onChange }: {
       }}>
         <option value="" disabled>{t("plannerChooseNutrient")}</option>
         {groups.map(([group, title]) => <optgroup key={group} label={t(title)}>
-          {plannerNutrients(fields, group).filter(key => key !== "energy_kcal").map(key => {
+          {plannerNutrients(fields, group).filter(key => !macroFields.has(nutrientKey(group, key))).map(key => {
             const field = nutrientKey(group, key);
             return <option key={field} value={field} disabled={field in references}>{nutrientLabel(key, language)}</option>;
           })}
         </optgroup>)}
       </select></label>
       {editableReferences.map(([field, reference]) => {
-        const key = field.slice(field.lastIndexOf(".") + 1);
-        const name = nutrientLabel(key, language);
-        return <fieldset key={field} className="diet-reference-fields">
-          <legend>{name} ({nutrientUnit(key)})</legend>
-          <label>{t("plannerDailyMinimum")}<input type="number" min="0" step="any" value={reference.low}
-            onChange={event => onChange({ ...references, [field]: { ...reference, low: event.target.value } })} /></label>
-          <label>{t("plannerDailyMaximum")}<input type="number" min={reference.low || "0"} step="any" value={reference.high}
-            onChange={event => onChange({ ...references, [field]: { ...reference, high: event.target.value } })} /></label>
-          <button type="button" className="icon-button remove" aria-label={t("plannerRemoveReference", { name })} onClick={() => {
+        return <ReferenceFields key={field} field={field} name={nutrientLabel(field, language)} reference={reference}
+          onChange={next => onChange({ ...references, [field]: next })} onRemove={() => {
             const next = { ...references };
             delete next[field];
             onChange(next);
-          }}><Trash2 size={17} aria-hidden="true" /></button>
-        </fieldset>;
+          }} />;
       })}
     </div>
   </details>;
 }
 
-function ProfileDialog({ profile, fields, onClose, onSave, saving, error }: {
+function ProfileDialog({ profile, fields, onClose, onSave, saving, error, settingMacros = false }: {
   profile: Profile | null; fields?: FoodFields; onClose: () => void;
-  onSave: (profile: Profile) => void; saving: boolean; error: unknown;
+  onSave: (profile: Profile) => void; saving: boolean; error: unknown; settingMacros?: boolean;
 }) {
   const { t } = useLanguage();
   const formId = useId();
-  const [references, setReferences] = useState<Record<string, ReferenceDraft>>(() =>
-    Object.fromEntries(Object.entries(profile?.custom_references ?? {}).map(([key, { low, high }]) =>
-      [key, { low: low === 0 && high !== null ? "" : String(low), high: high === null ? "" : String(high) }])));
+  const [references, setReferences] = useState(() => referenceDrafts(profile));
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
-    const custom_references = Object.fromEntries(Object.entries(references)
-      .filter(([, { low, high }]) => low !== "" || high !== "")
-      .map(([key, { low, high }]) => [key, { low: Number(low), high: high === "" ? null : Number(high) }]));
     onSave({
       age: Number(form.get("age")), sex: form.get("sex") as Profile["sex"], height_cm: Number(form.get("height")),
       weight_kg: Number(form.get("weight")), activity: form.get("activity") as Activity,
       smokes: form.has("smokes"), vegetarian: form.has("vegetarian"),
-      custom_references,
+      custom_references: referenceValues(references),
     });
   }
   return <Dialog title={t("plannerProfile")} onClose={onClose} className="diet-dialog" actions={
     <button className="button primary" form={formId} disabled={saving}>{t(saving ? "plannerSaving" : "plannerSaveProfile")}</button>
   }>
+    {settingMacros && <p className="notice">{t("plannerSetMacrosProfile")}</p>}
     <p className="muted">{t("plannerAdults")}</p>
     <ErrorBox error={error} />
     <form id={formId} onSubmit={submit} className="diet-profile-form">
@@ -189,6 +206,41 @@ function ProfileDialog({ profile, fields, onClose, onSave, saving, error }: {
       <label className="check"><input name="vegetarian" type="checkbox" defaultChecked={profile?.vegetarian} />{t("plannerVegetarian")}</label>
       {fields && <CustomReferences fields={fields} references={references} onChange={setReferences} />}
       <p className="muted diet-profile-activity">{t("plannerLocalProfile")}</p>
+    </form>
+  </Dialog>;
+}
+
+function MacroDialog({ profile, saving, error, onClose, onSave }: {
+  profile: Profile; saving: boolean; error: unknown; onClose: () => void; onSave: (profile: Profile) => void;
+}) {
+  const { t } = useLanguage();
+  const formId = useId();
+  const [references, setReferences] = useState(() => referenceDrafts(profile));
+  return <Dialog title={t("plannerSetMacros")} className="diet-dialog" onClose={onClose} actions={<>
+    <button type="button" className="button" disabled={saving} onClick={onClose}>{t("cancel")}</button>
+    <button className="button primary" form={formId} disabled={saving}>{t(saving ? "plannerSaving" : "plannerSaveMacros")}</button>
+  </>}>
+    <form className="form-stack" id={formId} onSubmit={event => {
+      event.preventDefault();
+      onSave({ ...profile, custom_references: referenceValues(references) });
+    }}>
+      <p className="muted">{t("plannerCustomHelp")} {t("plannerMacroEnergyHelp")}</p>
+      <div className="diet-macro-fields">
+        <div className="diet-macro-columns" aria-hidden="true">
+          <span /><span>{t("plannerDailyMinimum")}</span><span>{t("plannerDailyMaximum")}</span><span />
+        </div>
+        {overviewMacros.map(([field, , label]) => {
+          const reference = references[field] ?? { low: "", high: "" };
+          return <ReferenceFields key={field} field={field} name={t(label ?? "calories")} reference={reference} compact
+            disabled={saving} canRemove={reference.low !== "" || reference.high !== ""}
+            onChange={next => setReferences(current => ({ ...current, [field]: next }))} onRemove={() => setReferences(current => {
+              const next = { ...current };
+              delete next[field];
+              return next;
+            })} />;
+        })}
+      </div>
+      <ErrorBox error={error} />
     </form>
   </Dialog>;
 }
@@ -462,7 +514,7 @@ export default function DietPlanner() {
   }, [report.data]);
 
   const save = useCallback(async (next: Plan, closeModal = true) => {
-    if (!plan || saving.current) return;
+    if (!plan || saving.current) return false;
     saving.current = true;
     setBusy(true);
     setError(undefined);
@@ -483,8 +535,10 @@ export default function DietPlanner() {
       });
       if (next.entries !== plan.record.entries || next.profile !== plan.record.profile) setRevision(value => value + 1);
       if (closeModal) setModal(undefined);
+      return true;
     } catch (reason) {
       setError(reason);
+      return false;
     } finally {
       saving.current = false;
       setBusy(false);
@@ -598,8 +652,12 @@ export default function DietPlanner() {
         setError(undefined);
         setModal("profile");
       }}><SlidersHorizontal size={17} />{t("plannerProfile")}</button>
+      <button className="button" type="button" disabled={!plan || busy} aria-haspopup="dialog" onClick={() => {
+        setError(undefined);
+        setModal(plan?.record.profile ? "macros" : "macro-profile");
+      }}><Target size={17} aria-hidden="true" />{t("plannerSetMacros")}</button>
     </>} />
-    <ErrorBox error={current.error ?? fields.error ?? report.error ?? (modal === "profile" || modal === "clear-day" || modal === "shopping" || ingredientModal || recipeModal ? undefined : error)} />
+    <ErrorBox error={current.error ?? fields.error ?? report.error ?? (modal === "profile" || modal === "macro-profile" || modal === "macros" || modal === "clear-day" || modal === "shopping" || ingredientModal || recipeModal ? undefined : error)} />
     {error instanceof ApiError && error.status === 409 &&
       <button className="button" type="button" onClick={reloadPlan}>{t("plannerReload")}</button>}
     <Hotbar plan={plan} busy={busy} onPinRecipes={() => { setError(undefined); setModal("hotbar-recipes"); }}
@@ -734,8 +792,16 @@ export default function DietPlanner() {
         if (modal === "hotbar-ingredient") pinPortions([portion]);
         else addPortions([portion]);
       }} />}
-    {modal === "profile" && plan && <ProfileDialog profile={plan.record.profile} fields={fields.data} saving={busy} error={error}
-      onClose={() => setModal(undefined)} onSave={profile => void save({ ...plan.record, profile })} />}
+    {(modal === "profile" || modal === "macro-profile") && plan && <ProfileDialog profile={plan.record.profile} fields={fields.data}
+      saving={busy} error={error} settingMacros={modal === "macro-profile"}
+      onClose={() => { if (!busy) setModal(undefined); }} onSave={profile => {
+        const continueToMacros = modal === "macro-profile";
+        void save({ ...plan.record, profile }, !continueToMacros).then(success => {
+          if (success && continueToMacros) setModal("macros");
+        });
+      }} />}
+    {modal === "macros" && plan?.record.profile && <MacroDialog profile={plan.record.profile} saving={busy} error={error}
+      onClose={() => { if (!busy) setModal(undefined); }} onSave={profile => void save({ ...plan.record, profile })} />}
     {modal === "targets" && <TargetInfo fields={fields.data} report={report.data} onClose={() => setModal(undefined)} />}
   </div>;
 }

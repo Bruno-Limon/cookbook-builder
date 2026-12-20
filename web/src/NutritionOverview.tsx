@@ -26,7 +26,7 @@ const upperLimitScopes = {
   folic_acid: "plannerLimitFolicAcid",
   supplemental_magnesium: "plannerLimitSupplementalMagnesium",
 } as const;
-const overviewMacros = [
+export const overviewMacros = [
   ["energy_kcal", Flame, null], ["protein_g", Bean, "foodProtein"],
   ["total_carbohydrate_g", Wheat, "foodCarbs"], ["total_fat_g", Droplet, "foodFat"],
   ["dietary_fiber_g", Sprout, "foodFiber"],

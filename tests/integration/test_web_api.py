@@ -363,9 +363,8 @@ def test_diet_plan_profiles_entries_periods_and_concurrent_saves(client, workspa
     assert report["totals"]["total_fat_g"] == {"amount": {"min": 0, "max": 0}, "missing_entries": 0}
     assert report["totals"]["dietary_fiber_g"] == {"amount": None, "missing_entries": 1}
     assert report["contributions"] == {meal["id"]: report["totals"]}
-    for nutrient in custom.keys() - {"energy_kcal"}:
+    for nutrient in custom:
         assert report["daily_references"][nutrient] == {**custom[nutrient], "kind": "custom", "source": None}
-    assert report["daily_references"]["energy_kcal"] == {"low": 1355, "high": 1780, "kind": "macros", "source": None}
     assert report["daily_references"]["protein_g"] == {"low": 60, "high": None, "kind": "rda", "source": None}
     assert report["daily_references"]["vitamins.folate_total_b9_mcg"] == {
         "low": 400, "high": None, "kind": "approximate",
