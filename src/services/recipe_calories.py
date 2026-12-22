@@ -6,7 +6,7 @@ from math import fsum, isfinite
 from sys import float_info
 from typing import Literal
 
-from src.models.nutrition import CalorieAmount, CaloriePortion, FoodBasis, FoodEntry, NUTRIENT_KEYS
+from src.models.nutrition import CalorieAmount, CaloriePortion, DraftQuantityRange, FoodBasis, FoodEntry, MASS_UNITS, NUTRIENT_KEYS, VOLUME_UNITS
 from src.models.recipe import Ingredient, QuantityRange
 
 
@@ -51,33 +51,42 @@ class RecipeNutrition:
         return _calories_from_rows(self.ingredients)
 
 
-_GRAMS = {"mg": 0.001, "g": 1, "kg": 1000}
-_MILLILITERS = {"ml": 1, "l": 1000}
 _BASIS_G = FoodBasis().mass_g
 _KEYS = tuple(sorted(NUTRIENT_KEYS))
+
+
+def quantity_bounds(quantity: int | float | QuantityRange | DraftQuantityRange | None) -> QuantityRange | None:
+    lower, upper = ((quantity, quantity) if quantity is None or isinstance(quantity, (int, float))
+                    else (quantity.min, quantity.max))
+    if lower is None or upper is None or not 0 < lower <= upper <= float_info.max:
+        return None
+    return QuantityRange(min=lower, max=upper)
 
 
 def ingredient_grams(
     ingredient: Ingredient | CaloriePortion, food: FoodEntry | None,
 ) -> tuple[QuantityRange | None, PortionIssue | None]:
-    """Return both weight bounds. Unitless amounts are recipe grams."""
-    quantity = ingredient.quantity
-    lower, upper = ((quantity, quantity) if quantity is None or isinstance(quantity, (int, float))
-                    else (quantity.min, quantity.max))
-    if lower is None or upper is None or not 0 < lower <= upper <= float_info.max:
+    """Resolve the weight as written, using a measured override or the food's conversions."""
+    if ingredient.grams_override is not None:
+        override = quantity_bounds(ingredient.grams_override)
+        return (override, None) if override is not None else (None, "quantity")
+
+    quantity = quantity_bounds(ingredient.quantity)
+    if quantity is None:
         return None, "quantity"
 
     unit = ingredient.unit.strip().lower() if ingredient.unit else "g"
-    grams = _GRAMS.get(unit)
-    if grams is None:
-        milliliters = _MILLILITERS.get(unit)
-        if milliliters is None:
-            return None, "unit"
+    grams = MASS_UNITS.get(unit)
+    if grams is None and unit in VOLUME_UNITS:
         if food is None or food.grams_per_ml is None:
             return None, "density"
-        grams = milliliters * food.grams_per_ml
+        grams = VOLUME_UNITS[unit] * food.grams_per_ml
+    if grams is None and food is not None:
+        grams = food.grams_per_unit.get(unit)
+    if grams is None:
+        return None, "unit"
 
-    minimum, maximum = lower * grams, upper * grams
+    minimum, maximum = quantity.min * grams, quantity.max * grams
     if not 0 < minimum <= maximum <= float_info.max:
         return None, "quantity"
     return QuantityRange(min=minimum, max=maximum), None

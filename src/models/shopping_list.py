@@ -45,6 +45,8 @@ class ShoppingSource(Record):
 class ShoppingAmount(Record):
     unit: Annotated[str, Field(min_length=1)]
     quantity: QuantityRange
+    counted: bool = False
+    estimated: bool = False
 
 
 class ShoppingItem(Record):

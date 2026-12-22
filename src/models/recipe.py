@@ -82,7 +82,9 @@ class Ingredient(Record):
     food_id: FoodId | None = None
     quantity: int | float | QuantityRange | None
     unit: str | None = None
+    grams_override: Annotated[float, Field(strict=True, gt=0)] | QuantityRange | None = None
     original_text: str
+    print_mode: Literal["measured", "weight"] | None = None
     preparation: str | None = None
     group: str | None
     optional: bool | None

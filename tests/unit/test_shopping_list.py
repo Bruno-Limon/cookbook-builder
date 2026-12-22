@@ -119,3 +119,35 @@ def test_pantry_staples_exclude_common_types_and_selected_foods(contracts, sampl
     assert schema == {"$schema": "https://json-schema.org/draft/2020-12/schema", **PantryStaples.model_json_schema()}
     Draft202012Validator.check_schema(schema)
     Draft202012Validator(schema, format_checker=FormatChecker()).validate(pantry.model_dump(mode="json"))
+
+
+def test_counted_shopping_amounts_merge_before_rounding_and_keep_measured_overrides_out_of_counts(contracts, sample):
+    garlic = FoodEntry(id="garlic", name="Garlic", match="manual", grams_per_unit={"clove": 5, "head": 40})
+    potato = FoodEntry(id="potato", name="Potato", match="manual", grams_per_unit={"piece": 150})
+    foods = {food.id: food for food in (garlic, potato)}
+    original = sample["ingredients"][0]
+    recipe = contracts.recipe({**sample, "servings": 1, "ingredients": [
+        {**original, "food_id": garlic.id, "quantity": .5, "unit": "clove", "grams_override": 8},
+        {**original, "food_id": potato.id, "quantity": 150, "unit": "g"},
+    ]})
+    recipes = {recipe.id: recipe}
+    portions = [RecipePortion(recipe_id=recipe.id, servings=3), IngredientPortion(food_id=garlic.id, grams=5)]
+    result = build_shopping_list("Groceries", portions, recipes, foods)
+    garlic_amount, potato_amount = [item.amounts[0] for item in result.items]
+    assert (garlic_amount.unit, garlic_amount.quantity.min, garlic_amount.quantity.max) == ("clove", 2.5, 2.5)
+    assert garlic_amount.counted and garlic_amount.estimated
+    assert (potato_amount.unit, potato_amount.quantity.min) == ("piece", 3)
+    assert potato_amount.counted and potato_amount.estimated
+
+    reopened = ShoppingList.model_validate(result.model_dump(mode="json"))
+    appended = build_shopping_list("Groceries", [RecipePortion(recipe_id=recipe.id, servings=1)], recipes, foods,
+                                   previous=reopened, append=True)
+    assert [(item.amounts[0].quantity.min, item.amounts[0].estimated) for item in appended.items] == [(3, True), (4, True)]
+
+    pure_count = build_shopping_list("Garlic", [RecipePortion(recipe_id=recipe.id, servings=1)], recipes, foods)
+    assert pure_count.items[0].amounts[0].quantity.min == .5
+    assert pure_count.items[0].amounts[0].counted and not pure_count.items[0].amounts[0].estimated
+
+    ambiguous = build_shopping_list("Garlic by weight", [IngredientPortion(food_id=garlic.id, grams=10)], {}, foods)
+    assert ambiguous.items[0].amounts[0].unit == "g"
+    assert ambiguous.items[0].amounts[0].quantity.min == 10

@@ -50,26 +50,12 @@
       }
     },
     {
-      "name": "Parsley",
-      "food_id": "parsley",
-      "quantity": 30,
-      "unit": "g",
-      "original_text": "Parsley",
-      "preparation": null,
-      "group": null,
-      "optional": null,
-      "translations": {
-        "it": {
-          "display_text": "Prezzemolo"
-        }
-      }
-    },
-    {
       "name": "Garlic",
       "food_id": "garlic",
-      "quantity": 20,
-      "unit": "g",
-      "original_text": "2 cloves of garlic",
+      "quantity": 2,
+      "unit": "clove",
+      "original_text": "2 garlic cloves",
+      "print_mode": "measured",
       "preparation": null,
       "group": null,
       "optional": null,
@@ -95,11 +81,29 @@
       }
     },
     {
+      "name": "Parsley",
+      "food_id": "parsley",
+      "quantity": 1,
+      "unit": "bunch",
+      "grams_override": null,
+      "original_text": "1 bunch of parsley",
+      "print_mode": "measured",
+      "preparation": null,
+      "group": null,
+      "optional": null,
+      "translations": {
+        "it": {
+          "display_text": "Prezzemolo"
+        }
+      }
+    },
+    {
       "name": "Wine Vinegar",
       "food_id": "wine-vinegar",
-      "quantity": 15,
-      "unit": "g",
+      "quantity": 1,
+      "unit": "tablespoon",
       "original_text": "1 tablespoon wine vinegar",
+      "print_mode": "measured",
       "preparation": null,
       "group": null,
       "optional": null,
@@ -112,8 +116,10 @@
     {
       "name": "Extra Virgin Olive Oil",
       "food_id": "extra-virgin-olive-oil",
-      "quantity": 30,
-      "original_text": "3 tablespoons Olive oil",
+      "quantity": 3,
+      "unit": "tablespoon",
+      "original_text": "3 tablespoons extra virgin olive oil",
+      "print_mode": "measured",
       "preparation": null,
       "group": null,
       "optional": null,
@@ -188,5 +194,5 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-12-18T00:57:21.313448Z"
+  "updated_at": "2026-12-20T23:35:43.238167Z"
 }

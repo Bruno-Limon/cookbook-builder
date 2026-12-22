@@ -11,6 +11,14 @@ type Amount = Annotated[float, Field(strict=True, ge=0)] | None
 type Label = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=250)]
 type FoodMatch = Literal["exact", "approximate", "unmatched", "manual"]
 
+# Metric measurements and standard measuring spoons use fixed conversions. Count weights belong to each food.
+MASS_UNITS = {"mg": 0.001, "g": 1, "kg": 1000}
+VOLUME_UNITS = {"ml": 1, "l": 1000, "teaspoon": 5, "tablespoon": 15, "tsp": 5, "tbsp": 15}
+COUNT_UNITS = frozenset({"piece", "clove", "head", "bulb", "slice", "leaf", "stalk", "sprig", "bunch", "fillet",
+                         "sheet", "pod", "stick", "ear"})
+type CountUnit = Annotated[str, Field(pattern=r"^[a-z0-9]+(?:[-_][a-z0-9]+)*$",
+                                     json_schema_extra={"not": {"enum": sorted(MASS_UNITS.keys() | VOLUME_UNITS.keys())}})]
+
 
 class FattyAcids(Record):
     saturated_g: Amount = None
@@ -158,9 +166,17 @@ class FoodInput(Record):
     form: Label | None = None
     food_group: Label | None = None
     grams_per_ml: Annotated[float, Field(strict=True, gt=0)] | None = None
+    grams_per_unit: dict[CountUnit, Annotated[float, Field(strict=True, gt=0)]] = Field(default_factory=dict)
     notes: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=4000)] | None = None
     nutrients: Nutrients = Field(default_factory=Nutrients)
     references: tuple[FoodReference, ...] = Field(default=(), max_length=20)
+
+    @field_validator("grams_per_unit")
+    @classmethod
+    def count_weights(cls, weights: dict[str, float]) -> dict[str, float]:
+        if weights.keys() & (MASS_UNITS.keys() | VOLUME_UNITS.keys()):
+            raise ValueError("choose a count unit for each unit weight")
+        return weights
 
 
 class FoodEntry(FoodInput):
@@ -208,6 +224,7 @@ class CaloriePortion(Record):
     food_id: FoodId | None = None
     quantity: Annotated[float, Field(strict=True)] | DraftQuantityRange | None = None
     unit: str | None = None
+    grams_override: DraftNumber | DraftQuantityRange = None
 
 
 @dataclass(frozen=True)

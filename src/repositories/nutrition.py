@@ -24,6 +24,8 @@ def food_token(entry: FoodEntry) -> str:
     fields = entry.model_dump(mode="json")
     if entry.grams_per_ml is None:
         fields.pop("grams_per_ml")
+    if not entry.grams_per_unit:
+        fields.pop("grams_per_unit")
     return digest(json_bytes(fields))
 
 
@@ -71,7 +73,11 @@ class JsonFoodRepository:
 
     def _write(self, entries: tuple[FoodEntry, ...]) -> None:
         catalog = FoodCatalog(entries=tuple(sorted(entries, key=_food_name)))
-        data = json_bytes(catalog.model_dump(mode="json"))
+        document = catalog.model_dump(mode="json")
+        for entry in document["entries"]:
+            if not entry["grams_per_unit"]:
+                entry.pop("grams_per_unit")
+        data = json_bytes(document)
         if len(data) > MAX_CATALOG_BYTES:
             raise CookbookError("The food catalog exceeds its storage limit.")
         atomic_write(self.path, data)
@@ -96,6 +102,10 @@ class JsonFoodRepository:
     def get(self, food_id: str) -> FoodEntry:
         return self._require(self._read().entries, food_id)
 
+    def get_many(self, food_ids: tuple[str, ...]) -> tuple[FoodEntry, ...]:
+        entries = self._read().entries
+        return tuple(self._require(entries, food_id) for food_id in food_ids)
+
     def create(self, details: FoodInput) -> FoodEntry:
         entry = FoodEntry(**details.model_dump(), id=str(uuid4()), match="manual")
         with self._lock:
@@ -114,6 +124,8 @@ class JsonFoodRepository:
             fields = details.model_dump()
             if "grams_per_ml" not in details.model_fields_set:
                 fields["grams_per_ml"] = previous.grams_per_ml
+            if "grams_per_unit" not in details.model_fields_set:
+                fields["grams_per_unit"] = previous.grams_per_unit
             entry = FoodEntry(
                 **fields, id=food_id, match=match,
                 edited_nutrients=tuple(sorted(set(previous.edited_nutrients) | edits)),
@@ -123,7 +135,13 @@ class JsonFoodRepository:
         return entry
 
     def delete(self, food_id: str, *, token: str) -> None:
+        self.delete_many({food_id: token})
+
+    def delete_many(self, tokens: Mapping[str, str]) -> None:
+        if not tokens:
+            raise CookbookError("Choose at least one ingredient to delete.")
         with self._lock:
             entries = self._read().entries
-            self._require(entries, food_id, token)
-            self._write(tuple(entry for entry in entries if entry.id != food_id))
+            for food_id, token in tokens.items():
+                self._require(entries, food_id, token)
+            self._write(tuple(entry for entry in entries if entry.id not in tokens))

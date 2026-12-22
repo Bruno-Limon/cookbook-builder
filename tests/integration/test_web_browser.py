@@ -140,7 +140,7 @@ def test_recipe_ingredient_picker_saves_forms_and_browses_uncategorized(local_ap
         expect(search).to_be_focused()
         search.press("Escape")
         expect(selected).to_be_focused()
-        printed = row.get_by_label("Line that prints", exact=True)
+        printed = row.get_by_label("Print", exact=True)
         expect(printed).to_have_value(saved.ingredients[0].original_text)
         printed.fill("150 g chicken breast for roasting")
 
@@ -151,7 +151,7 @@ def test_recipe_ingredient_picker_saves_forms_and_browses_uncategorized(local_ap
         expect(groups.locator("option:checked")).to_have_text("Uncategorized")
         dialog.get_by_role("button", name="Egg", exact=True).click()
         expect(new_row.get_by_role("button", name="Change Egg", exact=True)).to_be_visible()
-        new_row.get_by_label("Line that prints", exact=True).fill("1 egg, beaten, for breading")
+        new_row.get_by_label("Print", exact=True).fill("1 egg, beaten, for breading")
         page.get_by_role("button", name="Save", exact=True).click()
         expect(page.get_by_text("Saved", exact=True)).to_be_visible()
         record = workspace.recipes.get(saved.id)
@@ -266,7 +266,7 @@ def test_recipe_calories_update_before_save_and_manual_override_can_be_cleared(l
         second.get_by_label("Amount (g)", exact=True).fill("18")
         expect(second.get_by_label("Ingredient calories", exact=True)).to_have_text("144 kcal")
         expect(energy.locator(".diet-overview-value")).to_have_text("337 kcal")
-        second.get_by_label("Line that prints", exact=True).fill("20 ml test oil")
+        second.get_by_label("Print", exact=True).fill("20 ml test oil")
         with page.expect_popup() as food_tab:
             second.get_by_role("link", name="Test oil", exact=True).click()
         expect(food_tab.value).to_have_url(f"{url}/nutrition/{oil.id}")
@@ -370,7 +370,7 @@ def test_cooking_mode_scales_ingredients_and_guides_steps_on_mobile(local_app, w
         expect(ingredients.get_by_text("100 g", exact=True)).to_be_visible()
         expect(ingredients.get_by_text("150–180 ml", exact=True)).to_be_visible()
         expect(ingredients.get_by_text("50 g", exact=True)).to_be_visible()
-        expect(ingredients.get_by_text("As written · 1/2 large egg", exact=True)).to_be_visible()
+        expect(ingredients.get_by_text("1 large egg", exact=True)).to_be_visible()
         expect(ingredients.get_by_text("A pinch of salt", exact=True)).to_be_visible()
         expect(ingredients.get_by_text("Amount as written, no measured quantity", exact=True)).to_be_visible()
         expect(ingredients.get_by_text("Optional", exact=True)).to_be_visible()
@@ -437,6 +437,225 @@ def test_cooking_mode_scales_ingredients_and_guides_steps_on_mobile(local_app, w
         old_dialog.get_by_role("button", name="Method", exact=True).click()
         expect(old_dialog.get_by_text("No instructions recorded.", exact=True)).to_be_visible()
         expect(old_dialog.get_by_role("button", name="Next step", exact=True)).to_have_count(0)
+        browser.close()
+
+
+def test_counted_ingredient_editor_cooking_mode_and_grocery_quantities(local_app, workspace, sample):
+    garlic = workspace.foods.create(FoodInput(name="Garlic", food_group="Vegetables", nutrients=Nutrients(energy_kcal=200)))
+    line = sample["ingredients"][0]
+    recipe = workspace.recipes.create(workspace.recipes.contracts.recipe({
+        **sample, "servings": 1, "calories": None, "ingredients": [
+            {**line, "name": "Semolina Pasta", "quantity": 100, "original_text": "100 g spaghetti"},
+            {**line, "name": garlic.name, "food_id": garlic.id, "quantity": 10, "original_text": "1 clove garlic"},
+            {**line, "name": "Extra Virgin Olive Oil", "quantity": 30, "original_text": "3 tablespoons olive oil"},
+        ],
+    }))
+    url, channel = local_app
+    with sync_playwright() as playwright:
+        try:
+            browser = playwright.chromium.launch(channel=channel, timeout=10000)
+        except BrowserError as exc:
+            pytest.skip(f"Install the browser used by Playwright or set COOKBOOK_TEST_BROWSER. {exc}")
+        page = browser.new_page(viewport={"width": 1440, "height": 900})
+        page.goto(f"{url}/nutrition/{garlic.id}")
+        page.get_by_role("button", name="Add unit weight", exact=True).click()
+        page.get_by_label("Count unit", exact=True).fill("clove")
+        page.get_by_label("Grams per unit", exact=True).fill("5")
+        page.get_by_role("button", name="Save", exact=True).click()
+        expect(page.get_by_text("Saved", exact=True)).to_be_visible()
+        assert workspace.foods.get(garlic.id).grams_per_unit == {"clove": 5}
+        page.reload()
+        expect(page.get_by_label("Grams per unit", exact=True)).to_have_value("5")
+
+        page.goto(f"{url}/recipes/{recipe.id}")
+        page.get_by_role("button", name="Ingredients", exact=True).click()
+        row = page.locator(".recipe-edit-row").nth(1)
+        row.get_by_role("button", name="1 clove garlic", exact=True).click()
+        row.get_by_label("Measurement unit", exact=True).select_option("clove")
+        amount = row.get_by_label("Amount", exact=True)
+        amount.fill("1")
+        weight = row.get_by_label("Weight (g)", exact=True)
+        expect(weight).to_have_text("5 g")
+        expect(row.get_by_label("Ingredient calories", exact=True)).to_have_text("10 kcal")
+        printed = row.get_by_label("Print", exact=True)
+        expect(printed).to_have_value("1 clove garlic")
+        amount.fill("2")
+        expect(printed).to_have_value("2 garlic cloves")
+        expect(weight).to_have_text("10 g")
+        printed.fill("2 garlic cloves, minced")
+        amount.fill("1")
+        expect(printed).to_have_value("1 garlic clove, minced")
+        measured = row.get_by_role("button", name="Use measured amount", exact=True)
+        measured.click()
+        expect(printed).to_have_value("1 garlic clove")
+        expect(measured).to_have_attribute("aria-pressed", "true")
+        override = row.get_by_label("Weight override (g)", exact=True)
+        override.fill("7")
+        expect(weight).to_have_text("7 g")
+        expect(row.get_by_label("Ingredient calories", exact=True)).to_have_text("14 kcal")
+
+        page.get_by_role("button", name="Cooking mode", exact=True).click()
+        cooking = page.get_by_role("dialog", name="Cooking mode", exact=True)
+        servings = cooking.get_by_label("Servings", exact=True)
+        servings.fill("2")
+        garlic_line = cooking.locator(".cooking-ingredient").nth(1)
+        expect(garlic_line.get_by_text("2 garlic cloves", exact=True)).to_be_visible()
+        expect(garlic_line.locator(".cooking-amount")).to_have_text("14 g")
+        cooking.get_by_role("button", name="Close dialog", exact=True).click()
+
+        override.fill("")
+        expect(weight).to_have_text("5 g")
+        page.get_by_role("button", name="Save", exact=True).click()
+        expect(page.get_by_text("Saved", exact=True)).to_be_visible()
+        saved = workspace.recipes.get(recipe.id).ingredients[1]
+        assert saved.quantity == 1 and saved.unit == "clove" and saved.grams_override is None
+        assert saved.original_text == "1 garlic clove"
+        page.get_by_role("button", name="Cooking mode", exact=True).click()
+        servings.fill("2")
+        expect(garlic_line.get_by_text("2 garlic cloves", exact=True)).to_be_visible()
+        expect(garlic_line.locator(".cooking-amount")).to_have_text("10 g")
+        expect(cooking.get_by_text("200 g spaghetti", exact=True)).to_be_visible()
+        expect(cooking.get_by_text("6 tablespoons olive oil", exact=True)).to_be_visible()
+        expect(cooking.locator(".cooking-ingredient").nth(2).locator(".cooking-amount")).to_have_text("60 g")
+        servings.fill("1.5")
+        expect(garlic_line.get_by_text("1.5 garlic cloves", exact=True)).to_be_visible()
+        expect(garlic_line.locator(".cooking-amount")).to_have_text("7.5 g")
+        cooking.get_by_role("button", name="Close dialog", exact=True).click()
+
+        page.get_by_role("button", name="Generate shopping list", exact=True).click()
+        dialog = page.get_by_role("dialog", name="Generate shopping list", exact=True)
+        dialog.get_by_label("Servings", exact=True).fill("2.5")
+        dialog.get_by_label("List name", exact=True).fill("Garlic groceries")
+        dialog.get_by_role("button", name="Generate shopping list", exact=True).click()
+        expect(page.get_by_role("heading", name="Garlic groceries", exact=True)).to_be_visible()
+        garlic_item = page.locator(".shopping-item").filter(has=page.get_by_role("checkbox", name="Garlic", exact=True))
+        expect(garlic_item.locator(".shopping-item-amount")).to_have_text("3 cloves")
+        saved_list = page.request.get(url + "/api/shopping-lists/" + page.url.rsplit("/", 1)[-1]).json()["record"]
+        garlic_amount = next(item["amounts"][0] for item in saved_list["items"] if item["food_id"] == garlic.id)
+        assert garlic_amount["quantity"] == {"min": 2.5, "max": 2.5}
+        browser.close()
+
+
+def test_ingredient_print_formats_follow_amounts_and_weights(local_app, workspace, sample):
+    garlic = workspace.foods.create(FoodInput(name="Garlic", grams_per_unit={"clove": 5}, nutrients=Nutrients(energy_kcal=200)))
+    oil = workspace.foods.create(FoodInput(name="Test oil", grams_per_ml=.8))
+    onion = workspace.foods.create(FoodInput(name="Onion"))
+    line = sample["ingredients"][0]
+    recipe = workspace.recipes.create(workspace.recipes.contracts.recipe({
+        **sample, "ingredients": [
+            {**line, "name": garlic.name, "food_id": garlic.id, "quantity": 2, "unit": "clove", "original_text": "2 cloves garlic"},
+            {**line, "name": "Flour", "quantity": 40, "original_text": "40 g flour"},
+            {**line, "name": oil.name, "food_id": oil.id, "quantity": 3, "unit": "ml", "original_text": "3 ml test oil"},
+            {**line, "name": onion.name, "food_id": onion.id, "quantity": 1, "unit": "piece", "original_text": "1 onion"},
+        ],
+    }))
+
+    url, channel = local_app
+    with sync_playwright() as playwright:
+        try:
+            browser = playwright.chromium.launch(channel=channel, timeout=10000)
+        except BrowserError as exc:
+            pytest.skip(f"Install the browser used by Playwright or set COOKBOOK_TEST_BROWSER. {exc}")
+        page = browser.new_page(viewport={"width": 1600, "height": 900})
+        page.goto(f"{url}/recipes/{recipe.id}")
+        ingredients = page.get_by_role("button", name="Ingredients", exact=True)
+        ingredients.click()
+        rows = page.locator(".recipe-edit-row")
+        row = rows.first
+        row.get_by_role("button", name="2 cloves garlic", exact=True).click()
+        printed = row.get_by_label("Print", exact=True)
+        measured = row.get_by_role("button", name="Use measured amount", exact=True)
+        use_weight = row.get_by_role("button", name="Use weight", exact=True)
+        amount = row.get_by_label("Amount", exact=True)
+        quantity_format = row.get_by_label("Quantity format", exact=True)
+        weight_override = row.get_by_label("Weight override (g)", exact=True)
+        expect(measured).to_be_visible()
+        expect(use_weight).to_be_enabled()
+        expect(measured).to_have_attribute("aria-pressed", "false")
+        expect(use_weight).to_have_attribute("aria-pressed", "false")
+        assert measured.bounding_box()["y"] < printed.bounding_box()["y"]
+        assert use_weight.bounding_box()["x"] > measured.bounding_box()["x"]
+        for fields in ((row.get_by_label("Measurement unit", exact=True), amount, quantity_format),
+                       (row.get_by_label("Group", exact=True), row.get_by_label("Optional", exact=True), weight_override)):
+            boxes = [field.bounding_box() for field in fields]
+            assert all(box["y"] == pytest.approx(boxes[0]["y"], abs=1) for box in boxes)
+            assert boxes[0]["x"] < boxes[1]["x"] < boxes[2]["x"]
+
+        measured.click()
+        expect(measured).to_have_attribute("aria-pressed", "true")
+        expect(use_weight).to_be_visible()
+        expect(printed).to_have_value("2 garlic cloves")
+        amount.fill("3")
+        expect(printed).to_have_value("3 garlic cloves")
+        use_weight.click()
+        expect(printed).to_have_value("15 g garlic")
+        expect(use_weight).to_have_attribute("aria-pressed", "true")
+        expect(measured).to_have_attribute("aria-pressed", "false")
+        amount.fill("4")
+        expect(printed).to_have_value("20 g garlic")
+        weight_override.fill("17")
+        expect(printed).to_have_value("17 g garlic")
+        expect(amount).to_have_value("4")
+        weight_override.clear()
+        expect(printed).to_have_value("20 g garlic")
+
+        quantity_format.select_option("range")
+        row.get_by_label("Minimum amount", exact=True).fill("2")
+        row.get_by_label("Maximum amount", exact=True).fill("3")
+        expect(printed).to_have_value("10–15 g garlic")
+        row.get_by_label("Minimum weight override (g)", exact=True).fill("12")
+        maximum_override = row.get_by_label("Maximum weight override (g)", exact=True)
+        maximum_override.fill("16")
+        expect(printed).to_have_value("12–16 g garlic")
+        measured.click()
+        expect(printed).to_have_value("2–3 garlic cloves")
+        printed.fill("2–3 garlic cloves, minced")
+        expect(measured).to_have_attribute("aria-pressed", "false")
+        expect(use_weight).to_have_attribute("aria-pressed", "false")
+        use_weight.click()
+        expect(printed).to_have_value("12–16 g garlic")
+
+        rows.nth(1).get_by_role("button", name="40 g flour", exact=True).click()
+        flour_weight = rows.nth(1).get_by_role("button", name="Use weight", exact=True)
+        flour_weight.click()
+        expect(flour_weight).to_have_attribute("aria-pressed", "true")
+        rows.nth(2).get_by_role("button", name="3 ml test oil", exact=True).click()
+        rows.nth(2).get_by_role("button", name="Use weight", exact=True).click()
+        expect(rows.nth(2).get_by_label("Print", exact=True)).to_have_value("2.4 g test oil")
+        rows.last.get_by_role("button", name="1 onion", exact=True).click()
+        expect(rows.last.get_by_role("button", name="Use weight", exact=True)).to_be_disabled()
+        expect(rows.last.get_by_role("button", name="Use measured amount", exact=True)).to_be_enabled()
+
+        # Save while the live preview of an updated weight is still pending.
+        held = []
+
+        def hold_weight_preview(route):
+            override = route.request.post_data_json["ingredients"][0].get("grams_override")
+            if override == {"min": 12, "max": 18} and not held:
+                held.append(route)
+            else:
+                route.continue_()
+
+        page.route("**/api/previews/calories?*", hold_weight_preview)
+        maximum_override.fill("18")
+        page.get_by_role("button", name="Details", exact=True).click()
+        page.get_by_role("button", name="Save", exact=True).click()
+        expect(page.get_by_text("Saved", exact=True)).to_be_visible()
+        assert held
+        record = workspace.recipes.get(recipe.id)
+        assert record.ingredients[0].original_text == "12–18 g garlic"
+        assert record.ingredients[0].print_mode == "weight"
+        assert record.ingredients[0].quantity.min == 2 and record.ingredients[0].quantity.max == 3
+        assert record.ingredients[1].print_mode == "weight"
+        assert record.ingredients[2].original_text == "2.4 g test oil"
+        page.unroute("**/api/previews/calories?*", hold_weight_preview)
+        page.reload()
+        ingredients.click()
+        row.get_by_role("button", name="12–18 g garlic", exact=True).click()
+        expect(use_weight).to_have_attribute("aria-pressed", "true")
+        expect(printed).to_have_value("12–18 g garlic")
+        rows.nth(1).get_by_role("button", name="40 g flour", exact=True).click()
+        expect(flour_weight).to_have_attribute("aria-pressed", "true")
         browser.close()
 
 
@@ -936,7 +1155,7 @@ def test_new_recipe_saves_before_generating_shopping_list(local_app, workspace):
         picker.get_by_label("Search ingredients").fill(food.name)
         picker.get_by_role("button", name=food.name, exact=True).click()
         row.get_by_label("Amount (g)", exact=True).fill("40")
-        row.get_by_label("Line that prints", exact=True).fill("40 g grain")
+        row.get_by_label("Print", exact=True).fill("40 g grain")
         page.get_by_role("button", name="Generate shopping list", exact=True).click()
         dialog = page.get_by_role("dialog", name="Generate shopping list", exact=True)
         dialog.get_by_role("button", name="Save & generate list", exact=True).click()
@@ -2337,6 +2556,13 @@ def test_web_food_catalog_add_edit_reference_and_delete(local_app):
         expect(page.get_by_label("Biotin (B7)", exact=True)).to_have_value("")
         expect(page.locator(".nutrition-values input[type=number]")).to_have_count(62)
 
+        page.set_viewport_size({"width": 1440, "height": 900})
+        for first, second in (("Food group", "Density (g/mL)"), ("Vitamin C", "Vitamin E (alpha-tocopherol)")):
+            a = page.get_by_label(first, exact=True).bounding_box()
+            b = page.get_by_label(second, exact=True).bounding_box()
+            assert a["y"] == pytest.approx(b["y"], abs=1)
+            assert a["height"] == pytest.approx(b["height"], abs=1)
+
         page.get_by_label("DHA", exact=True).fill("0.058")
         page.get_by_role("button", name="Save", exact=True).click()
         expect(page.get_by_role("status").filter(has_text="Saved")).to_be_visible()
@@ -2400,6 +2626,79 @@ def test_food_database_deletes_one_form_from_the_list(local_app, workspace):
         browser.close()
 
 
+def test_food_database_bulk_deletes_selections_and_compares_exactly_two(local_app, workspace):
+    catalog = workspace.foods
+    raw = catalog.create(FoodInput(name="Bulk bean", form="Raw"))
+    roasted = catalog.create(FoodInput(name="Bulk bean", form="Roasted"))
+    retained = catalog.create(FoodInput(name="Bulk bean", form="Dried"))
+    carrot = catalog.create(FoodInput(name="Bulk carrot"))
+    celery = catalog.create(FoodInput(name="Bulk celery"))
+    all_ids = {raw.id, roasted.id, retained.id, carrot.id, celery.id}
+
+    url, channel = local_app
+    with sync_playwright() as playwright:
+        try:
+            browser = playwright.chromium.launch(channel=channel, timeout=10000)
+        except BrowserError as exc:
+            pytest.skip(f"Install the browser used by Playwright or set COOKBOOK_TEST_BROWSER. {exc}")
+        page = browser.new_page(viewport={"width": 1440, "height": 900})
+        page.goto(url + "/nutrition?q=Bulk+bean")
+        toolbar = page.locator(".nutrition-list-toolbar")
+        compare = toolbar.get_by_role("button", name="Compare ingredients", exact=True)
+        delete = toolbar.get_by_role("button", name="Delete selected", exact=True)
+        search = page.get_by_role("searchbox", name="Search ingredients", exact=True)
+        expect(delete).to_be_disabled()
+        page.get_by_role("checkbox", name="Select Bulk bean (Raw)", exact=True).check()
+        expect(delete).to_be_enabled()
+        expect(compare).to_be_disabled()
+        page.get_by_role("checkbox", name="Select Bulk bean (Roasted)", exact=True).check()
+        expect(compare).to_be_enabled()
+
+        search.fill("Bulk carrot")
+        carrot_check = page.get_by_role("checkbox", name="Select Bulk carrot", exact=True)
+        carrot_check.check()
+        expect(compare).to_be_disabled()
+        expect(toolbar.get_by_text("3 selected", exact=True)).to_be_visible()
+        carrot_check.uncheck()
+        expect(compare).to_be_enabled()
+        carrot_check.check()
+        search.fill("Bulk celery")
+        page.get_by_role("checkbox", name="Select Bulk celery", exact=True).check()
+        expect(toolbar.get_by_text("4 selected", exact=True)).to_be_visible()
+        expect(compare).to_be_disabled()
+        search.fill("Bulk bean")
+
+        delete.click()
+        dialog = page.get_by_role("dialog", name="Delete ingredients?", exact=True)
+        expect(dialog.get_by_role("listitem")).to_have_text(["Bulk bean (Raw)", "Bulk bean (Roasted)", "Bulk carrot", "Bulk celery"])
+        cancel = dialog.get_by_role("button", name="Cancel", exact=True)
+        expect(cancel).to_be_focused()
+        cancel.click()
+        expect(delete).to_be_focused()
+        assert {entry.id for entry in catalog.list()} == all_ids
+
+        delete.click()
+        confirm = dialog.get_by_role("button", name="Delete 4 ingredients", exact=True)
+        expect(confirm).to_be_enabled()
+        catalog.update(carrot.id, FoodInput(name=carrot.name, notes="Edited elsewhere"), token=food_token(carrot))
+        confirm.click()
+        expect(dialog.get_by_role("alert")).to_contain_text("This food entry changed on disk.")
+        assert {entry.id for entry in catalog.list()} == all_ids
+        cancel.click()
+
+        delete.click()
+        confirm.click()
+        expect(dialog).to_be_hidden()
+        names = page.locator(".nutrition-table").get_by_role("link")
+        expect(names).to_have_count(1)
+        expect(names).to_have_attribute("aria-label", "Bulk bean (Dried)")
+        expect(search).to_have_value("Bulk bean")
+        expect(compare).to_be_disabled()
+        expect(delete).to_be_disabled()
+        assert [entry.id for entry in catalog.list()] == [retained.id]
+        browser.close()
+
+
 def test_food_database_filters_sort_pages_and_compares_all_nutrients(local_app, workspace):
     catalog = JsonFoodRepository(workspace.root / "data")
     catalog.create(FoodInput(name="Apple test", form="Cooked", food_group="Produce", nutrients=Nutrients(protein_g=2)))
@@ -2443,6 +2742,15 @@ def test_food_database_filters_sort_pages_and_compares_all_nutrients(local_app, 
         apple_row = table.get_by_role("row").filter(has=page.get_by_role("link", name="Apple test (Raw)", exact=True))
         expect(apple_row.get_by_role("cell").nth(3)).to_have_text("72")
 
+        search = page.get_by_label("Search ingredients", exact=True)
+        for query in ("Produce", "Cooked", "apple (raw)"):
+            search.fill(query)
+            expect(page.get_by_text("No ingredients match this search.", exact=True)).to_be_visible()
+        search.fill("APPLE")
+        expect(names).to_have_text(["Apple test", "Apple test"])
+        search.clear()
+        expect(names).to_have_count(24)
+
         table.get_by_role("checkbox", name="Select Apple test (Raw)", exact=True).check()
         top_number = pagers.first.get_by_label("Page number", exact=True)
         top_number.fill("2")
@@ -2484,7 +2792,7 @@ def test_food_database_filters_sort_pages_and_compares_all_nutrients(local_app, 
 
         group_filter.select_option(label="Produce")
         page.get_by_role("combobox", name="Food form", exact=True).select_option(label="Raw")
-        page.get_by_label("Search ingredients", exact=True).fill("apple (raw)")
+        search.fill("apple")
         source_filter = page.get_by_role("combobox", name="Source match", exact=True)
         source_filter.select_option(label="Matched")
         expect(page.get_by_text("No ingredients match this search.", exact=True)).to_be_visible()
@@ -2541,6 +2849,8 @@ def test_food_recipe_usage_and_sticky_selection_toolbar(local_app, workspace, sa
         page = browser.new_page(viewport={"width": 1440, "height": 800})
         page.goto(url + "/nutrition?size=50")
         toolbar = page.locator(".nutrition-list-toolbar")
+        table = page.locator(".nutrition-table")
+        name_header = table.get_by_role("columnheader", name="Ingredient name", exact=True)
         usage = toolbar.get_by_role("button", name="Used in recipes", exact=True)
         compare = toolbar.get_by_role("button", name="Compare ingredients", exact=True)
         expect(usage).to_be_disabled()
@@ -2557,6 +2867,9 @@ def test_food_recipe_usage_and_sticky_selection_toolbar(local_app, workspace, sa
         page.evaluate("window.scrollTo(0, document.documentElement.scrollHeight)")
         assert page.evaluate("window.scrollY") > 300
         expect(toolbar).to_be_in_viewport(ratio=1)
+        expect(name_header).to_be_in_viewport(ratio=1)
+        bounds = toolbar.bounding_box()
+        assert name_header.bounding_box()["y"] == pytest.approx(bounds["y"] + bounds["height"], abs=1)
         expect(toolbar.get_by_label("Items per page")).to_be_in_viewport()
         expect(toolbar.get_by_role("button", name="Remove Apple test (Raw)", exact=True)).to_be_in_viewport()
         page.get_by_role("checkbox", name="Select Zebra unused", exact=True).check()
@@ -2571,6 +2884,14 @@ def test_food_recipe_usage_and_sticky_selection_toolbar(local_app, workspace, sa
         page.set_viewport_size({"width": 380, "height": 720})
         page.evaluate("window.scrollTo(0, document.documentElement.scrollHeight)")
         expect(toolbar).to_be_in_viewport(ratio=1)
+        expect(name_header).to_be_in_viewport(ratio=1)
+        bounds = toolbar.bounding_box()
+        assert name_header.bounding_box()["y"] == pytest.approx(bounds["y"] + bounds["height"], abs=1)
+        page.locator(".nutrition-table-scroll").evaluate("element => { element.scrollLeft = element.scrollWidth; }")
+        source_header = table.get_by_role("columnheader", name="Source match", exact=True)
+        expect(source_header).to_be_in_viewport(ratio=1)
+        expect(name_header).to_be_in_viewport(ratio=1)
+        assert source_header.bounding_box()["x"] == pytest.approx(table.locator("tbody tr:last-child td:last-child").bounding_box()["x"], abs=1)
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         compare.click()
         expect(page.get_by_role("dialog", name="Compare ingredients", exact=True)).to_be_visible()
@@ -2935,7 +3256,7 @@ def test_recipe_rows_keep_their_controls_and_expand_independently(local_app, wor
         page.goto(f"{url}/recipes/{saved.id}")
         summaries = page.locator(".recipe-row-text")
         for tab, item, field, lines, new_line in (
-            ("Ingredients", "ingredient", "Line that prints", ingredients, "2 g sugar"),
+            ("Ingredients", "ingredient", "Print", ingredients, "2 g sugar"),
             ("Method", "step", "Instruction", steps, "Cool before serving."),
         ):
             page.get_by_role("button", name=tab, exact=True).click()
@@ -3259,8 +3580,8 @@ def test_local_browser_recipe_assets_book_library_and_charts(local_app, workspac
         expect(card.get_by_role("heading", name="Browser pancakes", exact=True)).to_be_visible()
         page.get_by_role("button", name="Ingredients", exact=True).click()
         page.get_by_role("button", name="Add ingredient", exact=True).click()
-        expect(page.get_by_label("Line that prints")).to_be_focused()
-        page.get_by_label("Line that prints").fill("50 g flour")
+        expect(page.get_by_label("Print", exact=True)).to_be_focused()
+        page.get_by_label("Print", exact=True).fill("50 g flour")
         expect(card.get_by_text("50 g flour", exact=True)).to_be_visible()
         ingredient = page.get_by_role("button", name="50 g flour", exact=True)
         expect(ingredient).to_have_attribute("aria-expanded", "true")
@@ -3447,7 +3768,7 @@ def test_local_browser_recipe_assets_book_library_and_charts(local_app, workspac
         for size in ({"width": 1050, "height": 650}, {"width": 320, "height": 650}):
             page.set_viewport_size(size)
             for tab, last_line, field, add in (
-                ("Ingredients", "Ingredient 24", "Line that prints", "Add ingredient"),
+                ("Ingredients", "Ingredient 24", "Print", "Add ingredient"),
                 ("Method", "Method step 19.", "Instruction", "Add step"),
             ):
                 page.get_by_role("button", name=tab, exact=True).click()

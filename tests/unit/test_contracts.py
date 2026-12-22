@@ -140,6 +140,35 @@ def test_ingredient_food_link_accepts_catalog_ids_and_legacy_rows(contracts, sam
             Recipe.model_validate(sample)
 
 
+def test_counted_ingredient_weight_override_is_optional_and_round_trips(contracts, sample):
+    row = sample["ingredients"][0]
+    row.update(quantity=1.5, unit="clove", original_text="1½ garlic cloves")
+    for override in (None, 5, {"min": 7, "max": 10}):
+        row["grams_override"] = override
+        assert contracts.recipe(sample).document() == sample
+        assert contracts.printable_recipe(sample).ingredients[0].grams_override == Recipe.model_validate(sample).ingredients[0].grams_override
+    for invalid in (0, -1, True, "5", {"min": 5, "max": None}, {"min": 10, "max": 8}):
+        row["grams_override"] = invalid
+        with pytest.raises((CookbookError, ValidationError)):
+            contracts.recipe(sample)
+
+
+def test_ingredient_print_mode_is_optional_and_preserves_print_text(contracts, sample):
+    row = sample["ingredients"][0]
+    assert contracts.recipe(sample).document() == sample
+    original = contracts.printable_recipe(sample).print_text()
+    for mode in (None, "measured", "weight"):
+        row["print_mode"] = mode
+        assert contracts.recipe(sample).document() == sample
+        assert Recipe.model_validate(sample).ingredients[0].print_mode == mode
+        assert contracts.printable_recipe(sample).print_text() == original
+    row["print_mode"] = "invalid"
+    with pytest.raises(CookbookError, match=r"\$\.ingredients\[0\]\.print_mode"):
+        contracts.recipe(sample)
+    with pytest.raises(ValidationError):
+        Recipe.model_validate(sample)
+
+
 def test_instruction_timer_presets_are_optional_and_round_trip(contracts, sample):
     assert contracts.recipe(sample).document() == sample
     assert contracts.recipe(sample).instructions[0].timers == ()

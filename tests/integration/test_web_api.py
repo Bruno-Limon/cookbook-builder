@@ -163,6 +163,44 @@ def test_recipe_calories_use_the_catalog_in_drafts_and_saved_card_previews(clien
     assert '<span class="calories">Calories pending</span>' in client.get(url + "/preview").json()["html"]
 
 
+def test_counted_recipes_share_weights_across_preview_rankings_planning_and_shopping(client, sample):
+    garlic = client.post("/api/nutrition", json={
+        "name": "Garlic", "grams_per_unit": {"clove": 5}, "nutrients": {"energy_kcal": 200, "protein_g": 10},
+    }).json()["record"]
+    line = {**sample["ingredients"][0], "name": garlic["name"], "food_id": garlic["id"],
+            "quantity": 1, "unit": "clove", "original_text": "1 garlic clove"}
+    sample.update(servings=1, calories=None, ingredients=[line, {**line, "grams_override": 10}])
+    portions = [{key: row.get(key) for key in ("food_id", "quantity", "unit", "grams_override")} for row in sample["ingredients"]]
+    preview = client.post("/api/previews/calories?include_nutrition=true", json={"ingredients": portions}).json()
+    assert [row["grams"] for row in preview["ingredients"]] == [{"min": 5, "max": 5}, {"min": 10, "max": 10}]
+    assert preview["nutrition"]["totals"]["protein_g"]["amount"] == {"min": 1.5, "max": 1.5}
+
+    created = client.post("/api/recipes", json=sample)
+    assert created.status_code == 201, created.text
+    recipe_url = f"/api/recipes/{sample['id']}"
+    assert client.get(recipe_url + "/json").json()["ingredients"][1]["grams_override"] == 10
+    card = client.get(recipe_url + "/preview").json()["html"]
+    assert '<span class="calories">30 kcal</span>' in card and "1 garlic clove" in card
+    ranked = client.get("/api/recipes", params={"nutrient": "protein_g"}).json()["items"]
+    assert ranked[0]["nutrient_total"] == {"amount": {"min": 1.5, "max": 1.5}, "missing_entries": 0}
+
+    day = "2026-12-19"
+    plan = client.put("/api/diet-planner", json={"token": None, "record": {"entries": [
+        {"id": str(uuid4()), "date": day, "recipe_id": sample["id"], "servings": 2},
+    ]}})
+    assert plan.status_code == 200, plan.text
+    report = client.get("/api/diet-planner/report", params={"date": day, "period": "daily"}).json()
+    assert report["totals"]["energy_kcal"]["amount"] == {"min": 60, "max": 60}
+    assert report["totals"]["protein_g"]["amount"] == {"min": 3, "max": 3}
+    groceries = client.post("/api/shopping-lists/from-plan", json={
+        "name": "Garlic", "date": day, "period": "daily", "token": plan.json()["token"],
+    })
+    assert groceries.status_code == 201, groceries.text
+    assert groceries.json()["record"]["items"][0]["amounts"] == [
+        {"unit": "clove", "quantity": {"min": 4, "max": 4}, "counted": True, "estimated": False},
+    ]
+
+
 def test_shopping_lists_saved_checkoffs_and_plan_generation(client, workspace, sample):
     grain = workspace.foods.create(FoodInput(name="Shopping grain", form="Dry", food_group="Grains"))
     oil = workspace.foods.create(FoodInput(name="Shopping oil", food_group="Oils"))

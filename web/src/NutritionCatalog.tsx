@@ -1,5 +1,5 @@
 import { Columns2, NotebookPen, Plus, Search, Trash2, X } from "lucide-react";
-import { useId, useRef, useState } from "react";
+import { useId, useLayoutEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useResource } from "./api";
 import { DeleteFoodDialog } from "./DeleteFood";
@@ -48,10 +48,12 @@ export function NutritionPage() {
   const [picked, setPicked] = useState<FoodRow[]>([]);
   const [comparing, setComparing] = useState(false);
   const [viewingUsage, setViewingUsage] = useState(false);
-  const [toDelete, setToDelete] = useState<{ food: FoodRow; trigger: HTMLButtonElement }>();
+  const [toDelete, setToDelete] = useState<{ foods: FoodRow[]; trigger: HTMLButtonElement }>();
   const compareButton = useRef<HTMLButtonElement>(null);
   const usageButton = useRef<HTMLButtonElement>(null);
   const searchInput = useRef<HTMLInputElement>(null);
+  const listToolbar = useRef<HTMLDivElement>(null);
+  const tableRef = useRef<HTMLTableElement>(null);
   const rangeId = useId();
   const search = params.get("q") ?? "";
   const group = params.get("group") ?? "";
@@ -73,7 +75,7 @@ export function NutritionPage() {
   const groupItems = all.filter(item => !group || facetKey(item.food_group) === group);
   const items = groupItems.filter(item => {
     if (form && facetKey(item.form) !== form || match && item.match !== match) return false;
-    if (!matchesFoodSearch([item.name, item.form, item.food_group ?? uncategorized].join(" "), terms)) return false;
+    if (!matchesFoodSearch(item.name, terms)) return false;
     if (!nutrient || !hasRange) return true;
     const amount = item[nutrient];
     return amount != null && (lower === null || amount >= lower) && (upper === null || amount <= upper);
@@ -97,6 +99,33 @@ export function NutritionPage() {
   const page = Math.min(requestedPage, Math.max(0, Math.ceil(items.length / size) - 1));
   const state = { foodListSearch: params.toString() };
   const filtered = filters.some(key => params.has(key));
+  const hasRows = items.length > 0;
+
+  useLayoutEffect(() => {
+    const toolbar = listToolbar.current;
+    const scroll = tableRef.current?.parentElement;
+    const header = tableRef.current?.tHead;
+    if (!toolbar || !scroll || !header) return;
+
+    // The horizontal scroll container is the header's sticky ancestor. Adjust its
+    // inset as the page scrolls to keep the header just below the sticky toolbar.
+    const alignHeader = () => {
+      const top = toolbar.getBoundingClientRect().bottom - scroll.getBoundingClientRect().top - scroll.clientTop;
+      header.style.top = `${Math.max(0, top)}px`;
+    };
+
+    alignHeader();
+    const observer = new ResizeObserver(alignHeader);
+    observer.observe(toolbar);
+    observer.observe(scroll);
+    window.addEventListener("scroll", alignHeader, { passive: true });
+    window.addEventListener("resize", alignHeader);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", alignHeader);
+      window.removeEventListener("resize", alignHeader);
+    };
+  }, [hasRows]);
 
   function updateList(changes: Record<string, string>) {
     setParams(previous => {
@@ -113,7 +142,7 @@ export function NutritionPage() {
   function togglePick(item: FoodRow) {
     setPicked(current => {
       if (current.some(value => value.id === item.id)) return current.filter(value => value.id !== item.id);
-      return current.length < 2 ? [...current, item] : current;
+      return [...current, item];
     });
   }
 
@@ -127,8 +156,9 @@ export function NutritionPage() {
     requestAnimationFrame(() => usageButton.current?.focus({ preventScroll: true }));
   }
 
-  function afterDelete(id: string) {
-    setPicked(current => current.filter(item => item.id !== id));
+  function afterDelete(ids: string[]) {
+    const deleted = new Set(ids);
+    setPicked(current => current.filter(item => !deleted.has(item.id)));
     setToDelete(undefined);
     setRevision(current => current + 1);
     requestAnimationFrame(() => searchInput.current?.focus({ preventScroll: true }));
@@ -178,7 +208,7 @@ export function NutritionPage() {
       </div>
     </div>
     <ErrorBox error={error} />
-    <div className="nutrition-list-toolbar">
+    <div className="nutrition-list-toolbar" ref={listToolbar}>
       <div className="list-heading">
         <div className="actions">
           <PageSizeSelect size={size} onChange={next => updateList({ size: next === defaultPageSize ? "" : String(next) })} />
@@ -190,11 +220,19 @@ export function NutritionPage() {
             disabled={!picked.length} onClick={() => setViewingUsage(true)}><NotebookPen size={16} aria-hidden="true" />
             {t("foodRecipeReferences")}
           </button>
+          <button type="button" className="button small remove" aria-haspopup="dialog" disabled={!picked.length}
+            onClick={event => setToDelete({ foods: picked, trigger: event.currentTarget })}>
+            <Trash2 size={16} aria-hidden="true" />{t("deleteSelected")}
+          </button>
+          {picked.length > 0 && <>
+            <span className="muted">{t("selected", { count: picked.length })}</span>
+            <button type="button" className="button plain small" onClick={() => setPicked([])}>{t("clearSelection")}</button>
+          </>}
           {picked.length === 0 && all.length > 0 && <span className="muted">{t("selectFoodsForActions")}</span>}
         </div>
         {pagination}
       </div>
-      {picked.length > 0 && <div className="food-compare-picks">
+      {picked.length > 0 && <div className="food-selection-picks">
         {picked.map(item => <button key={item.id} type="button" className="button small" title={t("removeNamed", { name: foodName(item) })}
           aria-label={t("removeNamed", { name: foodName(item) })} onClick={() => togglePick(item)}>
           {foodName(item)}<X size={14} aria-hidden="true" />
@@ -202,9 +240,9 @@ export function NutritionPage() {
       </div>}
     </div>
     {pending && <p role="status">{t("loadingFoods")}</p>}
-    {data && (items.length ? <>
-      <div className="table-scroll" tabIndex={0} role="region" aria-label={t("foodBasisPerMass", { mass: 100 })}>
-        <table className="nutrition-table">
+    {data && (hasRows ? <>
+      <div className="table-scroll nutrition-table-scroll" tabIndex={0} role="region" aria-label={t("foodBasisPerMass", { mass: 100 })}>
+        <table className="nutrition-table" ref={tableRef}>
           <caption>{t("foodBasisPerMass", { mass: 100 })}</caption>
           <thead><tr>{columns.map(([key, title]) => <SortableHeader key={key} title={t(title)}
             order={sortField === key ? descending ? "descending" : "ascending" : undefined}
@@ -213,12 +251,12 @@ export function NutritionPage() {
             const selected = picked.some(value => value.id === item.id);
             return <tr key={item.id} className={selected ? "selected-row" : undefined}>
               <td><div className="nutrition-name-cell">
-                <input type="checkbox" checked={selected} disabled={!selected && picked.length === 2}
+                <input type="checkbox" checked={selected}
                   aria-label={t("selectNamed", { name: foodName(item) })} onChange={() => togglePick(item)} />
                 <Link to={foodPath(item.id)} state={state} aria-label={foodName(item)}>{item.name}</Link>
                 <button type="button" className="icon-button remove" title={t("deleteFood")} aria-haspopup="dialog"
                   aria-label={t("deleteNamed", { name: foodName(item) })}
-                  onClick={event => setToDelete({ food: item, trigger: event.currentTarget })}>
+                  onClick={event => setToDelete({ foods: [item], trigger: event.currentTarget })}>
                   <Trash2 size={16} aria-hidden="true" />
                 </button>
               </div></td>
@@ -239,7 +277,7 @@ export function NutritionPage() {
     </> : <p className="empty" role="status">{t(filtered ? "noMatchingFoods" : "noFoods")}</p>)}
     {comparing && picked.length === 2 && <FoodComparison firstId={picked[0].id} secondId={picked[1].id} onClose={closeComparison} />}
     {viewingUsage && picked.length > 0 && <FoodRecipeUsage foods={picked} onClose={closeUsage} />}
-    {toDelete && <DeleteFoodDialog food={toDelete.food} trigger={toDelete.trigger} onClose={() => setToDelete(undefined)}
-      onDeleted={() => afterDelete(toDelete.food.id)} />}
+    {toDelete && <DeleteFoodDialog foods={toDelete.foods} trigger={toDelete.trigger} onClose={() => setToDelete(undefined)}
+      onDeleted={afterDelete} />}
   </>;
 }

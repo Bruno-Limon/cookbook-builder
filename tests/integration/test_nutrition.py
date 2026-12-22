@@ -94,6 +94,67 @@ def test_food_catalog_rejects_invalid_values_and_failed_save(workspace, monkeypa
         assert client.get(path).json() == entry
 
 
+def test_food_catalog_bulk_delete_validates_every_version_before_writing(workspace, sample, monkeypatch):
+    with TestClient(create_app(workspace.root), base_url="http://127.0.0.1") as client:
+        url = "/api/nutrition"
+        selected = [client.post(url, json={"name": name}).json() for name in ("Apple", "Bean", "Carrot")]
+        remaining = client.post(url, json={"name": "Date"}).json()
+        ids = [entry["record"]["id"] for entry in selected]
+        tokens = {entry["record"]["id"]: entry["token"] for entry in selected}
+        sample["ingredients"][0]["food_id"] = ids[0]
+        recipe = workspace.recipes.create(workspace.recipes.contracts.recipe(sample))
+        catalog = workspace.root / "data/nutrition-catalog.json"
+        original = catalog.read_bytes()
+
+        assert client.post(url + "/versions", json={"ids": ids}).json() == {"items": selected}
+        assert client.post(url + "/versions", json={"ids": []}).status_code == 422
+        assert client.post(url + "/versions", json={"ids": [*ids, str(uuid4())]}).status_code == 404
+        assert client.post(url + "/bulk-delete", json={"tokens": {}}).status_code == 422
+        assert client.post(url + "/bulk-delete", json={"tokens": {ids[0]: "invalid"}}).status_code == 422
+        missing = {**tokens, str(uuid4()): selected[0]["token"]}
+        assert client.post(url + "/bulk-delete", json={"tokens": missing}).status_code == 404
+        assert catalog.read_bytes() == original
+
+        changed = client.put(url + "/" + ids[1], json={"record": {"name": "Renamed bean"}, "token": tokens[ids[1]]})
+        assert changed.status_code == 200
+        original = catalog.read_bytes()
+        assert client.post(url + "/bulk-delete", json={"tokens": tokens}).status_code == 409
+        assert catalog.read_bytes() == original
+        tokens[ids[1]] = changed.json()["token"]
+
+        def fail(*args, **kwargs):
+            raise OSError("simulated write failure")
+
+        with monkeypatch.context() as patch:
+            patch.setattr("src.repositories.nutrition.atomic_write", fail)
+            assert client.post(url + "/bulk-delete", json={"tokens": tokens}).status_code == 422
+            assert catalog.read_bytes() == original
+
+        assert client.post(url + "/bulk-delete", json={"tokens": tokens}).status_code == 204
+        assert [item["id"] for item in client.get(url).json()["items"]] == [remaining["record"]["id"]]
+        assert workspace.recipes.get(recipe.id).ingredients[0].food_id == ids[0]
+
+
+def test_food_unit_weights_are_editable_and_older_updates_preserve_the_mapping(workspace):
+    with TestClient(create_app(workspace.root), base_url="http://127.0.0.1") as client:
+        url = "/api/nutrition"
+        for invalid in ({"clove": 0}, {"clove": -5}, {"clove": True}, {"clove": "5"}, {"Clove": 5}, {"ml": 5}):
+            assert client.post(url, json={"name": "Garlic", "grams_per_unit": invalid}).status_code == 422
+        added = client.post(url, json={"name": "Garlic", "grams_per_unit": {"clove": 5, "head": 40}})
+        assert added.status_code == 201, added.text
+        saved = added.json()
+        path = url + "/" + saved["record"]["id"]
+        weights = {"clove": 5, "head": 40}
+        assert saved["record"]["grams_per_unit"] == weights
+        assert client.get(url).json()["items"][0]["grams_per_unit"] == weights
+        updated = client.put(path, json={"token": saved["token"], "record": {"name": "Garlic revised"}}).json()
+        assert updated["record"]["grams_per_unit"] == weights
+        cleared = client.put(path, json={"token": updated["token"], "record": {"name": "Garlic revised", "grams_per_unit": {}}})
+        assert cleared.status_code == 200, cleared.text
+        assert cleared.json()["record"]["grams_per_unit"] == {}
+        assert "grams_per_unit" not in client.get(url).json()["items"][0]
+
+
 def test_food_recipe_usage_api_returns_current_links(workspace, sample):
     with TestClient(create_app(workspace.root), base_url="http://127.0.0.1") as client:
         raw = client.post("/api/nutrition", json={"name": "Flour", "form": "Raw"}).json()
@@ -121,3 +182,7 @@ def test_food_catalog_follows_default_space_and_stays_private_to_it(workspace):
         assert client.get("/api/nutrition/" + saved["record"]["id"]).json() == saved
         assert client.get(f"/spaces/{separate.id}/api/nutrition").json() == {"items": []}
         assert client.get(f"/spaces/{separate.id}/api/nutrition/{saved['record']['id']}/recipes").status_code == 404
+        assert client.post(f"/spaces/{separate.id}/api/nutrition/bulk-delete", json={
+            "tokens": {saved["record"]["id"]: saved["token"]},
+        }).status_code == 404
+        assert client.get("/api/nutrition/" + saved["record"]["id"]).json() == saved

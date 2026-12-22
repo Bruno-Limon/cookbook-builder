@@ -4,8 +4,9 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { api, ApiError, json, request, useResource } from "./api";
 import { RecipePicker } from "./Catalog";
 import { shoppingListDate } from "./display";
-import { foodName, rangeText } from "./foodCatalog";
+import { foodName } from "./foodCatalog";
 import { useLanguage, type Localizer } from "./i18n";
+import { shoppingAmountText } from "./ingredientAmounts";
 import { PantryStaplesDialog } from "./PantryStaples";
 import { IngredientPortionDialog, parsePortionAmount, portionAmount } from "./PortionPicker";
 import type { Portion, Saved, ShoppingItem, ShoppingList, ShoppingSource, ShoppingSummary } from "./types";
@@ -244,7 +245,7 @@ function ShoppingBuilder({ existing, onSaved, onCancel, onReload }: {
 function ShoppingChecklist({ list, busy, onCheck }: {
   list: ShoppingList; busy: boolean; onCheck: (item: ShoppingItem, checked: boolean) => void;
 }) {
-  const { t, smallNumber } = useLanguage();
+  const { t, language, smallNumber } = useLanguage();
   const groups = new Map<string | null, ShoppingItem[]>();
   for (const item of list.items) {
     const category = item.food_group || null;
@@ -262,7 +263,7 @@ function ShoppingChecklist({ list, busy, onCheck }: {
           <span className="muted">{items.filter(item => item.checked).length}/{items.length}</span></header>
         <ul>{items.map(item => {
           const name = item.name ?? t(item.missing_recipe ? "plannerDeletedRecipe" : "foodEntryUnavailable");
-          const amount = item.amounts.map(({ unit, quantity }) => `${rangeText(quantity, smallNumber)} ${unit}`).join(" + ");
+          const amount = item.amounts.map(value => shoppingAmountText(value, language, smallNumber)).join(" + ");
           const needsReview = item.missing_recipe || item.unmeasured.length > 0;
           return <li key={item.id}>
             <label className="shopping-item" data-checked={item.checked || undefined}>

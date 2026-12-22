@@ -1,25 +1,16 @@
 import { CheckCircle2, ChevronLeft, ChevronRight, Clock3, Minus, Plus, Sun, Timer } from "lucide-react";
 import { Fragment, useEffect, useRef, useState } from "react";
 import { CookingStepTimers, CookingTimers, timerName, useCookingTimers } from "./CookingTimers";
-import { rangeText } from "./foodCatalog";
+import type { AmountRange } from "./foodCatalog";
+import { cookingIngredientLine, measurementUnit, scaledQuantity, unitAmount } from "./ingredientAmounts";
 import { useLanguage } from "./i18n";
 import { parsePortionAmount } from "./PortionPicker";
-import type { Ingredient, Recipe } from "./types";
+import type { Recipe } from "./types";
 import { Dialog } from "./ui";
 import "./cooking-mode.css";
 
 const panes = [["ingredients", "ingredients"], ["method", "method"], ["timers", "cookingTimers"]] as const;
 type Pane = typeof panes[number][0];
-
-function scaledAmount(ingredient: Ingredient, factor: number, format: (value: number) => string) {
-  const quantity = ingredient.quantity;
-  const range = typeof quantity === "number" ? { min: quantity, max: quantity } : quantity;
-  if (range?.min == null || range.max == null) return undefined;
-  const min = range.min * factor;
-  const max = range.max * factor;
-  if (!Number.isFinite(min) || !Number.isFinite(max) || min <= 0 || max < min) return undefined;
-  return `${rangeText({ min, max }, format)} ${ingredient.unit || "g"}`;
-}
 
 function useScreenWakeLock(enabled: boolean) {
   const [status, setStatus] = useState<"waiting" | "active" | "unavailable">("waiting");
@@ -88,8 +79,10 @@ function useScreenWakeLock(enabled: boolean) {
   return !supported ? "unavailable" : !enabled ? "off" : status;
 }
 
-export function CookingMode({ recipe, onClose }: { recipe: Recipe; onClose: () => void }) {
-  const { t, smallNumber } = useLanguage();
+export function CookingMode({ recipe, weights, onClose }: {
+  recipe: Recipe; weights?: (AmountRange | null)[]; onClose: () => void;
+}) {
+  const { t, language, smallNumber } = useLanguage();
   const recordedServings = parsePortionAmount(String(recipe.servings));
   const baseServings = recordedServings ?? 1;
   const [servings, setServings] = useState(baseServings);
@@ -208,9 +201,14 @@ export function CookingMode({ recipe, onClose }: { recipe: Recipe; onClose: () =
           {ingredientCount === 0 ? <p className="muted">{t("cookingNoIngredients")}</p> :
             <ul className="cooking-checklist">
               {recipe.ingredients.map((ingredient, index) => {
-                const amount = scaledAmount(ingredient, factor, smallNumber);
-                const original = ingredient.original_text || ingredient.name || t("ingredientNumber", { index: index + 1 });
-                const showOriginalReference = factor !== 1 && !!amount;
+                const grams = scaledQuantity(weights?.[index] ?? ingredient.grams_override, factor);
+                const measured = scaledQuantity(ingredient.quantity, factor);
+                const amount = grams ? unitAmount(grams, "g", language, smallNumber) : measured ?
+                  unitAmount(measured, measurementUnit(ingredient.unit), language, smallNumber) : undefined;
+                const line = cookingIngredientLine(ingredient, factor, recipe.language, smallNumber);
+                const text = line.text || t("ingredientNumber", { index: index + 1 });
+                const description = factor !== 1 && !!amount && !line.scaled ? t("cookingOriginalLine", { text }) : text;
+                const showName = factor !== 1 && !!ingredient.name && description !== ingredient.name;
                 return <Fragment key={index}>
                   {ingredient.group && ingredient.group !== recipe.ingredients[index - 1]?.group &&
                     <li className="cooking-ingredient-group"><h3>{ingredient.group}</h3></li>}
@@ -218,13 +216,14 @@ export function CookingMode({ recipe, onClose }: { recipe: Recipe; onClose: () =
                     <label className="cooking-ingredient" data-checked={checked.has(index)}>
                       <input type="checkbox" checked={checked.has(index)} onChange={() => toggleIngredient(index)} />
                       <span className="cooking-ingredient-copy">
-                        {showOriginalReference && ingredient.name ? <>
+                        {showName ? <>
                           <span>{ingredient.name}</span>
-                          <small>{t("cookingOriginalLine", { text: original })}</small>
-                        </> : <span>{showOriginalReference ? t("cookingOriginalLine", { text: original }) : original}</span>}
+                          <small>{description}</small>
+                        </> : <span>{description}</span>}
+                        {line.detail && <small>{t("cookingOriginalLine", { text: line.detail })}</small>}
                         {ingredient.preparation && <small>{ingredient.preparation}</small>}
                         {ingredient.optional && <small>{t("optional")}</small>}
-                        {!amount && factor !== 1 && <small>{t("cookingUnscaledLine")}</small>}
+                        {!amount && factor !== 1 && !line.scaled && <small>{t("cookingUnscaledLine")}</small>}
                       </span>
                       {amount && <strong className="cooking-amount">{amount}</strong>}
                     </label>

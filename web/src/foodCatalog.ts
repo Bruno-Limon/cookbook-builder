@@ -11,7 +11,8 @@ export type FoodReference = {
   csv_file?: string | null; csv_line?: number | null; nutrients?: string[];
 };
 export type FoodInput = Omit<FoodChoice, "id"> & {
-  grams_per_ml: number | null; notes: string | null; nutrients: Nutrients; references: FoodReference[];
+  grams_per_ml: number | null; grams_per_unit?: Record<string, number>;
+  notes: string | null; nutrients: Nutrients; references: FoodReference[];
 };
 export type Food = FoodInput & { id: string; match: Match; edited_nutrients: string[] };
 export type FoodFields = { basis: { mass_g: number }; groups: Record<NutrientGroup, string[]> };
@@ -32,7 +33,7 @@ export const nutrientColumns = [
   ["omega_6_total_g", "foodOmega6"],
 ] as const;
 export type FoodMeasure = typeof nutrientColumns[number][0];
-export type FoodRow = FoodChoice & { match: Match } & Record<FoodMeasure, number | null>;
+export type FoodRow = FoodChoice & { match: Match; grams_per_unit?: Record<string, number> } & Record<FoodMeasure, number | null>;
 
 export const groupTitles = {
   composition: "nutritionComposition", fatty_acids: "nutritionFattyAcids",

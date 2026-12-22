@@ -4,8 +4,9 @@ import { Link } from "react-router-dom";
 import { useResource } from "./api";
 import { AssetChooser, AssetImport } from "./Assets";
 import { classificationLabel, dietaryFields, sourceTypes, statuses } from "./display";
-import { macroAmountText, nutrientDisplayValue, nutrientText, type FoodRow } from "./foodCatalog";
+import { macroAmountText, nutrientDisplayValue, nutrientText, rangeText, type FoodRow } from "./foodCatalog";
 import { useLanguage } from "./i18n";
+import { generatedIngredientLine, generatedWeightLine, isCountUnit, measurementUnit, recipeUnits, unitLabel, updatedCountLine } from "./ingredientAmounts";
 import { RecipeFoodField } from "./IngredientPicker";
 import type { MessageKey } from "./messages";
 import type { CalorieState } from "./recipeCalories";
@@ -181,7 +182,7 @@ export function RecipeDetails({ recipe, update, error, artwork, calories }: Artw
   </div>;
 }
 
-const blankIngredient: Ingredient = { name: null, quantity: null, original_text: "", group: null, optional: null };
+const blankIngredient: Ingredient = { name: null, quantity: null, original_text: "", print_mode: "measured", group: null, optional: null };
 const blankInstruction: Instruction = { text: "", group: null };
 
 function RecipeRows<Row>({ title, addLabel, rowLabel, field, rows, blank, printedText, collapsedValue, onChange, error, children }: {
@@ -270,7 +271,8 @@ const calorieIssues = {
 const ingredientMacros = ["protein_g", "total_fat_g", "total_carbohydrate_g"] as const;
 
 export function RecipeIngredients({ recipe, update, error, calories }: RecipeFieldsProps & { calories: CalorieState }) {
-  const { t, quantity, number } = useLanguage();
+  const { t, language, quantity, number, smallNumber } = useLanguage();
+  const printId = useId();
   const [catalogRevision, setCatalogRevision] = useState(0);
   const catalog = useResource<{ items: FoodRow[] }>("/nutrition", catalogRevision);
   const refreshCatalog = useCallback(() => setCatalogRevision(revision => revision + 1), []);
@@ -295,44 +297,114 @@ export function RecipeIngredients({ recipe, update, error, calories }: RecipeFie
       printedText={row => row.original_text} collapsedValue={rowNutrition}
       onChange={ingredients => update({ ...recipe, ingredients })} error={error}>
       {(row, change, autoFocus, index) => {
-        const range = typeof row.quantity === "object" ? row.quantity : null;
         const kcal = calories.data?.ingredients[index];
-        const legacyUnit = row.unit && row.unit !== "g" ? row.unit : undefined;
-        const grams = legacyUnit ? kcal?.grams : undefined;
-        const explanation = kcal?.issue ? calorieIssues[kcal.issue]
-          : legacyUnit && row.quantity != null && !grams && !calories.pending ? "ingredientLegacyGrams" : undefined;
-        const setGrams = (value: Ingredient["quantity"]) => change({ quantity: value, unit: undefined });
-        const minimum = legacyUnit ? grams?.min ?? null : range?.min ?? null;
-        const maximum = legacyUnit ? grams?.max ?? null : range?.max ?? null;
-        const amount = legacyUnit ? grams?.min ?? null : typeof row.quantity === "number" ? row.quantity : null;
+        const grams = kcal?.grams;
+        const recordedUnit = measurementUnit(row.unit);
+        const legacyWeight = (recordedUnit === "mg" || recordedUnit === "kg") && grams && !row.grams_override;
+        const unit = legacyWeight ? "g" : recordedUnit;
+        const measured = legacyWeight ? (typeof row.quantity === "number" ? grams.min : grams) : row.quantity;
+        const range = typeof measured === "object" ? measured : null;
+        const foods = (catalog.data ?? catalog.lastData)?.items;
+        const selectedFood = foods?.find(food => food.id === row.food_id);
+        const units = [...new Set(["g", ...Object.keys(selectedFood?.grams_per_unit ?? {}), ...recipeUnits, unit])];
+        const explanation = kcal?.issue ? calorieIssues[kcal.issue] : undefined;
+        const generated = generatedIngredientLine(row, recipe.language);
+        const weightLine = generatedWeightLine(row, grams, recipe.language);
+        const printMode = row.print_mode === undefined && (!row.original_text.trim() || row.original_text === generated)
+          ? "measured" : row.print_mode;
+        const printFieldId = `${printId}-${index}`;
+
+        function measure(patch: Partial<Ingredient>, autoText = printMode === "measured") {
+          const next = { ...row, ...patch };
+          if (printMode === "weight") change({ ...patch, original_text: "" });
+          else if (autoText) change({ ...patch, original_text: generatedIngredientLine(next, recipe.language) });
+          else if (patch.quantity !== undefined && isCountUnit(measurementUnit(next.unit))) {
+            change({ ...patch, original_text: updatedCountLine(next, recipe.language) });
+          } else change(patch);
+        }
+
+        function setAmount(value: Ingredient["quantity"]) {
+          measure({ quantity: value, unit: unit === "g" ? undefined : unit,
+            ...(unit === "g" ? { grams_override: undefined } : {}) });
+        }
+
+        function setUnit(next: string) {
+          const nextAmount = next === "g" && grams ? (grams.min === grams.max ? grams.min : grams) : null;
+          measure({ quantity: nextAmount, unit: next === "g" ? undefined : next, grams_override: undefined });
+        }
+
+        const override = row.grams_override;
+        const overrideRange = typeof override === "object" && override !== null ? override : null;
+        const minimumOverride = overrideRange?.min ?? (typeof override === "number" ? override : null);
+        const maximumOverride = overrideRange?.max ?? (typeof override === "number" ? override : null);
+        const showWeight = unit !== "g" || override != null;
+        function setOverrideRange(min: number | null, max: number | null) {
+          measure({ grams_override: min === null && max === null ? null : { min, max } });
+        }
+
         return <>
           <RecipeFoodField ingredient={row} catalog={{
-            foods: (catalog.data ?? catalog.lastData)?.items, pending: catalog.pending,
+            foods, pending: catalog.pending,
             error: catalog.error, refresh: refreshCatalog,
-          }} onPick={food => change({ name: food.name, food_id: food.id })} />
-          <label>{t("lineThatPrints")}<textarea aria-label={t("lineThatPrints")} rows={2} autoFocus={autoFocus} value={row.original_text}
-            onChange={event => change({ original_text: event.target.value })} /></label>
-          <div className="form-grid">
-            {range ? <>
-              <label>{t("minimumGrams")}<input type="number" step="any" min="0" value={minimum ?? ""}
-                onChange={event => setGrams({ min: numeric(event.target.value), max: maximum })} /></label>
-              <label>{t("maximumGrams")}<input type="number" step="any" min="0" value={maximum ?? ""}
-                onChange={event => setGrams({ min: minimum, max: numeric(event.target.value) })} /></label>
-            </> : <label>{t("amountGrams")}<input type="number" min="0" step="any" value={amount ?? ""}
-              onChange={event => setGrams(numeric(event.target.value))} /></label>}
-            <label>{t("quantityFormat")}<select value={range ? "range" : "amount"} onChange={event =>
-              setGrams(event.target.value === "range" ? { min: null, max: null } : null)}>
+          }} onPick={food => measure({ name: food.name, food_id: food.id },
+            row.print_mode === "measured" || (row.print_mode === undefined && !row.original_text.trim()))} />
+          <div className="ingredient-print">
+            <div className="ingredient-print-heading">
+              <label htmlFor={printFieldId}>{t("ingredientPrint")}</label>
+              <div className="ingredient-line-actions">
+                <button type="button" className="button small" aria-pressed={printMode === "measured"} disabled={!generated}
+                  onClick={() => change({ print_mode: "measured", original_text: generated })}>{t("generateIngredientLine")}</button>
+                <button type="button" className="button small" aria-pressed={printMode === "weight"} disabled={!weightLine}
+                  title={!weightLine && !calories.pending ? t("weightPrintUnavailable") : undefined}
+                  onClick={() => change({ print_mode: "weight", original_text: weightLine })}>{t("generateWeightLine")}</button>
+              </div>
+            </div>
+            <textarea id={printFieldId} rows={2} autoFocus={autoFocus} value={row.original_text}
+              placeholder={printMode === "weight" && !weightLine && !calories.pending ? t("weightPrintUnavailable") : undefined}
+              onChange={event => change({ original_text: event.target.value, print_mode: null })} />
+          </div>
+          <div className="ingredient-fields-grid">
+            <label>{t("measurementUnit")}<select aria-label={t("measurementUnit")} value={unit} onChange={event => setUnit(event.target.value)}>
+              {units.map(value => <option value={value} key={value}>{unitLabel(value, language)}</option>)}
+            </select></label>
+            {!range && <label>{t(unit === "g" ? "amountGrams" : "amount")}<input type="number" min="0" step="any" value={typeof measured === "number" ? measured : ""}
+              onChange={event => setAmount(numeric(event.target.value))} /></label>}
+            <label>{t("quantityFormat")}<select aria-label={t("quantityFormat")} value={range ? "range" : "amount"} onChange={event =>
+              setAmount(event.target.value === "range" ? { min: null, max: null } : null)}>
               <option value="amount">{t("singleAmount")}</option><option value="range">{t("range")}</option>
             </select></label>
+            {range && <>
+              <label>{t(unit === "g" ? "minimumGrams" : "minimumAmount")}<input type="number" step="any" min="0" value={range.min ?? ""}
+                onChange={event => setAmount({ min: numeric(event.target.value), max: range.max })} /></label>
+              <label>{t(unit === "g" ? "maximumGrams" : "maximumAmount")}<input type="number" step="any" min="0" value={range.max ?? ""}
+                onChange={event => setAmount({ min: range.min, max: numeric(event.target.value) })} /></label>
+            </>}
+          </div>
+          <div className="ingredient-fields-grid">
             <label>{t("group")}<input value={row.group ?? ""} onChange={event => change({ group: optional(event.target.value) })} /></label>
-            <label>{t("optional")}<select value={row.optional === null ? "" : String(row.optional)}
+            <label>{t("optional")}<select aria-label={t("optional")} value={row.optional === null ? "" : String(row.optional)}
               onChange={event => change({ optional: truth(event.target.value) })}>
               <option value="">{t("unknown")}</option><option value="true">{t("yes")}</option><option value="false">{t("no")}</option>
             </select></label>
+            {showWeight && (range || overrideRange ? <>
+              <label>{t("minimumWeightOverride")}<input type="number" min="0" step="any" value={minimumOverride ?? ""}
+                onChange={event => setOverrideRange(numeric(event.target.value), maximumOverride)} /></label>
+              <label>{t("maximumWeightOverride")}<input type="number" min="0" step="any" value={maximumOverride ?? ""}
+                onChange={event => setOverrideRange(minimumOverride, numeric(event.target.value))} /></label>
+            </> : <label>{t("weightOverride")}<input type="number" min="0" step="any" value={typeof override === "number" ? override : ""}
+              placeholder={t("automatic")} onChange={event => measure({ grams_override: numeric(event.target.value) })} /></label>)}
           </div>
+          {showWeight && <small className="muted">{t("weightOverrideHelp")}</small>}
           <div className="recipe-row-calories">
-            <span>{t("ingredientCalories")}</span>
-            <output aria-label={t("ingredientCalories")}>{rowCalories(index)}</output>
+            {showWeight && <div className="ingredient-readout">
+              <span>{t("ingredientWeight")}</span>
+              <output aria-label={t("ingredientWeight")}>{grams ? `${rangeText(grams, smallNumber)} g` : "—"}</output>
+              <span>{t(override == null ? "automaticWeight" : "manualWeight")}</span>
+            </div>}
+            <div className="ingredient-readout">
+              <span>{t("ingredientCalories")}</span>
+              <output aria-label={t("ingredientCalories")}>{rowCalories(index)}</output>
+            </div>
             {explanation && <small className="muted">{t(explanation)}</small>}
           </div>
         </>;

@@ -87,6 +87,16 @@
         },
         "quantity": {
           "$ref": "#/$defs/QuantityRange"
+        },
+        "counted": {
+          "default": false,
+          "title": "Counted",
+          "type": "boolean"
+        },
+        "estimated": {
+          "default": false,
+          "title": "Estimated",
+          "type": "boolean"
         }
       },
       "required": [

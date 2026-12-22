@@ -36,7 +36,8 @@
     {
       "name": "Garlic",
       "food_id": "garlic",
-      "quantity": 10,
+      "quantity": 1,
+      "unit": "clove",
       "original_text": "1 clove garlic",
       "preparation": null,
       "group": null,
@@ -141,5 +142,5 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-12-20T16:18:20.300747Z"
+  "updated_at": "2026-12-20T18:00:28.727666Z"
 }

@@ -49,3 +49,30 @@ def test_pending_total_keeps_the_calorie_amounts_that_are_known(foods, change, i
     assert result.ingredients[0].amount == CalorieAmount(120, 120)
     assert result.ingredients[1].amount is None
     assert result.ingredients[1].issue == issue
+
+
+def test_counts_use_catalog_unit_weights_or_the_total_measured_override():
+    garlic = FoodEntry(id="garlic", name="Garlic", match="manual", grams_per_unit={"clove": 5, "head": 40},
+                       nutrients=Nutrients(energy_kcal=200))
+    portions = [CaloriePortion(food_id=garlic.id, **values) for values in (
+        {"quantity": 2, "unit": "clove"},
+        {"quantity": {"min": .5, "max": 2}, "unit": "clove"},
+        {"quantity": 1, "unit": "head"},
+        {"quantity": 2, "unit": "clove", "grams_override": 15},
+        {"quantity": 1, "unit": "piece", "grams_override": {"min": 7, "max": 9}},
+    )]
+    result = calculate_calories(portions, {garlic.id: garlic})
+    assert [(row.grams.min, row.grams.max) for row in result.ingredients] == [(10, 10), (2.5, 10), (40, 40), (15, 15), (7, 9)]
+    assert result.total == CalorieAmount(149, 168)
+
+    for fields, issue in (({"unit": "slice"}, "unit"),
+                          ({"grams_override": {"min": None, "max": 5}}, "quantity")):
+        draft = CaloriePortion.model_validate({"food_id": garlic.id, "quantity": 1, "unit": "clove", **fields})
+        row = calculate_calories([draft], {garlic.id: garlic}).ingredients[0]
+        assert row.grams is None and row.issue == issue
+
+
+def test_spoon_volumes_use_the_existing_density_conversion(foods):
+    result = calculate_calories([CaloriePortion(food_id="oil", quantity=2, unit="tablespoon")], foods)
+    assert result.ingredients[0].grams.min == 27
+    assert result.total == CalorieAmount(216, 216)

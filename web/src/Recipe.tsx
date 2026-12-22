@@ -1,5 +1,5 @@
 import { CookingPot, Download, Save, ShoppingCart, Trash2, X } from "lucide-react";
-import { lazy, Suspense, useCallback, useEffect, useId, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { api, apiUrl, json, saveRecord, useResource } from "./api";
 import { CardDesignControls, CourseColorsPage, defaultCardDesign } from "./CardDesign";
@@ -13,7 +13,7 @@ import { CardPreview } from "./Preview";
 import { PrintButton } from "./Print";
 import { RecipeArtwork, RecipeDetails, RecipeIngredients, RecipeMethod } from "./RecipeFields";
 import { RecipeShoppingDialog } from "./RecipeShopping";
-import { useRecipeCalories, type CalorieState } from "./recipeCalories";
+import { previewRecipeCalories, recipeWithWeightPrintLines, useRecipeCalories, type CalorieState } from "./recipeCalories";
 import type { ArtworkOptions, CardDesign, CourseColors, Ingredient, Library, LibraryRow, PhotoCrop, Recipe, Saved } from "./types";
 import { DiagnosticMessage, Dialog, ErrorBox, PageHeading, TabBar, useDirtyGuard } from "./ui";
 
@@ -52,12 +52,14 @@ function RecipeWorkspace({ id, initialIngredients }: { id: string; initialIngred
   const resource = useResource<Saved<Recipe>>(isNew ? null : "/recipes/" + id, revision);
   const designResource = useResource<Saved<CardDesign>>(isNew ? null : "/recipes/" + id + "/card-design", revision);
   const paletteResource = useResource<CourseColors>("/course-colors");
-  const [recipe, setRecipe] = useState<Recipe | undefined>(() => isNew ? { ...blankRecipe(), ingredients: initialIngredients ?? [] } : undefined);
+  const [draft, setDraft] = useState<Recipe | undefined>(() => isNew ? { ...blankRecipe(), ingredients: initialIngredients ?? [] } : undefined);
   const [tab, setTab] = useState<Tab>(initialIngredients?.length ? "ingredients" : "details");
   const [nutritionOpen, setNutritionOpen] = useState(false);
   const nutritionPanelId = useId();
   const nutritionButton = useRef<HTMLButtonElement>(null);
-  const calories = useRecipeCalories(recipe, previewRevision);
+  const calories = useRecipeCalories(draft, previewRevision);
+  const recipe = useMemo(() => draft && calories.data ? recipeWithWeightPrintLines(draft, calories.data) : draft,
+    [draft, calories.data]);
   const [destination, setDestination] = useState("");
   const [token, setToken] = useState<string>();
   const [warnings, setWarnings] = useState<string[]>([]);
@@ -85,7 +87,8 @@ function RecipeWorkspace({ id, initialIngredients }: { id: string; initialIngred
   };
   const designDirty = invalidColor || nextDesign.image_side !== savedAppearance.image_side ||
     nextDesign.layout !== savedAppearance.layout || nextDesign.accent_color !== savedAppearance.accent_color;
-  const hasChanges = dirty || designDirty || !!crop;
+  const recipeDirty = dirty || recipe !== draft;
+  const hasChanges = recipeDirty || designDirty || !!crop;
   const designReady = isNew || (!!savedDesign && !designResource.pending);
   const designSavePending = !designReady && designDirty;
   const canSave = hasChanges || !token;
@@ -93,7 +96,7 @@ function RecipeWorkspace({ id, initialIngredients }: { id: string; initialIngred
   const saved = resource.data;
   useEffect(() => {
     if (!saved) return;
-    setRecipe(saved.record);
+    setDraft(saved.record);
     setLoadedRevision(revision);
     setToken(saved.token);
     setWarnings(saved.warnings ?? []);
@@ -114,7 +117,7 @@ function RecipeWorkspace({ id, initialIngredients }: { id: string; initialIngred
 
   function update(next: Recipe) {
     if (next.images[0]?.asset_id !== photoId) setPhotoEdit(undefined);
-    setRecipe(next);
+    setDraft(next);
     setDirty(true);
     setError(undefined);
   }
@@ -125,14 +128,17 @@ function RecipeWorkspace({ id, initialIngredients }: { id: string; initialIngred
     setBusy(true);
     setError(undefined);
     try {
-      const saveRecipe = dirty || !token;
+      const saveRecipe = recipeDirty || !token;
       if (saveRecipe) {
+        // A save can arrive while the current weight conversion is still pending.
+        const current = !calories.data && recipe.ingredients.some(row => row.print_mode === "weight")
+          ? recipeWithWeightPrintLines(recipe, await previewRecipeCalories(recipe)) : recipe;
         const slug = recipe.name.normalize("NFKD").toLowerCase().replace(/[\u0300-\u036f]/g, "")
           .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 100).replace(/-$/, "");
-        const record = isNew && !token && !recipe.slug ? { ...recipe, slug: slug || "recipe" } : recipe;
+        const record = isNew && !token && !current.slug ? { ...current, slug: slug || "recipe" } : current;
         const location = isNew && !token && destination ? "libraries/" + destination + "/recipes" : "recipes";
         const result = await saveRecord(location, record, token);
-        setRecipe(result.record);
+        setDraft(result.record);
         setToken(result.token);
         setWarnings(result.warnings ?? []);
         setDirty(false);
@@ -220,7 +226,7 @@ function RecipeWorkspace({ id, initialIngredients }: { id: string; initialIngred
           <DiagnosticMessage message={warning} fallback="artworkProblem" />
         </li>)}</ul>}
       </section>}
-      <CardPreview id={isNew ? undefined : id} draft={dirty || isNew ? recipe : undefined} hidden={nutritionOpen}
+      <CardPreview id={isNew ? undefined : id} draft={recipeDirty || isNew ? recipe : undefined} hidden={nutritionOpen}
         liveCalories={calories.data?.card_text}
         design={designDirty ? nextDesign : undefined} revision={previewRevision}
         expanded={expanded} onExpand={() => setExpanded(current => !current)}
@@ -241,7 +247,9 @@ function RecipeWorkspace({ id, initialIngredients }: { id: string; initialIngred
         allowNavigation();
         void navigate("/recipes", { replace: true });
       }} />}
-    {cookingRecipe && <CookingMode recipe={cookingRecipe} onClose={() => setCookingRecipe(undefined)} />}
+    {cookingRecipe && <CookingMode recipe={cookingRecipe}
+      weights={cookingRecipe === recipe ? calories.data?.ingredients.map(row => row.grams) : undefined}
+      onClose={() => setCookingRecipe(undefined)} />}
     {shoppingOpen && recipe && <RecipeShoppingDialog recipeName={recipe.name} servings={recipe.servings || 1} dirty={canSave} saveError={error}
       prepare={() => save(false)} onClose={() => {
         setShoppingOpen(false);

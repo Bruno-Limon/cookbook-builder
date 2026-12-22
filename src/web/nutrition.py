@@ -21,6 +21,14 @@ class FoodChange(FoodVersion):
     record: FoodInput
 
 
+class FoodSelection(Record):
+    ids: tuple[FoodId, ...] = Field(min_length=1)
+
+
+class FoodDeletion(Record):
+    tokens: dict[FoodId, FoodToken] = Field(min_length=1)
+
+
 def _saved(entry: FoodEntry) -> dict:
     return {"record": entry.model_dump(mode="json"), "token": food_token(entry)}
 
@@ -29,6 +37,7 @@ def _summary(entry: FoodEntry) -> dict:
     nutrients = entry.nutrients
     return {
         "id": entry.id, "name": entry.name, "form": entry.form, "food_group": entry.food_group, "match": entry.match,
+        **({"grams_per_unit": entry.grams_per_unit} if entry.grams_per_unit else {}),
         "energy_kcal": nutrients.energy_kcal, "protein_g": nutrients.protein_g, "total_fat_g": nutrients.total_fat_g,
         "total_carbohydrate_g": nutrients.total_carbohydrate_g, "dietary_fiber_g": nutrients.dietary_fiber_g,
         "omega_3_total_g": nutrients.fatty_acids.omega_3_total_g, "omega_6_total_g": nutrients.fatty_acids.omega_6_total_g,
@@ -57,6 +66,14 @@ def nutrition_routes(foods: JsonFoodRepository, recipes: JsonRecipeRepository) -
     @router.post("", status_code=201)
     def add_food(details: FoodInput):
         return _saved(foods.create(details))
+
+    @router.post("/versions")
+    def food_versions(selection: FoodSelection):
+        return {"items": [_saved(entry) for entry in foods.get_many(selection.ids)]}
+
+    @router.post("/bulk-delete", status_code=204)
+    def delete_foods(selection: FoodDeletion) -> None:
+        foods.delete_many(selection.tokens)
 
     @router.get("/{food_id}")
     def open_food(food_id: FoodId):

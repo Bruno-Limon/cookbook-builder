@@ -125,11 +125,11 @@
           "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
         },
         "quantity": {
-          "description": "Measured amount in grams when the legacy unit is absent or null.",
+          "description": "Amount in the recorded unit, or grams when the unit is absent or null.",
           "$ref": "#/$defs/quantity"
         },
         "unit": {
-          "description": "Optional legacy unit. Omit for new gram amounts.",
+          "description": "Measurement unit, such as g, ml, piece or clove. Omit for gram amounts.",
           "anyOf": [
             {
               "type": "string",
@@ -141,9 +141,17 @@
             }
           ]
         },
+        "grams_override": {
+          "description": "Optional measured edible weight in grams for this entire ingredient line as written.",
+          "$ref": "#/$defs/quantity"
+        },
         "original_text": {
           "type": "string",
           "minLength": 1
+        },
+        "print_mode": {
+          "description": "Optional editor preference for generating original_text from the measured amount or resolved weight. Null indicates handwritten text.",
+          "enum": ["measured", "weight", null]
         },
         "preparation": {
           "description": "Optional legacy preparation note. Write new preparation directions in the method.",

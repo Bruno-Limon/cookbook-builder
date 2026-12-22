@@ -8,13 +8,18 @@ import {
   type Food, type FoodFields, type FoodInput, type FoodReference, type NutrientGroup,
 } from "./foodCatalog";
 import { useLanguage } from "./i18n";
+import { countUnits, isCountUnit, unitLabel } from "./ingredientAmounts";
 import type { Saved } from "./types";
 import { ErrorBox, FieldError, PageHeading, useDirtyGuard } from "./ui";
 
-function draftFrom(food?: Food): FoodInput {
+type UnitWeightDraft = { unit: string; grams: number | null };
+type FoodDraft = Omit<FoodInput, "grams_per_unit"> & { unitWeights: UnitWeightDraft[] };
+
+function draftFrom(food?: Food): FoodDraft {
   return {
     name: food?.name ?? "", form: food?.form ?? null, food_group: food?.food_group ?? null,
     grams_per_ml: food?.grams_per_ml ?? null,
+    unitWeights: Object.entries(food?.grams_per_unit ?? {}).map(([unit, grams]) => ({ unit, grams })),
     notes: food?.notes ?? null, nutrients: food?.nutrients ?? {}, references: food?.references ?? [],
   };
 }
@@ -40,7 +45,7 @@ function NutritionEditor({ back, fields, initial }: {
   const navigate = useNavigate();
   const location = useLocation();
   const [saved, setSaved] = useState(initial);
-  const [draft, setDraft] = useState<FoodInput>(() => draftFrom(initial?.record));
+  const [draft, setDraft] = useState<FoodDraft>(() => draftFrom(initial?.record));
   const [status, setStatus] = useState<"idle" | "saving" | "saved">("idle");
   const [deleteTrigger, setDeleteTrigger] = useState<HTMLButtonElement>();
   const [error, setError] = useState<unknown>();
@@ -49,7 +54,7 @@ function NutritionEditor({ back, fields, initial }: {
   const skipGuard = useDirtyGuard(dirty);
   const edited = new Set(saved?.record.edited_nutrients);
 
-  function change(patch: Partial<FoodInput>) {
+  function change(patch: Partial<FoodDraft>) {
     setDraft(current => ({ ...current, ...patch }));
     setStatus("idle");
     setError(undefined);
@@ -65,11 +70,19 @@ function NutritionEditor({ back, fields, initial }: {
   async function save(event: FormEvent) {
     event.preventDefault();
     if (busy || deleteTrigger) return;
+    const { unitWeights: weights, ...fields } = draft;
+    const unitWeights = weights.map(({ unit, grams }) => ({ unit: unit.trim().toLowerCase(), grams }));
+    if (new Set(unitWeights.map(weight => weight.unit)).size !== unitWeights.length || unitWeights.some(({ unit, grams }) =>
+      !/^[a-z0-9]+(?:[-_][a-z0-9]+)*$/.test(unit) || !isCountUnit(unit) || grams === null || !Number.isFinite(grams) || grams <= 0)) {
+      setError(new Error(t("invalidUnitWeights")));
+      return;
+    }
     setStatus("saving");
     setError(undefined);
     try {
       const record = {
-        ...draft, form: draft.form?.trim() || null, food_group: draft.food_group?.trim() || null,
+        ...fields, form: draft.form?.trim() || null, food_group: draft.food_group?.trim() || null,
+        grams_per_unit: Object.fromEntries(unitWeights.map(({ unit, grams }) => [unit, grams])),
         notes: draft.notes?.trim() || null,
       };
       const result = await api<Saved<Food>>(saved ? foodPath(saved.record.id) : "/nutrition",
@@ -89,6 +102,10 @@ function NutritionEditor({ back, fields, initial }: {
 
   function changeReference(index: number, patch: Partial<FoodReference>) {
     change({ references: draft.references.map((reference, position) => position === index ? { ...reference, ...patch } : reference) });
+  }
+
+  function changeUnitWeight(index: number, patch: Partial<UnitWeightDraft>) {
+    change({ unitWeights: draft.unitWeights.map((entry, position) => position === index ? { ...entry, ...patch } : entry) });
   }
 
   return <>
@@ -115,14 +132,36 @@ function NutritionEditor({ back, fields, initial }: {
             onChange={event => change({ form: event.target.value || null })} /></label>
           <label>{t("foodGroup")}<input value={draft.food_group ?? ""} maxLength={250} disabled={busy}
             onChange={event => change({ food_group: event.target.value || null })} /></label>
-          <label>{t("gramsPerMl")}<input aria-label={t("gramsPerMl")} type="number" step="any" min={0}
-            value={draft.grams_per_ml ?? ""} disabled={busy}
-            onChange={event => change({ grams_per_ml: event.target.value === "" ? null : event.target.valueAsNumber })} />
+          <label>{t("gramsPerMl")}<span className="nutrition-field-control">
+            <input aria-label={t("gramsPerMl")} type="number" step="any" min={0}
+              value={draft.grams_per_ml ?? ""} disabled={busy}
+              onChange={event => change({ grams_per_ml: event.target.value === "" ? null : event.target.valueAsNumber })} />
             <small className="muted">{t("gramsPerMlHelp")}</small>
             <FieldError error={error} path={["body", ...(saved ? ["record"] : []), "grams_per_ml"]} />
-          </label>
+          </span></label>
           {saved && <div className="food-status"><span>{t("foodReferenceStatus")}</span>
             <span className="status">{t(matchTitles[saved.record.match])}</span></div>}
+        </div>
+        <div className="form-stack">
+          <div className="section-heading"><h2>{t("unitWeights")}</h2>
+            <button type="button" className="button small" disabled={busy}
+              onClick={() => change({ unitWeights: [...draft.unitWeights, { unit: "", grams: null }] })}>
+              <Plus size={15} />{t("addUnitWeight")}
+            </button>
+          </div>
+          <p className="muted">{t("unitWeightsHelp")}</p>
+          <datalist id="count-unit-options">{countUnits.filter(unit => !draft.unitWeights.some(weight => weight.unit === unit)).map(unit =>
+            <option key={unit} value={unit}>{unitLabel(unit, language)}</option>)}</datalist>
+          {draft.unitWeights.map(({ unit, grams }, index) => <div className="food-unit-weight" key={index}>
+            <label>{t("countUnit")}<input required list="count-unit-options" value={unit} disabled={busy}
+              onChange={event => changeUnitWeight(index, { unit: event.target.value })} /></label>
+            <label>{t("gramsPerUnit")}<input required type="number" step="any" min="0" value={grams ?? ""} disabled={busy}
+              onChange={event => changeUnitWeight(index, { grams: event.target.value === "" ? null : event.target.valueAsNumber })} /></label>
+            <button type="button" className="icon-button remove" aria-label={t("removeUnitWeight")} disabled={busy}
+              onClick={() => change({ unitWeights: draft.unitWeights.filter((_, position) => position !== index) })}>
+              <Trash2 size={16} aria-hidden="true" />
+            </button>
+          </div>)}
         </div>
         <label>{t("notes")}<textarea rows={2} maxLength={4000} value={draft.notes ?? ""} disabled={busy}
           onChange={event => change({ notes: event.target.value || null })} /></label>
@@ -173,19 +212,21 @@ function NutritionEditor({ back, fields, initial }: {
             const unit = nutrientUnit(key);
             return <label className="nutrition-value" key={key}>
               <span>{label} <small className="muted">({unit})</small></span>
-              <input aria-label={label} type="number" step={unit === "kcal" ? 1 : "any"} min={0} disabled={busy}
-                value={amount === null ? "" : nutrientDisplayValue(amount, unit)}
-                onChange={event => {
-                  const value = event.target.value === "" ? null : event.target.valueAsNumber;
-                  setAmount(group, key, value === null ? null : nutrientDisplayValue(value, unit));
-                }} />
-              {edited.has(path.join(".")) && <small className="muted">{t("foodEditedLocally")}</small>}
-              <FieldError error={error} path={["body", ...(saved ? ["record"] : []), "nutrients", ...path]} />
+              <span className="nutrition-field-control">
+                <input aria-label={label} type="number" step={unit === "kcal" ? 1 : "any"} min={0} disabled={busy}
+                  value={amount === null ? "" : nutrientDisplayValue(amount, unit)}
+                  onChange={event => {
+                    const value = event.target.value === "" ? null : event.target.valueAsNumber;
+                    setAmount(group, key, value === null ? null : nutrientDisplayValue(value, unit));
+                  }} />
+                {edited.has(path.join(".")) && <small className="muted">{t("foodEditedLocally")}</small>}
+                <FieldError error={error} path={["body", ...(saved ? ["record"] : []), "nutrients", ...path]} />
+              </span>
             </label>;
           })}</div>
         </section>)}
     </form>
-    {deleteTrigger && saved && <DeleteFoodDialog food={saved.record} token={saved.token} trigger={deleteTrigger}
+    {deleteTrigger && saved && <DeleteFoodDialog foods={[saved.record]} token={saved.token} trigger={deleteTrigger}
       onClose={() => setDeleteTrigger(undefined)} onDeleted={() => {
         skipGuard();
         navigate(back.to, { replace: true });

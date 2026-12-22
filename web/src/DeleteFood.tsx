@@ -5,13 +5,20 @@ import { useLanguage } from "./i18n";
 import type { Saved } from "./types";
 import { Dialog, ErrorBox } from "./ui";
 
-export function DeleteFoodDialog({ food, token, trigger, onClose, onDeleted }: {
-  food: FoodChoice; token?: string; trigger: HTMLButtonElement; onClose: () => void; onDeleted: () => void;
+export function DeleteFoodDialog({ foods, token, trigger, onClose, onDeleted }: {
+  foods: FoodChoice[]; token?: string; trigger: HTMLButtonElement; onClose: () => void; onDeleted: (ids: string[]) => void;
 }) {
   const { t } = useLanguage();
-  const path = foodPath(food.id);
-  const entry = useResource<Saved<Food>>(token === undefined ? path : null);
-  const version = token ?? entry.data?.token;
+  const single = foods.length === 1;
+  const ids = foods.map(food => food.id);
+  const savedToken = single ? token : undefined;
+  const versions = useResource<{ items: Saved<Food>[] }>(savedToken === undefined ? "/nutrition/versions" : null, 0,
+    { body: JSON.stringify({ ids }) });
+  const records = versions.data?.items;
+  const currentFoods = records?.map(item => item.record) ?? foods;
+  const tokens = savedToken !== undefined ? { [ids[0]]: savedToken }
+    : records && Object.fromEntries(records.map(item => [item.record.id, item.token]));
+  const ready = tokens !== undefined && Object.keys(tokens).length === ids.length && ids.every(id => Object.hasOwn(tokens, id));
   const cancel = useRef<HTMLButtonElement>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<unknown>();
@@ -24,12 +31,13 @@ export function DeleteFoodDialog({ food, token, trigger, onClose, onDeleted }: {
   }
 
   async function remove() {
-    if (!version || busy || stale) return;
+    if (!tokens || !ready || busy || stale) return;
     setBusy(true);
     setError(undefined);
     try {
-      await request(path, json({ token: version }, "DELETE"));
-      onDeleted();
+      if (single) await request(foodPath(ids[0]), json({ token: tokens[ids[0]] }, "DELETE"));
+      else await request("/nutrition/bulk-delete", json({ tokens }));
+      onDeleted(ids);
     } catch (problem) {
       setError(problem);
     } finally {
@@ -37,15 +45,18 @@ export function DeleteFoodDialog({ food, token, trigger, onClose, onDeleted }: {
     }
   }
 
-  return <Dialog title={t("deleteFood")} initialFocus={cancel} onClose={close} actions={<>
+  return <Dialog title={t(single ? "deleteFood" : "deleteFoodsTitle")} initialFocus={cancel} onClose={close} actions={<>
     <button ref={cancel} type="button" className="button" disabled={busy} onClick={close}>{t("cancel")}</button>
-    <button type="button" className="button danger" disabled={!version || busy || stale} onClick={() => void remove()}>
-      {t(busy ? "deleting" : "deleteFood")}
+    <button type="button" className="button danger" disabled={!ready || busy || stale} onClick={() => void remove()}>
+      {t(busy ? "deleting" : single ? "deleteFood" : "deleteFoods", { count: foods.length })}
     </button>
   </>}>
-    <p>{t("deleteFoodPrompt", { name: foodName(entry.data?.record ?? food) })}</p>
+    {single ? <p>{t("deleteFoodPrompt", { name: foodName(currentFoods[0]) })}</p> : <>
+      <p>{t("deleteFoodsPrompt", { count: foods.length })}</p>
+      <ul className="delete-food-list">{currentFoods.map(food => <li key={food.id}>{foodName(food)}</li>)}</ul>
+    </>}
     <p className="muted">{t("deleteFoodScope")}</p>
-    {entry.pending && <p role="status">{t("loadingFoods")}</p>}
-    <ErrorBox error={error ?? entry.error} />
+    {versions.pending && <p role="status">{t("loadingFoods")}</p>}
+    <ErrorBox error={error ?? versions.error} />
   </Dialog>;
 }

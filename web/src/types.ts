@@ -9,7 +9,9 @@ export type Ingredient = {
   food_id?: string | null;
   quantity: number | { min: number | null; max: number | null } | null;
   unit?: string | null;
+  grams_override?: Ingredient["quantity"];
   original_text: string;
+  print_mode?: "measured" | "weight" | null;
   preparation?: string | null;
   group: string | null;
   optional: boolean | null;
@@ -120,7 +122,7 @@ export type Meal = { id: string; date: string } & Portion;
 export type Plan = { profile: Profile | null; entries: Meal[]; hotbar: Portion[] };
 export type SavedPlan = { record: Plan; token: string | null; names: Record<string, string | null> };
 export type ShoppingSource = { portion: Portion; name: string | null; food_group: string | null };
-export type ShoppingAmount = { unit: string; quantity: AmountRange };
+export type ShoppingAmount = { unit: string; quantity: AmountRange; counted?: boolean; estimated?: boolean };
 export type ShoppingItem = {
   id: string; name: string | null; food_id: string | null; food_group: string | null;
   amounts: ShoppingAmount[]; unmeasured: string[]; missing_recipe: boolean; checked: boolean;

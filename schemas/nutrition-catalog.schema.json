@@ -12,6 +12,23 @@
         }
       ]
     },
+    "CountUnit": {
+      "not": {
+        "enum": [
+          "g",
+          "kg",
+          "l",
+          "mg",
+          "ml",
+          "tablespoon",
+          "tbsp",
+          "teaspoon",
+          "tsp"
+        ]
+      },
+      "pattern": "^[a-z0-9]+(?:[-_][a-z0-9]+)*$",
+      "type": "string"
+    },
     "FattyAcids": {
       "additionalProperties": false,
       "properties": {
@@ -130,6 +147,17 @@
           ],
           "default": null,
           "title": "Grams Per Ml"
+        },
+        "grams_per_unit": {
+          "additionalProperties": {
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "propertyNames": {
+            "$ref": "#/$defs/CountUnit"
+          },
+          "title": "Grams Per Unit",
+          "type": "object"
         },
         "notes": {
           "anyOf": [
