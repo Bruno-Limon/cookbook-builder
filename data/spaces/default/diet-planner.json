@@ -1,0 +1,59 @@
+{
+  "profile": {
+    "age": 30,
+    "sex": "male",
+    "height_cm": 180.0,
+    "weight_kg": 60.0,
+    "activity": "active",
+    "smokes": false,
+    "vegetarian": false,
+    "custom_references": {
+      "protein_g": {
+        "low": 150.0,
+        "high": null
+      },
+      "total_fat_g": {
+        "low": 90.0,
+        "high": 100.0
+      },
+      "total_carbohydrate_g": {
+        "low": 120.0,
+        "high": 140.0
+      },
+      "fatty_acids.monounsaturated_g": {
+        "low": 30.0,
+        "high": 40.0
+      },
+      "dietary_fiber_g": {
+        "low": 35.0,
+        "high": null
+      }
+    }
+  },
+  "entries": [
+    {
+      "food_id": "cbc121ea-884b-4b8b-a387-2e9e33493d8e",
+      "grams": 32.0,
+      "id": "33f46c37-dc07-4eb9-8b0c-08c4107c3b49",
+      "date": "2026-12-22"
+    }
+  ],
+  "hotbar": [
+    {
+      "recipe_id": "fe8310f3-215e-422b-a456-e53c6b1fdc9b",
+      "servings": 1.0
+    },
+    {
+      "food_id": "b9fb277e-1392-4c46-9d19-b5aca1dda1f2",
+      "grams": 100.0
+    },
+    {
+      "food_id": "b67369c2-06df-4c17-b618-dbee5e887fbd",
+      "grams": 100.0
+    },
+    {
+      "food_id": "954a8095-f8e7-4771-a3f1-d12938ce2119",
+      "grams": 100.0
+    }
+  ]
+}

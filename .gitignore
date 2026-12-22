@@ -15,48 +15,48 @@ test-results/
 .env.*
 !.env.example
 # Private data and local assets
-/data/recipes/*
-!/data/recipes/.gitkeep
-/data/cookbooks/*
-!/data/cookbooks/.gitkeep
-/data/libraries/*
-/data/card-settings.json
-/data/card-settings.lock
-/data/nutrition-catalog.json
-/data/.nutrition-catalog.lock
-/data/spaces/*/nutrition-catalog.json
-/data/spaces/*/.nutrition-catalog.lock
-/data/diet-planner.json
-/data/.diet-planner.lock
-/data/spaces/*/diet-planner.json
-/data/spaces/*/.diet-planner.lock
-/data/shopping-lists/
-/data/spaces/*/shopping-lists/
-/data/pantry-staples.json
-/data/spaces/*/pantry-staples.json
+# /data/recipes/*
+# !/data/recipes/.gitkeep
+# /data/cookbooks/*
+# !/data/cookbooks/.gitkeep
+# /data/libraries/*
+# /data/card-settings.json
+# /data/card-settings.lock
+# /data/nutrition-catalog.json
+# /data/.nutrition-catalog.lock
+# /data/spaces/*/nutrition-catalog.json
+# /data/spaces/*/.nutrition-catalog.lock
+# /data/diet-planner.json
+# /data/.diet-planner.lock
+# /data/spaces/*/diet-planner.json
+# /data/spaces/*/.diet-planner.lock
+# /data/shopping-lists/
+# /data/spaces/*/shopping-lists/
+# /data/pantry-staples.json
+# /data/spaces/*/pantry-staples.json
 /tmp/
-/assets/.manifest.lock
-/assets/.spaces.lock
-/assets/spaces/
-/assets/shared/*
-!/assets/shared/country-flags.zip
-!/assets/shared/img/
-/assets/shared/img/*
-!/assets/shared/img/effects/
-/assets/shared/img/effects/*
-!/assets/shared/img/effects/clock.png
-!/assets/shared/img/effects/difficulty-[0-5].png
-!/assets/shared/img/effects/torn-paper.png
-/assets/img/original/*
-!/assets/img/original/.gitkeep
-/assets/img/optimized/*
-!/assets/img/optimized/.gitkeep
-!/assets/img/optimized/icons/
-/assets/img/optimized/icons/*
-!/assets/img/optimized/icons/clock.png
-!/assets/img/optimized/icons/difficulty-[0-5].png
-/assets/img/thumbnails/*
-!/assets/img/thumbnails/.gitkeep
+# /assets/.manifest.lock
+# /assets/.spaces.lock
+# /assets/spaces/
+# /assets/shared/*
+# !/assets/shared/country-flags.zip
+# !/assets/shared/img/
+# /assets/shared/img/*
+# !/assets/shared/img/effects/
+# /assets/shared/img/effects/*
+# !/assets/shared/img/effects/clock.png
+# !/assets/shared/img/effects/difficulty-[0-5].png
+# !/assets/shared/img/effects/torn-paper.png
+# /assets/img/original/*
+# !/assets/img/original/.gitkeep
+# /assets/img/optimized/*
+# !/assets/img/optimized/.gitkeep
+# !/assets/img/optimized/icons/
+# /assets/img/optimized/icons/*
+# !/assets/img/optimized/icons/clock.png
+# !/assets/img/optimized/icons/difficulty-[0-5].png
+# /assets/img/thumbnails/*
+# !/assets/img/thumbnails/.gitkeep
 # Local manifest can contain private paths/provenance; commit a reviewed example instead
 /assets/manifest.json
 /output/*

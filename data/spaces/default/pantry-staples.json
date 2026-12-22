@@ -1,0 +1,12 @@
+{
+  "items": [
+    {
+      "name": "Extra Virgin Olive Oil",
+      "food_id": "extra-virgin-olive-oil"
+    },
+    {
+      "name": "Salt",
+      "food_id": "salt"
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "id": "78a708b7-6ec1-4327-be3b-0b00156e20ac",
+  "name": "Shopping list · Dec 20, 2026",
+  "created_at": "2026-12-20T16:22:39.816541Z",
+  "start": "2026-12-20",
+  "end": "2026-12-20",
+  "sources": [
+    {
+      "portion": {
+        "food_id": "black-bean-cooked",
+        "grams": 100.0
+      },
+      "name": "Black Bean (Cooked)",
+      "food_group": "Beans and Lentils"
+    },
+    {
+      "portion": {
+        "food_id": "peas",
+        "grams": 100.0
+      },
+      "name": "Peas",
+      "food_group": "Vegetables"
+    },
+    {
+      "portion": {
+        "food_id": "egg-whole-raw",
+        "grams": 50.0
+      },
+      "name": "Egg (Whole, Raw)",
+      "food_group": "Dairy and Egg Products"
+    },
+    {
+      "portion": {
+        "recipe_id": "ace6b339-2054-4984-94e1-929fe3681885",
+        "servings": 2.0
+      },
+      "name": "Aglio olio e peperoncino",
+      "food_group": null
+    }
+  ],
+  "items": [
+    {
+      "id": "65f5df91-9312-5589-939c-1713db8e1f89",
+      "name": "Black Bean (Cooked)",
+      "food_id": "black-bean-cooked",
+      "food_group": "Beans and Lentils",
+      "amounts": [
+        {
+          "unit": "g",
+          "quantity": {
+            "min": 100.0,
+            "max": 100.0
+          }
+        }
+      ],
+      "unmeasured": [],
+      "missing_recipe": false,
+      "checked": false
+    },
+    {
+      "id": "b6e812c0-b2c0-5dcd-972b-eaa5722271c9",
+      "name": "Egg (Whole, Raw)",
+      "food_id": "egg-whole-raw",
+      "food_group": "Dairy and Egg Products",
+      "amounts": [
+        {
+          "unit": "g",
+          "quantity": {
+            "min": 50.0,
+            "max": 50.0
+          }
+        }
+      ],
+      "unmeasured": [],
+      "missing_recipe": false,
+      "checked": false
+    },
+    {
+      "id": "fca832fd-ab8b-55ff-976b-9248d55d9e2d",
+      "name": "Semolina Pasta (Dry)",
+      "food_id": "semolina-pasta-dry",
+      "food_group": "Grains and Pasta",
+      "amounts": [
+        {
+          "unit": "g",
+          "quantity": {
+            "min": 200.0,
+            "max": 200.0
+          }
+        }
+      ],
+      "unmeasured": [],
+      "missing_recipe": false,
+      "checked": false
+    },
+    {
+      "id": "5c926ff0-64ae-5e89-ac24-c74a006b78cc",
+      "name": "Garlic",
+      "food_id": "garlic",
+      "food_group": "Vegetables",
+      "amounts": [
+        {
+          "unit": "g",
+          "quantity": {
+            "min": 20.0,
+            "max": 20.0
+          }
+        }
+      ],
+      "unmeasured": [],
+      "missing_recipe": false,
+      "checked": false
+    },
+    {
+      "id": "dcda351e-f9e4-5acc-b6ec-afcdf0ca2991",
+      "name": "Parsley",
+      "food_id": "parsley",
+      "food_group": "Vegetables",
+      "amounts": [
+        {
+          "unit": "g",
+          "quantity": {
+            "min": 30.0,
+            "max": 30.0
+          }
+        }
+      ],
+      "unmeasured": [],
+      "missing_recipe": false,
+      "checked": false
+    },
+    {
+      "id": "15aba30a-be71-58fc-af42-dc2fd04084f7",
+      "name": "Peas",
+      "food_id": "peas",
+      "food_group": "Vegetables",
+      "amounts": [
+        {
+          "unit": "g",
+          "quantity": {
+            "min": 100.0,
+            "max": 100.0
+          }
+        }
+      ],
+      "unmeasured": [],
+      "missing_recipe": false,
+      "checked": false
+    },
+    {
+      "id": "9cb21366-f7b9-531d-93db-047c1b9a5ed2",
+      "name": "Whole Dried Chile",
+      "food_id": "whole-dried-chile",
+      "food_group": "Vegetables",
+      "amounts": [
+        {
+          "unit": "g",
+          "quantity": {
+            "min": 10.0,
+            "max": 10.0
+          }
+        }
+      ],
+      "unmeasured": [],
+      "missing_recipe": false,
+      "checked": false
+    }
+  ]
+}
