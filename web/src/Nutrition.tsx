@@ -18,7 +18,7 @@ type FoodDraft = Omit<FoodInput, "grams_per_unit"> & { unitWeights: UnitWeightDr
 function draftFrom(food?: Food): FoodDraft {
   return {
     name: food?.name ?? "", form: food?.form ?? null, food_group: food?.food_group ?? null,
-    grams_per_ml: food?.grams_per_ml ?? null,
+    as_purchased: food?.as_purchased, grams_per_ml: food?.grams_per_ml ?? null,
     unitWeights: Object.entries(food?.grams_per_unit ?? {}).map(([unit, grams]) => ({ unit, grams })),
     notes: food?.notes ?? null, nutrients: food?.nutrients ?? {}, references: food?.references ?? [],
   };
@@ -149,7 +149,7 @@ function NutritionEditor({ back, fields, initial }: {
               <Plus size={15} />{t("addUnitWeight")}
             </button>
           </div>
-          <p className="muted">{t("unitWeightsHelp")}</p>
+          <p className="muted">{t(draft.as_purchased ? "unitWeightsPurchasedHelp" : "unitWeightsHelp")}</p>
           <datalist id="count-unit-options">{countUnits.filter(unit => !draft.unitWeights.some(weight => weight.unit === unit)).map(unit =>
             <option key={unit} value={unit}>{unitLabel(unit, language)}</option>)}</datalist>
           {draft.unitWeights.map(({ unit, grams }, index) => <div className="food-unit-weight" key={index}>
@@ -201,7 +201,7 @@ function NutritionEditor({ back, fields, initial }: {
           </div>}
         </fieldset>)}
       </section>
-      <p className="muted">{t("foodBasisHelp", { mass: fields.basis.mass_g })}</p>
+      <p className="muted">{t(draft.as_purchased ? "foodBasisPurchasedHelp" : "foodBasisHelp", { mass: fields.basis.mass_g })}</p>
       {(Object.entries(fields.groups) as [NutrientGroup, string[]][]).map(([group, keys]) =>
         <section className="editor-panel editor-body nutrition-values" key={group}>
           <h2>{t(groupTitles[group])}</h2>

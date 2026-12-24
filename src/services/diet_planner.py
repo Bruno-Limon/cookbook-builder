@@ -109,7 +109,7 @@ def _period_meals(plan: DietPlan, start: date, end: date) -> tuple[PlannedMeal |
 def planned_portions(plan: DietPlan, start: date, end: date) -> tuple[Portion, ...]:
     return tuple(
         RecipePortion(recipe_id=meal.recipe_id, servings=meal.servings) if isinstance(meal, PlannedMeal)
-        else IngredientPortion(food_id=meal.food_id, grams=meal.grams)
+        else IngredientPortion(food_id=meal.food_id, grams=meal.grams, measurement=meal.measurement)
         for meal in _period_meals(plan, start, end)
     )
 
@@ -210,7 +210,8 @@ def preview_nutrition(
     added = tuple(
         PlannedMeal(id=uuid4(), date=day, recipe_id=portion.recipe_id, servings=portion.servings)
         if isinstance(portion, RecipePortion)
-        else PlannedIngredient(id=uuid4(), date=day, food_id=portion.food_id, grams=portion.grams)
+        else PlannedIngredient(id=uuid4(), date=day, food_id=portion.food_id, grams=portion.grams,
+                               measurement=portion.measurement)
         for portion in portions
     )
     start, end = period_dates(day, period)

@@ -22,6 +22,8 @@ def _food_name(entry: FoodInput) -> tuple[str, str]:
 
 def food_token(entry: FoodEntry) -> str:
     fields = entry.model_dump(mode="json")
+    if not entry.as_purchased:
+        fields.pop("as_purchased")
     if entry.grams_per_ml is None:
         fields.pop("grams_per_ml")
     if not entry.grams_per_unit:
@@ -75,6 +77,8 @@ class JsonFoodRepository:
         catalog = FoodCatalog(entries=tuple(sorted(entries, key=_food_name)))
         document = catalog.model_dump(mode="json")
         for entry in document["entries"]:
+            if not entry["as_purchased"]:
+                entry.pop("as_purchased")
             if not entry["grams_per_unit"]:
                 entry.pop("grams_per_unit")
         data = json_bytes(document)
@@ -122,6 +126,8 @@ class JsonFoodRepository:
             edits = {key for key, value in details.nutrients.amounts().items() if amounts[key] != value}
             match = previous.match if details.references == previous.references else "manual"
             fields = details.model_dump()
+            if "as_purchased" not in details.model_fields_set:
+                fields["as_purchased"] = previous.as_purchased
             if "grams_per_ml" not in details.model_fields_set:
                 fields["grams_per_ml"] = previous.grams_per_ml
             if "grams_per_unit" not in details.model_fields_set:

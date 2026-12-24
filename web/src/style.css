@@ -212,10 +212,19 @@ td { overflow-wrap: anywhere }
   padding-block: .3rem; border-bottom: 1px solid var(--line);
 }
 .nutrition-list-toolbar .list-heading { margin: .25rem 0 }
-.nutrition-table-scroll { isolation: isolate }
+.nutrition-table-heading {
+  background: var(--surface); color: var(--muted);
+  font-size: .82rem; border: 1px solid var(--line); border-radius: 8px;
+}
+.nutrition-table-heading[data-has-rows] { border-radius: 8px 8px 0 0; border-bottom: 0; margin-bottom: -.3rem }
+.nutrition-table-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .85rem; padding-inline: .65rem }
+.nutrition-table-controls > span { padding-block: .45rem }
+.nutrition-table-controls .tabs { flex: 1 1 30rem; min-width: 0; justify-content: center; border: 0 }
+.nutrition-table-top-scroll { overflow-x: auto; overflow-y: hidden; min-height: 16px }
+.nutrition-table-top-scroll > div { height: 1px }
+.nutrition-table-scroll { isolation: isolate; border-top: 0; border-radius: 0 0 8px 8px }
 .nutrition-table { border-collapse: separate; border-spacing: 0 }
 .nutrition-table thead { position: sticky; top: 0; z-index: 2 }
-.nutrition-table caption { color: var(--muted); font-size: .82rem; padding: .5rem .65rem; text-align: start }
 .nutrition-table th, .nutrition-table td, .nutrition-table .sort-button { padding: .45rem .6rem }
 .nutrition-table .sort-header { padding: 0 }
 .nutrition-table tr > :first-child { position: sticky; inset-inline-start: 0; z-index: 1; min-width: 148px }
@@ -474,8 +483,15 @@ dialog::backdrop { background: var(--scrim) }
 .dialog-actions > .pagination { margin-inline-end: auto; padding-top: 0 }
 .portion-ingredient-form { display: flex; flex-wrap: wrap; align-items: end; gap: .55rem .7rem; width: 100% }
 .portion-ingredient-form > .notice { flex: 0 0 100% }
-.portion-ingredient-form > strong { flex: 1 1 11rem; align-self: center; min-width: 0; overflow-wrap: anywhere }
+.portion-ingredient-selection {
+  flex: 1 1 11rem; align-self: center; min-width: 0; overflow-wrap: anywhere;
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .6rem;
+}
+.portion-ingredient-selection > output { font-size: .86rem }
+.portion-ingredient-form:has(> .portion-unit) > .portion-ingredient-selection { flex-basis: 100% }
 .portion-ingredient-form label { width: 7rem }
+.portion-ingredient-form .portion-unit { width: 10rem }
+.portion-ingredient-form > button { margin-inline-start: auto }
 .food-comparison[open] { display: flex; flex-direction: column; width: min(840px, calc(100vw - 32px)); overflow: hidden }
 .food-comparison > .dialog-heading { flex: none }
 .food-comparison > .dialog-body { display: flex; flex-direction: column; gap: .65rem; min-height: 0 }

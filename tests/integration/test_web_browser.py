@@ -1913,6 +1913,138 @@ def test_diet_planner_orders_filtered_choices_and_saves_portions(local_app, work
         browser.close()
 
 
+def test_diet_planner_adds_ingredients_by_catalog_unit(local_app, workspace):
+    apple = workspace.foods.create(FoodInput(
+        name="Planning apple", form="Raw", food_group="Fruits", grams_per_unit={"piece": 182, "slice": 22.75},
+        nutrients=Nutrients(energy_kcal=50, protein_g=1),
+    ))
+    flour = workspace.foods.create(FoodInput(name="Planning flour", food_group="Grains"))
+    url, channel = local_app
+    plan_url = url + "/api/diet-planner"
+    day = "2026-12-15"
+    with sync_playwright() as playwright:
+        try:
+            browser = playwright.chromium.launch(channel=channel, timeout=10000)
+        except BrowserError as exc:
+            pytest.skip(f"Install the browser used by Playwright or set COOKBOOK_TEST_BROWSER. {exc}")
+        page = browser.new_page(viewport={"width": 1280, "height": 900})
+        page.goto(url + "/diet-planner")
+        page.get_by_label("Choose a date").fill(day)
+        meals = page.get_by_role("region", name="Planned recipes and ingredients", exact=True)
+        picker = open_plan_choices(page, "Ingredient")
+        picker.get_by_label("Search ingredients").fill(apple.name)
+        picker.get_by_role("button", name=apple.display_name, exact=True).click()
+        unit = picker.get_by_label("Unit", exact=True)
+        weight = picker.locator("output[aria-label='Weight (g)']")
+        submit = picker.get_by_role("button", name="Add ingredient", exact=True)
+        expect(unit.locator("option")).to_have_text(["g", "piece (182 g)", "slice (22.75 g)"])
+        expect(picker.get_by_label("Amount (g)", exact=True)).to_have_value("100")
+        unit.select_option("piece")
+        count = picker.get_by_label("Amount", exact=True)
+        expect(count).to_have_value("1")
+        expect(weight).to_have_text("≈ 182 g")
+        count.fill("0")
+        expect(submit).to_be_disabled()
+        count.fill("1.5")
+        expect(weight).to_have_text("≈ 273 g")
+        unit.select_option("g")
+        expect(picker.get_by_label("Amount (g)", exact=True)).to_have_value("273")
+        unit.select_option("piece")
+        count.fill("2")
+        expect(weight).to_have_text("≈ 364 g")
+        submit.click()
+        expect(picker).to_be_hidden()
+        apple_row = meals.get_by_role("listitem").filter(has_text=apple.display_name)
+        pieces = apple_row.get_by_label("Amount (pieces)", exact=True)
+        row_weight = apple_row.locator("output[aria-label='Weight (g)']")
+        expect(pieces).to_have_value("2")
+        expect(row_weight).to_have_text("≈ 364 g")
+        for width, height in ((1280, 900), (390, 844)):
+            page.set_viewport_size({"width": width, "height": height})
+            count_bounds = pieces.bounding_box()
+            weight_bounds = row_weight.bounding_box()
+            assert weight_bounds["x"] >= count_bounds["x"] + count_bounds["width"]
+            assert weight_bounds["y"] + weight_bounds["height"] / 2 == pytest.approx(count_bounds["y"] + count_bounds["height"] / 2, abs=1)
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.set_viewport_size({"width": 1280, "height": 900})
+        expect(apple_row.locator(".diet-meal-nutrition")).to_contain_text("182 kcal")
+        record = page.request.get(plan_url).json()["record"]
+        assert [(entry["food_id"], entry["grams"]) for entry in record["entries"]] == [(apple.id, 364)]
+        assert record["entries"][0]["measurement"] == {"unit": "piece", "quantity": 2, "grams_per_unit": 182}
+
+        pieces.fill("0")
+        expect(pieces).to_have_attribute("aria-invalid", "true")
+        expect(row_weight).to_have_text("—")
+        pieces.fill("1.5")
+        expect(row_weight).to_have_text("≈ 273 g")
+        expect(apple_row.locator(".diet-meal-nutrition")).to_contain_text("136 kcal")
+        record = page.request.get(plan_url).json()["record"]
+        assert record["entries"][0]["grams"] == 273
+        assert record["entries"][0]["measurement"]["quantity"] == 1.5
+
+        page.reload()
+        page.get_by_label("Choose a date").fill(day)
+        expect(pieces).to_have_value("1.5")
+        expect(row_weight).to_have_text("≈ 273 g")
+
+        picker = open_plan_choices(page, "Ingredient")
+        picker.get_by_label("Search ingredients").fill(apple.name)
+        picker.get_by_role("button", name=apple.display_name, exact=True).click()
+        picker.get_by_label("Unit", exact=True).select_option("slice")
+        picker.get_by_label("Search ingredients").fill(flour.name)
+        picker.get_by_role("button", name=flour.name, exact=True).click()
+        expect(picker.get_by_label("Unit", exact=True)).to_have_count(0)
+        grams = picker.get_by_label("Amount (g)", exact=True)
+        expect(grams).to_have_value("100")
+        grams.fill("25")
+        picker.get_by_role("button", name="Add ingredient", exact=True).click()
+        expect(meals.get_by_role("listitem").filter(has_text=flour.name).get_by_label("Amount (g)")).to_have_value("25")
+
+        hotbar = page.get_by_role("region", name="Hotbar", exact=True)
+        hotbar.get_by_role("button", name="Pin ingredient", exact=True).click()
+        pin = page.get_by_role("dialog", name="Pin ingredient", exact=True)
+        pin.get_by_label("Search ingredients").fill(apple.name)
+        pin.get_by_role("button", name=apple.display_name, exact=True).click()
+        pin.get_by_label("Unit", exact=True).select_option("slice")
+        pin.get_by_label("Amount", exact=True).fill("1.5")
+        pin.get_by_role("button", name="Pin ingredient", exact=True).click()
+        shortcut = hotbar.get_by_role("button", name=f"Add {apple.display_name} to the selected date", exact=True)
+        expect(shortcut).to_contain_text("1.5 slices (≈ 34.13 g)")
+        shortcut.click()
+        expect(apple_row).to_have_count(2)
+        slices = apple_row.last.get_by_label("Amount (slices)", exact=True)
+        expect(slices).to_have_value("1.5")
+        expect(row_weight.last).to_have_text("≈ 34.13 g")
+        slices.fill("0.5")
+        expect(row_weight.last).to_have_text("≈ 11.38 g")
+        expect(apple_row.last.locator(".diet-meal-nutrition")).to_contain_text("5 kcal")
+        record = page.request.get(plan_url).json()["record"]
+        assert record["hotbar"] == [{"food_id": apple.id, "grams": 34.125,
+                                    "measurement": {"unit": "slice", "quantity": 1.5, "grams_per_unit": 22.75}}]
+        assert [(entry["food_id"], entry["grams"]) for entry in record["entries"]] == [
+            (apple.id, 273), (flour.id, 25), (apple.id, 11.375),
+        ]
+        assert "measurement" not in record["entries"][1]
+        assert record["entries"][2]["measurement"] == {"unit": "slice", "quantity": .5, "grams_per_unit": 22.75}
+
+        meals.get_by_role("button", name="Generate shopping list", exact=True).click()
+        page.get_by_role("dialog", name="Generate shopping list", exact=True).get_by_role("button", name="Day", exact=True).click()
+        expect(page).to_have_url(re.compile(r"/shopping-lists/[a-f0-9-]+$"))
+        apple_item = page.locator(".shopping-item").filter(has_text=apple.display_name)
+        expect(apple_item.locator(".shopping-item-amount")).to_contain_text("2 pieces")
+        expect(apple_item.locator(".shopping-item-amount")).to_contain_text("1 slice")
+        page.get_by_role("button", name="Edit list", exact=True).click()
+        sources = page.locator(".shopping-sources")
+        expect(sources.get_by_label("Amount (pieces)", exact=True)).to_have_value("1.5")
+        shopping_slices = sources.get_by_label("Amount (slices)", exact=True)
+        expect(shopping_slices).to_have_value("0.5")
+        shopping_slices.fill("2")
+        page.get_by_role("button", name="Update list", exact=True).click()
+        expect(apple_item.locator(".shopping-item-amount")).to_contain_text("2 slices")
+        assert page.request.get(plan_url).json()["record"] == record
+        browser.close()
+
+
 def test_diet_planner_unified_plan_colors_and_new_recipe(local_app, workspace, sample):
     nutrient = "vitamins.vitamin_k_phylloquinone_mcg"
     beans = workspace.foods.create(FoodInput(name="Preview beans", form="Cooked", food_group="Legumes",
@@ -2159,7 +2291,7 @@ def test_diet_planner_unified_plan_colors_and_new_recipe(local_app, workspace, s
 
 def test_diet_planner_saves_portions_edited_during_another_save(local_app, workspace, saved):
     workspace.recipes.update(workspace.recipes.contracts.recipe({**saved.document(), "servings": 1, "calories": 100}))
-    food = workspace.foods.create(FoodInput(name="Test ingredient", nutrients=Nutrients(energy_kcal=200)))
+    food = workspace.foods.create(FoodInput(name="Test ingredient", grams_per_unit={"piece": 25}, nutrients=Nutrients(energy_kcal=200)))
     day = "2024-02-29"
     recipe_entry_id, ingredient_entry_id = str(uuid4()), str(uuid4())
     url, channel = local_app
@@ -2172,14 +2304,15 @@ def test_diet_planner_saves_portions_edited_during_another_save(local_app, works
         page = browser.new_page(viewport={"width": 1440, "height": 900})
         initial = page.request.put(plan_url, data={"token": None, "record": {"entries": [
             {"id": recipe_entry_id, "date": day, "recipe_id": str(saved.id), "servings": 1},
-            {"id": ingredient_entry_id, "date": day, "food_id": food.id, "grams": 25},
+            {"id": ingredient_entry_id, "date": day, "food_id": food.id, "grams": 25,
+             "measurement": {"unit": "piece", "quantity": 1, "grams_per_unit": 25}},
         ]}})
         assert initial.ok, initial.text()
         page.goto(url + "/diet-planner")
         page.get_by_label("Choose a date").fill(day)
         meals = page.get_by_role("region", name="Planned recipes and ingredients")
         servings = meals.get_by_label("Servings", exact=True)
-        grams = meals.get_by_label("Amount (g)", exact=True)
+        pieces = meals.get_by_label("Amount (pieces)", exact=True)
         energy = page.get_by_role("article", name="Energy", exact=True)
         expect(energy.get_by_text("150", exact=True)).to_be_visible()
 
@@ -2193,7 +2326,7 @@ def test_diet_planner_saves_portions_edited_during_another_save(local_app, works
 
         page.route(plan_url, hold_first_write)
         servings.fill("0")
-        grams.fill("")
+        pieces.fill("")
         expect(servings).to_have_attribute("aria-invalid", "true")
         with page.expect_request(lambda request: request.method == "PUT" and request.url == plan_url) as writing:
             servings.fill("2")
@@ -2201,25 +2334,25 @@ def test_diet_planner_saves_portions_edited_during_another_save(local_app, works
         assert [sent[0]["servings"], sent[1]["grams"]] == [2, 25]
 
         servings.fill("3")
-        grams.fill("75")
+        pieces.fill("3")
         held_writes[0].continue_()
         expect(energy.get_by_text("450", exact=True)).to_be_visible()
-        expect(grams).to_be_focused()
+        expect(pieces).to_be_focused()
         expect(meals.get_by_role("button", name="Save", exact=True)).to_have_count(0)
         page.get_by_role("combobox", name="Period", exact=True).select_option("weekly")
         expect(energy.get_by_text("450", exact=True)).to_be_visible()
         cards = meals.get_by_role("group", name="Days of the week", exact=True).get_by_role("button")
         with page.expect_response(lambda response: response.request.method == "PUT" and response.url == plan_url):
-            grams.fill("80")
+            pieces.fill("3.2")
             cards.nth(4).click()
         expect(meals.get_by_role("listitem")).to_have_count(0)
         cards.nth(3).click()
-        expect(grams).to_have_value("80")
+        expect(pieces).to_have_value("3.2")
         expect(energy.get_by_text("460", exact=True)).to_be_visible()
         page.reload()
         page.get_by_label("Choose a date").fill(day)
         expect(servings).to_have_value("3")
-        expect(grams).to_have_value("80")
+        expect(pieces).to_have_value("3.2")
         expect(energy.get_by_text("460", exact=True)).to_be_visible()
         browser.close()
 
@@ -2705,7 +2838,10 @@ def test_food_database_filters_sort_pages_and_compares_all_nutrients(local_app, 
     raw_apple = catalog.create(FoodInput(
         name="Apple test", form="Raw", food_group="Produce", nutrients=Nutrients(
             energy_kcal=72.9, protein_g=0, total_fat_g=6, total_carbohydrate_g=10, dietary_fiber_g=4,
-            fatty_acids=FattyAcids(omega_3_total_g=0.005, omega_6_total_g=0.01),
+            water_g=84.2, soluble_fiber_g=.25, caffeine_mg=0,
+            fatty_acids=FattyAcids(omega_3_total_g=0.005, omega_6_total_g=0.01, dpa_g=.001, arachidonic_acid_g=.003),
+            minerals=Minerals(iron_mg=0, selenium_mcg=.1),
+            vitamins=Vitamins(vitamin_c_mg=7.5, vitamin_d2_mcg=.2, vitamin_a_rae_mcg=5),
         ),
     ))
     for index in range(24):
@@ -2715,6 +2851,7 @@ def test_food_database_filters_sort_pages_and_compares_all_nutrients(local_app, 
         name="Zebra test", form="Cooked", nutrients=Nutrients(
             energy_kcal=72.1, protein_g=30, total_fat_g=2, total_carbohydrate_g=1, dietary_fiber_g=0,
             fatty_acids=FattyAcids(omega_3_total_g=0.003, omega_6_total_g=0.03, dha_g=0),
+            minerals=Minerals(iron_mg=3), vitamins=Vitamins(vitamin_c_mg=0, vitamin_d3_mcg=1.5),
         ),
     ))
 
@@ -2741,6 +2878,44 @@ def test_food_database_filters_sort_pages_and_compares_all_nutrients(local_app, 
 
         apple_row = table.get_by_role("row").filter(has=page.get_by_role("link", name="Apple test (Raw)", exact=True))
         expect(apple_row.get_by_role("cell").nth(3)).to_have_text("72")
+        tabs = page.get_by_role("group", name="Nutrient groups", exact=True)
+        expect(tabs.get_by_role("button")).to_have_text(["Overview", "Energy and composition", "Fatty acids", "Minerals", "Vitamins"])
+        expect(tabs.get_by_role("button", name="Overview", exact=True)).to_have_attribute("aria-pressed", "true")
+        fields = page.request.get(url + "/api/nutrition/fields").json()["groups"]
+        for title, group, examples in (
+            ("Energy and composition", "composition", [("energy_kcal", "Energy", "72 kcal"), ("water_g", "Water", "84.2 g"),
+                                                       ("soluble_fiber_g", "Soluble fiber", "0.25 g"), ("caffeine_mg", "Caffeine", "0 mg")]),
+            ("Fatty acids", "fatty_acids", [("dpa_g", "DPA", "0.001 g"), ("arachidonic_acid_g", "Arachidonic acid", "0.003 g")]),
+            ("Minerals", "minerals", [("iron_mg", "Iron", "0 mg"), ("selenium_mcg", "Selenium", "0.1 µg")]),
+            ("Vitamins", "vitamins", [("vitamin_a_rae_mcg", "Vitamin A", "5 µg RAE"), ("vitamin_d2_mcg", "Vitamin D2", "0.2 µg"),
+                                      ("vitamin_d3_mcg", "Vitamin D3", "—"), ("vitamin_c_mg", "Vitamin C", "7.5 mg")]),
+        ):
+            tabs.get_by_role("button", name=title, exact=True).click()
+            expect(tabs.get_by_role("button", name=title, exact=True)).to_have_attribute("aria-pressed", "true")
+            headers = table.get_by_role("columnheader")
+            expect(headers).to_have_count(len(fields[group]) + 4)
+            expect(headers.first).to_have_text("Ingredient name")
+            expect(headers.last).to_have_text("Source match")
+            for key, label, value in examples:
+                index = 3 + fields[group].index(key)
+                expect(headers.nth(index)).to_have_text(label)
+                expect(apple_row.get_by_role("cell").nth(index)).to_have_text(value)
+
+        page.reload()
+        expect(tabs.get_by_role("button", name="Vitamins", exact=True)).to_have_attribute("aria-pressed", "true")
+        vitamin_c = table.get_by_role("columnheader", name="Vitamin C", exact=True)
+        vitamin_c.get_by_role("button").click()
+        expect(vitamin_c).to_have_attribute("aria-sort", "ascending")
+        expect(names.first).to_have_text("Zebra test")
+        expect(names.nth(1)).to_have_attribute("aria-label", "Apple test (Raw)")
+        vitamin_c.get_by_role("button").click()
+        expect(vitamin_c).to_have_attribute("aria-sort", "descending")
+        expect(names.first).to_have_attribute("aria-label", "Apple test (Raw)")
+        expect(names.nth(1)).to_have_text("Zebra test")
+        pagers.last.get_by_role("button", name="Next results", exact=True).click()
+        expect(names.last).to_have_text("Undefined protein test")
+        tabs.get_by_role("button", name="Overview", exact=True).click()
+        expect(names).to_have_count(24)
 
         search = page.get_by_label("Search ingredients", exact=True)
         for query in ("Produce", "Cooked", "apple (raw)"):
@@ -2756,6 +2931,11 @@ def test_food_database_filters_sort_pages_and_compares_all_nutrients(local_app, 
         top_number.fill("2")
         top_number.press("Enter")
         expect(pagers.last.get_by_label("Page number", exact=True)).to_have_value("2")
+        expect(names).to_have_count(4)
+        tabs.get_by_role("button", name="Minerals", exact=True).click()
+        expect(pagers.first.get_by_label("Page number", exact=True)).to_have_value("2")
+        expect(page.get_by_role("button", name="Remove Apple test (Raw)", exact=True)).to_be_visible()
+        tabs.get_by_role("button", name="Overview", exact=True).click()
         expect(names).to_have_count(4)
         group_filter = page.get_by_role("combobox", name="Food group", exact=True)
         group_filter.select_option(label="Uncategorized")
@@ -2806,6 +2986,15 @@ def test_food_database_filters_sort_pages_and_compares_all_nutrients(local_app, 
         page.get_by_label("Maximum", exact=True).fill("0")
         expect(names).to_have_text(["Apple test"])
         page.get_by_role("button", name="Clear", exact=True).click()
+
+        page.get_by_role("combobox", name="Nutrient", exact=True).select_option(label="Vitamin C (mg)")
+        page.get_by_label("Minimum", exact=True).fill("1")
+        expect(names).to_have_text(["Apple test"])
+        tabs.get_by_role("button", name="Vitamins", exact=True).click()
+        expect(names).to_have_text(["Apple test"])
+        expect(table.get_by_role("columnheader", name="Vitamin C", exact=True)).to_be_visible()
+        page.get_by_role("button", name="Clear", exact=True).click()
+        tabs.get_by_role("button", name="Overview", exact=True).click()
 
         protein = table.get_by_role("columnheader", name="Protein", exact=True)
         protein.get_by_role("button").click()
@@ -2872,6 +3061,8 @@ def test_food_recipe_usage_and_sticky_selection_toolbar(local_app, workspace, sa
         assert name_header.bounding_box()["y"] == pytest.approx(bounds["y"] + bounds["height"], abs=1)
         expect(toolbar.get_by_label("Items per page")).to_be_in_viewport()
         expect(toolbar.get_by_role("button", name="Remove Apple test (Raw)", exact=True)).to_be_in_viewport()
+        tabs = toolbar.get_by_role("group", name="Nutrient groups", exact=True)
+        expect(tabs).to_be_in_viewport(ratio=1)
         page.get_by_role("checkbox", name="Select Zebra unused", exact=True).check()
         expect(compare).to_be_enabled()
         expect(usage).to_be_in_viewport()
@@ -2887,11 +3078,27 @@ def test_food_recipe_usage_and_sticky_selection_toolbar(local_app, workspace, sa
         expect(name_header).to_be_in_viewport(ratio=1)
         bounds = toolbar.bounding_box()
         assert name_header.bounding_box()["y"] == pytest.approx(bounds["y"] + bounds["height"], abs=1)
-        page.locator(".nutrition-table-scroll").evaluate("element => { element.scrollLeft = element.scrollWidth; }")
+        top_scroll = toolbar.get_by_role("region", name="Scroll nutrient table horizontally", exact=True)
+        bottom_scroll = page.locator(".nutrition-table-scroll")
+        expect(top_scroll).to_be_in_viewport(ratio=1)
+        assert top_scroll.evaluate("element => element.scrollWidth - element.clientWidth") == bottom_scroll.evaluate("element => element.scrollWidth - element.clientWidth")
+        top_scroll.evaluate("element => { element.scrollLeft = element.scrollWidth; }")
+        page.wait_for_function("""() => {
+            const table = document.querySelector('.nutrition-table-scroll');
+            return table.scrollLeft === table.scrollWidth - table.clientWidth;
+        }""")
         source_header = table.get_by_role("columnheader", name="Source match", exact=True)
         expect(source_header).to_be_in_viewport(ratio=1)
         expect(name_header).to_be_in_viewport(ratio=1)
         assert source_header.bounding_box()["x"] == pytest.approx(table.locator("tbody tr:last-child td:last-child").bounding_box()["x"], abs=1)
+        bottom_scroll.evaluate("element => { element.scrollLeft = 0; }")
+        page.wait_for_function("() => document.querySelector('.nutrition-table-top-scroll').scrollLeft === 0")
+        expect(tabs.get_by_role("button", name="Vitamins", exact=True)).to_be_in_viewport()
+        tabs.get_by_role("button", name="Vitamins", exact=True).click()
+        expect(table.get_by_role("columnheader", name="Vitamin D2", exact=True)).to_have_count(1)
+        assert page.locator(".nutrition-table-scroll").evaluate("element => element.scrollLeft") == 0
+        assert top_scroll.evaluate("element => element.scrollWidth - element.clientWidth") == bottom_scroll.evaluate("element => element.scrollWidth - element.clientWidth")
+        expect(name_header).to_be_in_viewport(ratio=1)
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         compare.click()
         expect(page.get_by_role("dialog", name="Compare ingredients", exact=True)).to_be_visible()

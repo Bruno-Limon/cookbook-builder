@@ -1,6 +1,44 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$defs": {
+    "CountMeasurement": {
+      "additionalProperties": false,
+      "properties": {
+        "unit": {
+          "$ref": "#/$defs/CountUnit"
+        },
+        "quantity": {
+          "$ref": "#/$defs/PositiveNumber"
+        },
+        "grams_per_unit": {
+          "$ref": "#/$defs/PositiveNumber"
+        }
+      },
+      "required": [
+        "unit",
+        "quantity",
+        "grams_per_unit"
+      ],
+      "title": "CountMeasurement",
+      "type": "object"
+    },
+    "CountUnit": {
+      "not": {
+        "enum": [
+          "g",
+          "kg",
+          "l",
+          "mg",
+          "ml",
+          "tablespoon",
+          "tbsp",
+          "teaspoon",
+          "tsp"
+        ]
+      },
+      "pattern": "^[a-z0-9]+(?:[-_][a-z0-9]+)*$",
+      "type": "string"
+    },
     "FoodId": {
       "maxLength": 120,
       "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
@@ -14,6 +52,18 @@
         },
         "grams": {
           "$ref": "#/$defs/PositiveNumber"
+        },
+        "measurement": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CountMeasurement"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Count quantity and unit weight recorded when selecting a catalog unit."
         }
       },
       "required": [

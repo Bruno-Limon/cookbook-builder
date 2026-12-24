@@ -250,6 +250,7 @@ def test_saved_plan_matches_the_portable_schema():
 
 def test_hotbar_portions_match_the_schema_and_keep_unique_references():
     schema = read_json(PROJECT / "schemas/diet-planner.schema.json")
+    assert schema == {"$schema": "https://json-schema.org/draft/2020-12/schema", **DietPlan.model_json_schema()}
     validator = Draft202012Validator(schema, format_checker=FormatChecker())
     legacy = {"profile": None, "entries": []}
     validator.validate(legacy)
@@ -261,6 +262,16 @@ def test_hotbar_portions_match_the_schema_and_keep_unique_references():
     record = {**legacy, "hotbar": [recipe, ingredient]}
     validator.validate(record)
     assert DietPlan.model_validate(record).model_dump(mode="json") == record
+
+    counted = {**ingredient, "measurement": {"unit": "piece", "quantity": 2.5, "grams_per_unit": 25}}
+    measured = {**legacy, "hotbar": [recipe, counted]}
+    validator.validate(measured)
+    assert DietPlan.model_validate(measured).model_dump(mode="json") == measured
+    bad_unit = {**counted, "measurement": {**counted["measurement"], "unit": "g"}}
+    assert not validator.is_valid({"hotbar": [bad_unit]})
+    inconsistent = {**counted, "grams": 60}
+    with pytest.raises(ValidationError, match="grams must match"):
+        DietPlan.model_validate({"hotbar": [inconsistent]})
 
     for bad in ([{**ingredient, "grams": 0}], [{**recipe, "date": "2026-12-15"}], [recipe, recipe]):
         assert not validator.is_valid({"hotbar": bad})

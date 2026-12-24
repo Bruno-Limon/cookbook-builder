@@ -10,6 +10,44 @@
       ],
       "type": "string"
     },
+    "CountMeasurement": {
+      "additionalProperties": false,
+      "properties": {
+        "unit": {
+          "$ref": "#/$defs/CountUnit"
+        },
+        "quantity": {
+          "$ref": "#/$defs/PositiveNumber"
+        },
+        "grams_per_unit": {
+          "$ref": "#/$defs/PositiveNumber"
+        }
+      },
+      "required": [
+        "unit",
+        "quantity",
+        "grams_per_unit"
+      ],
+      "title": "CountMeasurement",
+      "type": "object"
+    },
+    "CountUnit": {
+      "not": {
+        "enum": [
+          "g",
+          "kg",
+          "l",
+          "mg",
+          "ml",
+          "tablespoon",
+          "tbsp",
+          "teaspoon",
+          "tsp"
+        ]
+      },
+      "pattern": "^[a-z0-9]+(?:[-_][a-z0-9]+)*$",
+      "type": "string"
+    },
     "CustomReference": {
       "additionalProperties": false,
       "properties": {
@@ -163,6 +201,18 @@
         },
         "grams": {
           "$ref": "#/$defs/PositiveNumber"
+        },
+        "measurement": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CountMeasurement"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Count quantity and unit weight recorded when selecting a catalog unit."
         }
       },
       "required": [
@@ -184,6 +234,18 @@
         },
         "grams": {
           "$ref": "#/$defs/PositiveNumber"
+        },
+        "measurement": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CountMeasurement"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Count quantity and unit weight recorded when selecting a catalog unit."
         },
         "id": {
           "format": "uuid",

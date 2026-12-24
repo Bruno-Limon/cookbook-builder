@@ -534,6 +534,42 @@ def test_diet_plan_tracks_standalone_ingredients_in_grams(client, workspace):
     assert client.put(url, json=saved).status_code == 200
 
 
+def test_diet_plan_records_unit_quantity_and_validates_its_weight(client, workspace):
+    food = workspace.foods.create(FoodInput(
+        name="Planning bananas", grams_per_unit={"piece": 118}, nutrients=Nutrients(energy_kcal=100),
+    ))
+    day = "2026-12-15"
+    url = "/api/diet-planner"
+    measurement = {"unit": "piece", "quantity": 1.5, "grams_per_unit": 118}
+    portion = {"food_id": food.id, "grams": 177, "measurement": measurement}
+    entry = {**portion, "id": str(uuid4()), "date": day}
+    for fields in ({"quantity": 0}, {"grams_per_unit": -1}, {"unit": "g"}, {"unit": "ml"}, {"quantity": 2}):
+        invalid = {**entry, "measurement": {**measurement, **fields}}
+        assert client.put(url, json={"token": None, "record": {"entries": [invalid]}}).status_code == 422
+
+    saved = client.put(url, json={"token": None, "record": {"entries": [entry], "hotbar": [portion]}})
+    assert saved.status_code == 200, saved.text
+    stored = saved.json()
+    assert read_json(workspace.root / "data/diet-planner.json")["entries"] == [entry]
+    assert client.get(url).json() == stored
+    report = client.get(url + "/report", params={"date": day}).json()
+    assert report["entries"][0]["meal"] == entry
+    assert report["totals"]["energy_kcal"]["amount"] == {"min": 177, "max": 177}
+    preview = client.post(url + "/preview", json={"token": stored["token"], "date": day, "portions": [portion]})
+    assert preview.status_code == 200, preview.text
+    assert preview.json()["projected"]["energy_kcal"]["amount"] == {"min": 354, "max": 354}
+
+    # A recorded unit weight continues to describe that portion after a catalog edit.
+    workspace.foods.update(food.id, FoodInput(name=food.name, grams_per_unit={"piece": 100}, nutrients=food.nutrients),
+                           token=food_token(food))
+    edited = {**entry, "grams": 236, "measurement": {**measurement, "quantity": 2}}
+    stored["record"]["entries"] = [edited]
+    updated = client.put(url, json=stored)
+    assert updated.status_code == 200, updated.text
+    assert updated.json()["record"]["entries"] == [edited]
+    assert client.get(url + "/report", params={"date": day}).json()["totals"]["energy_kcal"]["amount"] == {"min": 236, "max": 236}
+
+
 def test_diet_nutrition_preview_matches_confirmed_portions_and_never_saves(client, workspace, sample, monkeypatch):
     from src.services import diet_planner
 

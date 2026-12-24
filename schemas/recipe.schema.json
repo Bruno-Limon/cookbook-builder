@@ -142,7 +142,7 @@
           ]
         },
         "grams_override": {
-          "description": "Optional measured edible weight in grams for this entire ingredient line as written.",
+          "description": "Optional measured weight in grams for this entire ingredient line, using the selected food form.",
           "$ref": "#/$defs/quantity"
         },
         "original_text": {

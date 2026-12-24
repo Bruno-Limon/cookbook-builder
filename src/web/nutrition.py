@@ -30,13 +30,17 @@ class FoodDeletion(Record):
 
 
 def _saved(entry: FoodEntry) -> dict:
-    return {"record": entry.model_dump(mode="json"), "token": food_token(entry)}
+    record = entry.model_dump(mode="json")
+    if not entry.as_purchased:
+        record.pop("as_purchased")
+    return {"record": record, "token": food_token(entry)}
 
 
 def _summary(entry: FoodEntry) -> dict:
     nutrients = entry.nutrients
     return {
         "id": entry.id, "name": entry.name, "form": entry.form, "food_group": entry.food_group, "match": entry.match,
+        **({"as_purchased": True} if entry.as_purchased else {}),
         **({"grams_per_unit": entry.grams_per_unit} if entry.grams_per_unit else {}),
         "energy_kcal": nutrients.energy_kcal, "protein_g": nutrients.protein_g, "total_fat_g": nutrients.total_fat_g,
         "total_carbohydrate_g": nutrients.total_carbohydrate_g, "dietary_fiber_g": nutrients.dietary_fiber_g,
@@ -48,10 +52,13 @@ def nutrition_routes(foods: JsonFoodRepository, recipes: JsonRecipeRepository) -
     router = APIRouter(prefix="/api/nutrition")
 
     @router.get("")
-    def list_foods(nutrient: NutrientKey | None = None, direction: Literal["asc", "desc"] = "desc"):
+    def list_foods(nutrient: NutrientKey | None = None, direction: Literal["asc", "desc"] = "desc",
+                   include_nutrients: bool = False):
         items = []
         for entry in foods.list():
             item = _summary(entry)
+            if include_nutrients:
+                item["nutrient_amounts"] = entry.nutrients.amounts()
             if nutrient is not None:
                 item["nutrient_amount"] = entry.nutrients.amount(nutrient)
             items.append(item)

@@ -63,6 +63,7 @@ def test_shopping_list_scales_groups_and_preserves_unresolved_amounts(contracts,
 
     schema = read_json(PROJECT / "schemas/shopping-list.schema.json")
     Draft202012Validator.check_schema(schema)
+    assert schema == {"$schema": "https://json-schema.org/draft/2020-12/schema", **ShoppingList.model_json_schema()}
     saved = result.model_dump(mode="json")
     Draft202012Validator(schema, format_checker=FormatChecker()).validate(saved)
     assert ShoppingList.model_validate(saved) == result
@@ -151,3 +152,9 @@ def test_counted_shopping_amounts_merge_before_rounding_and_keep_measured_overri
     ambiguous = build_shopping_list("Garlic by weight", [IngredientPortion(food_id=garlic.id, grams=10)], {}, foods)
     assert ambiguous.items[0].amounts[0].unit == "g"
     assert ambiguous.items[0].amounts[0].quantity.min == 10
+
+    counted = IngredientPortion(food_id=garlic.id, grams=10, measurement={"unit": "clove", "quantity": 2, "grams_per_unit": 5})
+    explicit = build_shopping_list("Garlic by clove", [counted], {}, foods)
+    amount = explicit.items[0].amounts[0]
+    assert (amount.unit, amount.quantity.min, amount.counted, amount.estimated) == ("clove", 2, True, False)
+    assert explicit.sources[0].portion == counted

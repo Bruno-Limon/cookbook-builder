@@ -8,8 +8,8 @@ import { foodName } from "./foodCatalog";
 import { useLanguage, type Localizer } from "./i18n";
 import { shoppingAmountText } from "./ingredientAmounts";
 import { PantryStaplesDialog } from "./PantryStaples";
-import { IngredientPortionDialog, parsePortionAmount, portionAmount } from "./PortionPicker";
-import type { Portion, Saved, ShoppingItem, ShoppingList, ShoppingSource, ShoppingSummary } from "./types";
+import { IngredientPortionDialog, editPortionAmount, parsePortionAmount, portionAmount, portionAmountLabel } from "./PortionPicker";
+import type { Saved, ShoppingItem, ShoppingList, ShoppingSource, ShoppingSummary } from "./types";
 import { Dialog, ErrorBox, PageHeading, useDirtyGuard } from "./ui";
 import "./shopping-list.css";
 
@@ -142,7 +142,8 @@ function ShoppingBuilder({ existing, onSaved, onCancel, onReload }: {
   existing?: Saved<ShoppingList>; onSaved: (list: Saved<ShoppingList>) => void;
   onCancel: () => void; onReload: () => void;
 }) {
-  const { t } = useLanguage();
+  const locale = useLanguage();
+  const { t } = locale;
   const [name, setName] = useState(existing?.record.name ?? t("shoppingLists"));
   const [sources, setSources] = useState(() => (existing?.record.sources ?? []).map(draftSource));
   const [picker, setPicker] = useState<"recipes" | "ingredient">();
@@ -157,7 +158,11 @@ function ShoppingBuilder({ existing, onSaved, onCancel, onReload }: {
         parsePortionAmount(source.amount) !== portionAmount(original.portion);
     });
   const allowNavigation = useDirtyGuard(dirty);
-  const valid = !!name.trim() && sources.length > 0 && sources.every(source => parsePortionAmount(source.amount) !== undefined);
+  const portions = sources.flatMap(({ portion, amount }) => {
+    const edited = editPortionAmount(portion, amount);
+    return edited ? [edited] : [];
+  });
+  const valid = !!name.trim() && sources.length > 0 && portions.length === sources.length;
 
   function add(next: ShoppingSource[]) {
     setSources(current => [...current, ...next.map(draftSource)]);
@@ -176,8 +181,6 @@ function ShoppingBuilder({ existing, onSaved, onCancel, onReload }: {
     saving.current = true;
     setBusy(true);
     setError(undefined);
-    const portions: Portion[] = sources.map(({ portion, amount }) =>
-      "food_id" in portion ? { ...portion, grams: Number(amount) } : { ...portion, servings: Number(amount) });
     try {
       const path = existing ? endpoint + "/" + existing.record.id : endpoint;
       const result = await api<Saved<ShoppingList>>(path, json({
@@ -212,10 +215,10 @@ function ShoppingBuilder({ existing, onSaved, onCancel, onReload }: {
           return <li key={source.key}>
             <div className="shopping-source-name"><strong>{title}</strong>
               {ingredient && source.food_group && <span className="muted">{source.food_group}</span>}</div>
-            <label>{t(ingredient ? "plannerIngredientGrams" : "plannerServings")}
+            <label>{portionAmountLabel(source.portion, locale)}
               <input type="number" value={source.amount} min="0" step="any" required
                 disabled={busy}
-                aria-invalid={parsePortionAmount(source.amount) === undefined || undefined}
+                aria-invalid={!editPortionAmount(source.portion, source.amount) || undefined}
                 onChange={event => setSources(rows => rows.map(row =>
                   row.key === source.key ? { ...row, amount: event.target.value } : row))} />
             </label>

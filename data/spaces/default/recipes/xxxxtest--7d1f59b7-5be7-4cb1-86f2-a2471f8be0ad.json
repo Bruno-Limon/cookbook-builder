@@ -1,0 +1,52 @@
+{
+  "id": "7d1f59b7-5be7-4cb1-86f2-a2471f8be0ad",
+  "slug": "xxxxtest",
+  "name": "xxxxtest",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [],
+  "classification": {
+    "category": null,
+    "course": [],
+    "tags": []
+  },
+  "difficulty": null,
+  "servings": 1,
+  "yield": null,
+  "time": null,
+  "calories": null,
+  "ingredients": [
+    {
+      "name": "Apple",
+      "food_id": "apple",
+      "quantity": 1,
+      "unit": "piece",
+      "original_text": "1 apple",
+      "print_mode": "measured",
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [],
+  "notes": [],
+  "images": [],
+  "dietary": {
+    "vegetarian": null,
+    "vegan": null,
+    "gluten_free": null,
+    "dairy_free": null
+  },
+  "source": {
+    "type": "manual",
+    "file": null,
+    "slide": null,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": null
+  },
+  "status": "draft",
+  "created_at": "2026-12-23T12:46:26.837043Z",
+  "updated_at": "2026-12-23T12:46:26.837043Z"
+}

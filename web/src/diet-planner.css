@@ -99,7 +99,9 @@
   grid-area: nutrition; min-width: 0; text-align: end; font-size: .8rem; font-variant-numeric: tabular-nums;
   line-height: 1.3; overflow-wrap: anywhere;
 }
-.diet-meal label { grid-area: amount; display: flex; align-items: center; gap: .45rem; font-size: .8rem }
+.diet-meal-amount { grid-area: amount; display: flex; align-items: center; gap: .45rem }
+.diet-meal-amount label { display: flex; align-items: center; gap: .45rem; font-size: .8rem }
+.diet-meal-amount output { font-size: .77rem; font-variant-numeric: tabular-nums; white-space: nowrap }
 .diet-meal input[type="number"] { width: 5.8rem; min-height: 28px; padding: .12rem .45rem; line-height: 1.2 }
 .diet-meal input[aria-invalid="true"] { border-color: var(--danger) }
 .diet-meal .icon-button { grid-area: remove; min-width: 28px; min-height: 28px; padding: .14rem }
@@ -120,6 +122,10 @@
 @container diet-plan (max-width: 560px) {
   .diet-plan > header { grid-template-columns: minmax(0, 1fr) }
   .diet-plan-actions { grid-column: 1; grid-row: 3; justify-content: flex-start }
+  .diet-meal:has(.diet-meal-amount output) {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "select name remove" ". amount amount" ". nutrition nutrition";
+  }
   .diet-meal label { flex-wrap: wrap; gap: .1rem .35rem }
   .diet-meal input[type="number"] { width: 4.3rem }
 }

@@ -98,20 +98,14 @@
       }
     },
     {
-      "name": "Wine Vinegar",
-      "food_id": "wine-vinegar",
+      "name": "Vinegar",
+      "food_id": "white-wine-vinegar",
       "quantity": 1,
       "unit": "tablespoon",
-      "original_text": "1 tablespoon wine vinegar",
+      "original_text": "1 tablespoon vinegar",
       "print_mode": "measured",
-      "preparation": null,
       "group": null,
-      "optional": null,
-      "translations": {
-        "it": {
-          "display_text": "1 cucchiaio di aceto di vino"
-        }
-      }
+      "optional": null
     },
     {
       "name": "Extra Virgin Olive Oil",
@@ -194,5 +188,5 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-12-20T23:35:43.238167Z"
+  "updated_at": "2026-12-24T02:03:31.179131Z"
 }

@@ -19,7 +19,7 @@ export function FoodComparison({ firstId, secondId, onClose }: { firstId: string
     <ErrorBox error={fields.error ?? first.error ?? second.error} />
     {(fields.pending || first.pending || second.pending) && <p role="status">{t("loadingFoods")}</p>}
     {fields.data && left && right && <>
-      <p className="muted">{t("foodComparisonHelp", { mass: fields.data.basis.mass_g })}</p>
+      <p className="muted">{t(left.as_purchased || right.as_purchased ? "foodComparisonPurchasedHelp" : "foodComparisonHelp", { mass: fields.data.basis.mass_g })}</p>
       <div className="table-scroll food-comparison-scroll" tabIndex={0} role="region" aria-label={t("foodNutrient")}>
         <table>
           <colgroup><col className="food-comparison-measure" /><col span={2} /><col className="food-comparison-change" /></colgroup>

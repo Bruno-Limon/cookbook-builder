@@ -1,6 +1,9 @@
 import { languageOrder, type Localizer } from "./i18n";
 
-export type FoodChoice = { id: string; name: string; form: string | null; food_group: string | null };
+export type FoodChoice = {
+  id: string; name: string; form: string | null; food_group: string | null; as_purchased?: boolean;
+  grams_per_unit?: Record<string, number>;
+};
 export type RankedFoodChoice = FoodChoice & { nutrient_amount?: number | null };
 export type Match = "exact" | "approximate" | "unmatched" | "manual";
 export type NutrientGroup = "composition" | "fatty_acids" | "minerals" | "vitamins";
@@ -11,7 +14,7 @@ export type FoodReference = {
   csv_file?: string | null; csv_line?: number | null; nutrients?: string[];
 };
 export type FoodInput = Omit<FoodChoice, "id"> & {
-  grams_per_ml: number | null; grams_per_unit?: Record<string, number>;
+  grams_per_ml: number | null;
   notes: string | null; nutrients: Nutrients; references: FoodReference[];
 };
 export type Food = FoodInput & { id: string; match: Match; edited_nutrients: string[] };
@@ -33,7 +36,8 @@ export const nutrientColumns = [
   ["omega_6_total_g", "foodOmega6"],
 ] as const;
 export type FoodMeasure = typeof nutrientColumns[number][0];
-export type FoodRow = FoodChoice & { match: Match; grams_per_unit?: Record<string, number> } & Record<FoodMeasure, number | null>;
+export type FoodRow = FoodChoice & { match: Match } & Record<FoodMeasure, number | null>;
+export type FoodCatalogRow = FoodRow & { nutrient_amounts: Amounts };
 
 export const groupTitles = {
   composition: "nutritionComposition", fatty_acids: "nutritionFattyAcids",

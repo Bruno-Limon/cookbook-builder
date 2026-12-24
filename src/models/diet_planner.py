@@ -1,10 +1,11 @@
 from datetime import date
+from math import isclose
 from typing import Annotated, Literal, Self
 from uuid import UUID
 
 from pydantic import Field, field_validator, model_validator
 
-from src.models.nutrition import NUTRIENT_KEYS
+from src.models.nutrition import MASS_UNITS, NUTRIENT_KEYS, VOLUME_UNITS, CountUnit
 from src.models.recipe import FoodId, Record
 
 type DietPeriod = Literal["daily", "weekly", "monthly"]
@@ -52,9 +53,34 @@ class RecipePortion(Record):
     servings: PositiveNumber
 
 
+class CountMeasurement(Record):
+    unit: CountUnit
+    quantity: PositiveNumber
+    grams_per_unit: PositiveNumber
+
+    @field_validator("unit")
+    @classmethod
+    def count_unit(cls, unit: str) -> str:
+        if unit in MASS_UNITS or unit in VOLUME_UNITS:
+            raise ValueError("choose a count unit for the portion")
+        return unit
+
+
 class IngredientPortion(Record):
     food_id: FoodId
     grams: PositiveNumber
+    measurement: CountMeasurement | None = Field(
+        default=None, exclude_if=lambda value: value is None,
+        description="Count quantity and unit weight recorded when selecting a catalog unit.",
+    )
+
+    @model_validator(mode="after")
+    def matching_weight(self) -> Self:
+        if self.measurement is not None:
+            weight = self.measurement.quantity * self.measurement.grams_per_unit
+            if not isclose(self.grams, weight, rel_tol=1e-12):
+                raise ValueError("grams must match the count quantity and unit weight")
+        return self
 
 
 type Portion = RecipePortion | IngredientPortion

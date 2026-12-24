@@ -116,7 +116,8 @@ export type Profile = {
   smokes: boolean; vegetarian: boolean; custom_references: Record<string, CustomReference>;
 };
 export type RecipePortion = { recipe_id: string; servings: number };
-export type IngredientPortion = { food_id: string; grams: number };
+export type CountMeasurement = { unit: string; quantity: number; grams_per_unit: number };
+export type IngredientPortion = { food_id: string; grams: number; measurement?: CountMeasurement | null };
 export type Portion = RecipePortion | IngredientPortion;
 export type Meal = { id: string; date: string } & Portion;
 export type Plan = { profile: Profile | null; entries: Meal[]; hotbar: Portion[] };

@@ -1,4 +1,4 @@
-"""Food composition records on a uniform 100 g edible portion basis."""
+"""Food composition per 100 g, using edible weight unless a form is weighed as purchased."""
 from dataclasses import dataclass
 from math import floor
 from typing import Annotated, Literal, Self
@@ -165,6 +165,7 @@ class FoodInput(Record):
     name: Label
     form: Label | None = None
     food_group: Label | None = None
+    as_purchased: bool = Field(default=False, strict=True, description="If true, nutrient amounts are per 100 g weighed as purchased, including discarded parts in that weight.")
     grams_per_ml: Annotated[float, Field(strict=True, gt=0)] | None = None
     grams_per_unit: dict[CountUnit, Annotated[float, Field(strict=True, gt=0)]] = Field(default_factory=dict)
     notes: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=4000)] | None = None
@@ -196,7 +197,7 @@ class FoodEntry(FoodInput):
 
 class FoodBasis(Record):
     mass_g: Literal[100] = 100
-    edible_portion: Literal[True] = True
+    edible_portion: Literal[True] = Field(default=True, description="Default basis for entries without an as_purchased override.")
 
 
 class FoodCatalog(Record):

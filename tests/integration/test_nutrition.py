@@ -9,7 +9,8 @@ pytest.importorskip("httpx")
 
 from fastapi.testclient import TestClient
 
-from src.models.nutrition import FoodCatalog
+from src.models.nutrition import CalorieAmount, FoodCatalog, FoodEntry
+from src.services.recipe_calories import food_amounts
 from src.repositories.files import read_json
 from src.repositories.workspaces import create_space, initialize_space
 from src.web.app import PROJECT, create_app
@@ -44,6 +45,12 @@ def test_food_catalog_crud_preserves_sources_and_rejects_stale_writes(workspace)
             "energy_kcal": 25, "protein_g": 2.4, "total_fat_g": 0, "total_carbohydrate_g": 5,
             "dietary_fiber_g": None, "omega_3_total_g": 0.01, "omega_6_total_g": 0.04,
         }]}
+        full = client.get("/api/nutrition", params={"include_nutrients": True}).json()["items"][0]
+        assert full["nutrient_amounts"] == FoodEntry.model_validate(record).nutrients.amounts()
+        assert len(full["nutrient_amounts"]) == 62
+        assert full["nutrient_amounts"]["fatty_acids.dpa_g"] == 0.007
+        assert full["nutrient_amounts"]["caffeine_mg"] == 0
+        assert full["nutrient_amounts"]["vitamins.biotin_b7_mcg"] is None
         assert client.post("/api/nutrition", json={**draft, "name": "FÈVE  D’ESSAI"}).status_code == 409
         assert client.post("/api/nutrition", json={**draft, "form": "Cooked"}).status_code == 201
 
@@ -153,6 +160,35 @@ def test_food_unit_weights_are_editable_and_older_updates_preserve_the_mapping(w
         assert cleared.status_code == 200, cleared.text
         assert cleared.json()["record"]["grams_per_unit"] == {}
         assert "grams_per_unit" not in client.get(url).json()["items"][0]
+
+
+def test_shell_on_food_preserves_purchase_weight_basis(workspace):
+    with TestClient(create_app(workspace.root), base_url="http://127.0.0.1") as client:
+        url = "/api/nutrition"
+        shell_on = {
+            "name": "Pistachios", "form": "With Shell", "as_purchased": True,
+            "nutrients": {"energy_kcal": 300, "protein_g": 10},
+        }
+        added = client.post(url, json=shell_on)
+        assert added.status_code == 201
+        saved = added.json()
+        path = url + "/" + saved["record"]["id"]
+        assert saved["record"]["as_purchased"] is True
+        assert client.get(url).json()["items"][0]["as_purchased"] is True
+        # Older clients omit the optional flag on updates.
+        updated = client.put(path, json={
+            "token": saved["token"], "record": {key: value for key, value in shell_on.items() if key != "as_purchased"},
+        })
+        assert updated.status_code == 200
+        record = client.get(path).json()["record"]
+        assert record["as_purchased"] is True
+        assert updated.json()["token"] == saved["token"]
+        amounts = food_amounts(FoodEntry.model_validate(record), CalorieAmount(50, 50))
+        assert amounts == {"energy_kcal": CalorieAmount(150, 150), "protein_g": CalorieAmount(5, 5)}
+        shelled = client.post(url, json={"name": "Pistachios", "form": "Without Shell"})
+        assert shelled.status_code == 201
+        assert "as_purchased" not in shelled.json()["record"]
+        assert client.post(url, json={"name": "Example", "as_purchased": "true"}).status_code == 422
 
 
 def test_food_recipe_usage_api_returns_current_links(workspace, sample):

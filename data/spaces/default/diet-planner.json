@@ -9,7 +9,7 @@
     "vegetarian": false,
     "custom_references": {
       "protein_g": {
-        "low": 150.0,
+        "low": 140.0,
         "high": null
       },
       "total_fat_g": {
@@ -32,10 +32,27 @@
   },
   "entries": [
     {
-      "food_id": "cbc121ea-884b-4b8b-a387-2e9e33493d8e",
-      "grams": 32.0,
-      "id": "33f46c37-dc07-4eb9-8b0c-08c4107c3b49",
-      "date": "2026-12-22"
+      "food_id": "celery",
+      "grams": 200.0,
+      "measurement": {
+        "unit": "stalk",
+        "quantity": 5.0,
+        "grams_per_unit": 40.0
+      },
+      "id": "65dd02f9-1ffc-4aa6-9373-bbb0631acf15",
+      "date": "2026-12-23"
+    },
+    {
+      "recipe_id": "fe8310f3-215e-422b-a456-e53c6b1fdc9b",
+      "servings": 1.0,
+      "id": "49f2768c-bd55-4c50-b041-70d78ec8ee8a",
+      "date": "2026-12-24"
+    },
+    {
+      "recipe_id": "ace6b339-2054-4984-94e1-929fe3681885",
+      "servings": 1.0,
+      "id": "6d3013f0-a172-4d7c-b3d9-d033b6db4fa5",
+      "date": "2026-12-24"
     }
   ],
   "hotbar": [

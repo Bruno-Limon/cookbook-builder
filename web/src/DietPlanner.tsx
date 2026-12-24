@@ -8,7 +8,8 @@ import {
   type FoodFields, type NutrientTotals,
 } from "./foodCatalog";
 import { useLanguage, type Localizer } from "./i18n";
-import { IngredientPortionDialog, parsePortionAmount, portionAmount } from "./PortionPicker";
+import { unitAmount } from "./ingredientAmounts";
+import { IngredientPortionDialog, PortionWeight, editPortionAmount, parsePortionAmount, portionAmount, portionAmountLabel } from "./PortionPicker";
 import { NutritionChart, ReferenceCaption, UpperLimitCaption, dailyAmount, groups, hiddenPlannerNutrients, msPerDay, overviewMacros, plannerNutrients } from "./NutritionOverview";
 import type { Activity, DietReport, Ingredient, Meal, Period, Plan, PlannedItem, Portion, Profile, RecipePortion, RecipeRow, Saved, SavedPlan, ShoppingList } from "./types";
 import { Dialog, ErrorBox, moved, PageHeading } from "./ui";
@@ -306,7 +307,7 @@ function Hotbar({ plan, busy, onPinRecipes, onPinIngredient, onAdd, onRemove, on
   plan?: SavedPlan; busy: boolean; onPinRecipes: () => void; onPinIngredient: () => void;
   onAdd: (portion: Portion) => void; onRemove: (portion: Portion) => void; onReorder: (portions: Portion[]) => void;
 }) {
-  const { t, quantity } = useLanguage();
+  const { t, language, quantity, smallNumber } = useLanguage();
   const [drag, setDrag] = useState<{ source: string; target?: string }>();
   const portions = plan?.record.hotbar ?? [];
   const canReorder = portions.length > 1;
@@ -334,8 +335,13 @@ function Hotbar({ plan, busy, onPinRecipes, onPinIngredient, onAdd, onRemove, on
         const savedName = plan.names[key];
         const ingredient = "food_id" in portion;
         const name = savedName ?? t(ingredient ? "foodEntryUnavailable" : "plannerDeletedRecipe");
-        const amount = ingredient ? `${quantity(portion.grams)} g` :
-          t(portion.servings === 1 ? "plannerHotbarServing" : "plannerHotbarServings", { count: quantity(portion.servings) });
+        let amount: string;
+        if (!ingredient) {
+          amount = t(portion.servings === 1 ? "plannerHotbarServing" : "plannerHotbarServings", { count: quantity(portion.servings) });
+        } else if (portion.measurement) {
+          const { quantity: count, unit } = portion.measurement;
+          amount = `${unitAmount({ min: count, max: count }, unit, language, quantity)} (≈ ${smallNumber(portion.grams)} g)`;
+        } else amount = `${quantity(portion.grams)} g`;
         const add = t("plannerHotbarAdd", { name });
         const remove = t("plannerHotbarRemove", { name });
         const dropEdge = drag?.target === key && sourceIndex >= 0 && sourceIndex !== index
@@ -394,7 +400,7 @@ function MealRow({ entry, color, nutrition, quantity, selected, busy, onSelect, 
   const { t, number } = locale;
   const { meal } = entry;
   const ingredient = "food_id" in meal;
-  const invalidAmount = parsePortionAmount(quantity) === undefined;
+  const edited = editPortionAmount(meal, quantity);
   const name = entry.name ?? t(ingredient ? "foodEntryUnavailable" : "plannerDeletedRecipe");
   const energy = nutrition?.energy_kcal?.amount;
   const summary = [
@@ -410,14 +416,17 @@ function MealRow({ entry, color, nutrition, quantity, selected, busy, onSelect, 
       {entry.incomplete && <small className="muted">{t("plannerIncompleteRecipe")}</small>}
     </div>
     <span className="muted diet-meal-nutrition">{summary}</span>
-    <label>{t(ingredient ? "plannerIngredientGrams" : "plannerServings")}<input type="number" value={quantity}
-      aria-invalid={invalidAmount || undefined}
-      onChange={event => onEditAmount(event.target.value)} min="0" step="any" required onKeyDown={event => {
-        if (event.key === "Enter") {
-          event.preventDefault();
-          onApplyAmounts();
-        }
-      }} /></label>
+    <div className="diet-meal-amount">
+      <label>{portionAmountLabel(meal, locale)}<input type="number" value={quantity}
+        aria-invalid={!edited || undefined}
+        onChange={event => onEditAmount(event.target.value)} min="0" step="any" required onKeyDown={event => {
+          if (event.key === "Enter") {
+            event.preventDefault();
+            onApplyAmounts();
+          }
+        }} /></label>
+      {ingredient && meal.measurement && <PortionWeight portion={edited} />}
+    </div>
     <button className="icon-button" type="button" disabled={busy} onClick={onRemove}
       aria-label={t("plannerRemoveItem", { name })}><X size={17} aria-hidden="true" /></button>
   </div></li>;
@@ -482,20 +491,20 @@ export default function DietPlanner() {
     Object.entries(portionDrafts).every(([id, value]) => {
       const meal = savedMeals.get(id);
       if (!meal) return true;
-      const amount = parsePortionAmount(value);
-      if (amount === undefined) return !selected.has(id) || !("food_id" in meal);
-      return amount === portionAmount(meal);
+      const edited = editPortionAmount(meal, value);
+      if (!edited) return !selected.has(id) || !("food_id" in meal);
+      return edited === meal;
     });
   const shoppingWeekEntries = planEntries?.filter(meal => meal.date >= weekDays[0] && meal.date <= weekDays[6]) ?? [];
   const shoppingDayEntries = shoppingWeekEntries.filter(meal => meal.date === day);
   const pendingPortions = Object.entries(portionDrafts).some(([id, value]) => {
     const meal = savedMeals.get(id);
-    const amount = parsePortionAmount(value);
-    return !!meal && amount !== undefined && amount !== portionAmount(meal);
+    const edited = meal && editPortionAmount(meal, value);
+    return !!edited && edited !== meal;
   });
   function shoppingAmountsReady(scope: Meal[]) {
     return !pendingPortions && scope.every(meal =>
-      portionDrafts[meal.id] === undefined || parsePortionAmount(portionDrafts[meal.id]) === portionAmount(meal));
+      portionDrafts[meal.id] === undefined || editPortionAmount(meal, portionDrafts[meal.id]) === meal);
   }
   const canShopDay = !!plan && !busy && !!shoppingDayEntries.length && shoppingAmountsReady(shoppingDayEntries);
   const canShopWeek = !!plan && !busy && !!shoppingWeekEntries.length && shoppingAmountsReady(shoppingWeekEntries);
@@ -549,9 +558,7 @@ export default function DietPlanner() {
     if (!plan || saving.current || !Object.keys(portionDrafts).length) return;
     const entries = plan.record.entries.map(meal => {
       const draft = portionDrafts[meal.id];
-      const amount = draft === undefined ? undefined : parsePortionAmount(draft);
-      if (amount === undefined || amount === portionAmount(meal)) return meal;
-      return "grams" in meal ? { ...meal, grams: amount } : { ...meal, servings: amount };
+      return draft === undefined ? meal : editPortionAmount(meal, draft) ?? meal;
     });
     if (entries.every((meal, index) => meal === plan.record.entries[index])) return;
     attemptedPortions.current = portionDrafts;

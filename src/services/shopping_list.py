@@ -158,7 +158,12 @@ def build_shopping_list(
             updated.add(item_id)
             group = groups.setdefault(item_id,
                                       _IngredientGroup(display_name, portion.food_id, food_group))
-            group.amounts.setdefault("g", []).append(CalorieAmount(portion.grams, portion.grams))
+            if portion.measurement is not None:
+                unit, quantity = portion.measurement.unit, portion.measurement.quantity
+                group.counted.add(unit)
+            else:
+                unit, quantity = "g", portion.grams
+            group.amounts.setdefault(unit, []).append(CalorieAmount(quantity, quantity))
             continue
 
         recipe = recipes.get(portion.recipe_id)
