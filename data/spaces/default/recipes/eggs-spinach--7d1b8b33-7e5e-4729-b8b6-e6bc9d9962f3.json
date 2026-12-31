@@ -1,13 +1,13 @@
 {
   "id": "7d1b8b33-7e5e-4729-b8b6-e6bc9d9962f3",
   "slug": "eggs-spinach",
-  "name": "بَيْض وَ سَبَانِخ eggs & spinach",
+  "name": "Eggs & spinach",
   "alternative_names": [],
   "language": "en",
   "description": "Eggs cooked with sautéed spinach, onions, and olive oil, often finished with a hint of lemon, mint/parsley and feta",
   "origins": [
     {
-      "country": "TR",
+      "country": null,
       "region": null
     },
     {
@@ -26,57 +26,71 @@
   },
   "difficulty": 1,
   "servings": 1,
+  "yield": null,
+  "time": null,
+  "calories": null,
   "ingredients": [
     {
-      "name": "Eggs",
-      "quantity": 50.0,
-      "unit": "g",
-      "original_text": "50 g eggs",
+      "name": "Spinach",
+      "food_id": "spinach",
+      "quantity": 100,
+      "original_text": "100 g spinach",
+      "print_mode": "measured",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
-      "name": "Spinach",
-      "quantity": 125.0,
-      "unit": "g",
-      "original_text": "125 g spinach",
+      "name": "Egg",
+      "food_id": "egg-whole-raw",
+      "quantity": 2,
+      "unit": "piece",
+      "original_text": "2 eggs",
+      "print_mode": "measured",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Onion",
-      "quantity": 37.5,
-      "unit": "g",
-      "original_text": "37.5 g onion",
+      "food_id": "white-onion-raw",
+      "quantity": 0.5,
+      "unit": "piece",
+      "original_text": "0.5 onions",
+      "print_mode": "measured",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Garlic",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Garlic",
+      "food_id": "garlic",
+      "quantity": 2,
+      "unit": "clove",
+      "original_text": "2 garlic cloves",
+      "print_mode": "measured",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
-      "name": "Olive oil",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Olive oil",
+      "name": "Extra Virgin Olive Oil",
+      "food_id": "extra-virgin-olive-oil",
+      "quantity": 1,
+      "unit": "tablespoon",
+      "original_text": "1 tablespoon extra virgin olive oil",
+      "print_mode": "measured",
       "preparation": null,
       "group": null,
       "optional": null
     },
     {
       "name": "Lemon",
-      "quantity": null,
-      "unit": null,
-      "original_text": "Lemon",
+      "food_id": "lemon",
+      "quantity": 1,
+      "unit": "slice",
+      "original_text": "Lemon, to taste",
+      "print_mode": null,
       "preparation": null,
       "group": null,
       "optional": null
@@ -108,9 +122,11 @@
   "images": [
     {
       "asset_id": "eggs-and-spinach--img-7c8e2d60f1e440c6df05d4d72ca7c310ca0e0441abd49ddfbbe179ecb508654f-portrait-v1-center",
-      "role": "primary",
       "alt_text": "بَيْض وَ سَبَانِخ eggs & spinach"
     }
+  ],
+  "icons": [
+    "img-b6981ec9687142f46ba522bcb8677de91e11658a2c5f108f3aaca7237cabd994"
   ],
   "dietary": {
     "vegetarian": true,
@@ -127,11 +143,6 @@
     "rights": null,
     "raw_text": "بَيْض وَ سَبَانِخ\neggs & spinach\nIngredients:\n2\nEggs cooked with sautéed spinach, onions, and olive oil, often finished with a hint of lemon, mint/parsley and feta",
     "sha256": "8e888443f1687d8cc362f8331e4485066dbe84035581d0c34ab9449056a5f33c",
-    "symbols": [
-      "img-8d620b0031a49cc57b1ef3515b3f11275f9d7bdd3173881b881a59d87bf34996",
-      "img-dfe930516ac572b99027afbad9e936243bea7843453f10db492aee6e8fbffc24",
-      "img-b6981ec9687142f46ba522bcb8677de91e11658a2c5f108f3aaca7237cabd994"
-    ],
     "original_difficulty": {
       "filled": 1,
       "total": 3
@@ -139,8 +150,5 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-12-06T23:42:48Z",
-  "yield": null,
-  "time": null,
-  "calories": null
+  "updated_at": "2026-12-24T11:10:12.487363Z"
 }

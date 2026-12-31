@@ -1,5 +1,5 @@
-import { BookPlus, FolderPlus, Plus, Search, Trash2, Upload } from "lucide-react";
-import { Fragment, useEffect, useState } from "react";
+import { BookPlus, FolderPlus, GalleryHorizontal, Plus, Search, Trash2, Upload } from "lucide-react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { api, query, useDebounced, useResource } from "./api";
 import { DeleteRecipesDialog, type RecipeRemoval, type RecipeToDelete } from "./DeleteRecipes";
@@ -7,6 +7,7 @@ import { classificationLabel, dietaryFields, recipeCount, statuses } from "./dis
 import { foodFacetKey, foodName, nutrientLabel, nutrientText, nutrientUnit, type FoodChoice, type FoodFields, type NutrientTotal } from "./foodCatalog";
 import { useLanguage } from "./i18n";
 import { NutrientOrder } from "./NutrientOrder";
+import { RecipeCarousel } from "./RecipeCarousel";
 import type { BookRow, LibraryRow, Paged, Recipe, RecipeFilterOptions, RecipeRow, Saved } from "./types";
 import {
   defaultPageSize, Dialog, ErrorBox, PageHeading, PageSizeSelect, Pagination, readPageSize,
@@ -33,6 +34,7 @@ export function useFilters() {
         else next.delete(key);
       }
       next.delete("page");
+      next.delete("card");
       return next;
     }, { replace: true });
   };
@@ -214,7 +216,7 @@ export function FilterBar({ filters, onChange, onClear, analytics = false, revis
   </div>;
 }
 
-function RecipeTable({ rows, picked, onPick, onPickPage, picker, onDelete, sortField, direction, onSort, nutrient }: {
+function RecipeTable({ rows, picked, onPick, onPickPage, picker, onDelete, sortField, direction, onSort, nutrient, listQuery }: {
   rows: RankedRecipeRow[]; picked: Map<string, RecipeRow>; onPick: (row: RecipeRow) => void; picker?: boolean;
   onPickPage: (rows: RecipeRow[], selected: boolean) => void;
   onDelete?: (row: RecipeRow) => void;
@@ -222,6 +224,7 @@ function RecipeTable({ rows, picked, onPick, onPickPage, picker, onDelete, sortF
   direction?: RecipeSortDirection;
   onSort?: (field: RecipeSortField) => void;
   nutrient?: string;
+  listQuery?: string;
 }) {
   const { t, country, quantity, smallNumber, language } = useLanguage();
   return <div className="table-scroll">
@@ -237,13 +240,13 @@ function RecipeTable({ rows, picked, onPick, onPickPage, picker, onDelete, sortF
             {nutrientLabel(nutrient, language)}<small className="muted">{t("recipeNutritionTotal")}</small>
           </th>}
         </Fragment>)}
-        {onDelete && <th scope="col" className="recipe-table-actions"><span className="sr-only">{t("actions")}</span></th>}
+        {onDelete && <th scope="col" className="recipe-table-actions" aria-label={t("actions")} />}
       </tr></thead>
       <tbody>{rows.map(row => <tr key={row.id} className={picked.has(row.id) ? "selected-row" : ""}>
         <td><input aria-label={t("selectNamed", { name: row.name })} type="checkbox" checked={picked.has(row.id)} onChange={() => onPick(row)} /></td>
         <td><div className="recipe-cell"><Thumbnail id={row.photo} />
           {picker ? <button className="text-button" type="button" onClick={() => onPick(row)}>{row.name}</button>
-            : <Link to={"/recipes/" + row.id}>{row.name}</Link>}</div></td>
+            : <Link to={"/recipes/" + row.id} state={{ recipeListQuery: listQuery }}>{row.name}</Link>}</div></td>
         {nutrient && <td className="nowrap recipe-nutrient-order">
           {row.nutrient_total?.amount ? `${nutrientText(row.nutrient_total.amount, nutrientUnit(nutrient), smallNumber)} ${nutrientUnit(nutrient)}` : "—"}
           {!!row.nutrient_total?.amount && row.nutrient_total.missing_entries > 0 &&
@@ -359,18 +362,23 @@ export function RecipesPage() {
   const requestedPage = Number(params.get("page"));
   const page = Number.isSafeInteger(requestedPage) && requestedPage > 0 ? requestedPage : 0;
   const pageSize = readPageSize(params.get("size"));
+  const carousel = params.get("view") === "carousel";
   const sortField = recipeColumns.find(([field]) => field === params.get("sort"))?.[0];
   const direction = params.get("direction") === "desc" ? "desc" : "asc";
-  const search = useDebounced(query(filters), 180);
+  const filterQuery = query(filters);
+  const search = useDebounced(filterQuery, 180);
   const [picked, setPicked] = useState(() => new Map<string, RecipeRow>());
   const [destination, setDestination] = useState<"libraries" | "cookbooks">();
   const [toDelete, setToDelete] = useState<RecipeToDelete[]>();
   const [error, setError] = useState<unknown>();
   const [busy, setBusy] = useState(false);
-  const [runCourses, setRunCourses] = useState(false);
+  const importInput = useRef<HTMLInputElement>(null);
   const [revision, setRevision] = useState(0);
-  const results = useResource<Paged<RecipeRow>>("/recipes" + query({ ...Object.fromEntries(new URLSearchParams(search)),
-    sort: sortField, direction: sortField ? direction : undefined, limit: pageSize, offset: page * pageSize }), revision);
+  const criteria = { ...Object.fromEntries(new URLSearchParams(search)), sort: sortField, direction: sortField ? direction : undefined };
+  const listQuery = query(criteria);
+  const results = useResource<Paged<RecipeRow>>("/recipes" + (carousel ? listQuery :
+    query({ ...criteria, limit: pageSize, offset: page * pageSize })), revision);
+  const finding = results.pending || (carousel && search !== filterQuery);
   const lastPage = results.data ? Math.max(0, Math.ceil(results.data.total / pageSize) - 1) : page;
   useEffect(() => {
     if (page <= lastPage) return;
@@ -423,32 +431,36 @@ export function RecipesPage() {
 
   return <>
     <PageHeading title={t("recipes")} actions={<>
-      <details className="menu">
-        <summary className="button">{t("more")}</summary>
-        <div className="popover actions-menu">
-          <label className="button"><Upload size={15} />{t(busy ? "importing" : "importRecipe")}
-            <input className="sr-only" type="file" accept=".json,application/json" disabled={busy} onChange={event => {
-              const file = event.target.files?.[0];
-              if (file) void importRecipe(file);
-              event.target.value = "";
-            }} /></label>
-          <button type="button" className="button" onClick={() => setRunCourses(true)}>{t("assignCourses")}</button>
-        </div>
-      </details>
+      <button className="button recipe-view-toggle" type="button" aria-pressed={carousel} onClick={() => setParams(previous => {
+        const next = new URLSearchParams(previous);
+        if (carousel) {
+          next.delete("view");
+          next.delete("card");
+        } else next.set("view", "carousel");
+        return next;
+      }, { replace: true })}><GalleryHorizontal size={17} aria-hidden="true" />{t("carouselView")}</button>
+      <button className="button recipe-import-button" type="button" disabled={busy}
+        aria-label={t(busy ? "importing" : "importRecipe")} title={t(busy ? "importing" : "importRecipe")}
+        onClick={() => importInput.current?.click()}><Upload size={17} aria-hidden="true" /></button>
+      <input ref={importInput} type="file" accept=".json,application/json" hidden onChange={event => {
+        const file = event.target.files?.[0];
+        if (file) void importRecipe(file);
+        event.target.value = "";
+      }} />
       <Link to="/recipes/new" className="button primary"><Plus size={18} />{t("newRecipe")}</Link>
     </>} />
     <FilterBar filters={filters} onChange={set} onClear={() => set({})} revision={revision} />
     <ErrorBox error={error ?? results.error} />
     <div className="list-heading">
       <div className="actions">
-        <p className="muted" role="status">{results.pending ? t("findingRecipes") : results.data ? recipeCount(t, results.data.total) : ""}</p>
-        <PageSizeSelect size={pageSize} onChange={size => setParams(previous => {
+        <p className="muted" role="status">{finding ? t("findingRecipes") : results.data ? recipeCount(t, results.data.total) : ""}</p>
+        {!carousel && <PageSizeSelect size={pageSize} onChange={size => setParams(previous => {
           const next = new URLSearchParams(previous);
           if (size === defaultPageSize) next.delete("size");
           else next.set("size", String(size));
           next.delete("page");
           return next;
-        }, { replace: true })} />
+        }, { replace: true })} />}
         {!!picked.size && <>
           <span>{t("selected", { count: picked.size })}</span>
           <button type="button" className="button small" onClick={() => setDestination("libraries")}><FolderPlus size={16} />{t("moveToLibrary")}</button>
@@ -458,49 +470,17 @@ export function RecipesPage() {
           <button type="button" className="button plain small" onClick={() => setPicked(new Map())}>{t("clearSelection")}</button>
         </>}
       </div>
-      {pagination}
+      {!carousel && pagination}
     </div>
-    {results.data?.total === 0 && <div className="empty">{t("noMatchingFilters")}</div>}
-    {(results.pending || results.data) && <RecipeTable rows={results.data?.items ?? []} picked={picked}
+    {!finding && results.data?.total === 0 && <div className="empty">{t("noMatchingFilters")}</div>}
+    {carousel && !finding && !!results.data?.items.length && <RecipeCarousel key={listQuery} rows={results.data.items}
+      initialOffset={page * pageSize} listQuery={listQuery} searchParams={params} revision={revision} />}
+    {!carousel && (results.pending || results.data) && <RecipeTable rows={results.data?.items ?? []} picked={picked}
       onPick={row => setPicked(current => selectRows(current, [row], !current.has(row.id)))}
       onPickPage={(rows, selected) => setPicked(current => selectRows(current, rows, selected))}
-      onDelete={row => setToDelete([row])} sortField={sortField} direction={direction} onSort={sortBy} />}
-    {pagination}
+      onDelete={row => setToDelete([row])} sortField={sortField} direction={direction} onSort={sortBy} listQuery={listQuery} />}
+    {!carousel && pagination}
     {destination && <AddTo kind={destination} rows={[...picked.values()]} close={() => setDestination(undefined)} />}
     {toDelete && <DeleteRecipesDialog recipes={toDelete} onClose={() => setToDelete(undefined)} onDeleted={afterDelete} />}
-    {runCourses && <AssignCourses close={() => setRunCourses(false)} onApply={() => setRevision(revision + 1)} />}
   </>;
-}
-
-function AssignCourses({ close, onApply }: { close: () => void; onApply: () => void }) {
-  const { t } = useLanguage();
-  const [count, setCount] = useState<number>();
-  const [applied, setApplied] = useState(false);
-  const [error, setError] = useState<unknown>();
-  const [busy, setBusy] = useState(false);
-  async function run(dryRun: boolean) {
-    setBusy(true);
-    setError(undefined);
-    try {
-      const result = await api<{ would_update?: number; updated?: number }>("/recipes/assign-courses" + query({ dry_run: dryRun }), { method: "POST" });
-      setCount(dryRun ? result.would_update : result.updated);
-      setApplied(!dryRun);
-      if (!dryRun) onApply();
-    } catch (reason) {
-      setError(reason);
-    } finally {
-      setBusy(false);
-    }
-  }
-  return <Dialog title={t("assignCourses")} onClose={close}>
-    <p>{t("assignCoursesHelp")}</p>
-    <ErrorBox error={error} />
-    {count !== undefined && <p role="status">{applied
-      ? t(count === 1 ? "oneRecipeUpdated" : "recipesUpdated", { count })
-      : t(count === 1 ? "oneRecipeWouldChange" : "recipesWouldChange", { count })}</p>}
-    <footer className="dialog-actions">
-      <button className="button" type="button" disabled={busy} onClick={() => void run(true)}>{t("checkChanges")}</button>
-      <button className="button primary" type="button" disabled={busy || !count || applied} onClick={() => void run(false)}>{t("applyMapping")}</button>
-    </footer>
-  </Dialog>;
 }

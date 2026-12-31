@@ -101,8 +101,11 @@ export type Export = { id: string; status: "rendering" | "ready" | "failed"; fil
 export type PhotoLayout = "single" | "double";
 export type PhotoCrop = { left: number; top: number; right: number; bottom: number };
 export type PhotoSources = { reference: string; id: string; original: string | null };
+export type TitleAccentSelection = { start: number; text: string };
+export type TitleAccent = "auto" | "none" | TitleAccentSelection;
 export type CardDesign = {
-  image_side: "auto" | "left" | "right"; layout: "auto" | PhotoLayout; accent_color: string | null;
+  image_side: "auto" | "left" | "right"; layout: "auto" | PhotoLayout; accent_color: string | null; title_accent: TitleAccent;
+  show_ingredient_forms: boolean;
 };
 export type CourseColors = Saved<Record<string, string>> & { defaults: Record<string, string>; fallback: string };
 export type Preview = { html: string; height_mm?: number; photo_sources?: PhotoSources; warnings?: string[] };

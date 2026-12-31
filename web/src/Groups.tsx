@@ -1,4 +1,4 @@
-import { BookCopy, BookOpen, CopyPlus, GripVertical, LibraryBig, Plus, Save, Trash2, X } from "lucide-react";
+import { BookCopy, BookOpen, CopyPlus, GripVertical, LibraryBig, Plus, Save, ShoppingCart, Trash2, X } from "lucide-react";
 import { useMemo, useRef, useState, type CSSProperties } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { request, saveRecord, useResource } from "./api";
@@ -8,6 +8,7 @@ import { cardCount, recipeCount } from "./display";
 import { useLanguage } from "./i18n";
 import { SheetPreview, useBookPreview } from "./Preview";
 import { PrintButton } from "./Print";
+import { RecipeShoppingDialog } from "./RecipeShopping";
 import type { Book, BookRow, Library, LibraryRow, RecipeRow, Saved } from "./types";
 import { Dialog, ErrorBox, MoveButtons, moved, PageHeading, SelectRecipePage, useDirtyGuard } from "./ui";
 
@@ -103,6 +104,7 @@ function BookEditor({ saved, selection }: { saved?: Saved<Book>; selection: Reci
   const [dirty, setDirty] = useState(selection.length > 0);
   const [busy, setBusy] = useState(false);
   const [picker, setPicker] = useState(false);
+  const [shoppingOpen, setShoppingOpen] = useState(false);
   const [error, setError] = useState<unknown>();
   const [sheet, setSheet] = useState(1);
   const [dragging, setDragging] = useState<string>();
@@ -111,6 +113,8 @@ function BookEditor({ saved, selection }: { saved?: Saved<Book>; selection: Reci
   const preview = useBookPreview(book, sheet);
   const previewPane = useRef<HTMLElement>(null);
   const canSave = !!title.trim() && (rows.length > 0 || !!token);
+  const bookReady = canSave && !!rows.length && !busy;
+  const needsSave = dirty || !token;
 
   function showPlacementSheet(next: number) {
     setSheet(next);
@@ -128,7 +132,7 @@ function BookEditor({ saved, selection }: { saved?: Saved<Book>; selection: Reci
     setError(undefined);
   }
 
-  async function save(): Promise<string | null> {
+  async function save(openBook = true): Promise<string | null> {
     if (!canSave) return null;
     if (token && !dirty) return id;
     setBusy(true);
@@ -138,7 +142,7 @@ function BookEditor({ saved, selection }: { saved?: Saved<Book>; selection: Reci
       setToken(result.token);
       setNames(result.names ?? {});
       setDirty(false);
-      if (!token || selection.length) {
+      if (openBook && (!token || selection.length)) {
         allowNavigation();
         void navigate("/cookbooks/" + id, { replace: true, state: null });
       }
@@ -151,10 +155,22 @@ function BookEditor({ saved, selection }: { saved?: Saved<Book>; selection: Reci
     }
   }
 
+  function closeShopping() {
+    setShoppingOpen(false);
+    if (token && !dirty && (!saved || selection.length)) {
+      allowNavigation();
+      void navigate("/cookbooks/" + id, { replace: true, state: null });
+    }
+  }
+
   return <div className="book-editor">
     <PageHeading title={title || t("newCookbook")} context={t("cookbook")} back={{ to: "/cookbooks", label: t("cookbooks") }}
-      actions={<><PrintButton kind="book" ready={!!title.trim() && !!rows.length && !busy} dirty={dirty || !token} prepare={save} />
-        <button type="button" className="button primary" disabled={!canSave || busy || (!dirty && !!token)}
+      actions={<><PrintButton kind="book" ready={bookReady} dirty={needsSave} prepare={save} />
+        <button type="button" className="button" disabled={!bookReady} aria-haspopup="dialog" onClick={() => {
+          setError(undefined);
+          setShoppingOpen(true);
+        }}><ShoppingCart size={16} aria-hidden="true" />{t("shoppingGenerate")}</button>
+        <button type="button" className="button primary" disabled={!canSave || busy || !needsSave}
           onClick={() => void save()}><Save size={16} />{t(busy ? "saving" : "save")}</button></>} />
     <ErrorBox error={error} />
     <div className="workspace-grid book-grid">
@@ -213,6 +229,11 @@ function BookEditor({ saved, selection }: { saved?: Saved<Book>; selection: Reci
       </section>
       <SheetPreview preview={preview} sheet={sheet} onSheet={setSheet} paneRef={previewPane} />
     </div>
+    {shoppingOpen && <RecipeShoppingDialog sourceName={title} recipeIds={book.entries} cookbook dirty={needsSave}
+      saveError={error} prepare={async () => Boolean(await save(false))} onClose={closeShopping} onSaved={listId => {
+        allowNavigation();
+        void navigate("/shopping-lists/" + listId, { replace: !saved || selection.length > 0 });
+      }} />}
     {picker && <RecipePicker onClose={() => setPicker(false)} onAdd={picked => {
       setNames({ ...names, ...Object.fromEntries(picked.map(row => [row.id, row.name])) });
       change([...rows, ...picked.map(row => placement(row.id))]);

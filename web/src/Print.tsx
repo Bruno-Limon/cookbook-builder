@@ -68,8 +68,8 @@ export function PrintWorkspace({ children }: { children: ReactNode }) {
   </ExportContext.Provider>;
 }
 
-export function PrintButton({ kind, ready, dirty, prepare }: {
-  kind: "card" | "book"; ready: boolean; dirty: boolean; prepare: () => Promise<string | null>;
+export function PrintButton({ kind, ready, dirty, prepare, onStarted }: {
+  kind: "card" | "book"; ready: boolean; dirty: boolean; prepare: () => Promise<string | null>; onStarted?: () => void;
 }) {
   const { t } = useLanguage();
   const exports = useContext(ExportContext);
@@ -93,6 +93,7 @@ export function PrintButton({ kind, ready, dirty, prepare }: {
         jpeg_quality: quality ? Number(quality) : undefined,
       });
       setOpen(false);
+      onStarted?.();
     } catch (reason) {
       setError(reason);
     } finally {

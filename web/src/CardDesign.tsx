@@ -7,7 +7,9 @@ import { useLanguage } from "./i18n";
 import type { CardDesign, CourseColors } from "./types";
 import { ErrorBox, PageHeading, TabBar } from "./ui";
 
-export const defaultCardDesign: CardDesign = { image_side: "auto", layout: "auto", accent_color: null };
+export const defaultCardDesign: CardDesign = {
+  image_side: "auto", layout: "auto", accent_color: null, title_accent: "auto", show_ingredient_forms: true,
+};
 const photoSides = [["auto", "automatic"], ["left", "left"], ["right", "right"]] as const;
 const cardLayouts = [["auto", "automatic"], ["single", "single"], ["double", "double"]] as const;
 
@@ -28,6 +30,11 @@ export function CardDesignControls({ value, standard, disabled, onChange, onCour
           onSelect={layout => onChange({ ...value, layout })} />
       </div>
     </div>
+    <label className="card-form-toggle">
+      <input type="checkbox" checked={value.show_ingredient_forms}
+        onChange={event => onChange({ ...value, show_ingredient_forms: event.target.checked })} />
+      {t("showIngredientForms")}
+    </label>
     <div className="card-accent-actions">
       <label>{t("cardAccent")}
         <select aria-label={t("cardAccent")} value={value.accent_color === null ? "course" : "custom"}

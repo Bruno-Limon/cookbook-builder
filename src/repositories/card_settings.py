@@ -49,7 +49,7 @@ class CardSettingsRepository:
             expected = _token(old.model_dump())
             if token != expected and (token is not None or old != default):
                 raise Conflict("The card design changed. Reload the saved recipe before saving the design.")
-            design = old.model_copy(update=appearance.model_dump(exclude={"photo"}))
+            design = old.with_appearance(appearance)
             if design == old:
                 return _token(old.model_dump())
             updated = settings.recipes.copy()

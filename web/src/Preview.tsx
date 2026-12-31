@@ -1,6 +1,7 @@
 import { Crop, Maximize2, Minimize2 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type ReactNode, type Ref } from "react";
-import { api, json, query, useDebounced } from "./api";
+import { Link } from "react-router-dom";
+import { api, json, query, useDebounced, useResource } from "./api";
 import { useLanguage } from "./i18n";
 import type { MessageKey } from "./messages";
 import { centerCrop, PhotoHandles, squareCrop, usePhotoSource, type LivePhoto, type PhotoBox } from "./PhotoEditor";
@@ -16,10 +17,12 @@ const fitAreas: Readonly<Record<string, MessageKey | undefined>> = {
 
 type CardFit = { height: number; areas?: string[]; error?: string; photoBox?: PhotoBox | null };
 
-export function Paper({ html, height, onFit, photoReady, livePhoto, liveCalories, overlay }: {
+export function Paper({ html, height, visibleHeight = height, onFit, photoReady, livePhoto, liveCalories, overlay, interactive = true }: {
   html: string; height: number; onFit?: (result: CardFit) => void; photoReady?: boolean; livePhoto?: LivePhoto;
+  visibleHeight?: number;
   liveCalories?: string;
   overlay?: (scale: number) => ReactNode;
+  interactive?: boolean;
 }) {
   const { t } = useLanguage();
   const viewport = useRef<HTMLDivElement>(null);
@@ -57,10 +60,12 @@ export function Paper({ html, height, onFit, photoReady, livePhoto, liveCalories
   }, [html, photoReady, livePhoto]);
   const scale = Math.min(1, available / width);
   return <div className="paper-viewport" ref={viewport}>
-    <div className="paper-window" style={{ width: width * scale, height: height * pxPerMm * scale }}>
+    <div className="paper-window" style={{ width: width * scale, height: visibleHeight * pxPerMm * scale }}>
       <iframe ref={frame} title={t(height === 297 ? "cookbookSheet" : "printableRecipe")} sandbox={onFit ? "allow-scripts" : ""}
+        tabIndex={interactive ? undefined : -1}
         srcDoc={html} onLoad={sendCalories}
-        style={{ width: Math.ceil(width), height: Math.ceil(height * pxPerMm), transform: "scale(" + scale + ")" }} />
+        style={{ width: Math.ceil(width), height: Math.ceil(height * pxPerMm), transform: "scale(" + scale + ")",
+          pointerEvents: interactive ? undefined : "none" }} />
       {overlay?.(scale)}
     </div>
   </div>;
@@ -101,14 +106,56 @@ type PhotoEditing = {
   photoId?: string; crop?: PhotoCrop; disabled: boolean; onChange: (crop: PhotoCrop | undefined) => void;
 };
 
+export function SavedCardPaper({ id, revision, listQuery, returnQuery }: {
+  id: string; revision: number; listQuery: string; returnQuery?: string;
+}) {
+  const { t } = useLanguage();
+  const { data: proof, pending, error } = useResource<Preview>(`/recipes/${id}/preview`, revision);
+  const [fit, setFit] = useState<CardFit & { html: string }>();
+  if (!proof) return <div className="recipe-carousel-placeholder">
+    {pending && <p className="muted">{t("renderingCard")}</p>}
+    <ErrorBox error={error} />
+  </div>;
+  const currentFit = fit?.html === proof.html ? fit : { height: proof.height_mm ?? 99 };
+  return <>
+    <Paper html={proof.html} height={currentFit.height} visibleHeight={99} interactive={false}
+      onFit={result => setFit({ ...result, html: proof.html })} />
+    {returnQuery && <div className="recipe-carousel-notices">
+      <CardFitNotice fit={currentFit} />
+      {currentFit.height > 99 && <Link className="button small" to={"/recipes/" + id}
+        state={{ recipeListQuery: listQuery, recipeListReturnQuery: returnQuery, expandCard: true }}>
+        {t("doubleCardPreviewLink")}
+      </Link>}
+    </div>}
+  </>;
+}
+
+function CardFitNotice({ fit }: { fit: CardFit }) {
+  const { t } = useLanguage();
+  return <>
+    {fit.error && <p className="notice error" role="alert">{t("measureCardFailed")}</p>}
+    {!!fit.areas?.length && <p className="notice error" role="alert">
+      {t(fit.height === 99 ? "singleCardOverflow" : "doubleCardOverflow", {
+        areas: fit.areas.map(area => {
+          const name = area.split(" ")[0];
+          const message = Object.hasOwn(fitAreas, name) ? fitAreas[name] : undefined;
+          return message ? t(message).toLowerCase() : area.replace(/-/g, " ");
+        }).join(", "),
+      })}
+    </p>}
+  </>;
+}
+
 export function CardPreview({ id, draft, design, revision, expanded, onExpand, controls, photoEditor, liveCalories, hidden = false }: {
   id?: string; draft?: Recipe; design?: CardDesign; revision?: number; expanded: boolean; onExpand: () => void;
   controls?: ReactNode; photoEditor: PhotoEditing; liveCalories?: string; hidden?: boolean;
 }) {
   const previewDraft = draft && (id || draft.name.trim());
   const path = previewDraft ? "/previews/card" : id ? "/recipes/" + id + "/preview" : null;
+  const titleAccent = design?.title_accent;
   const url = path && design ? path + query({ image_side: design.image_side, layout: design.layout,
-    accent_color: design.accent_color }) : path;
+    accent_color: design.accent_color, show_ingredient_forms: design.show_ingredient_forms,
+    title_accent: typeof titleAccent === "object" ? JSON.stringify(titleAccent) : titleAccent }) : path;
   const { proof, pending, error } = useProof(url, previewDraft ? draft : undefined, draft || design ? 200 : 0, revision, hidden);
   const sources = proof?.photo_sources?.reference === photoEditor.photoId ? proof?.photo_sources : undefined;
   return <MeasuredCard proof={proof} pending={pending} error={error}
@@ -152,16 +199,7 @@ function MeasuredCard({ proof, pending, error, expanded, onExpand, empty, contro
       <EditablePaper key={photoEditor.photoId} html={proof.html} fit={currentFit} sources={sources}
         onFit={result => setFit({ ...result, html: proof.html })} crop={photoEditor.crop}
         onChange={photoEditor.onChange} disabled={photoEditor.disabled} liveCalories={liveCalories} />
-      {currentFit.error && <p className="notice error" role="alert">{t("measureCardFailed")}</p>}
-      {!!currentFit.areas?.length && <p className="notice error" role="alert">
-        {t(currentFit.height === 99 ? "singleCardOverflow" : "doubleCardOverflow", {
-          areas: currentFit.areas.map(area => {
-            const name = area.split(" ")[0];
-            const message = Object.hasOwn(fitAreas, name) ? fitAreas[name] : undefined;
-            return message ? t(message).toLowerCase() : area.replace(/-/g, " ");
-          }).join(", "),
-        })}
-      </p>}
+      <CardFitNotice fit={currentFit} />
       {proof.warnings?.map(warning => <div key={warning} className="muted proof-note">
         <DiagnosticMessage message={warning} fallback="artworkProblem" />
       </div>)}
@@ -244,7 +282,7 @@ export function SheetPreview({ preview, sheet, onSheet, paneRef }: {
         <h2>{t("sheetPreview")}</h2><span className="muted">A4</span>
         {layout && <span className="muted proof-updating" role="status">{pending ? t("layingOutSheet", { sheet: current }) : ""}</span>}
       </div>
-      {layout && <PageControl page={current} pages={layout.sheet_count} onPage={onSheet} sheets />}
+      {layout && <PageControl page={current} pages={layout.sheet_count} onPage={onSheet} kind="sheets" />}
     </div>
     {!ready && <p className="empty small-empty">{t("sheetNotReady")}</p>}
     {pending && !layout && <p className="muted" role="status">{t("layingOutBook")}</p>}

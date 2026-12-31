@@ -1,0 +1,153 @@
+{
+  "id": "3acf3630-a94b-45c0-b906-593967050e86",
+  "slug": "blini",
+  "name": "Blini",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "RU",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "appetizer",
+    "course": [
+      "appetizer"
+    ],
+    "tags": [
+      "eastern-european",
+      "russian",
+      "new-year"
+    ]
+  },
+  "difficulty": 2,
+  "servings": 1,
+  "yield": null,
+  "time": 120,
+  "calories": null,
+  "ingredients": [
+    {
+      "name": "Milk",
+      "food_id": "milk-whole",
+      "quantity": 150,
+      "original_text": "150 g milk",
+      "print_mode": "measured",
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Flour",
+      "food_id": "flour-buckwheat",
+      "quantity": 50,
+      "original_text": "50 g buckwheat flour",
+      "print_mode": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Flour",
+      "food_id": "all-purpose-flour-enriched",
+      "quantity": 75,
+      "original_text": "75 g flour",
+      "print_mode": "measured",
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Yeast",
+      "food_id": "yeast-active-dry",
+      "quantity": 3.5,
+      "original_text": "3.5 g yeast",
+      "print_mode": "measured",
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Butter",
+      "food_id": "butter-unsalted",
+      "quantity": 20,
+      "original_text": "20 g butter",
+      "print_mode": "measured",
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Salt",
+      "food_id": "salt",
+      "quantity": 0.5,
+      "unit": "teaspoon",
+      "original_text": "0.5 teaspoons salt",
+      "print_mode": "measured",
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Sugar",
+      "food_id": "sugar",
+      "quantity": 1,
+      "unit": "teaspoon",
+      "original_text": "1 teaspoon sugar",
+      "print_mode": "measured",
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Egg",
+      "food_id": "egg-whole-raw",
+      "quantity": 1,
+      "unit": "piece",
+      "original_text": "1 egg",
+      "print_mode": "measured",
+      "group": null,
+      "optional": null
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Stir yeast and sugar in lukewarm milk, let it foam for 5 min",
+      "group": null
+    },
+    {
+      "text": "Combine flours and salt. Slowly pour in the yeasted milk, then add the egg yolks and melted butter while mixing. Mix for 1 to 2 minutes",
+      "group": null
+    },
+    {
+      "text": " cover, and let rise in a warm spot for 1½ hours, until the batter has doubled",
+      "group": null
+    },
+    {
+      "text": "Beat the egg whites with a pinch of salt to stiff peaks, then gently fold them into the batter with a spatula. Let rest for 10 minutes.",
+      "group": null
+    }
+  ],
+  "notes": [],
+  "images": [
+    {
+      "asset_id": "img-4e936eb65bf1eb0525afd2dab46b559801bb59b918ead33fc374c50b49a29eaf",
+      "alt_text": null
+    }
+  ],
+  "icons": [
+    "img-649937ffb5b2fbac343349390583a0375033c90f89e54183f1de9e9ba45b1e51"
+  ],
+  "dietary": {
+    "vegetarian": false,
+    "vegan": false,
+    "gluten_free": false,
+    "dairy_free": false
+  },
+  "source": {
+    "type": "manual",
+    "file": null,
+    "slide": null,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": null
+  },
+  "status": "draft",
+  "created_at": "2026-12-28T23:54:49.318318Z",
+  "updated_at": "2026-12-30T10:39:47.173160Z"
+}

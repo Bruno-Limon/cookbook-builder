@@ -140,12 +140,14 @@ export function ImportPhotoFrame({ url, crop, onChange }: {
 }) {
   const { t } = useLanguage();
   const [center, setCenter] = useState<PhotoCrop>();
+  const [failed, setFailed] = useState(false);
   const width = crop ? cropWidth(crop) : 1;
   const height = crop ? cropHeight(crop) : 1;
+  if (failed) return <p role="alert">{t("invalidImage")}</p>;
   return <div>
     <p className="muted">{t("framePhotoHelp")}</p>
     <div className="import-photo-frame">
-      <img src={url} alt={t("selectedImage")} draggable={false}
+      <img src={url} alt={t("selectedImage")} draggable={false} onError={() => setFailed(true)}
         style={{ width: `${100 / width}%`, height: `${100 / height}%`, left: `${-100 * (crop?.left ?? 0) / width}%`,
           top: `${-100 * (crop?.top ?? 0) / height}%` }}
         onLoad={({ currentTarget: image }) => {

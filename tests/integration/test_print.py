@@ -9,7 +9,7 @@ from pypdf import PdfReader
 
 from src.cli import PROJECT, main
 from src.course_settings import COURSE_COLORS
-from src.models.card_design import CardDesign
+from src.models.card_design import CardDesign, TitleAccentSelection
 from src.models.nutrition import FoodInput, Nutrients
 from src.models.recipe import CookbookError
 from src.renderers import classic
@@ -140,6 +140,47 @@ def test_pdfs_print_calculated_calories_or_pending_for_each_card(workspace, cont
     assert "Calories pending" in text
 
 
+def test_pdfs_include_linked_ingredient_forms_and_household_fractions(workspace, contracts, saved):
+    milk = workspace.foods.create(FoodInput(name="Milk", form="Whole"))
+    record = saved.document()
+    line = record["ingredients"][0]
+    recipe = workspace.recipes.update(contracts.recipe({
+        **record, "ingredients": [
+            {**line, "name": milk.name, "food_id": milk.id, "quantity": 150, "original_text": "150 g milk", "group": "Batter"},
+            {**line, "name": "Salt", "quantity": 0.5, "unit": "teaspoon", "original_text": "0.5 teaspoons salt", "group": "Seasoning"},
+        ],
+        "instructions": [{"text": "Mix thoroughly.", "group": "Mixing"}],
+    }))
+    renderer = ClassicRenderer(PROJECT / "templates")
+    book = workspace.builder.define("Ingredient wording proof", [str(recipe.id)], 1)
+
+    card = workspace.builder.build_card(str(recipe.id), renderer)
+    token = workspace.settings.set_design(recipe.id, CardDesign(layout="double"), token=None)
+    cookbook = workspace.builder.build(book, renderer)
+    for output in (card, cookbook):
+        with PdfReader(BytesIO(output)) as pdf:
+            text = pdf.pages[0].extract_text()
+        assert "150 g milk (Whole)" in text
+        assert "1/2 teaspoon salt" in text
+        assert text.index("Batter") < text.index("150 g milk") < text.index("Seasoning") < text.index("1/2 teaspoon salt")
+        assert text.index("Mixing") < text.index("Mix thoroughly.")
+        with pdfplumber.open(BytesIO(output)) as pdf:
+            page = pdf.pages[0]
+            ingredient = page.search("150 g milk", regex=False)[0]["chars"][0]
+            variety = page.search("(Whole)", regex=False)[0]["chars"][0]
+            assert variety["size"] < ingredient["size"]
+            assert all(light > dark for light, dark in zip(variety["non_stroking_color"], ingredient["non_stroking_color"], strict=True))
+
+    workspace.settings.set_design(recipe.id, CardDesign(layout="double", show_ingredient_forms=False), token=token)
+    with PdfReader(BytesIO(workspace.builder.build(book, renderer))) as pdf:
+        text = pdf.pages[0].extract_text()
+    assert "150 g milk" in text and "(Whole)" not in text
+    assert "1/2 teaspoon salt" in text
+    stored = workspace.recipes.get(recipe.id).ingredients
+    assert [row.original_text for row in stored] == ["150 g milk", "0.5 teaspoons salt"]
+    assert stored[1].quantity == 0.5
+
+
 def test_course_accent_and_strip_follow_the_text_side(workspace, contracts, saved, long_recipe, monkeypatch):
     monkeypatch.setattr(classic, "MAX_BATCH_CARDS", 3)
     starter = workspace.recipes.update(contracts.recipe({
@@ -186,13 +227,17 @@ def test_course_accent_and_strip_follow_the_text_side(workspace, contracts, save
 
 
 def test_saved_card_designs_control_print_size_side_and_accent(workspace, contracts, saved, long_recipe):
+    saved = workspace.recipes.update(contracts.recipe({**saved.document(), "name": "Lemon Oil Soup"}))
     mapped = workspace.recipes.create(contracts.recipe({
         **saved.document(), "id": str(uuid4()), "name": "Mapped appetizer",
         "classification": {"category": "appetizer", "course": ["appetizer"], "tags": []},
     }))
     _, colors_token = workspace.settings.colors()
     workspace.settings.set_colors({"appetizer": "#207160"}, token=colors_token)
-    workspace.settings.set_design(saved.id, CardDesign(image_side="right", layout="double", accent_color="#694082"), token=None)
+    workspace.settings.set_design(saved.id, CardDesign(
+        image_side="right", layout="double", accent_color="#694082",
+        title_accent=TitleAccentSelection(start=len("Lemon "), text="Oil"),
+    ), token=None)
     renderer = ClassicRenderer(PROJECT / "templates")
 
     standalone = workspace.builder.build_card(str(saved.id), renderer)
@@ -209,6 +254,11 @@ def test_saved_card_designs_control_print_size_side_and_accent(workspace, contra
             (book_pdf, [(0, 0, 198, "#694082"), (0, 198, 99, "#207160")]),
         ):
             page = document.pages[0]
+            title = page.search("LEMON OIL SOUP")[0]
+            accent = ImageColor.getrgb("#694082")
+            accented_text = "".join(char["text"] for char in title["chars"]
+                                    if tuple(round(value * 255) for value in char["non_stroking_color"]) == accent)
+            assert accented_text.strip() == "OIL"
             portrait = next(image for image in page.images if image["width"] * mm > 50)
             assert portrait["x0"] * mm == pytest.approx(150, abs=.5)
             marks = [r for r in page.rects if 2 < r["width"] * mm < 3 and r["height"] * mm > 95]

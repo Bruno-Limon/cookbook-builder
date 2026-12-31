@@ -4,7 +4,7 @@
   "name": "Kartoffelsalat",
   "alternative_names": [],
   "language": "en",
-  "description": "Warm sliced potatoes dressed with onion stock, vinegar and mustard.",
+  "description": "Warm and creamy sliced potatoes dressed with onion, stock and mustard.",
   "origins": [
     {
       "country": "DE",
@@ -22,12 +22,17 @@
   },
   "difficulty": 1,
   "servings": 1,
+  "yield": null,
+  "time": null,
+  "calories": null,
   "ingredients": [
     {
-      "name": "Waxy potatoes",
-      "quantity": 250.0,
-      "unit": "g",
-      "original_text": "250 g waxy potatoes",
+      "name": "Potato",
+      "food_id": "waxy-potatoes",
+      "quantity": 1,
+      "unit": "piece",
+      "original_text": "1 potato",
+      "print_mode": "measured",
       "preparation": null,
       "group": null,
       "optional": null
@@ -101,9 +106,11 @@
   "images": [
     {
       "asset_id": "kartoffelsalat--img-f2c11197a702f4a651c826a59d72139fdf04dae4923a1ac8baf665a21ecda56a-portrait-v1-center",
-      "role": "primary",
       "alt_text": "Kartoffelsalat"
     }
+  ],
+  "icons": [
+    "img-b6981ec9687142f46ba522bcb8677de91e11658a2c5f108f3aaca7237cabd994"
   ],
   "dietary": {
     "vegetarian": null,
@@ -120,10 +127,6 @@
     "rights": null,
     "raw_text": "-\nKARTOFFELSALAT\nM\nMixed greens, or let\nSlice baguette and top with goat chees",
     "sha256": "d814fec40e0aa1b7296cf4045d646a64700f135e10216ee98be4de616c733db2",
-    "symbols": [
-      "img-df6400d659e9570458d7bdef007cce4835853977bbd4f12570c4203e204f87fd",
-      "img-b6981ec9687142f46ba522bcb8677de91e11658a2c5f108f3aaca7237cabd994"
-    ],
     "original_difficulty": {
       "filled": 1,
       "total": 3
@@ -131,8 +134,5 @@
   },
   "status": "draft",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-12-06T23:53:15Z",
-  "yield": null,
-  "time": null,
-  "calories": null
+  "updated_at": "2026-12-29T00:41:34.711818Z"
 }

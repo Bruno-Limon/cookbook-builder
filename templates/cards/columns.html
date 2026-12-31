@@ -3,7 +3,9 @@
     {% for group, ingredients in card.ingredient_groups %}
       {% if group %}<h2 class="group-title">{{ card.group_labels.get(group, group) }}</h2>{% endif %}
       <ul class="ingredients">
-        {% for text in ingredients %}<li>{{ text }}</li>{% endfor %}
+        {% for line in ingredients %}
+          <li>{{ line.before }}{% if card.show_ingredient_forms and line.form %} <span class="ingredient-form">({{ line.form }})</span>{% endif %}{{ line.after }}</li>
+        {% endfor %}
       </ul>
     {% endfor %}
   </section>

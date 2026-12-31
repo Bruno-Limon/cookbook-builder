@@ -35,17 +35,19 @@ function useObjectUrl(blob: Blob | undefined) {
   return url;
 }
 
-function ImageFilePicker({ file, onChange, required }: {
-  file?: File; onChange: (file: File | undefined) => void; required?: boolean;
+function ImageFilePicker({ file, onChange, required, photo }: {
+  file?: File; onChange: (file: File | undefined) => void; required?: boolean; photo?: boolean;
 }) {
   const { t } = useLanguage();
+  const label = t(photo ? "photoImageFile" : "imageFile");
+  const accept = ".jpg,.jpeg,.png,image/jpeg,image/png" + (photo ? ",.avif,.webp,image/avif,image/webp" : "");
   return <label className="image-file-picker">
-    {t("imageFile")}
+    {label}
     <span className="file-selection">
       <span className="button small" aria-hidden="true">{t("chooseFile")}</span>
       <span className="muted">{file?.name ?? t("noFileChosen")}</span>
     </span>
-    <input className="sr-only" type="file" aria-label={t("imageFile")} accept=".jpg,.jpeg,.png,image/jpeg,image/png"
+    <input className="sr-only" type="file" aria-label={label} accept={accept}
       required={required} onChange={event => onChange(event.target.files?.[0])} />
   </label>;
 }
@@ -85,7 +87,7 @@ export function AssetImport({ kind, initialOrigin, onImported, onClose }: {
     <form className="form-stack" onSubmit={event => { event.preventDefault(); void submit(); }}>
       <ErrorBox error={error} />
       <fieldset disabled={busy} className="form-stack">
-        <ImageFilePicker file={file} required onChange={selected => {
+        <ImageFilePicker file={file} required photo={kind === "photo"} onChange={selected => {
           setFile(selected);
           setCrop(undefined);
           setName(selected?.name.replace(/\.[^.]+$/, "") ?? "");

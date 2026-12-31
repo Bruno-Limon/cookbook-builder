@@ -703,12 +703,18 @@ def test_invalid_fields_and_import_preserve_contract(client, sample):
 
 def test_card_settings_preview_validation_and_persistence(client, workspace, sample):
     sample["classification"]["course"] = ["main"]
+    sample["name"] = "Oil & Olive Oil"
+    flour = workspace.foods.create(FoodInput(name="Flour", form="Buckwheat"))
+    sample["ingredients"][0]["food_id"] = flour.id
     assert client.post("/api/recipes", json=sample).status_code == 201
     recipe_url = f"/api/recipes/{sample['id']}"
     design_url = recipe_url + "/card-design"
     original = client.get(recipe_url).json()
     initial = client.get(design_url).json()
-    assert initial["record"] == {"image_side": "auto", "layout": "auto", "accent_color": None}
+    assert initial["record"] == {
+        "image_side": "auto", "layout": "auto", "accent_color": None,
+        "title_accent": "auto", "show_ingredient_forms": True,
+    }
 
     colors_url = "/api/course-colors"
     palette = client.get(colors_url).json()
@@ -718,14 +724,31 @@ def test_card_settings_preview_validation_and_persistence(client, workspace, sam
     assert updated.status_code == 200 and updated.json()["record"]["main"] == "#1A755D"
     assert client.put(colors_url, json={"record": {}, "token": palette["token"]}).status_code == 409
     assert "--accent: #1A755D" in client.get(recipe_url + "/preview").json()["html"]
+    ingredient_form = '<span class="ingredient-form">(Buckwheat)</span>'
+    assert ingredient_form in client.get(recipe_url + "/preview").json()["html"]
 
-    draft = {"image_side": "right", "layout": "double", "accent_color": "#653483"}
-    preview = client.post("/api/previews/card", params=draft, json=sample)
+    selection = {"start": len("Oil "), "text": "& Olive"}
+    draft = {"image_side": "right", "layout": "double", "accent_color": "#653483", "title_accent": selection,
+             "show_ingredient_forms": False}
+    preview = client.post("/api/previews/card", params={**draft, "title_accent": json_bytes(selection).decode()}, json=sample)
     assert preview.status_code == 200, preview.text
     assert preview.json()["height_mm"] == 198
     assert 'class="card double image-right course-color"' in preview.json()["html"]
     assert "--accent: #653483" in preview.json()["html"]
+    assert '<h1 class="title">Oil <span class="accent">&amp; Olive</span> Oil</h1>' in preview.json()["html"]
+    assert ingredient_form not in preview.json()["html"]
+    for accent, title in (
+        ("auto", 'Oil <span class="accent">&amp; Olive Oil</span>'),
+        ("none", "Oil &amp; Olive Oil"),
+        ('{"start":0,"text":"Oil"}', '<span class="accent">Oil</span> &amp; Olive Oil'),
+        ('{"start":12,"text":"Oil"}', 'Oil &amp; Olive <span class="accent">Oil</span>'),
+        ('{"start":12,"text":"missing"}', 'Oil <span class="accent">&amp; Olive Oil</span>'),
+    ):
+        response = client.get(recipe_url + "/preview", params={"title_accent": accent})
+        assert response.status_code == 200, response.text
+        assert f'<h1 class="title">{title}</h1>' in response.json()["html"]
     assert client.get(recipe_url + "/preview", params={"accent_color": "invalid"}).status_code == 422
+    assert client.get(recipe_url + "/preview", params={"title_accent": '{"start":-1,"text":"Oil"}'}).status_code == 422
     assert client.get(design_url).json() == initial
 
     changed = client.put(design_url, json={"record": draft, "token": initial["token"]})
@@ -738,7 +761,10 @@ def test_card_settings_preview_validation_and_persistence(client, workspace, sam
 
     with TestClient(create_app(workspace.root), base_url="http://127.0.0.1") as restarted:
         assert restarted.get(design_url).json() == changed.json()
-        assert restarted.get(recipe_url + "/preview").json()["height_mm"] == 198
+        assert ingredient_form not in restarted.get(recipe_url + "/preview").json()["html"]
+        proof = restarted.get(recipe_url + "/preview").json()
+        assert proof["height_mm"] == 198
+        assert '<h1 class="title">Oil <span class="accent">&amp; Olive</span> Oil</h1>' in proof["html"]
         assert restarted.get(colors_url).json() == updated.json()
 
 
@@ -1244,6 +1270,59 @@ def test_asset_import_and_recipe_references(client, workspace, sample, photo):
     assert not preview["warnings"]
     detail = client.get("/api/assets/" + flag["id"]).json()
     assert detail["uses"] == [{"id": sample["id"], "name": sample["name"], "references": ["origin flag"]}]
+
+
+@pytest.mark.parametrize("upload_format, mode, stored_format, extension", [
+    ("AVIF", "RGB", "JPEG", "jpg"),
+    ("WEBP", "RGBA", "PNG", "png"),
+])
+def test_photo_upload_converts_new_formats(client, sample, upload_format, mode, stored_format, extension):
+    color = (150, 100, 50, 80) if mode == "RGBA" else (150, 100, 50)
+    exif = Image.Exif()
+    exif[274] = 6
+    buffer = BytesIO()
+    Image.new(mode, (120, 80), color).save(buffer, format=upload_format, exif=exif)
+    original = buffer.getvalue()
+    assert client.post("/api/assets/preview", content=original).status_code == 200
+    framing = {"left": 0, "top": 0, "right": 1, "bottom": 1}
+    params = {"kind": "photo", "framing": json_bytes(framing).decode()}
+    result = client.post("/api/assets/import", params=params, content=original, headers={"Content-Type": "image/png"})
+    assert result.status_code == 201, result.text
+    asset = result.json()
+    assert asset["path"].endswith(f".{extension}")
+    assert client.post("/api/assets/import", params=params, content=original).json()["id"] == asset["id"]
+    image_url = f"/api/assets/{asset['id']}/image"
+    saved_upload = client.get(image_url, params={"variant": "original"})
+    assert saved_upload.headers["content-type"] == f"image/{stored_format.lower()}"
+    with Image.open(BytesIO(saved_upload.content)) as image:
+        assert image.format == stored_format
+        assert image.size == (80, 120)
+        if mode == "RGBA":
+            assert image.getpixel((0, 0))[3] == 80
+    portrait = client.get(image_url, params={"variant": "portrait"})
+    sample["images"] = [{"asset_id": asset["id"]}]
+    assert client.post("/api/recipes", json=sample).status_code == 201
+    preview = client.get(f"/api/recipes/{sample['id']}/preview").json()
+    assert b64encode(portrait.content).decode() in preview["html"]
+    assert client.post("/api/assets/import?kind=icon", content=original).status_code == 422
+
+
+def test_photo_upload_rejects_animation_and_oversized_photos(client, monkeypatch):
+    buffer = BytesIO()
+    first = Image.new("RGB", (80, 120), "red")
+    second = Image.new("RGB", first.size, "blue")
+    first.save(buffer, format="WEBP", save_all=True, append_images=[second])
+    result = client.post("/api/assets/import?kind=photo", content=buffer.getvalue())
+    assert result.status_code == 422
+    assert "Choose a still photo" in result.json()["message"]
+
+    monkeypatch.setattr("src.repositories.assets.MAX_PIXELS", 9_000)
+    buffer = BytesIO()
+    first.save(buffer, format="AVIF")
+    result = client.post("/api/assets/import?kind=photo", content=buffer.getvalue())
+    assert result.status_code == 422
+    assert "9,000-pixel limit" in result.json()["message"]
+    assert client.get("/api/assets?kind=photo").json()["total"] == 0
 
 
 def test_asset_dimension_sorting_precedes_pagination_and_thumbnails_are_sized(client, workspace):

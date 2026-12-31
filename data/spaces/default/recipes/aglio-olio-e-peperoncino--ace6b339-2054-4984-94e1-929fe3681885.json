@@ -36,18 +36,9 @@
     {
       "name": "Garlic",
       "food_id": "garlic",
-      "quantity": 1,
+      "quantity": 2,
       "unit": "clove",
-      "original_text": "1 clove garlic",
-      "preparation": null,
-      "group": null,
-      "optional": null
-    },
-    {
-      "name": "Whole Dried Chile",
-      "food_id": "whole-dried-chile",
-      "quantity": 5,
-      "original_text": "Dried chile, to taste",
+      "original_text": "2 garlic cloves",
       "preparation": null,
       "group": null,
       "optional": null
@@ -55,8 +46,21 @@
     {
       "name": "Extra Virgin Olive Oil",
       "food_id": "extra-virgin-olive-oil",
-      "quantity": 30,
-      "original_text": "3 tablespoons olive oil",
+      "quantity": 2,
+      "unit": "tablespoon",
+      "original_text": "2 tablespoons extra virgin olive oil",
+      "print_mode": "measured",
+      "preparation": null,
+      "group": null,
+      "optional": null
+    },
+    {
+      "name": "Chili Pepper",
+      "food_id": "whole-dried-chile",
+      "quantity": 2,
+      "unit": "piece",
+      "original_text": "Chili pepper, to taste",
+      "print_mode": null,
       "preparation": null,
       "group": null,
       "optional": null
@@ -140,7 +144,7 @@
     "raw_text": "aglio olio\ne peperoncino\nIngredients:\n2\nPa",
     "sha256": "8694d99ab916b0acfa55ce80a5bf3c4e05ed856fab79aedc92f6a36539c39a06"
   },
-  "status": "draft",
+  "status": "reviewed",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-12-20T18:00:28.727666Z"
+  "updated_at": "2026-12-24T10:57:18.103501Z"
 }

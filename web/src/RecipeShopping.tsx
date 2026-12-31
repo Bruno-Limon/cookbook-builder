@@ -8,23 +8,24 @@ import { Dialog, ErrorBox } from "./ui";
 
 const endpoint = "/shopping-lists";
 
-export function RecipeShoppingDialog({ recipeName, servings: initialServings, dirty, saveError, prepare, onClose, onSaved }: {
-  recipeName: string; servings: number; dirty: boolean; saveError: unknown;
-  prepare: () => Promise<string | null>; onClose: () => void; onSaved: (id: string) => void;
+export function RecipeShoppingDialog({ sourceName, recipeIds, cookbook = false, servings: initialServings, dirty, saveError, prepare, onClose, onSaved }: {
+  sourceName: string; recipeIds: readonly string[]; cookbook?: boolean; servings?: number; dirty: boolean; saveError: unknown;
+  prepare: () => Promise<boolean>; onClose: () => void; onSaved: (id: string) => void;
 }) {
   const { t, language } = useLanguage();
   const formId = useId();
   const [revision, setRevision] = useState(0);
   const lists = useResource<{ items: ShoppingSummary[] }>(endpoint, revision);
   const [destination, setDestination] = useState("");
-  const [name, setName] = useState(recipeName.trim().slice(0, 160));
-  const [servings, setServings] = useState(String(initialServings));
+  const [name, setName] = useState(sourceName.trim().slice(0, 160));
+  const [servings, setServings] = useState(String(initialServings ?? ""));
+  const servingsInput = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<unknown>();
   const working = useRef(false);
   const amount = parsePortionAmount(servings);
   const selected = lists.data?.items.find(list => list.id === destination);
-  const valid = amount !== undefined && (destination ? !!selected : !!name.trim());
+  const valid = recipeIds.length > 0 && amount !== undefined && (destination ? !!selected : !!name.trim());
   const action = destination ? (dirty ? "shoppingSaveAndAdd" : "shoppingAddToList")
     : (dirty ? "shoppingSaveAndGenerate" : "shoppingGenerate");
 
@@ -41,9 +42,8 @@ export function RecipeShoppingDialog({ recipeName, servings: initialServings, di
     setBusy(true);
     setError(undefined);
     try {
-      const recipeId = await prepare();
-      if (!recipeId) throw new Error(t("shoppingRecipeSaveFailed"));
-      const portions = [{ recipe_id: recipeId, servings: amount }];
+      if (!await prepare()) throw new Error(t(cookbook ? "shoppingCookbookSaveFailed" : "shoppingRecipeSaveFailed"));
+      const portions = Array.from(new Set(recipeIds), recipe_id => ({ recipe_id, servings: amount }));
       const result = selected
         ? await api<Saved<ShoppingList>>(endpoint + "/" + selected.id + "/portions", json({ portions, token: selected.token }))
         : await api<Saved<ShoppingList>>(endpoint, json({ name: name.trim(), portions }));
@@ -56,7 +56,8 @@ export function RecipeShoppingDialog({ recipeName, servings: initialServings, di
     }
   }
 
-  return <Dialog title={t("shoppingGenerate")} className="shopping-dialog" onClose={() => { if (!busy) onClose(); }} actions={<>
+  return <Dialog title={t("shoppingGenerate")} className="shopping-dialog" initialFocus={cookbook ? servingsInput : undefined}
+    onClose={() => { if (!busy) onClose(); }} actions={<>
     <button type="button" className="button" disabled={busy} onClick={onClose}>{t("cancel")}</button>
     {error instanceof ApiError && destination && (error.status === 409 || error.status === 404) &&
       <button type="button" className="button" onClick={reload}>{t("shoppingReload")}</button>}
@@ -65,9 +66,12 @@ export function RecipeShoppingDialog({ recipeName, servings: initialServings, di
     </button>
   </>}>
     <form id={formId} className="form-stack" onSubmit={submit}>
-      <strong>{recipeName}</strong>
-      <label>{t("servings")}<input type="number" min="0" step="any" value={servings} required disabled={busy}
-        onChange={event => setServings(event.target.value)} aria-invalid={amount === undefined || undefined} /></label>
+      <strong>{sourceName}</strong>
+      <label>{t(cookbook ? "shoppingServingsPerRecipe" : "servings")}
+        <input ref={servingsInput} type="number" min="0" step="any" value={servings} required disabled={busy}
+          onChange={event => setServings(event.target.value)} aria-invalid={servings !== "" && amount === undefined || undefined} />
+      </label>
+      {cookbook && <p className="muted">{t("shoppingCookbookPortions")}</p>}
       <label>{t("shoppingLists")}<select aria-label={t("shoppingLists")} value={destination} disabled={busy || lists.pending} onChange={event => {
         setDestination(event.target.value);
         setError(undefined);

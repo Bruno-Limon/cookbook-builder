@@ -1,0 +1,56 @@
+{
+  "id": "3be4a5d7-eb63-4413-ab5f-182b43c84a13",
+  "slug": "pasta-ai-gamberi",
+  "name": "Pasta ai Gamberoni",
+  "alternative_names": [],
+  "language": "en",
+  "description": null,
+  "origins": [
+    {
+      "country": "IT",
+      "region": null
+    }
+  ],
+  "classification": {
+    "category": "first-course",
+    "course": [
+      "first-course"
+    ],
+    "tags": []
+  },
+  "difficulty": 3,
+  "servings": 1,
+  "yield": null,
+  "time": 60,
+  "calories": null,
+  "ingredients": [],
+  "instructions": [],
+  "notes": [],
+  "images": [
+    {
+      "asset_id": "img-a5ae536eca91f50478c0b3ecc0fadbf254c581bb0b5920435608998c307450f9",
+      "alt_text": null
+    }
+  ],
+  "icons": [
+    "img-091da1fa58ccc5da831c28f9263f743d960272eaa898fec0d647992f7468c8a2"
+  ],
+  "dietary": {
+    "vegetarian": false,
+    "vegan": false,
+    "gluten_free": false,
+    "dairy_free": false
+  },
+  "source": {
+    "type": "manual",
+    "file": null,
+    "slide": null,
+    "url": null,
+    "author": null,
+    "rights": null,
+    "raw_text": null
+  },
+  "status": "draft",
+  "created_at": "2026-12-28T22:38:04.798241Z",
+  "updated_at": "2026-12-28T22:40:33.748507Z"
+}

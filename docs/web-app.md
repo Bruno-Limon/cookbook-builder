@@ -250,7 +250,9 @@ The Shopping list overview shows one row per saved list, with its date and progr
 
 Choose **Pantry staples** on the overview to manage ingredients you normally keep at home. Salt, pepper and olive oil start as exclusions, including common varieties such as sea salt, black pepper and extra-virgin olive oil. Use **Add ingredient** to choose a catalog entry. Remove entries with the × button and save the exclusions. The preferences apply per local user space when generating lists or adding and changing portions.
 
-In the recipe editor, select **Generate shopping list** beside **Print PDF**, enter the servings, and choose a new or existing shopping list. If the recipe has unsaved changes, the confirmation button saves them before adding the ingredients. Adding to an existing list combines quantities with the previously saved groceries, keeps their date range, and clears the checks for items that need additional amounts.
+In the recipe editor’s **Recipe actions** menu, select **Generate shopping list**, enter the servings, and choose a new or existing shopping list. If the recipe has unsaved changes, the confirmation button saves them before adding the ingredients. Adding to an existing list combines quantities with the previously saved groceries, keeps their date range, and clears the checks for items that need additional amounts.
+
+In the cookbook editor, choose **Generate shopping list**. Enter the number of servings to use for each recipe, then choose a new or existing shopping list. Repeated print copies count once. A new list starts with the cookbook title, which you can edit. Adding to an existing list combines quantities with its saved groceries. The confirmation saves any unsaved cookbook changes before opening the checklist.
 
 Each list combines matching catalog ingredients and groups them by food group. Recipe quantities scale from the recipe's recorded servings to the requested servings. Linked food forms retain their separate identities. Grid and touch-friendly checklist rows show the ingredient name and combined amounts, including ranges. Counted foods are added together before the checklist rounds up to whole units. A list showing 2.5 cloves required displays 3 cloves to buy. The `≈` symbol identifies quantities estimated from weights using an unambiguous catalog unit. Exact quantities are retained for subsequent additions. Unlinked foods appear under **Uncategorized**. Legacy measured units stay visible when a weight conversion is unavailable. An amount needing review carries the original ingredient wording.
 
@@ -274,11 +276,17 @@ Every new space starts with its own copies of the country flags, base recipe ico
 
 ### Write and edit recipes
 
+Select **Carousel** on **Recipes** to preview the printable cards for the current search and filters. Double cards show their top half at the same height as single cards. Select **Double card · View full card** to open the expanded preview. Click or tap a faded neighboring card to bring it to the front. Swipe, drag, use the arrows, or enter a recipe number to browse. On desktop, you can also turn the mouse wheel over the cards. Select the recipe title to open its editor. Select **Carousel** again to return to the table.
+
+Browse the vertical photo stack with a swipe, mouse drag, or mouse wheel. The name follows the centered photo while the full card stays in place. Select any visible photo to show its full card. Moving the full-card carousel also brings the photo stack to that recipe. With the photo stack focused, use the up and down arrow keys to browse and **Enter** to preview.
+
+Use **Previous recipe** and **Next recipe** at the top of a saved recipe to move through the list you opened it from on **Recipes**, including its filters and sort order across pages. From a direct link, the buttons follow **All recipes** in its default order. The editor asks before discarding unsaved changes.
+
 1. Select **New recipe**. Under **Save in library**, keep **All recipes** to save in the active space's recipe folder, choose a named folder, or select **New library…** to create one here. Enter the recipe's name. The editor starts with an English draft for one serving.
 2. Fill in **Details**. The **Category** dropdown lists categories used by saved recipes across all libraries. To add one, choose **Other category…**, enter a lowercase key such as `summer-salad`, and save the recipe. That category will be available when you open another recipe. The **Course** dropdown lists the configured courses, which control the card accent. Leave unknown values blank or choose **Unknown** where available.
 3. Use **Ingredients** and **Method** for the ordered lists. Ingredients and steps start collapsed and show the text that prints. Click a line to open or close its fields. You can leave several lines open and use the move arrows and remove button on any line. **Add ingredient** and **Add step** stay visible as you scroll their lists, and new rows open ready to edit. Choose the **Measurement unit** and enter one serving's amount. Put preparation directions in **Method**. Include household measures in **Print** where appropriate.
 4. In **Origin** under **Details**, select a country. The **Region** field suggests regions with flag artwork for that country and accepts a new name. Older recipes with additional recorded origins list them below the editable pair. In **Artwork**, use **Add photo** to attach the recipe's single photo or **Change photo** to replace it. Use the up and down arrows in **Attached icons** to set the order for icons and dietary badges on the card.
-5. Click **Save**. Ingredients and steps can be reordered with their existing translations. Notes and source fields are accessible under **Source, notes, and additional details**. To publish under the existing editorial workflow, save the content as **Reviewed** first.
+5. Click the **Save** icon beside the three-bar **Recipe actions** menu. Ingredients and steps can be reordered with their existing translations. Notes and source fields are accessible under **Source, notes, and additional details**. To publish under the existing editorial workflow, save the content as **Reviewed** first.
 
 In **Method**, hover over the center of the gap before a step to reveal the small **+**. Tap the visible **+** on a touch screen. The editor inserts and opens a new step at that position, including before the first step. **Add step** at the top appends a step as before.
 
@@ -290,6 +298,8 @@ For a counted ingredient, select a unit such as **clove** and enter the count. T
 
 Beside **Print**, choose **Use measured amount** to generate wording such as `2 garlic cloves`, or **Use weight** to use the resolved grams, such as `10 g garlic`. The highlighted choice follows subsequent amount or weight edits and is saved with the ingredient. Type directly in **Print** to use handwritten wording. Changing a count also updates recognizable counted amounts in handwritten lines, including any accompanying preparation wording. Earlier ingredient records remain editable with their stored wording.
 
+Card previews and PDFs show linked food forms in smaller, lighter parentheses, for example `150 g milk (Whole)`. Use **Show ingredient varieties** in the card preview controls to hide or show these labels, then save the recipe to keep that choice for its card and cookbook PDFs. The card also formats simple household amounts using fractions such as `1/2 teaspoon` and `1 1/2 teaspoons`. The numeric fields and saved print wording stay as entered. Gram and milliliter amounts keep their decimal formatting.
+
 Calories, protein, fat, and carbs sit beside the collapsed line for the entered portion. Quantity ranges show nutrition ranges, and a dash marks an unknown nutrient value. Open the line and click the selected name next to **Ingredient name** to see its catalog entry in a new tab. The card adds the calories across the recipe as written, including optional ingredients. An incomplete line makes the card say **Calories pending**. Volumes calculate weight when the linked food has a density. Counts calculate weight when the linked food has a matching unit weight. The measured weight override can supply either conversion.
 
 The card preview recalculates as you edit ingredients and amounts. In **Details**, leave **Calories (kcal)** blank to use the calculation. Enter a value to override the total printed on the card. Existing saved calorie values act as overrides. Clear the field to return to the calculated total. Individual ingredient amounts and the calculated total remain visible in the editor while an override is active. All calorie readouts use whole kcal rounded down, including the nutrition database, planner, recipe lists, analytics and printable cards. For example, 546.65 kcal displays as 546 kcal. Calculations use the original precision, and other nutrients keep their existing decimal formatting.
@@ -298,13 +308,13 @@ Open **Nutrition** beside **Artwork** to display **Nutrition at a glance** for t
 
 The preview loads when you open a recipe. It refreshes after a short pause while you type. If the current edit fails preview validation, the app identifies the issue and labels the last valid preview. **Expand** gives the card the full workspace width. Editor forms and the preview use authored recipe text. Existing translation maps and original source fields are carried through saves.
 
-Use **More → Import recipe JSON** on the recipe list to add a JSON file with its own UUID. **Recipe JSON** in the saved recipe editor downloads the current record. To apply the project's category-to-course mapping, open **More → Assign default courses**, run **Check changes**, and use **Apply mapping** when the count matches your intent. This operates on the whole workspace.
+Use the **Import recipe JSON** upload icon beside **New recipe** to add a JSON file with its own UUID. **Recipe JSON** in the saved recipe editor downloads the current record.
 
 Recipe names are unique across the workspace, including named library folders. Cookbook titles are unique in the cookbook folder. Creating or renaming through the app or CLI checks for conflicts, ignoring case, extra whitespace, and equivalent Unicode spellings. Open either record to rename a duplicate that predates this rule.
 
 ### Cook a recipe
 
-Open a recipe and choose **Cooking mode** at the top of the editor. The screen uses the current recipe, including any edits you have open. Change **Servings** with the plus and minus buttons or enter a positive amount directly. Counts, weights, volumes, and recognizable leading amounts in the printed wording scale relative to the recorded servings. The right-hand amount shows the resolved weight in grams when available. For example, a recipe with 1 garlic clove at 5 g shows 2 garlic cloves and 10 g when doubled. Written phrases without scalable amounts, such as ingredients to taste, remain available as a reference. A recipe with no recorded servings starts at one, with a message identifying that assumption.
+Open a recipe and choose **Cooking mode** from **Recipe actions**. The screen uses the current recipe, including any edits you have open. Change **Servings** with the plus and minus buttons or enter a positive amount directly. Counts, weights, volumes, and recognizable leading amounts in the printed wording scale relative to the recorded servings. The right-hand amount shows the resolved weight in grams when available. For example, a recipe with 1 garlic clove at 5 g shows 2 garlic cloves and 10 g when doubled. Written phrases without scalable amounts, such as ingredients to taste, remain available as a reference. A recipe with no recorded servings starts at one, with a message identifying that assumption.
 
 Tap the ingredient rows to check them off. Choose **View method** to read the instructions one at a time in large text, and use **Previous step** and **Next step** to navigate. On a phone, the **Ingredients**, **Method** and **Timers** tabs remain accessible while you scroll.
 
@@ -317,6 +327,8 @@ Cooking mode requests **Keep screen awake** when you open it. Toggle the control
 The serving changes, checkmarks, step position and timer activity belong to the current cooking session. Opening a new session loads the recipe's preset durations again. Closing cooking mode or reloading the page ends the session and releases its wake lock. The recipe editor and its current edits are available again when you close cooking mode.
 
 ### Design a recipe card
+
+In **Details**, highlight any part of the **Recipe name** and choose **Accent selection**. The card preview colors the selected text using the card's accent color. **Automatic** uses the standard title coloring. **No accent** displays the entire title in the regular text color. Click **Save** to use the selection in the recipe card and cookbook PDFs. If you edit the title so the selection no longer matches, the title uses **Automatic**.
 
 Use **Card preview** to compare layouts while you edit. **Photo position** has **Left**, **Right**, and **Automatic**. Automatic puts the photo on the left for an individual card and follows the sheet's alternating pattern in cookbooks.
 
@@ -352,7 +364,7 @@ Use the checkbox above the recipe rows to select or clear all recipes on the dis
 
 ### Delete recipes
 
-Use the trash button in the **Recipes** list or on a member row in **Libraries**. In the recipe editor, **Delete recipe** is beside **Save**. Select two or more recipes in either list to show **Delete selected**. The confirmation shows which recipes will be deleted from the workspace.
+Use the trash button in the **Recipes** list or on a member row in **Libraries**. In the recipe editor, choose **Delete recipe** from **Recipe actions**. Select two or more recipes in either list to show **Delete selected**. The confirmation shows which recipes will be deleted from the workspace.
 
 Deletion also removes their saved cookbook placements and library memberships. A cookbook whose last card is removed stays available as an empty definition. Add recipes to it before previewing or printing. Exported PDFs and registered assets are stored separately.
 
@@ -360,11 +372,11 @@ Deletion also removes their saved cookbook placements and library memberships. A
 
 The **Assets** screen opens in a compact **Grid** with names and small thumbnails. Select **List** for separate **Width** and **Height** columns. Click either header to sort numerically across all pages for the current asset type and search. **Per page** offers 24, 50, or 100 assets, with 50 as the default. Open any item to view its original dimensions and artwork.
 
-- **Photo.** **Import photo** opens a centered portrait with the same drag and resize handles as **Card preview**. The space saves its untouched original in `img/original/` and the selected portrait in `img/optimized/`. You can import from **Assets** or from **Add photo** and **Change photo** in a recipe's **Artwork** tab.
+- **Photo.** **Import photo** opens a centered portrait with the same drag and resize handles as **Card preview**. You can upload JPEG, PNG, and still AVIF or WebP. The space saves JPEG and PNG uploads as supplied in `img/original/`. It converts AVIF and WebP to JPEG, or PNG if the photo has transparency, before saving. The selected portrait goes in `img/optimized/`. You can import from **Assets** or from **Add photo** and **Change photo** in a recipe's **Artwork** tab.
 - **Icon.** Select **Import icon**, or copy a PNG or JPEG into `assets/spaces/<id>/img/optimized/icons/`. **Add icon** in **Artwork** shows both custom and base icons. Selecting a standard dietary badge sets the corresponding declaration in **Details** to **Yes**. Removing that badge sets a **Yes** declaration to **Unknown**. **No** suppresses its badge on the card.
 - **Flag.** **Add flag to Assets** and **Import flag** add artwork to the current space. The recipe dialog starts with the current country and region. Clear **Region** for a country flag, or enter the region for a regional flag. To replace a country flag through the app, delete that space's copy before importing the replacement. To add files directly, use `assets/spaces/<id>/img/optimized/flags/` and a filename such as `IT.png` or `IT_Piemonte.png`. The card shows the origin's text when artwork is unavailable.
 
-Add attribution and rights when you know them. An import records this information in the manifest. Keep folder-added files at their existing names once a recipe references them. The workspace shares one default print portrait per original. To prepare it from Assets, open the photo's detail view and select **Prepare centered print portrait**. Asset uploads and folder discovery accept JPEG or PNG up to 32 MiB and 24 million pixels.
+Add attribution and rights when you know them. An import records this information in the manifest. Keep folder-added files at their existing names once a recipe references them. The workspace shares one default print portrait per original. To prepare it from Assets, open the photo's detail view and select **Prepare centered print portrait**. Images are limited to 32 MiB and 24 million pixels, including after upload conversion. Icons, flags, and files added directly to asset folders use JPEG or PNG.
 
 ### Replace an icon
 
@@ -380,13 +392,15 @@ A standalone recipe uses a 210 × 99 mm card or a 210 × 198 mm double card. The
 
 A cookbook stores ordered recipe IDs. Its sheet preview sits beside the print order on wide screens and below it on narrower screens. It follows the PDF's A4 pagination, using alternating photo placement for cards set to Automatic and honoring individual card designs. A regular card occupies one of the three 99 mm slots on a side, and a double card occupies two consecutive slots.
 
+From a saved recipe, open **Recipe actions** and choose **Add to cookbook**. Enter a title to create a new cookbook, or choose an existing cookbook to append the recipe to its print order. The recipe stays open and any edits remain available to save separately.
+
 The sheet control displays the current sheet and the total. Type a sheet number and press **Enter** to jump directly to it, or use the arrows. Each entry in **Print order** has a clickable page number. Repeated recipes show the sheet for that particular placement.
 
 The recipe picker keeps **Add selected recipes** and **Add all matches** visible below the scrolling list in both cookbooks and libraries.
 
 The trash button on the **Cookbooks** list removes the selected definition from the active space after confirmation. Generated PDFs are stored separately under `output/spaces/<id>/`.
 
-Open **Print PDF**, keep the registered portrait or select a resolution, and choose **Generate PDF**. If the record has unsaved edits, use **Save & print**. The optional JPEG quality is 1–95. A custom PPI is an alternative to the Low, Medium, and High presets. The result appears at the top of the app when the export is ready. **Open PDF** opens it in the browser's PDF viewer and **Download** saves a copy. The app writes one named PDF in `output/spaces/<id>/`.
+Open **Print PDF** from **Recipe actions** for a recipe or from the cookbook editor for a book. Keep the registered portrait or select a resolution, and choose **Generate PDF**. If the record has unsaved edits, use **Save & print**. The optional JPEG quality is 1–95. A custom PPI is an alternative to the Low, Medium, and High presets. The result appears at the top of the app when the export is ready. **Open PDF** opens it in the browser's PDF viewer and **Download** saves a copy. The app writes one named PDF in `output/spaces/<id>/`.
 
 Use the PDF viewer's **Actual size** or **100%** setting for a physical print check. Typical printers need a margin. Use borderless A4 or larger paper trimmed to size for the nominal 210 mm width. Save a copy of the PDF if you need to reproduce a particular print after the recipes change.
 
@@ -461,13 +475,13 @@ The API description is at `/api/openapi.json`. The app uses the following resour
 | `/api/recipes` | `GET` finds and pages recipes with their calories and difficulty. Use `sort` with `name`, `course`, `origin`, `time`, `calories`, `difficulty`, or `status`, and `direction` with `asc` or `desc`. Supply a catalog `nutrient` key to order by whole-recipe nutrient totals and include `nutrient_total` in each row. `POST` creates a recipe. `/import` accepts a JSON file and `/assign-courses` checks or applies the default mapping. |
 | `/api/previews/calories` | `POST` calculates recipe and ingredient calories from a draft's food IDs and amounts. It accepts measurement units, optional `grams_override` values, and partial ranges and returns resolved ingredient grams and card text. With `include_nutrition=true`, the same calculation supplies whole-recipe nutrient totals and the ingredient protein, fat and carbohydrate amounts. |
 | `/api/recipes/{id}` | `GET` reads the editor record, `PUT` saves it, and `DELETE` removes it and its references. `/json` downloads it and `/preview` returns the saved card HTML. |
-| `/api/recipes/{id}/card-design` | `GET` reads the photo side, size, and accent override. `PUT` saves them with a change token. |
+| `/api/recipes/{id}/card-design` | `GET` reads the photo side, size, accent color, title accent, and `show_ingredient_forms` (defaults to `true`). `PUT` saves them with a change token. `title_accent` defaults to `auto`. Use `none` or a selection object with its zero-based Unicode `start` position and exact `text`. |
 | `/api/course-colors` | `GET` reads the current palette and original colors. `PUT` sets workspace overrides with a change token. |
 | `/api/recipes/bulk-delete` | `POST` a JSON object with an `ids` array to remove the selected recipes and their references together. Both recipe deletion endpoints return the deleted UUIDs and the before and after tokens of affected libraries. |
 | `/api/cookbooks`, `/api/libraries` | `GET` lists and `POST` creates. `GET` or `PUT` an individual record by its UUID. |
 | `/api/libraries/{id}/recipes` | `POST` a new recipe to save it directly inside that library folder. |
 | `/api/cookbooks/{id}` | `DELETE` removes one saved definition by UUID and returns HTTP 204. |
-| `/api/previews/card`, `/api/previews/book` | `POST` the current document to preview it. For cards, send `image_side`, `layout`, and an optional `accent_color` query parameter to preview a design override. For books, set `sheet` for a particular A4 side. The response includes the selected sheet HTML, `sheet_count`, and a `placement_sheets` array in print order. Set `clamp=true` to use the last sheet when the requested sheet is beyond the book. |
+| `/api/previews/card`, `/api/previews/book` | `POST` the current document to preview it. For cards, use the `image_side`, `layout`, `accent_color`, and `title_accent` query parameters to preview a design override. Send a selection object as JSON in `title_accent`. For books, set `sheet` for a particular A4 side. The response includes the selected sheet HTML, `sheet_count`, and a `placement_sheets` array in print order. Set `clamp=true` to use the last sheet when the requested sheet is beyond the book. |
 | `/api/assets` | `GET` lists registered and folder-added artwork with up to 100 items per request. Use `sort=name`, `sort=width`, or `sort=height` and `direction=asc` or `direction=desc`. `POST /import` sends the original JPEG or PNG bytes. For photo framing, send `framing` as a JSON object in the query with fractional `left`, `top`, `right`, and `bottom` edges. |
 | `/api/assets/{id}/portrait` | `PUT` sends the fractional crop edges in a JSON body and replaces the optimized portrait using the original. |
 | `/api/assets/{id}` | `DELETE` removes the selected asset files, manifest entry, and any entries in saved recipe symbol lists. It returns HTTP 204. |

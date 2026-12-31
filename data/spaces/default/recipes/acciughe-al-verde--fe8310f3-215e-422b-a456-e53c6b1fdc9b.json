@@ -110,9 +110,9 @@
     {
       "name": "Extra Virgin Olive Oil",
       "food_id": "extra-virgin-olive-oil",
-      "quantity": 3,
+      "quantity": 2,
       "unit": "tablespoon",
-      "original_text": "3 tablespoons extra virgin olive oil",
+      "original_text": "2 tablespoons extra virgin olive oil",
       "print_mode": "measured",
       "preparation": null,
       "group": null,
@@ -186,7 +186,7 @@
     "raw_text": "acciughe\nal verde\nIngredients:\n2\nS",
     "sha256": "5521132d05364809c329e8baaac187997ec3ff3eb6856412331f57d0de12ad7e"
   },
-  "status": "draft",
+  "status": "reviewed",
   "created_at": "2026-11-29T21:31:37Z",
-  "updated_at": "2026-12-24T02:03:31.179131Z"
+  "updated_at": "2026-12-24T10:57:43.438735Z"
 }

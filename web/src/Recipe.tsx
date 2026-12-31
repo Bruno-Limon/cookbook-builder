@@ -1,4 +1,4 @@
-import { CookingPot, Download, Save, ShoppingCart, Trash2, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookPlus, CookingPot, Download, Menu, Save, ShoppingCart, Trash2, X } from "lucide-react";
 import { lazy, Suspense, useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { api, apiUrl, json, saveRecord, useResource } from "./api";
@@ -14,8 +14,8 @@ import { PrintButton } from "./Print";
 import { RecipeArtwork, RecipeDetails, RecipeIngredients, RecipeMethod } from "./RecipeFields";
 import { RecipeShoppingDialog } from "./RecipeShopping";
 import { previewRecipeCalories, recipeWithWeightPrintLines, useRecipeCalories, type CalorieState } from "./recipeCalories";
-import type { ArtworkOptions, CardDesign, CourseColors, Ingredient, Library, LibraryRow, PhotoCrop, Recipe, Saved } from "./types";
-import { DiagnosticMessage, Dialog, ErrorBox, PageHeading, TabBar, useDirtyGuard } from "./ui";
+import type { ArtworkOptions, Book, BookRow, CardDesign, CourseColors, Ingredient, Library, LibraryRow, Paged, PhotoCrop, Recipe, RecipeRow, Saved } from "./types";
+import { DiagnosticMessage, Dialog, DisclosureMenu, ErrorBox, PageHeading, TabBar, useDirtyGuard } from "./ui";
 
 const NutritionOverview = lazy(() => import("./NutritionOverview").then(module => ({ default: module.NutritionOverview })));
 const tabs = [
@@ -37,11 +37,21 @@ function blankRecipe(): Recipe {
 export function RecipePage() {
   const { id = "new" } = useParams();
   const location = useLocation();
-  const ingredients = id === "new" ? (location.state as { ingredients?: Ingredient[] } | null)?.ingredients : undefined;
-  return <RecipeWorkspace key={id === "new" ? location.key : id} id={id} initialIngredients={ingredients} />;
+  const isNew = id === "new";
+  const state = location.state as {
+    ingredients?: Ingredient[]; recipeListQuery?: string; recipeListReturnQuery?: string; expandCard?: boolean;
+  } | null;
+  const listQuery = state?.recipeListQuery ?? "";
+  const { data: list } = useResource<Paged<RecipeRow>>(isNew ? null : "/recipes" + listQuery);
+
+  return <RecipeWorkspace key={isNew ? location.key : id} id={id} initialIngredients={isNew ? state?.ingredients : undefined}
+    listQuery={listQuery} listReturnQuery={state?.recipeListReturnQuery} list={list?.items}
+    initiallyExpanded={!isNew && state?.expandCard === true} />;
 }
 
-function RecipeWorkspace({ id, initialIngredients }: { id: string; initialIngredients?: Ingredient[] }) {
+function RecipeWorkspace({ id, initialIngredients, listQuery, listReturnQuery, list, initiallyExpanded }: {
+  id: string; initialIngredients?: Ingredient[]; listQuery: string; listReturnQuery?: string; list?: RecipeRow[]; initiallyExpanded: boolean;
+}) {
   const { t } = useLanguage();
   const isNew = id === "new";
   const navigate = useNavigate();
@@ -67,9 +77,11 @@ function RecipeWorkspace({ id, initialIngredients }: { id: string; initialIngred
   const [busy, setBusy] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [shoppingOpen, setShoppingOpen] = useState(false);
+  const [cookbookOpen, setCookbookOpen] = useState(false);
+  const [addedCookbook, setAddedCookbook] = useState<string>();
   const [cookingRecipe, setCookingRecipe] = useState<Recipe>();
   const [error, setError] = useState<unknown>();
-  const [expanded, setExpanded] = useState(false);
+  const [expanded, setExpanded] = useState(initiallyExpanded);
   const [design, setDesign] = useState(defaultCardDesign);
   const [savedDesign, setSavedDesign] = useState<Saved<CardDesign>>();
   const [photoEdit, setPhotoEdit] = useState<{ id: string; crop: PhotoCrop }>();
@@ -82,11 +94,19 @@ function RecipeWorkspace({ id, initialIngredients }: { id: string; initialIngred
   const savedAppearance = savedDesign?.record ?? defaultCardDesign;
   const photoId = recipe?.images[0]?.asset_id;
   const crop = photoEdit?.id === photoId ? photoEdit?.crop : undefined;
+  const titleAccent = design.title_accent;
+  const titleAccentMatches = typeof titleAccent !== "object" || !recipe ||
+    Array.from(recipe.name).slice(titleAccent.start).join("").startsWith(titleAccent.text);
+  const activeTitleAccent = titleAccentMatches ? titleAccent : "auto";
+  const titleAccentDirty = JSON.stringify(titleAccent) !== JSON.stringify(savedAppearance.title_accent) ||
+    (!titleAccentMatches && recipe?.name !== resource.data?.record.name);
   const nextDesign = {
     ...design, accent_color: invalidColor ? savedAppearance.accent_color : accentColor ?? null,
+    title_accent: activeTitleAccent,
   };
   const designDirty = invalidColor || nextDesign.image_side !== savedAppearance.image_side ||
-    nextDesign.layout !== savedAppearance.layout || nextDesign.accent_color !== savedAppearance.accent_color;
+    nextDesign.layout !== savedAppearance.layout || nextDesign.accent_color !== savedAppearance.accent_color ||
+    nextDesign.show_ingredient_forms !== savedAppearance.show_ingredient_forms || titleAccentDirty;
   const recipeDirty = dirty || recipe !== draft;
   const hasChanges = recipeDirty || designDirty || !!crop;
   const designReady = isNew || (!!savedDesign && !designResource.pending);
@@ -120,6 +140,14 @@ function RecipeWorkspace({ id, initialIngredients }: { id: string; initialIngred
     setDraft(next);
     setDirty(true);
     setError(undefined);
+  }
+
+  function openRecipe(row?: RecipeRow) {
+    if (!row) return;
+    const returnParams = listReturnQuery && new URLSearchParams(listReturnQuery);
+    if (returnParams) returnParams.set("card", row.id);
+    void navigate("/recipes/" + row.id, { state: { recipeListQuery: listQuery,
+      recipeListReturnQuery: returnParams ? "?" + returnParams.toString() : undefined } });
   }
 
   async function save(navigateAfterCreate = true): Promise<string | null> {
@@ -173,25 +201,49 @@ function RecipeWorkspace({ id, initialIngredients }: { id: string; initialIngred
   }
   const course = recipe?.classification.course[0] ?? "";
   const standardColor = palette?.record[course] ?? palette?.fallback ?? "#FF9900";
+  const index = list?.findIndex(row => row.id === recipe?.id) ?? -1;
+  const previous = index > 0 ? list?.[index - 1] : undefined;
+  const next = index >= 0 ? list?.[index + 1] : undefined;
+  const saveReady = !busy && !invalidColor && !!recipe?.name.trim() && !designSavePending;
+  const saveLabel = t(busy ? "saving" : "save");
 
   return <>
     <PageHeading title={recipe?.name || t(isNew ? "newRecipe" : "recipe")}
-      context={recipe ? t(recipeStatusLabels[recipe.status]) : undefined} back={{ to: "/recipes", label: t("recipes") }}
+      context={recipe ? t(recipeStatusLabels[recipe.status]) : undefined}
+      back={{ to: "/recipes" + (listReturnQuery ?? ""), label: t("recipes") }}
+      navigation={!isNew && <nav className="recipe-navigation" aria-label={t("recipeNavigation")}>
+        <button type="button" className="button small" disabled={busy || !previous}
+          title={previous?.name} onClick={() => openRecipe(previous)}>
+          <ArrowLeft size={16} aria-hidden="true" />{t("previousRecipe")}
+        </button>
+        <button type="button" className="button small" disabled={busy || !next}
+          title={next?.name} onClick={() => openRecipe(next)}>
+          {t("nextRecipe")}<ArrowRight size={16} aria-hidden="true" />
+        </button>
+      </nav>}
       actions={recipe && <>
-        <button type="button" className="button" aria-haspopup="dialog"
-          disabled={busy || (!recipe.ingredients.length && !recipe.instructions.length)}
-          onClick={() => setCookingRecipe(recipe)}><CookingPot size={17} aria-hidden="true" />{t("cookingMode")}</button>
-        <PrintButton kind="card" ready={!busy && !invalidColor && !!recipe.name.trim() && !!recipe.images.length && !designSavePending}
-          dirty={canSave} prepare={save} />
-        <button type="button" className="button" aria-haspopup="dialog"
-          disabled={busy || invalidColor || !recipe.name.trim() || !recipe.ingredients.length || designSavePending}
-          onClick={() => { setError(undefined); setShoppingOpen(true); }}><ShoppingCart size={16} aria-hidden="true" />{t("shoppingGenerate")}</button>
-        {!!token && <button type="button" className="button remove" disabled={busy}
-          onClick={() => setConfirmDelete(true)}><Trash2 size={16} />{t("deleteRecipe")}</button>}
-        <button type="button" className="button primary" disabled={busy || invalidColor || !recipe.name.trim() || !canSave || designSavePending}
-          onClick={() => void save()}><Save size={16} />{t(busy ? "saving" : "save")}</button>
+        <button type="button" className="button primary icon-button" aria-label={saveLabel} title={saveLabel}
+          disabled={!saveReady || !canSave} onClick={() => void save()}><Save size={18} aria-hidden="true" /></button>
+        <DisclosureMenu label={t("recipeActions")} indicator={<Menu size={21} aria-hidden="true" />}
+          className="recipe-actions-menu" triggerClassName="icon-button" panelClassName="recipe-actions-panel">
+          {close => <>
+            <button type="button" className="button" aria-haspopup="dialog"
+              disabled={busy || (!recipe.ingredients.length && !recipe.instructions.length)}
+              onClick={() => { close(); setCookingRecipe(recipe); }}><CookingPot size={17} aria-hidden="true" />{t("cookingMode")}</button>
+            <PrintButton kind="card" ready={saveReady && !!recipe.images.length} dirty={canSave} prepare={save} onStarted={close} />
+            <button type="button" className="button" aria-haspopup="dialog" disabled={!saveReady || !recipe.ingredients.length}
+              onClick={() => { close(); setError(undefined); setShoppingOpen(true); }}>
+              <ShoppingCart size={16} aria-hidden="true" />{t("shoppingGenerate")}</button>
+            <button type="button" className="button" aria-haspopup="dialog" disabled={busy || !token}
+              onClick={() => { close(); setAddedCookbook(undefined); setCookbookOpen(true); }}>
+              <BookPlus size={16} aria-hidden="true" />{t("addToCookbook")}</button>
+            {!!token && <button type="button" className="button remove" aria-haspopup="dialog" disabled={busy}
+              onClick={() => { close(); setConfirmDelete(true); }}><Trash2 size={16} />{t("deleteRecipe")}</button>}
+          </>}
+        </DisclosureMenu>
       </>} />
     <ErrorBox error={error ?? resource.error} />
+    {addedCookbook && <p className="notice" role="status">{t("recipeAddedToCookbook", { name: addedCookbook })}</p>}
     {artwork.error != null && <p className="notice error" role="alert">
       {t("artworkLoadFailed")}
     </p>}
@@ -210,7 +262,9 @@ function RecipeWorkspace({ id, initialIngredients }: { id: string; initialIngred
           <fieldset className="editor-body" disabled={busy} key={loadedRevision}>
             {tab === "details" && <>
               {isNew && !token && <RecipeDestination value={destination} onChange={setDestination} />}
-              <RecipeDetails recipe={recipe} update={update} error={error} artwork={artwork.data} calories={calories} />
+              <RecipeDetails recipe={recipe} update={update} error={error} artwork={artwork.data} calories={calories}
+                titleAccent={{ value: activeTitleAccent, disabled: !designReady,
+                  onChange: title_accent => setDesign(current => ({ ...current, title_accent })) }} />
             </>}
             {tab === "ingredients" && <RecipeIngredients recipe={recipe} update={update} error={error} calories={calories} />}
             {tab === "method" && <RecipeMethod recipe={recipe} update={update} error={error} />}
@@ -250,8 +304,10 @@ function RecipeWorkspace({ id, initialIngredients }: { id: string; initialIngred
     {cookingRecipe && <CookingMode recipe={cookingRecipe}
       weights={cookingRecipe === recipe ? calories.data?.ingredients.map(row => row.grams) : undefined}
       onClose={() => setCookingRecipe(undefined)} />}
-    {shoppingOpen && recipe && <RecipeShoppingDialog recipeName={recipe.name} servings={recipe.servings || 1} dirty={canSave} saveError={error}
-      prepare={() => save(false)} onClose={() => {
+    {cookbookOpen && recipe && <RecipeCookbookDialog recipeId={recipe.id} onClose={() => setCookbookOpen(false)}
+      onAdded={title => { setAddedCookbook(title); setCookbookOpen(false); }} />}
+    {shoppingOpen && recipe && <RecipeShoppingDialog sourceName={recipe.name} recipeIds={[recipe.id]}
+      servings={recipe.servings || 1} dirty={canSave} saveError={error} prepare={async () => Boolean(await save(false))} onClose={() => {
         setShoppingOpen(false);
         if (isNew && token && !hasChanges) {
           allowNavigation();
@@ -262,6 +318,58 @@ function RecipeWorkspace({ id, initialIngredients }: { id: string; initialIngred
         void navigate("/shopping-lists/" + listId);
       }} />}
   </>;
+}
+
+function RecipeCookbookDialog({ recipeId, onClose, onAdded }: {
+  recipeId: string; onClose: () => void; onAdded: (title: string) => void;
+}) {
+  const { t } = useLanguage();
+  const formId = useId();
+  const cookbooks = useResource<BookRow[]>("/cookbooks");
+  const [target, setTarget] = useState("");
+  const [title, setTitle] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<unknown>();
+  const canSubmit = !busy && (target ? cookbooks.data?.some(book => book.id === target) : !!title.trim());
+
+  async function add() {
+    if (!canSubmit) return;
+    setBusy(true);
+    setError(undefined);
+    try {
+      const current = target ? await api<Saved<Book>>("/cookbooks/" + target) : undefined;
+      const book = current
+        ? { ...current.record, entries: [...current.record.entries, recipeId] }
+        : { id: crypto.randomUUID(), title: title.trim(), entries: [recipeId] };
+      const result = await saveRecord("cookbooks", book, current?.token);
+      onAdded(result.record.title);
+    } catch (reason) {
+      setError(reason);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return <Dialog title={t("addToCookbook")} onClose={() => { if (!busy) onClose(); }} actions={<>
+    <button className="button" type="button" disabled={busy} onClick={onClose}>{t("cancel")}</button>
+    <button className="button primary" type="submit" form={formId} disabled={!canSubmit}>
+      {t(busy ? "saving" : target ? "addToCookbook" : "createCookbook")}
+    </button>
+  </>}>
+    <form id={formId} className="form-stack" onSubmit={event => { event.preventDefault(); void add(); }}>
+      <label>{t("cookbook")}<select aria-label={t("cookbook")} value={target} disabled={busy} onChange={event => {
+        setTarget(event.target.value);
+        setError(undefined);
+      }}>
+        <option value="">{t("newCookbook")}</option>
+        {cookbooks.data?.map(book => <option key={book.id} value={book.id}>{book.title}</option>)}
+      </select></label>
+      {cookbooks.pending && <p className="muted" role="status">{t("loadingCookbooks")}</p>}
+      {!target && <label>{t("cookbookTitle")}<input value={title} required disabled={busy}
+        onChange={event => { setTitle(event.target.value); setError(undefined); }} /></label>}
+      <ErrorBox error={error ?? cookbooks.error} />
+    </form>
+  </Dialog>;
 }
 
 function RecipeNutritionPanel({ id, calories, onClose }: { id: string; calories: CalorieState; onClose: () => void }) {

@@ -10,7 +10,7 @@
     <figure class="photo">{% if card.photo %}<img src="{{ card.photo }}" alt="{{ card.alt }}">{% endif %}</figure>
     <div class="copy">
       <header class="card-header">
-        <h1 class="title{{ ' accent' if card.card_color and not card.rest }}">{{ card.first }}{% if card.rest %} <span class="accent">{{ card.rest }}</span>{% endif %}</h1>
+        <h1 class="title">{{ card.title_before }}{% if card.title_accent %}<span class="accent">{{ card.title_accent }}</span>{% endif %}{{ card.title_after }}</h1>
         <div class="metadata">
           {% if card.flags %}
           <span class="origins" aria-label="Country and region">
@@ -36,20 +36,9 @@
         </div>
         {% if card.description %}<p class="description">{{ card.description }}</p>{% endif %}
       </header>
-      {% if not double %}
-      <div class="columns">
-        <ul class="ingredients" aria-label="Ingredients">{% for group, text in card.ingredients %}
-          <li>{% if loop.changed(group) and group %}<strong class="group">{{ card.group_labels.get(group, group) }} — </strong>{% endif %}{{ text }}</li>{% endfor %}
-        </ul>
-        <section class="method-column" aria-label="Instructions">
-          <ul class="steps">{% for group, text in card.instructions %}
-            <li>{% if loop.changed(group) and group %}<strong class="group">{{ card.group_labels.get(group, group) }} — </strong>{% endif %}{{ text }}</li>{% endfor %}
-          </ul>
-        </section>
-      </div>
-      {% endif %}
+      {% if not double %}{% include 'cards/columns.html' %}{% endif %}
     </div>
-    {% if double %}{% include 'cards/double.html' %}{% endif %}
+    {% if double %}{% include 'cards/columns.html' %}{% endif %}
   </article>
   {% endfor %}
 </main>

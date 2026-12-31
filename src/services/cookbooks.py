@@ -16,6 +16,7 @@ from src.repositories.card_settings import CardSettingsRepository
 from src.repositories.contracts import Contracts
 from src.repositories.files import MAX_JSON_BYTES, digest, json_bytes
 from src.repositories.nutrition import JsonFoodRepository
+from src.services.ingredient_print import IngredientPrintLines, format_ingredient_line
 from src.services.library import Library
 from src.services.recipe_calories import calculate_calories
 
@@ -28,7 +29,7 @@ class BookPreview:
     placement_sheets: tuple[int, ...]
 
 
-type PreparedRecipe = tuple[PrintableRecipe, RecipePrintText, CalorieAmount | None]
+type PreparedRecipe = tuple[PrintableRecipe, RecipePrintText, CalorieAmount | None, IngredientPrintLines]
 
 
 @dataclass(frozen=True)
@@ -95,7 +96,7 @@ class CookbookBuilder:
     def _print_card(
         self, recipe: PrintableRecipe, text: RecipePrintText, inventory: dict[str, Asset], *,
         require_photo: bool, design: CardDesign, palette: dict[str, str], preview: bool = False,
-        include_photo: bool = True, calculated_calories: CalorieAmount | None,
+        include_photo: bool = True, calculated_calories: CalorieAmount | None, ingredient_lines: IngredientPrintLines,
     ) -> PrintCard:
         photo = recipe.images[0] if include_photo and recipe.images else None
         assets = self.library.assets
@@ -132,19 +133,28 @@ class CookbookBuilder:
         translated = text.language is not None and text.language.lower() != (recipe.language or "").lower()
         photo_alt = photo.alt_text if photo and not translated else None
         return PrintCard(recipe, portrait, photo_alt, flags, icons, text=text, design=design, course_colors=palette,
-                         calculated_calories=calculated_calories)
+                         calculated_calories=calculated_calories, ingredient_lines=ingredient_lines)
 
-    def _card_calories(self, recipe: PrintableRecipe) -> CalorieAmount | None:
-        if recipe.calories is not None or not any(row.food_id for row in recipe.ingredients):
-            return None
-        return calculate_calories(recipe.ingredients, self.foods.snapshot().entries).total
+    def _prepare_recipe(
+        self, recipe: PrintableRecipe, text: RecipePrintText, foods: Mapping[str, FoodEntry] | None = None,
+    ) -> PreparedRecipe:
+        linked = any(row.food_id for row in recipe.ingredients)
+        if foods is None:
+            foods = self.foods.snapshot().entries if linked else {}
+        ingredients = tuple(
+            (group, format_ingredient_line(line, row, foods.get(row.food_id) if row.food_id else None))
+            for row, (group, line) in zip(recipe.ingredients, text.ingredients, strict=True)
+        )
+        calories = calculate_calories(recipe.ingredients, foods).total if linked and recipe.calories is None else None
+        return recipe, text, calories, ingredients
 
     def build_card(self, recipe_id: str, renderer: ClassicRenderer, *, language: str | None = None) -> bytes:
         recipe, text = self._recipe_for_print(recipe_id, language)
+        recipe, text, calories, ingredients = self._prepare_recipe(recipe, text)
         settings = self.settings.read()
         card = self._print_card(recipe, text, self.library.assets.card_inventory(recipe.origins), require_photo=True,
                                 design=settings.recipes.get(recipe.id, CardDesign()), palette=settings.palette(),
-                                calculated_calories=self._card_calories(recipe))
+                                calculated_calories=calories, ingredient_lines=ingredients)
         return renderer.render(text.name, [card], single=True)
 
     def build(self, book: Book, renderer: ClassicRenderer, *, language: str | None = None) -> bytes:
@@ -161,10 +171,11 @@ class CookbookBuilder:
         inventory = assets.card_inventory(recipe.origins)
         design = settings.recipes.get(recipe.id, CardDesign())
         if appearance is not None:
-            design = design.model_copy(update=appearance.model_dump())
-        card = self._print_card(recipe, recipe.print_text(), inventory, require_photo=False,
+            design = design.with_appearance(appearance)
+        recipe, text, calories, ingredients = self._prepare_recipe(recipe, recipe.print_text())
+        card = self._print_card(recipe, text, inventory, require_photo=False,
                                 design=design, palette=settings.palette(), preview=True,
-                                calculated_calories=self._card_calories(recipe))
+                                calculated_calories=calories, ingredient_lines=ingredients)
         photo_sources = None
         if recipe.images:
             asset_id = recipe.images[0].asset_id
@@ -238,8 +249,7 @@ class CookbookBuilder:
             except MissingTranslation as exc:
                 missing.extend(exc.details)
             else:
-                calories = None if recipe.calories is not None else calculate_calories(recipe.ingredients, foods).total
-                recipes[recipe_id] = recipe, text, calories
+                recipes[recipe_id] = self._prepare_recipe(recipe, text, foods)
         if language is not None and missing:
             raise MissingTranslation(language, missing)
         return recipes
@@ -250,7 +260,7 @@ class CookbookBuilder:
     ) -> Iterator[PrintCard]:
         palette = settings.palette()
         for recipe_id in entries:
-            recipe, text, calories = recipes[recipe_id]
+            recipe, text, calories, ingredients = recipes[recipe_id]
             yield self._print_card(recipe, text, inventory, require_photo=False,
                                    design=settings.recipes.get(recipe_id, CardDesign()), palette=palette,
-                                   include_photo=include_photos, calculated_calories=calories)
+                                   include_photo=include_photos, calculated_calories=calories, ingredient_lines=ingredients)

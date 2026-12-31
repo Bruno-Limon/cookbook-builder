@@ -71,7 +71,7 @@ body { color: var(--ink); font-family: var(--sans); print-color-adjust: exact }
   overflow-wrap: anywhere;
   margin: 0;
 }
-.title .accent, .title.accent { color: var(--accent) }
+.title .accent { color: var(--accent) }
 .metadata {
   display: flex; flex-wrap: wrap; align-items: center;
   column-gap: 2.4mm; row-gap: 1mm; margin-top: 1.8mm;
@@ -105,11 +105,19 @@ body { color: var(--ink); font-family: var(--sans); print-color-adjust: exact }
   margin-top: 2.5mm; border-top: .22mm solid var(--keyline); padding-top: 2mm;
 }
 .columns ul { margin: 0; min-width: 0; padding: 0 0 0 2.65mm }
-.columns > .ingredients { padding-right: 3mm }
+.ingredient-column { min-width: 0; padding-right: 3mm }
 .method-column { min-width: 0; padding-left: 5mm; border-left: .2mm solid var(--keyline) }
 .columns li { overflow-wrap: anywhere }
 .columns li + li { margin-top: .19mm }
 .columns li::marker { color: var(--accent); content: "\2022\2002" }
+.ingredient-form { font-size: .82em; color: #695b50 }
+.columns .group-title {
+  font: 700 var(--body)/1.12 var(--sans);
+  color: var(--accent);
+  margin: 2mm 0 1mm;
+  overflow-wrap: anywhere;
+}
+.columns .group-title:first-child { margin-top: 0 }
 
 .card.double {
   height: 198mm;
@@ -124,11 +132,4 @@ body { color: var(--ink); font-family: var(--sans); print-color-adjust: exact }
   margin: 0 0 0 6mm;
 }
 .double.image-right .columns { margin: 0 6mm 0 0 }
-.double .ingredient-column { min-width: 0; padding-right: 5mm }
-.double .group-title {
-  font: 700 var(--body)/1.12 var(--sans);
-  color: var(--accent);
-  margin: 2mm 0 1mm;
-  overflow-wrap: anywhere;
-}
-.double .group-title:first-child { margin-top: 0 }
+.double .ingredient-column { padding-right: 5mm }

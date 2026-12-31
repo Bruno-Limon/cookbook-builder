@@ -10,17 +10,58 @@ export const optional = (value: string) => value === "" ? null : value;
 export const numeric = (value: string) => value === "" ? null : Number(value);
 export const truth = (value: string) => value === "" ? null : value === "true";
 
-export function PageHeading({ title, back, context, actions }: {
-  title: string; back?: { to: string; label: string }; context?: string; actions?: ReactNode;
+export function PageHeading({ title, back, context, navigation, actions }: {
+  title: string; back?: { to: string; label: string }; context?: string; navigation?: ReactNode; actions?: ReactNode;
 }) {
+  const backLink = back && <Link className="back" to={back.to}><ArrowLeft size={15} />{back.label}</Link>;
   return <header className="page-heading">
+    {navigation && <div className="page-heading-navigation">{backLink}{navigation}</div>}
     <div className="page-heading-title">
-      {back && <Link className="back" to={back.to}><ArrowLeft size={15} />{back.label}</Link>}
+      {!navigation && backLink}
       {context && <p className="muted context">{context}</p>}
       <h1>{title}</h1>
     </div>
     {actions && <div className="actions">{actions}</div>}
   </header>;
+}
+
+export function DisclosureMenu({ label, indicator, className, triggerClassName, panelClassName, children }: {
+  label: string; indicator: ReactNode; className?: string; triggerClassName: string; panelClassName: string;
+  children: (close: () => void) => ReactNode;
+}) {
+  const [open, setOpen] = useState(false);
+  const menu = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const panelId = useId();
+
+  function close() {
+    setOpen(false);
+    trigger.current?.focus();
+  }
+
+  useEffect(() => {
+    if (!open) return;
+    function dismiss(event: PointerEvent) {
+      if (event.target instanceof Node && !menu.current?.contains(event.target)) setOpen(false);
+    }
+    document.addEventListener("pointerdown", dismiss);
+    return () => document.removeEventListener("pointerdown", dismiss);
+  }, [open]);
+
+  return <div ref={menu} className={className} onBlur={event => {
+    if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+  }} onKeyDown={event => {
+    if (open && event.key === "Escape") {
+      event.preventDefault();
+      close();
+    }
+  }}>
+    <button ref={trigger} className={triggerClassName} type="button" aria-label={label}
+      aria-controls={open ? panelId : undefined} aria-expanded={open} onClick={() => setOpen(current => !current)}>
+      {indicator}
+    </button>
+    {open && <div id={panelId} className={"popover " + panelClassName} role="group" aria-label={label}>{children(close)}</div>}
+  </div>;
 }
 
 export function ErrorBox({ error }: { error: unknown }) {
@@ -94,10 +135,17 @@ export function Pagination({ page, total, size, onPage }: {
   </div>;
 }
 
-export function PageControl({ page, pages, onPage, sheets = false }: {
-  page: number; pages: number; onPage: (page: number) => void; sheets?: boolean;
+const pageControlLabels = {
+  results: ["resultPagination", "previousResults", "pageNumberInput", "nextResults"],
+  sheets: ["sheetPagination", "previousSheet", "sheetNumberInput", "nextSheet"],
+  recipes: ["recipeNavigation", "previousRecipe", "recipeNumberInput", "nextRecipe"],
+} as const;
+
+export function PageControl({ page, pages, onPage, kind = "results" }: {
+  page: number; pages: number; onPage: (page: number) => void; kind?: keyof typeof pageControlLabels;
 }) {
   const { t, number } = useLanguage();
+  const [groupLabel, previousLabel, inputLabel, nextLabel] = pageControlLabels[kind];
   const totalId = useId();
   const [draft, setDraft] = useState<string>();
   useEffect(() => { setDraft(undefined); }, [page]);
@@ -110,11 +158,11 @@ export function PageControl({ page, pages, onPage, sheets = false }: {
     if (next !== page) onPage(next);
   }
 
-  return <div className="page-control" role="group" aria-label={t(sheets ? "sheetPagination" : "resultPagination")}>
-    <button className="icon-button" type="button" aria-label={t(sheets ? "previousSheet" : "previousResults")}
+  return <div className="page-control" role="group" aria-label={t(groupLabel)}>
+    <button className="icon-button" type="button" aria-label={t(previousLabel)}
       disabled={page <= 1} onClick={() => onPage(page - 1)}><ChevronLeft size={18} /></button>
     <input type="text" inputMode="numeric" enterKeyHint="go" autoComplete="off"
-      aria-label={t(sheets ? "sheetNumberInput" : "pageNumberInput")} aria-describedby={totalId}
+      aria-label={t(inputLabel)} aria-describedby={totalId}
       value={draft ?? String(page)} readOnly={pages === 1}
       style={{ width: `calc(${String(pages).length}ch + 1.25rem)` }}
       onFocus={event => event.currentTarget.select()} onChange={event => setDraft(event.currentTarget.value)}
@@ -129,7 +177,7 @@ export function PageControl({ page, pages, onPage, sheets = false }: {
         }
       }} />
     <span id={totalId} className="muted">/ {number(pages)}</span>
-    <button className="icon-button" type="button" aria-label={t(sheets ? "nextSheet" : "nextResults")}
+    <button className="icon-button" type="button" aria-label={t(nextLabel)}
       disabled={page >= pages} onClick={() => onPage(page + 1)}><ChevronRight size={18} /></button>
   </div>;
 }

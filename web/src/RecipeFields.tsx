@@ -11,11 +11,13 @@ import { RecipeFoodField } from "./IngredientPicker";
 import type { MessageKey } from "./messages";
 import type { CalorieState } from "./recipeCalories";
 import { formatTimerDuration, TimerForm } from "./TimerForm";
-import type { ArtworkOptions, Asset, Dietary, Ingredient, Instruction, InstructionTimer, Options, Origin, Recipe, Source } from "./types";
+import type { ArtworkOptions, Asset, Dietary, Ingredient, Instruction, InstructionTimer, Options, Origin, Recipe, Source,
+  TitleAccent, TitleAccentSelection } from "./types";
 import { FieldError, MoveButtons, moved, numeric, optional, Thumbnail, truth } from "./ui";
 
 type RecipeFieldsProps = { recipe: Recipe; update: (next: Recipe) => void; error: unknown };
 type ArtworkFieldsProps = RecipeFieldsProps & { artwork?: ArtworkOptions };
+type TitleAccentField = { value: TitleAccent; onChange: (value: TitleAccent) => void; disabled: boolean };
 
 function withDietary(recipe: Recipe, field: keyof Dietary, value: Dietary[keyof Dietary], icon?: string): Recipe {
   return {
@@ -37,7 +39,43 @@ function ListText({ title, values, onChange, multiline = false }: {
     : <input value={text} onChange={event => edit(event.target.value)} />}</label>;
 }
 
-export function RecipeDetails({ recipe, update, error, artwork, calories }: ArtworkFieldsProps & { calories: CalorieState }) {
+function RecipeNameField({ name, onChange, error, accent }: {
+  name: string; onChange: (value: string) => void; error: unknown; accent: TitleAccentField;
+}) {
+  const { t } = useLanguage();
+  const hintId = useId();
+  const [selection, setSelection] = useState<TitleAccentSelection>();
+
+  function readSelection(input: HTMLInputElement) {
+    const start = input.selectionStart ?? 0;
+    const text = input.value.slice(start, input.selectionEnd ?? start);
+    // The browser reports UTF-16 offsets. The renderer indexes Unicode code points.
+    setSelection(text.trim() ? { start: Array.from(input.value.slice(0, start)).length, text } : undefined);
+  }
+
+  return <div className="recipe-name-field">
+    <label>{t("recipeName")}<input value={name} aria-describedby={hintId}
+      onSelect={event => readSelection(event.currentTarget)} onChange={event => {
+        setSelection(undefined);
+        onChange(event.target.value);
+      }} />
+      <FieldError error={error} path={["name"]} /></label>
+    <div className="recipe-title-accent" role="group" aria-label={t("titleAccent")}>
+      <button type="button" className="button small" disabled={accent.disabled || !selection}
+        onClick={() => selection && accent.onChange(selection)}>{t("accentSelection")}</button>
+      <button type="button" className="button small" disabled={accent.disabled}
+        aria-pressed={accent.value === "auto"} onClick={() => accent.onChange("auto")}>{t("automatic")}</button>
+      <button type="button" className="button small" disabled={accent.disabled}
+        aria-pressed={accent.value === "none"} onClick={() => accent.onChange("none")}>{t("noTitleAccent")}</button>
+    </div>
+    <small className="muted" id={hintId} aria-live="polite">{typeof accent.value === "object"
+      ? t("titleAccentSelected", { text: accent.value.text }) : t("titleAccentHelp")}</small>
+  </div>;
+}
+
+export function RecipeDetails({ recipe, update, error, artwork, calories, titleAccent }: ArtworkFieldsProps & {
+  calories: CalorieState; titleAccent: TitleAccentField;
+}) {
   const { t, country, quantity } = useLanguage();
   const { data: options } = useResource<Options>("/options");
   const [enteringCategory, setEnteringCategory] = useState(false);
@@ -56,8 +94,7 @@ export function RecipeDetails({ recipe, update, error, artwork, calories }: Artw
     update({ ...recipe, origins: next.country || next.region || otherOrigins.length ? [next, ...otherOrigins] : [] });
   }
   return <div className="form-stack">
-    <label>{t("recipeName")}<input value={recipe.name} onChange={event => update({ ...recipe, name: event.target.value })} />
-      <FieldError error={error} path={["name"]} /></label>
+    <RecipeNameField name={recipe.name} onChange={name => update({ ...recipe, name })} error={error} accent={titleAccent} />
     <label>{t("description")}<textarea aria-label={t("description")} rows={3} value={recipe.description ?? ""}
       onChange={event => update({ ...recipe, description: optional(event.target.value) })} /></label>
     <div className="form-grid">

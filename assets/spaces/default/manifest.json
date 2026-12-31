@@ -3416,6 +3416,27 @@
       }
     },
     {
+      "path": "img/original/chimichurri-octopus--11379baf5a1abe9ad972e9c50687864d4cf02e92dc2742f67af2fa03053c50f8.jpg",
+      "sha256": "11379baf5a1abe9ad972e9c50687864d4cf02e92dc2742f67af2fa03053c50f8",
+      "media_type": "image/jpeg",
+      "width": 800,
+      "height": 800,
+      "byte_size": 325303,
+      "id": "img-11379baf5a1abe9ad972e9c50687864d4cf02e92dc2742f67af2fa03053c50f8",
+      "rights": null,
+      "attribution": null,
+      "variants": {
+        "portrait-v1": {
+          "path": "img/optimized/chimichurri-octopus--img-11379baf5a1abe9ad972e9c50687864d4cf02e92dc2742f67af2fa03053c50f8-portrait-v1-center.jpg",
+          "sha256": "20263f34bb6be4194f1e75a75835bc9885ef235b8593a3b19cbcfe6bbcebd96f",
+          "media_type": "image/jpeg",
+          "width": 460,
+          "height": 759,
+          "byte_size": 139881
+        }
+      }
+    },
+    {
       "path": "img/original/buffalo-hot-wings.png",
       "sha256": "125f325e9ab97d0a93e150c3c083097c326a69c52ae7679f8df37c2e79cff0ad",
       "media_type": "image/png",
@@ -6140,6 +6161,27 @@
       }
     },
     {
+      "path": "img/original/blini--4e936eb65bf1eb0525afd2dab46b559801bb59b918ead33fc374c50b49a29eaf.jpg",
+      "sha256": "4e936eb65bf1eb0525afd2dab46b559801bb59b918ead33fc374c50b49a29eaf",
+      "media_type": "image/jpeg",
+      "width": 1200,
+      "height": 1600,
+      "byte_size": 434555,
+      "id": "img-4e936eb65bf1eb0525afd2dab46b559801bb59b918ead33fc374c50b49a29eaf",
+      "rights": null,
+      "attribution": null,
+      "variants": {
+        "portrait-v1": {
+          "path": "img/optimized/blini--img-4e936eb65bf1eb0525afd2dab46b559801bb59b918ead33fc374c50b49a29eaf-portrait-v1-center.jpg",
+          "sha256": "b82ea75f69bc46a8ec730bee1585fb20ca91e74cea2100e491dc0da55e9b1f0b",
+          "media_type": "image/jpeg",
+          "width": 620,
+          "height": 1023,
+          "byte_size": 153946
+        }
+      }
+    },
+    {
       "path": "img/original/scialatielli-ai-frutti-di-mare.png",
       "sha256": "4f347f734be6217e08888964d0ae06249088b253fdd0c49bdf6a24b316623076",
       "media_type": "image/png",
@@ -8633,6 +8675,27 @@
       }
     },
     {
+      "path": "img/original/carpaccio-di-agrumi-e-pesce-spada--9b3edac2f98731993e2da3344b755f068bd2a5d0a373d27c44a4199b75301a4c.jpg",
+      "sha256": "9b3edac2f98731993e2da3344b755f068bd2a5d0a373d27c44a4199b75301a4c",
+      "media_type": "image/jpeg",
+      "width": 1154,
+      "height": 1536,
+      "byte_size": 177436,
+      "id": "img-9b3edac2f98731993e2da3344b755f068bd2a5d0a373d27c44a4199b75301a4c",
+      "rights": null,
+      "attribution": null,
+      "variants": {
+        "portrait-v1": {
+          "path": "img/optimized/carpaccio-di-agrumi-e-pesce-spada--img-9b3edac2f98731993e2da3344b755f068bd2a5d0a373d27c44a4199b75301a4c-portrait-v1-center.jpg",
+          "sha256": "c41b4f7e89f57132f8d1365517fe227f8cbb992eb87760f5cbf5d3f739b25ed5",
+          "media_type": "image/jpeg",
+          "width": 660,
+          "height": 1089,
+          "byte_size": 178598
+        }
+      }
+    },
+    {
       "path": "img/original/fabada-asturiana.png",
       "sha256": "9c14705db8f6d9c51c1f82f5f8945a38557ce33ea94502686fa0e7e0a28beb07",
       "media_type": "image/png",
@@ -8956,6 +9019,27 @@
           "width": 384,
           "height": 576,
           "byte_size": 93017
+        }
+      }
+    },
+    {
+      "path": "img/original/spaghetti-ai-gamberoni--a5ae536eca91f50478c0b3ecc0fadbf254c581bb0b5920435608998c307450f9.jpg",
+      "sha256": "a5ae536eca91f50478c0b3ecc0fadbf254c581bb0b5920435608998c307450f9",
+      "media_type": "image/jpeg",
+      "width": 1200,
+      "height": 800,
+      "byte_size": 344517,
+      "id": "img-a5ae536eca91f50478c0b3ecc0fadbf254c581bb0b5920435608998c307450f9",
+      "rights": null,
+      "attribution": null,
+      "variants": {
+        "portrait-v1": {
+          "path": "img/optimized/spaghetti-ai-gamberoni--img-a5ae536eca91f50478c0b3ecc0fadbf254c581bb0b5920435608998c307450f9-portrait-v1-center.jpg",
+          "sha256": "0915ae36fc55310e6be898a1f767fbd8810b733903885f87b4d717780120627c",
+          "media_type": "image/jpeg",
+          "width": 400,
+          "height": 660,
+          "byte_size": 75201
         }
       }
     },

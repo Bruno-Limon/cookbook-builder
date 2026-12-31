@@ -21,6 +21,8 @@ from src.repositories.files import atomic_write, digest, filename_slug, json_byt
 
 MAX_IMAGE_BYTES = 32 * 1024 * 1024
 MAX_PIXELS = 24_000_000
+STORED_IMAGE_FORMATS = ("JPEG", "PNG")
+PHOTO_UPLOAD_FORMATS = (*STORED_IMAGE_FORMATS, "AVIF", "WEBP")
 PORTRAIT = "portrait-v1"
 CARD_PORTRAIT_RATIO = (20, 33)  # 60 × 99 mm on a single card.
 DIETARY_ICON_PATHS = {
@@ -130,18 +132,42 @@ def flag_key(value: str) -> str:
     return re.sub(r"[^a-z0-9]", "", normalize("NFKD", value).casefold())
 
 
-def inspect_image(data: bytes, path: str) -> ImageFile:
+def _convert_photo_upload(image: Image.Image) -> bytes:
+    if getattr(image, "is_animated", False):
+        raise CookbookError("Choose a still photo for upload.")
+    oriented = ImageOps.exif_transpose(image)
+    profile = oriented.info.get("icc_profile")
+    with BytesIO() as output:
+        if oriented.has_transparency_data:
+            oriented.convert("RGBA").save(output, format="PNG", icc_profile=profile)
+        else:
+            oriented.convert("RGB").save(output, format="JPEG", quality=95, icc_profile=profile)
+        return output.getvalue()
+
+
+def _read_image(data: bytes, path: str, *, photo_upload: bool = False) -> ResolvedImage:
     if len(data) > MAX_IMAGE_BYTES:
         raise CookbookError(f"image exceeds the {MAX_IMAGE_BYTES}-byte limit: {path}")
+    formats = PHOTO_UPLOAD_FORMATS if photo_upload else STORED_IMAGE_FORMATS
     try:
         with Image.open(BytesIO(data)) as im:
-            if im.format not in ("PNG", "JPEG") or im.width * im.height > MAX_PIXELS:
-                raise CookbookError(f"choose a PNG or JPEG with at most {MAX_PIXELS:,} pixels: {path}")
-            im.verify()
-            return ImageFile(path=path, sha256=digest(data), media_type=Image.MIME[im.format],
-                             width=im.width, height=im.height, byte_size=len(data))
+            if im.format not in formats:
+                raise CookbookError(f"unsupported image format (use {' / '.join(formats)}): {path}")
+            if im.width * im.height > MAX_PIXELS:
+                raise CookbookError(f"image exceeds the {MAX_PIXELS:,}-pixel limit: {path}")
+            if im.format in STORED_IMAGE_FORMATS:
+                im.verify()
+                metadata = ImageFile(path=path, sha256=digest(data), media_type=Image.MIME[im.format],
+                                     width=im.width, height=im.height, byte_size=len(data))
+                return ResolvedImage(metadata, data)
+            converted = _convert_photo_upload(im)
     except (UnidentifiedImageError, OSError, Image.DecompressionBombError, SyntaxError) as exc:
         raise CookbookError(f"invalid or unreadable image: {path}") from exc
+    return ResolvedImage(inspect_image(converted, path), converted)
+
+
+def inspect_image(data: bytes, path: str) -> ImageFile:
+    return _read_image(data, path).metadata
 
 
 @lru_cache(maxsize=512)
@@ -322,19 +348,20 @@ class AssetStore:
         return self._register_portrait(original, data, focus, crop_box).id
 
     def preview_photo(self, data: bytes, focus: str, crop_box: tuple[int, int, int, int] | None) -> ResolvedImage:
-        inspect_image(data, "upload")
-        variant, encoded = _portrait(data, "preview.jpg", focus, crop_box)
+        upload = _read_image(data, "upload", photo_upload=True)
+        variant, encoded = _portrait(upload.content, "preview.jpg", focus, crop_box)
         return ResolvedImage(variant, encoded)
 
     def import_photo(
         self, data: bytes, label: str, focus: str, crop_box: tuple[int, int, int, int] | None, *,
         rights: str | None, attribution: str | None, framing: PhotoCrop | None = None,
     ) -> Asset:
-        original = inspect_image(data, "upload")
+        upload = _read_image(data, "upload", photo_upload=True)
+        original = upload.metadata
         ext = "jpg" if original.media_type == "image/jpeg" else "png"
         prefix = filename_slug(label, fallback="photo")[:60]
         original = original.model_copy(update={"path": f"img/original/{prefix}--{original.sha256}.{ext}"})
-        return self._register_portrait(original, data, focus, crop_box, imported=True,
+        return self._register_portrait(original, upload.content, focus, crop_box, imported=True,
                                        rights=rights, attribution=attribution, framing=framing)
 
     def prepare_photo(self, asset_id: str) -> Asset:

@@ -1,11 +1,12 @@
 from io import BytesIO
+import json
 import os
 from pathlib import Path
 import re
 import socket
 from threading import Thread
 from time import monotonic, sleep
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 import pytest
 import pypdfium2 as pdfium
@@ -50,8 +51,19 @@ def local_app(workspace):
             thread.join(12)
 
 
+def recipe_action(page, name, menu_label="Recipe actions"):
+    trigger = page.get_by_role("button", name=menu_label, exact=True)
+    expect(trigger).to_be_visible()
+    if trigger.get_attribute("aria-expanded") != "true":
+        trigger.click()
+    return page.get_by_role("group", name=menu_label, exact=True).get_by_role("button", name=name, exact=True)
+
+
 def assert_pdf(page, size, width, height, output):
-    page.get_by_role("button", name="Print PDF", exact=True).click()
+    if "/recipes/" in page.url:
+        recipe_action(page, "Print PDF").click()
+    else:
+        page.get_by_role("button", name="Print PDF", exact=True).click()
     page.get_by_role("button", name="Generate PDF", exact=True).click()
     expect(page.get_by_text("PDF ready", exact=True)).to_be_visible(timeout=25000)
     link = page.get_by_role("link", name="Download", exact=True)
@@ -354,8 +366,7 @@ def test_cooking_mode_scales_ingredients_and_guides_steps_on_mobile(local_app, w
             pytest.skip(f"Install the browser used by Playwright or set COOKBOOK_TEST_BROWSER. {exc}")
         page = browser.new_page(viewport={"width": 360, "height": 720}, is_mobile=True, has_touch=True)
         page.goto(f"{url}/recipes/{recipe.id}")
-        start = page.get_by_role("button", name="Cooking mode", exact=True)
-        start.click()
+        recipe_action(page, "Cooking mode").click()
         dialog = page.get_by_role("dialog", name="Cooking mode", exact=True)
         ingredients = dialog.get_by_role("region", name="Ingredients", exact=True)
         method = dialog.get_by_role("region", name="Method", exact=True)
@@ -417,7 +428,7 @@ def test_cooking_mode_scales_ingredients_and_guides_steps_on_mobile(local_app, w
         assert workspace.recipes.get(recipe.id).document() == before
 
         page.get_by_label("Recipe name", exact=True).fill("An edited recipe")
-        start.click()
+        recipe_action(page, "Cooking mode").click()
         expect(dialog.get_by_role("heading", name="An edited recipe", exact=True)).to_be_visible()
         expect(servings).to_have_value("2")
         expect(ingredients.get_by_role("checkbox").first).not_to_be_checked()
@@ -428,7 +439,7 @@ def test_cooking_mode_scales_ingredients_and_guides_steps_on_mobile(local_app, w
 
         old_recipe = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
         old_recipe.goto(f"{url}/recipes/{legacy.id}")
-        old_recipe.get_by_role("button", name="Cooking mode", exact=True).click()
+        recipe_action(old_recipe, "Cooking mode").click()
         old_dialog = old_recipe.get_by_role("dialog", name="Cooking mode", exact=True)
         expect(old_dialog.get_by_label("Servings", exact=True)).to_have_value("1")
         expect(old_dialog.get_by_text("No serving count recorded. Recipe amounts treated as 1 serving.", exact=True)).to_be_visible()
@@ -494,7 +505,7 @@ def test_counted_ingredient_editor_cooking_mode_and_grocery_quantities(local_app
         expect(weight).to_have_text("7 g")
         expect(row.get_by_label("Ingredient calories", exact=True)).to_have_text("14 kcal")
 
-        page.get_by_role("button", name="Cooking mode", exact=True).click()
+        recipe_action(page, "Cooking mode").click()
         cooking = page.get_by_role("dialog", name="Cooking mode", exact=True)
         servings = cooking.get_by_label("Servings", exact=True)
         servings.fill("2")
@@ -510,7 +521,7 @@ def test_counted_ingredient_editor_cooking_mode_and_grocery_quantities(local_app
         saved = workspace.recipes.get(recipe.id).ingredients[1]
         assert saved.quantity == 1 and saved.unit == "clove" and saved.grams_override is None
         assert saved.original_text == "1 garlic clove"
-        page.get_by_role("button", name="Cooking mode", exact=True).click()
+        recipe_action(page, "Cooking mode").click()
         servings.fill("2")
         expect(garlic_line.get_by_text("2 garlic cloves", exact=True)).to_be_visible()
         expect(garlic_line.locator(".cooking-amount")).to_have_text("10 g")
@@ -522,7 +533,7 @@ def test_counted_ingredient_editor_cooking_mode_and_grocery_quantities(local_app
         expect(garlic_line.locator(".cooking-amount")).to_have_text("7.5 g")
         cooking.get_by_role("button", name="Close dialog", exact=True).click()
 
-        page.get_by_role("button", name="Generate shopping list", exact=True).click()
+        recipe_action(page, "Generate shopping list").click()
         dialog = page.get_by_role("dialog", name="Generate shopping list", exact=True)
         dialog.get_by_label("Servings", exact=True).fill("2.5")
         dialog.get_by_label("List name", exact=True).fill("Garlic groceries")
@@ -539,6 +550,7 @@ def test_counted_ingredient_editor_cooking_mode_and_grocery_quantities(local_app
 def test_ingredient_print_formats_follow_amounts_and_weights(local_app, workspace, sample):
     garlic = workspace.foods.create(FoodInput(name="Garlic", grams_per_unit={"clove": 5}, nutrients=Nutrients(energy_kcal=200)))
     oil = workspace.foods.create(FoodInput(name="Test oil", grams_per_ml=.8))
+    milk = workspace.foods.create(FoodInput(name="Milk", form="Whole", grams_per_ml=1))
     onion = workspace.foods.create(FoodInput(name="Onion"))
     line = sample["ingredients"][0]
     recipe = workspace.recipes.create(workspace.recipes.contracts.recipe({
@@ -546,6 +558,8 @@ def test_ingredient_print_formats_follow_amounts_and_weights(local_app, workspac
             {**line, "name": garlic.name, "food_id": garlic.id, "quantity": 2, "unit": "clove", "original_text": "2 cloves garlic"},
             {**line, "name": "Flour", "quantity": 40, "original_text": "40 g flour"},
             {**line, "name": oil.name, "food_id": oil.id, "quantity": 3, "unit": "ml", "original_text": "3 ml test oil"},
+            {**line, "name": milk.name, "food_id": milk.id, "quantity": 0.5, "unit": "teaspoon",
+             "original_text": "0.5 teaspoons milk", "print_mode": "measured"},
             {**line, "name": onion.name, "food_id": onion.id, "quantity": 1, "unit": "piece", "original_text": "1 onion"},
         ],
     }))
@@ -622,6 +636,12 @@ def test_ingredient_print_formats_follow_amounts_and_weights(local_app, workspac
         rows.nth(2).get_by_role("button", name="3 ml test oil", exact=True).click()
         rows.nth(2).get_by_role("button", name="Use weight", exact=True).click()
         expect(rows.nth(2).get_by_label("Print", exact=True)).to_have_value("2.4 g test oil")
+        card = page.frame_locator('iframe[title="Printable recipe card"]')
+        expect(card.get_by_text("1/2 teaspoon milk (Whole)", exact=True)).to_be_visible()
+        milk_row = rows.nth(3)
+        milk_row.get_by_role("button", name="0.5 teaspoons milk", exact=True).click()
+        milk_row.get_by_label("Amount", exact=True).fill("0.33")
+        expect(card.get_by_text("1/3 teaspoon milk (Whole)", exact=True)).to_be_visible()
         rows.last.get_by_role("button", name="1 onion", exact=True).click()
         expect(rows.last.get_by_role("button", name="Use weight", exact=True)).to_be_disabled()
         expect(rows.last.get_by_role("button", name="Use measured amount", exact=True)).to_be_enabled()
@@ -648,6 +668,8 @@ def test_ingredient_print_formats_follow_amounts_and_weights(local_app, workspac
         assert record.ingredients[0].quantity.min == 2 and record.ingredients[0].quantity.max == 3
         assert record.ingredients[1].print_mode == "weight"
         assert record.ingredients[2].original_text == "2.4 g test oil"
+        assert record.ingredients[3].quantity == 0.33
+        assert record.ingredients[3].original_text == "0.33 teaspoons milk"
         page.unroute("**/api/previews/calories?*", hold_weight_preview)
         page.reload()
         ingredients.click()
@@ -709,7 +731,7 @@ def test_cooking_mode_timers_and_screen_wake_lock(local_app, workspace, sample):
             };
         """)
         page.goto(f"{url}/recipes/{recipe.id}")
-        page.get_by_role("button", name="Cooking mode", exact=True).click()
+        recipe_action(page, "Cooking mode").click()
         dialog = page.get_by_role("dialog", name="Cooking mode", exact=True)
         wake = dialog.get_by_role("button", name="Keep screen awake", exact=True)
         expect(dialog.get_by_text("Screen stays on", exact=True)).to_be_visible()
@@ -801,7 +823,7 @@ def test_cooking_mode_timers_and_screen_wake_lock(local_app, workspace, sample):
         assert page.evaluate("window.cookingAudio.closed")
         page.evaluate('Object.defineProperty(navigator, "wakeLock", { value: undefined })')
         pick_sidebar_option(page, "Language", "Italiano")
-        page.get_by_role("button", name="Modalità cucina", exact=True).click()
+        recipe_action(page, "Modalità cucina", "Azioni della ricetta").click()
         localized = page.get_by_role("dialog", name="Modalità cucina", exact=True)
         expect(localized.get_by_role("button", name="Mantieni lo schermo acceso", exact=True)).to_be_disabled()
         expect(localized.get_by_text("Lo schermo potrebbe spegnersi", exact=True)).to_be_visible()
@@ -838,8 +860,7 @@ def test_cooking_mode_preloads_compact_step_timers_and_extends_them(local_app, w
             pytest.skip(f"Install the browser used by Playwright or set COOKBOOK_TEST_BROWSER. {exc}")
         page = browser.new_page(viewport={"width": 1280, "height": 850})
         page.goto(f"{url}/recipes/{recipe.id}")
-        start = page.get_by_role("button", name="Cooking mode", exact=True)
-        start.click()
+        recipe_action(page, "Cooking mode").click()
         dialog = page.get_by_role("dialog", name="Cooking mode", exact=True)
         method = dialog.get_by_role("region", name="Method", exact=True)
         timers = dialog.get_by_role("region", name="Timers", exact=True)
@@ -930,7 +951,7 @@ def test_cooking_mode_preloads_compact_step_timers_and_extends_them(local_app, w
         page.once("dialog", lambda prompt: prompt.accept())
         dialog.get_by_role("button", name="Close dialog", exact=True).click()
         assert workspace.recipes.get(recipe.id).document() == before
-        start.click()
+        recipe_action(page, "Cooking mode").click()
         dialog.get_by_role("button", name="Timers", exact=True).click()
         expect(pasta.get_by_role("timer")).to_have_text("02:00")
         expect(pasta.get_by_text("Ready", exact=True)).to_be_visible()
@@ -1080,7 +1101,7 @@ def test_shopping_list_overview_pantry_and_recipe_editor_generation(local_app, w
 
         recipe_url = url + "/recipes/" + str(recipe.id)
         page.goto(recipe_url)
-        generate = page.get_by_role("button", name="Generate shopping list", exact=True)
+        generate = recipe_action(page, "Generate shopping list")
         expect(page.get_by_role("button", name="Print PDF", exact=True)).to_be_visible()
         expect(generate).to_be_enabled()
         generate.click()
@@ -1098,7 +1119,7 @@ def test_shopping_list_overview_pantry_and_recipe_editor_generation(local_app, w
         row = page.locator(".recipe-edit-row").first
         row.get_by_role("button", name="50 g Shopping grain", exact=True).click()
         row.get_by_label("Amount (g)", exact=True).fill("55")
-        generate.click()
+        recipe_action(page, "Generate shopping list").click()
         dialog.get_by_label("Shopping list", exact=True).select_option(market["record"]["id"])
         dialog.get_by_label("Servings", exact=True).fill("3")
         dialog.get_by_role("button", name="Save & add to list", exact=True).click()
@@ -1156,12 +1177,102 @@ def test_new_recipe_saves_before_generating_shopping_list(local_app, workspace):
         picker.get_by_role("button", name=food.name, exact=True).click()
         row.get_by_label("Amount (g)", exact=True).fill("40")
         row.get_by_label("Print", exact=True).fill("40 g grain")
-        page.get_by_role("button", name="Generate shopping list", exact=True).click()
+        recipe_action(page, "Generate shopping list").click()
         dialog = page.get_by_role("dialog", name="Generate shopping list", exact=True)
         dialog.get_by_role("button", name="Save & generate list", exact=True).click()
         expect(page).to_have_url(re.compile(r"/shopping-lists/[a-f0-9-]+$"))
         expect(page.locator(".shopping-item-amount")).to_have_text("40 g")
         assert [(recipe.name, recipe.ingredients[0].quantity) for recipe in workspace.recipes.list()] == [("Draft shopping recipe", 40)]
+        browser.close()
+
+
+def test_cookbook_generates_shopping_list_from_current_recipes(local_app, workspace, sample):
+    grain = workspace.foods.create(FoodInput(name="Cookbook shopping grain", food_group="Grains"))
+    flour = {**sample["ingredients"][0], "name": grain.name, "food_id": grain.id, "quantity": 100}
+    salt = {**sample["ingredients"][0], "name": "Salt", "food_id": None, "quantity": 3}
+    first = workspace.recipes.create(workspace.recipes.contracts.recipe({
+        **sample, "name": "Main dish for shopping", "servings": 2, "ingredients": [flour, salt],
+    }))
+    second = workspace.recipes.create(workspace.recipes.contracts.recipe({
+        **sample, "id": str(uuid4()), "name": "Side dish for shopping", "servings": 1,
+        "ingredients": [{**flour, "quantity": 25}],
+    }))
+    book = workspace.builder.define("Shopping cookbook", [str(first.id)], 2)
+    url, channel = local_app
+    book_url = f"{url}/cookbooks/{book.id}"
+
+    with sync_playwright() as playwright:
+        try:
+            browser = playwright.chromium.launch(channel=channel, timeout=10000)
+        except BrowserError as exc:
+            pytest.skip(f"Install the browser used by Playwright or set COOKBOOK_TEST_BROWSER. {exc}")
+        page = browser.new_page(viewport={"width": 360, "height": 760}, is_mobile=True, has_touch=True)
+        page.goto(url + "/cookbooks/new")
+        generate = page.locator(".book-editor > .page-heading").get_by_role("button", name="Generate shopping list", exact=True)
+        expect(generate).to_be_disabled()
+        page.goto(book_url)
+        expect(generate).to_be_enabled()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        generate.click()
+        dialog = page.get_by_role("dialog", name="Generate shopping list", exact=True)
+        servings = dialog.get_by_label("Servings per recipe", exact=True)
+        create = dialog.get_by_role("button", name="Generate shopping list", exact=True)
+        name = dialog.get_by_label("List name", exact=True)
+        expect(name).to_have_value(book.title)
+        expect(servings).to_be_focused()
+        expect(servings).to_have_value("")
+        expect(create).to_be_disabled()
+        servings.fill("0")
+        expect(create).to_be_disabled()
+        servings.fill("2")
+        name.fill("Dinner groceries from cookbook")
+        create.click()
+        expect(page).to_have_url(re.compile(r"/shopping-lists/[a-f0-9-]+$"))
+        expect(page.locator(".shopping-item-amount")).to_have_text(["100 g"])
+        list_url = page.url
+        list_id = list_url.rsplit("/", 1)[-1]
+        grain_item = page.get_by_role("checkbox", name=grain.name, exact=True)
+        with page.expect_response(lambda response: response.request.method == "PATCH" and response.ok):
+            grain_item.check()
+
+        page.goto(book_url)
+        page.get_by_role("button", name="Add recipes", exact=True).click()
+        picker = page.get_by_role("dialog", name="Choose recipes", exact=True)
+        picker.get_by_role("checkbox", name="Select Side dish for shopping", exact=True).check()
+        picker.get_by_role("button", name="Add selected recipes (1)", exact=True).click()
+        generate.click()
+        dialog.get_by_label("Shopping list", exact=True).select_option(list_id)
+        expect(name).to_have_count(0)
+        append = dialog.get_by_role("button", name="Save & add to list", exact=True)
+        expect(append).to_be_disabled()
+        servings.fill("2.5")
+        append.click()
+        expect(page).to_have_url(list_url)
+        expect(page.get_by_role("heading", name="Dinner groceries from cookbook", exact=True)).to_be_visible()
+        expect(page.locator(".shopping-item-amount")).to_have_text(["287.5 g"])
+        expect(grain_item).not_to_be_checked()
+        record = page.request.get(f"{url}/api/shopping-lists/{list_id}").json()["record"]
+        assert [source["portion"] for source in record["sources"]] == [
+            {"recipe_id": str(first.id), "servings": 2},
+            {"recipe_id": str(first.id), "servings": 2.5}, {"recipe_id": str(second.id), "servings": 2.5},
+        ]
+        assert record["start"] is None and record["end"] is None
+        assert len(page.request.get(f"{url}/api/shopping-lists").json()["items"]) == 1
+        assert workspace.books.get(str(book.id)).entries == (first.id, first.id, second.id)
+
+        page.goto(url + "/cookbooks/new")
+        page.get_by_label("Cookbook title", exact=True).fill("New cookbook for shopping")
+        page.get_by_role("button", name="Add recipes", exact=True).click()
+        picker.get_by_role("checkbox", name="Select Side dish for shopping", exact=True).check()
+        picker.get_by_role("button", name="Add selected recipes (1)", exact=True).click()
+        generate.click()
+        servings.fill("3")
+        dialog.get_by_role("button", name="Save & generate list", exact=True).click()
+        expect(page).to_have_url(re.compile(r"/shopping-lists/[a-f0-9-]+$"))
+        expect(page.get_by_role("heading", name="New cookbook for shopping", exact=True)).to_be_visible()
+        expect(page.locator(".shopping-item-amount")).to_have_text(["75 g"])
+        saved_book = next(book for book in workspace.books.list() if book.title == "New cookbook for shopping")
+        assert saved_book.entries == (second.id,)
         browser.close()
 
 
@@ -3165,7 +3276,7 @@ def test_web_language_switches_in_place_and_preserves_authored_content(local_app
         expect(card.get_by_role("heading", name="Demo café", exact=True)).to_be_visible()
         expect(card.get_by_text("50 g flour", exact=True)).to_be_visible()
         assert proof.get_attribute("srcdoc") == preview_html
-        page.get_by_role("button", name="Stampa PDF", exact=True).click()
+        recipe_action(page, "Stampa PDF", "Azioni della ricetta").click()
         expect(page.get_by_role("heading", name="Stampa la scheda", exact=True)).to_be_visible()
 
         browse = context.new_page()
@@ -3445,6 +3556,115 @@ def test_live_card_design_and_course_color_editor(local_app, workspace, saved):
         browser.close()
 
 
+def test_ingredient_variety_toggle_and_shared_card_headings(local_app, workspace, saved):
+    milk = workspace.foods.create(FoodInput(name="Milk", form="Whole"))
+    record = saved.document()
+    record["ingredients"][0].update(name=milk.name, food_id=milk.id, original_text="150 g milk, warmed", group="Batter")
+    record["instructions"][0]["group"] = "Mixing"
+    workspace.recipes.update(workspace.recipes.contracts.recipe(record))
+    url, channel = local_app
+    with sync_playwright() as playwright:
+        try:
+            browser = playwright.chromium.launch(channel=channel, timeout=10000)
+        except BrowserError as exc:
+            pytest.skip(f"Install the browser used by Playwright or set COOKBOOK_TEST_BROWSER. {exc}")
+        page = browser.new_page(viewport={"width": 1440, "height": 900})
+        page.goto(f"{url}/recipes/{saved.id}")
+        checkbox = page.get_by_role("checkbox", name="Show ingredient varieties", exact=True)
+        frame = page.frame_locator('iframe[title="Printable recipe card"]')
+        form = frame.locator(".ingredient-form")
+        ingredients = frame.locator(".ingredient-column")
+        method = frame.locator(".method-column")
+        expect(checkbox).to_be_checked()
+
+        page.get_by_role("button", name="Single", exact=True).click()
+        expect(frame.locator(".card:not(.double)")).to_be_visible()
+        expect(ingredients.get_by_role("heading", name="Batter", exact=True)).to_be_visible()
+        expect(method.get_by_role("heading", name="Mixing", exact=True)).to_be_visible()
+        expect(form).to_have_text("(Whole)")
+        heading_style = "element => getComputedStyle(element).font"
+        single_heading = ingredients.get_by_role("heading", name="Batter").evaluate(heading_style)
+        assert form.evaluate("element => parseFloat(getComputedStyle(element).fontSize)") < ingredients.locator("li").first.evaluate(
+            "element => parseFloat(getComputedStyle(element).fontSize)"
+        )
+
+        page.get_by_role("button", name="Double", exact=True).click()
+        expect(frame.locator(".card.double")).to_be_visible()
+        expect(method.get_by_role("heading", name="Mixing", exact=True)).to_be_visible()
+        assert ingredients.get_by_role("heading", name="Batter").evaluate(heading_style) == single_heading
+        checkbox.uncheck()
+        expect(form).to_have_count(0)
+        expect(ingredients.get_by_text("150 g milk, warmed", exact=True)).to_be_visible()
+        page.get_by_role("button", name="Save", exact=True).click()
+        expect(page.get_by_text("Saved", exact=True)).to_be_visible()
+        page.reload()
+        expect(checkbox).not_to_be_checked()
+        expect(frame.locator(".card.double")).to_be_visible()
+        expect(form).to_have_count(0)
+        checkbox.check()
+        expect(form).to_have_text("(Whole)")
+        assert workspace.recipes.get(saved.id).ingredients[0].original_text == "150 g milk, warmed"
+        browser.close()
+
+
+def test_recipe_title_accent_previews_and_saves_the_selected_occurrence(local_app, workspace):
+    url, channel = local_app
+    with sync_playwright() as playwright:
+        try:
+            browser = playwright.chromium.launch(channel=channel, timeout=10000)
+        except BrowserError as exc:
+            pytest.skip(f"Install the browser used by Playwright or set COOKBOOK_TEST_BROWSER. {exc}")
+        page = browser.new_page(base_url=url, viewport={"width": 1280, "height": 900})
+        page.goto("/recipes/new")
+        title = page.get_by_role("textbox", name="Recipe name", exact=True)
+        controls = page.get_by_role("group", name="Title accent", exact=True)
+        select = controls.get_by_role("button", name="Accent selection", exact=True)
+        automatic = controls.get_by_role("button", name="Automatic", exact=True)
+        preview_title = page.frame_locator('iframe[title="Printable recipe card"]').locator(".title")
+        accented = preview_title.locator(".accent")
+
+        title.fill("Oil 🥦 Oil")
+        expect(select).to_be_disabled()
+        expect(accented).to_have_text("🥦 Oil")
+        controls.get_by_role("button", name="No accent", exact=True).click()
+        expect(accented).to_have_count(0)
+        expect(preview_title).to_have_text("Oil 🥦 Oil")
+
+        title.press("End")
+        for _ in range(3):
+            title.press("Shift+ArrowLeft")
+        title.press("Tab")
+        expect(select).to_be_focused()
+        select.press("Enter")
+        expect(accented).to_have_text("Oil")
+        assert accented.evaluate("span => span.previousSibling.textContent") == "Oil 🥦 "
+
+        page.get_by_role("button", name="Save", exact=True).click()
+        page.wait_for_url(re.compile(r"/recipes/[a-f0-9-]{36}$"))
+        recipe_id = UUID(page.url.rsplit("/", 1)[-1])
+        page.reload()
+        expect(accented).to_have_text("Oil")
+        assert accented.evaluate("span => span.previousSibling.textContent") == "Oil 🥦 "
+        design = workspace.settings.read().recipes[recipe_id]
+        assert design.model_dump()["title_accent"] == {"start": len("Oil 🥦 "), "text": "Oil"}
+
+        title.fill("Oil and Herbs")
+        expect(automatic).to_have_attribute("aria-pressed", "true")
+        expect(accented).to_have_text("and Herbs")
+        title.press("End")
+        for _ in range(5):
+            title.press("Shift+ArrowLeft")
+        select.click()
+        expect(accented).to_have_text("Herbs")
+        title.fill("Oil 🥦 Oil")
+        expect(automatic).to_have_attribute("aria-pressed", "true")
+        expect(accented).to_have_text("🥦 Oil")
+        page.get_by_role("button", name="Save", exact=True).click()
+        expect(page.get_by_text("Saved", exact=True)).to_be_visible()
+        assert recipe_id not in workspace.settings.read().recipes
+        browser.close()
+
+
 def test_recipe_rows_keep_their_controls_and_expand_independently(local_app, workspace, saved):
     url, channel = local_app
     ingredients = ["50 g flour", "90 ml water", "1 g salt"]
@@ -3632,12 +3852,11 @@ def test_drag_crop_and_stretch_live_then_print_the_saved_framing(local_app, work
         card = iframe.content_frame
         picture = card.locator(".photo img")
         adjust = page.get_by_role("button", name="Adjust photo", exact=True)
-        save = page.get_by_role("button", name="Save", exact=True)
         page.get_by_role("button", name="Artwork", exact=True).click()
         page.get_by_role("button", name="Change photo", exact=True).click()
         page.get_by_role("button", name="Import photo", exact=True).click()
         photo_import = page.get_by_role("dialog", name="Import photo")
-        photo_import.get_by_label("JPEG or PNG file").set_input_files(photo)
+        photo_import.get_by_label("Photo file (JPEG, PNG, AVIF or WebP)").set_input_files(photo)
         expect(photo_import.get_by_role("group", name="Move card photo")).to_be_visible()
         photo_import.locator(".photo-handle-e").press("ArrowRight")
         photo_import.get_by_role("button", name="Import photo", exact=True).click()
@@ -3652,7 +3871,7 @@ def test_drag_crop_and_stretch_live_then_print_the_saved_framing(local_app, work
         expect(card.locator(".photo.photo-editing")).to_be_visible()
         page.get_by_role("button", name="Cancel", exact=True).click()
         expect(picture).to_have_attribute("src", initial)
-        expect(save).to_be_disabled()
+        expect(page.get_by_role("button", name="Save", exact=True)).to_be_disabled()
 
         adjust.click()
         editing = card.locator(".photo.photo-editing")
@@ -3682,7 +3901,7 @@ def test_drag_crop_and_stretch_live_then_print_the_saved_framing(local_app, work
 
         page.get_by_role("button", name="Done", exact=True).click()
         live = page.locator(".paper-window").screenshot()
-        save.click()
+        page.get_by_role("button", name="Save", exact=True).click()
         expect(page.get_by_text("Saved", exact=True)).to_be_visible()
         expect(picture).to_have_attribute("src", re.compile(r"^data:"))
         expect(picture).not_to_have_attribute("src", initial)
@@ -3806,7 +4025,11 @@ def test_local_browser_recipe_assets_book_library_and_charts(local_app, workspac
         page.get_by_role("button", name="Artwork", exact=True).click()
         page.get_by_role("button", name="Add photo", exact=True).click()
         page.get_by_role("button", name="Import photo", exact=True).click()
-        page.get_by_label("JPEG or PNG file").set_input_files(PROJECT / "examples/demo-pancakes.jpg")
+        avif = workspace.root / "recipe-photo.avif"
+        Image.new("RGB", (120, 80), "brown").save(avif)
+        picker = page.get_by_label("Photo file (JPEG, PNG, AVIF or WebP)")
+        expect(picker).to_have_attribute("accept", re.compile(r"\.avif,\.webp"))
+        picker.set_input_files(avif)
         expect(page.get_by_alt_text("Selected image")).to_be_visible()
         page.get_by_role("button", name="Import photo", exact=True).click()
         expect(card.locator(".photo img")).to_be_visible()
@@ -3814,7 +4037,7 @@ def test_local_browser_recipe_assets_book_library_and_charts(local_app, workspac
         page.get_by_role("button", name="Change photo", exact=True).click()
         page.get_by_role("button", name="Import photo", exact=True).click()
         photo_import = page.get_by_role("dialog", name="Import photo")
-        photo_import.get_by_label("JPEG or PNG file").set_input_files(photo)
+        photo_import.get_by_label("Photo file (JPEG, PNG, AVIF or WebP)").set_input_files(photo)
         expect(photo_import.get_by_alt_text("Selected image")).to_be_visible()
         photo_import.get_by_role("button", name="Import photo", exact=True).click()
         expect(photo_import).to_be_hidden()
@@ -4177,7 +4400,7 @@ def test_recipe_removal_controls_and_recipe_picker_actions(local_app, workspace,
 
         page.get_by_role("link", name="Picker recipe 09", exact=True).click()
         page.get_by_label("Recipe name", exact=True).fill("An unsaved name")
-        page.get_by_role("button", name="Delete recipe", exact=True).click()
+        recipe_action(page, "Delete recipe").click()
         confirm.get_by_role("button", name="Delete recipe", exact=True).click()
         expect(page).to_have_url(url + "/recipes")
         assert page.request.get("/api/recipes/" + ids[8]).status == 404
@@ -4332,6 +4555,71 @@ def test_recipe_food_group_and_ingredient_filters(local_app, workspace, sample):
         browser.close()
 
 
+def test_recipe_actions_add_to_new_and_existing_cookbooks(local_app, workspace, saved, sample):
+    url, channel = local_app
+    other_recipe = workspace.recipes.create(workspace.recipes.contracts.recipe({
+        **sample, "id": str(uuid4()), "name": "Earlier cookbook recipe",
+    }))
+    existing = workspace.builder.define("Existing cookbook", [str(other_recipe.id)], 2)
+
+    with sync_playwright() as playwright:
+        try:
+            browser = playwright.chromium.launch(channel=channel, timeout=10000)
+        except BrowserError as exc:
+            pytest.skip(f"Install the browser used by Playwright or set COOKBOOK_TEST_BROWSER. {exc}")
+        page = browser.new_page(viewport={"width": 360, "height": 720}, is_mobile=True, has_touch=True)
+        recipe_url = f"{url}/recipes/{saved.id}"
+        page.goto(recipe_url)
+        trigger = page.get_by_role("button", name="Recipe actions", exact=True)
+        menu = page.get_by_role("group", name="Recipe actions", exact=True)
+        save = page.get_by_role("button", name="Save", exact=True)
+        expect(trigger).to_have_attribute("aria-expanded", "false")
+        expect(save).to_be_visible()
+        expect(save).to_have_text("")
+        expect(save).to_be_disabled()
+        trigger.press("Enter")
+        expect(menu.get_by_role("button")).to_have_text([
+            "Cooking mode", "Print PDF", "Generate shopping list", "Add to cookbook", "Delete recipe",
+        ])
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        trigger.press("Tab")
+        expect(menu.get_by_role("button", name="Cooking mode", exact=True)).to_be_focused()
+        page.keyboard.press("Escape")
+        expect(menu).to_have_count(0)
+        expect(trigger).to_be_focused()
+
+        recipe_name = page.get_by_label("Recipe name", exact=True)
+        recipe_name.fill("Unsaved recipe name")
+        expect(save).to_be_enabled()
+        recipe_action(page, "Add to cookbook").click()
+        dialog = page.get_by_role("dialog", name="Add to cookbook", exact=True)
+        destination = dialog.get_by_label("Cookbook", exact=True)
+        title = dialog.get_by_label("Cookbook title", exact=True)
+        create = dialog.get_by_role("button", name="Create cookbook", exact=True)
+        expect(create).to_be_disabled()
+        title.fill(existing.title)
+        create.click()
+        expect(dialog.get_by_text("A cookbook named 'Existing cookbook' already exists.", exact=False)).to_be_visible()
+        title.fill("New cookbook from recipe")
+        create.click()
+        expect(dialog).to_be_hidden()
+        expect(page.get_by_role("status").filter(has_text="Recipe added to New cookbook from recipe.")).to_be_visible()
+        created = next(book for book in workspace.books.list() if book.title == "New cookbook from recipe")
+        assert created.entries == (saved.id,)
+
+        recipe_action(page, "Add to cookbook").click()
+        destination.select_option(str(existing.id))
+        expect(title).to_have_count(0)
+        dialog.get_by_role("button", name="Add to cookbook", exact=True).click()
+        expect(dialog).to_be_hidden()
+        expect(page.get_by_role("status").filter(has_text="Recipe added to Existing cookbook.")).to_be_visible()
+        assert workspace.books.get(str(existing.id)).entries == (*existing.entries, saved.id)
+        expect(page).to_have_url(recipe_url)
+        expect(recipe_name).to_have_value("Unsaved recipe name")
+        assert workspace.recipes.get(saved.id).name == saved.name
+        browser.close()
+
+
 def test_cookbook_preview_jumps_to_numbered_placements(local_app, workspace, saved):
     double = workspace.recipes.create(workspace.recipes.contracts.recipe({
         **saved.document(), "id": str(uuid4()), "name": "Double layout",
@@ -4392,6 +4680,344 @@ def test_cookbook_preview_jumps_to_numbered_placements(local_app, workspace, sav
         expect(page_number).to_have_value("37")
         expect(sheet.locator("main")).to_have_attribute("aria-label", "Page 37")
         expect(sheet.get_by_role("heading", name="Finale", exact=True)).to_be_visible()
+        browser.close()
+
+
+def test_recipe_editor_navigates_filtered_list_across_pages(local_app, workspace, contracts, sample):
+    recipes = [workspace.recipes.create(contracts.recipe({
+        **sample, "id": str(uuid4()), "name": f"Batch recipe {index:02}", "slug": f"batch-recipe-{index:02}",
+    })) for index in range(25)]
+    outside = workspace.recipes.create(contracts.recipe({
+        **sample, "id": str(uuid4()), "name": "A different recipe", "slug": "a-different-recipe",
+    }))
+
+    url, channel = local_app
+    with sync_playwright() as playwright:
+        try:
+            browser = playwright.chromium.launch(channel=channel, timeout=10000)
+        except BrowserError as exc:
+            pytest.skip(f"Install the browser used by Playwright or set COOKBOOK_TEST_BROWSER. {exc}")
+        page = browser.new_page(base_url=url)
+        page.goto("/recipes?q=Batch+recipe&sort=name&direction=desc&size=24")
+        expect(page.get_by_role("link", name=recipes[24].name, exact=True)).to_be_visible()
+        expect(page.get_by_role("link", name=recipes[0].name, exact=True)).to_have_count(0)
+        page.get_by_role("link", name=recipes[1].name, exact=True).click()
+
+        navigation = page.get_by_role("navigation", name="Recipe navigation")
+        previous = navigation.get_by_role("button", name="Previous recipe", exact=True)
+        following = navigation.get_by_role("button", name="Next recipe", exact=True)
+        name = page.get_by_label("Recipe name", exact=True)
+        expect(navigation).to_be_in_viewport()
+        expect(previous).to_have_attribute("title", recipes[2].name)
+        expect(following).to_have_attribute("title", recipes[0].name)
+        expect(name).to_have_value(recipes[1].name)
+        name.fill("Unsaved name")
+
+        page.once("dialog", lambda dialog: dialog.dismiss())
+        with page.expect_event("dialog") as confirmation:
+            following.click()
+        assert confirmation.value.message == "Discard your unsaved changes?"
+        expect(name).to_have_value("Unsaved name")
+        expect(page).to_have_url(f"{url}/recipes/{recipes[1].id}")
+
+        page.once("dialog", lambda dialog: dialog.accept())
+        following.press("Enter")
+        expect(name).to_have_value(recipes[0].name)
+        expect(following).to_be_disabled()
+        previous.click()
+        expect(name).to_have_value(recipes[1].name)
+        expect(previous).to_have_attribute("title", recipes[2].name)
+
+        page.goto(f"/recipes/{outside.id.hex.upper()}")
+        expect(previous).to_be_disabled()
+        expect(following).to_have_attribute("title", recipes[0].name)
+        page.goto("/recipes/new")
+        expect(navigation).to_have_count(0)
+        browser.close()
+
+
+def test_recipe_carousel_keeps_filters_and_supports_drag_and_swipe(local_app, workspace, contracts, sample):
+    recipes = [workspace.recipes.create(contracts.recipe({
+        **sample, "id": str(uuid4()), "name": f"Carousel recipe {index:02}", "slug": f"carousel-recipe-{index:02}",
+        "ingredients": [{**sample["ingredients"][0], "original_text": f"Ingredient {line}"} for line in range(18)]
+        if index == 2 else sample["ingredients"],
+    })) for index in range(25)]
+    workspace.recipes.create(contracts.recipe({
+        **sample, "id": str(uuid4()), "name": "Carousel recipe too slow", "slug": "carousel-recipe-too-slow", "time": 30,
+    }))
+    workspace.settings.set_design(recipes[0].id, CardDesign(layout="double"), token=None)
+    url, channel = local_app
+    path = "/recipes?q=Carousel+recipe&time_lt=20&sort=name&direction=desc&size=24"
+
+    with sync_playwright() as playwright:
+        try:
+            browser = playwright.chromium.launch(channel=channel, timeout=10000)
+        except BrowserError as exc:
+            pytest.skip(f"Install the browser used by Playwright or set COOKBOOK_TEST_BROWSER. {exc}")
+        page = browser.new_page(base_url=url, viewport={"width": 1360, "height": 1000})
+        page.goto(path + "&page=1")
+        carousel = page.get_by_role("button", name="Carousel", exact=True)
+        expect(page.get_by_text("More", exact=True)).to_have_count(0)
+        expect(page.get_by_role("button", name="Assign default courses")).to_have_count(0)
+        expect(page.get_by_role("button", name="Import recipe JSON")).to_be_visible()
+        carousel.click()
+        expect(carousel).to_have_attribute("aria-pressed", "true")
+        expect(page.get_by_role("searchbox", name="Search recipes")).to_have_value("Carousel recipe")
+        expect(page.get_by_role("table")).to_have_count(0)
+        gallery = page.get_by_role("region", name="Carousel", exact=True)
+        title = gallery.get_by_role("heading").get_by_role("link")
+        position = gallery.get_by_role("textbox", name="Recipe number")
+        track = gallery.get_by_role("group", name="Recipe cards")
+        expect(title).to_have_text(recipes[0].name)
+        expect(position).to_have_value("25")
+        expect(gallery.get_by_role("button", name="Next recipe")).to_be_disabled()
+        assert track.evaluate("el => el.dispatchEvent(new WheelEvent('wheel', {deltaY: 100, cancelable: true}))")
+        active_frame = gallery.locator('.recipe-carousel-slide[aria-hidden="false"] iframe')
+        active_window = gallery.locator('.recipe-carousel-slide[aria-hidden="false"] .paper-window')
+        full_card = gallery.get_by_role("link", name="Double card · View full card", exact=True)
+        expect(active_frame.content_frame.get_by_text("Whisk ingredients until smooth.")).to_be_visible()
+        assert active_frame.bounding_box()["width"] == pytest.approx(210 * 96 / 25.4, abs=1)
+        assert active_frame.bounding_box()["height"] == pytest.approx(198 * 96 / 25.4, abs=1)
+        assert active_window.bounding_box()["height"] == pytest.approx(99 * 96 / 25.4, abs=1)
+        track_height = track.bounding_box()["height"]
+        full_card.click()
+        expect(page.get_by_role("button", name="Show editor", exact=True)).to_be_visible()
+        expect(page.get_by_text("210 × 198 mm", exact=True)).to_be_visible()
+        page.locator(".page-heading").get_by_role("link", name="Recipes", exact=True).click()
+        expect(title).to_have_text(recipes[0].name)
+
+        position.fill("23")
+        position.press("Enter")
+        expect(title).to_have_text(recipes[2].name)
+        expect(active_frame.content_frame.locator(".card.double")).to_be_visible()
+        expect(full_card).to_be_visible()
+        expect(gallery.locator('.recipe-carousel-slide[aria-hidden="false"]')).to_have_css("opacity", "1")
+        assert active_window.bounding_box()["height"] == pytest.approx(99 * 96 / 25.4, abs=1)
+        assert track.bounding_box()["height"] == pytest.approx(track_height, abs=1)
+
+        position.fill("13")
+        position.press("Enter")
+        expect(title).to_have_text(recipes[12].name)
+        expect(full_card).to_have_count(0)
+        assert track.bounding_box()["height"] == pytest.approx(track_height, abs=1)
+        stack = gallery.locator(".recipe-carousel-slide")
+        expect(stack.locator("iframe")).to_have_count(7)
+        assert stack.evaluate_all("""cards => {
+          const [farLeft, left, front, right, farRight] = cards.slice(1, -1);
+          const opacity = card => Number(getComputedStyle(card).opacity);
+          const bounds = card => card.getBoundingClientRect();
+          return opacity(front) === 1 && opacity(left) > opacity(farLeft) && opacity(farLeft) > 0
+            && opacity(right) > opacity(farRight) && opacity(farRight) > 0
+            && bounds(farLeft).left < bounds(left).left && bounds(left).left < bounds(front).left
+            && bounds(farRight).right > bounds(right).right && bounds(right).right > bounds(front).right;
+        }""")
+
+        front = active_window.bounding_box()
+        track_bounds = track.bounding_box()
+        neighbor = track.get_by_role("button", name=f"Preview {recipes[11].name}", exact=True).bounding_box()
+        visible_right = min(neighbor["x"] + neighbor["width"], track_bounds["x"] + track_bounds["width"])
+        neighbor_x = (front["x"] + front["width"] + visible_right) / 2
+        neighbor_y = neighbor["y"] + neighbor["height"] / 2
+        page.mouse.click(front["x"] + front["width"] / 2, neighbor_y)
+        expect(title).to_have_text(recipes[12].name)
+        page.mouse.move(neighbor_x, neighbor_y)
+        page.mouse.down()
+        page.mouse.move(neighbor_x - 10, neighbor_y)
+        page.mouse.up()
+        expect(title).to_have_text(recipes[12].name)
+        page.mouse.click(neighbor_x, neighbor_y)
+        expect(title).to_have_text(recipes[11].name)
+        expect(gallery.locator(".recipe-photo-name")).to_have_text(recipes[11].name)
+        track.get_by_role("button", name=f"Preview {recipes[12].name}", exact=True).press("Enter")
+        expect(title).to_have_text(recipes[12].name)
+
+        track.hover()
+        page.mouse.wheel(0, 100)
+        expect(title).to_have_text(recipes[11].name)
+        expect(gallery.locator(".recipe-photo-name")).to_have_text(recipes[11].name)
+        page.mouse.wheel(0, -100)
+        expect(title).to_have_text(recipes[12].name)
+
+        position.fill("1")
+        position.press("Enter")
+        expect(title).to_have_text(recipes[24].name)
+        bounds = track.bounding_box()
+        x, y = bounds["x"] + .8 * bounds["width"], bounds["y"] + 80
+
+        page.mouse.move(x, y)
+        page.mouse.down()
+        page.mouse.move(x - 9, y)
+        page.mouse.move(x - 2, y)
+        page.mouse.up()
+        expect(position).to_have_value("1")
+
+        page.mouse.move(x, y)
+        page.mouse.down()
+        page.mouse.move(x - 32, y, steps=6)
+        page.wait_for_function("""Number(document.querySelector('.recipe-carousel-slide[aria-hidden=false]')
+          .style.getPropertyValue('--recipe-depth')) < 0""")
+        page.wait_for_timeout(110)
+        page.mouse.up()
+        expect(position).to_have_value("2")
+        expect(title).to_have_text(recipes[23].name)
+        expect(gallery.locator('.recipe-carousel-slide[aria-hidden="false"]')).to_have_css("opacity", "1")
+
+        page.mouse.move(x, y)
+        page.mouse.down()
+        page.mouse.move(x - .42 * bounds["width"], y, steps=2)
+        page.mouse.up()
+        page.wait_for_function("Number(document.querySelector('[aria-label=\"Recipe number\"]').value) >= 4")
+        assert gallery.locator("iframe").count() <= 7
+
+        position.fill("24")
+        position.press("Enter")
+        expect(title).to_have_text(recipes[1].name)
+        title.click()
+        expect(page.get_by_role("heading", name=recipes[1].name)).to_be_visible()
+        page.get_by_role("button", name="Next recipe").click()
+        expect(page.get_by_role("heading", name=recipes[0].name)).to_be_visible()
+        page.locator(".page-heading").get_by_role("link", name="Recipes", exact=True).click()
+        expect(title).to_have_text(recipes[0].name)
+        carousel.click()
+        expect(page.get_by_role("table")).to_be_visible()
+        expect(page.get_by_role("link", name=recipes[0].name, exact=True)).to_be_visible()
+
+        mobile = browser.new_page(base_url=url, viewport={"width": 375, "height": 780}, is_mobile=True, has_touch=True)
+        mobile.goto(path + "&view=carousel")
+        mobile_gallery = mobile.get_by_role("region", name="Carousel", exact=True)
+        expect(mobile_gallery.get_by_role("link")).to_have_text(recipes[24].name)
+        mobile_track = mobile_gallery.get_by_role("group", name="Recipe cards")
+        mobile_frame = mobile_gallery.locator('.recipe-carousel-slide[aria-hidden="false"] iframe')
+        expect(mobile_frame.content_frame.get_by_text("Whisk ingredients until smooth.")).to_be_visible()
+        mobile_track.scroll_into_view_if_needed()
+        bounds = mobile_track.bounding_box()
+        assert mobile.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        assert mobile_frame.bounding_box()["width"] <= bounds["width"]
+        client = mobile.context.new_cdp_session(mobile)
+        touch_y = bounds["y"] + bounds["height"] / 2
+        for step in range(9):
+            client.send("Input.dispatchTouchEvent", {
+                "type": "touchStart" if step == 0 else "touchMove",
+                "touchPoints": [{"x": bounds["x"] + bounds["width"] * (.88 - step * .09), "y": touch_y}],
+            })
+        mobile.wait_for_timeout(140)
+        client.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
+        expect(mobile_gallery.get_by_role("link")).to_have_text(recipes[23].name)
+
+        mobile.get_by_role("searchbox", name="Search recipes").fill("missing recipe")
+        expect(mobile.get_by_text("No recipes match these filters.")).to_be_visible()
+        expect(mobile_gallery).to_have_count(0)
+
+        imported_id = str(uuid4())
+        with page.expect_file_chooser() as chooser:
+            page.get_by_role("button", name="Import recipe JSON").click()
+        chooser.value.set_files({"name": "import.json", "mimeType": "application/json", "buffer": json.dumps({
+            **sample, "id": imported_id, "name": "Imported carousel fixture", "slug": "imported-carousel-fixture",
+        }).encode("utf-8")})
+        expect(page).to_have_url(f"{url}/recipes/{imported_id}")
+        browser.close()
+
+
+def test_recipe_photo_carousel_browses_independently_and_selects_cards(local_app, workspace, contracts, sample, photo):
+    asset = workspace.assets.optimize_photo(photo.relative_to(workspace.assets.root).as_posix(), "right")
+    for index in range(1, 10):
+        workspace.recipes.create(contracts.recipe({
+            **sample, "id": str(uuid4()), "name": f"Photo recipe {index}", "slug": f"photo-recipe-{index}",
+            "images": [{"asset_id": asset}] if index != 8 else [],
+        }))
+
+    url, channel = local_app
+    path = "/recipes?q=Photo+recipe&sort=name&view=carousel"
+    with sync_playwright() as playwright:
+        try:
+            browser = playwright.chromium.launch(channel=channel, timeout=10000)
+        except BrowserError as exc:
+            pytest.skip(f"Install the browser used by Playwright or set COOKBOOK_TEST_BROWSER. {exc}")
+        page = browser.new_page(base_url=url, viewport={"width": 1440, "height": 960})
+        page.goto(path)
+        gallery = page.get_by_role("region", name="Carousel", exact=True)
+        cards = gallery.get_by_role("group", name="Recipe cards", exact=True)
+        photos = gallery.get_by_role("group", name="Browse recipe photos")
+        caption = gallery.locator(".recipe-photo-name")
+        title = gallery.get_by_role("link")
+        number = gallery.get_by_role("textbox", name="Recipe number")
+        number.fill("5")
+        number.press("Enter")
+        expect(title).to_have_text("Photo recipe 5")
+        expect(caption).to_have_text("Photo recipe 5")
+        expect(photos.locator('button[aria-current=true] img')).to_be_visible()
+        assert photos.bounding_box()["x"] < cards.bounding_box()["x"]
+        expect(photos.get_by_role("button")).to_have_count(5)
+        expect(photos.get_by_role("button", name="Preview Photo recipe 3")).to_have_css("opacity", "0.26")
+        expect(photos.get_by_role("button", name="Preview Photo recipe 4")).to_have_css("opacity", "0.63")
+        rail = photos.bounding_box()
+        upper = photos.get_by_role("button", name="Preview Photo recipe 3").bounding_box()
+        lower = photos.get_by_role("button", name="Preview Photo recipe 7").bounding_box()
+        front = photos.get_by_role("button", name="Preview Photo recipe 5").bounding_box()
+        previous = photos.get_by_role("button", name="Preview Photo recipe 4").bounding_box()
+        assert 0 <= upper["y"] - rail["y"] < 10
+        assert 0 <= rail["y"] + rail["height"] - lower["y"] - lower["height"] < 10
+        assert front["y"] - previous["y"] > front["height"] * .45
+
+        photos.hover()
+        page.mouse.wheel(0, 100)
+        expect(caption).to_have_text("Photo recipe 6")
+        expect(title).to_have_text("Photo recipe 5")
+        expect(photos.get_by_role("button", name="Preview Photo recipe 6")).to_have_css("opacity", "1")
+
+        bounds = photos.bounding_box()
+        x, y = bounds["x"] + bounds["width"] / 2, bounds["y"] + bounds["height"] / 2
+        page.mouse.move(x, y)
+        page.mouse.down()
+        page.mouse.move(x, y - 28, steps=6)
+        page.wait_for_timeout(120)
+        page.mouse.up()
+        expect(caption).to_have_text("Photo recipe 7")
+        expect(title).to_have_text("Photo recipe 5")
+        expect(photos.get_by_role("button", name="Preview Photo recipe 7")).to_have_css("opacity", "1")
+
+        # An exposed edge of a faded photo also selects its full card.
+        eighth = photos.get_by_role("button", name="Preview Photo recipe 8")
+        expect(eighth.locator("svg")).to_be_visible()
+        bounds = eighth.bounding_box()
+        page.mouse.click(bounds["x"] + bounds["width"] / 2, bounds["y"] + bounds["height"] - 5)
+        expect(title).to_have_text("Photo recipe 8")
+        expect(caption).to_have_text("Photo recipe 8")
+
+        photos.press("ArrowUp")
+        photos.press("ArrowUp")
+        expect(caption).to_have_text("Photo recipe 6")
+        expect(title).to_have_text("Photo recipe 8")
+        gallery.get_by_role("button", name="Next recipe").click()
+        expect(title).to_have_text("Photo recipe 9")
+        expect(caption).to_have_text("Photo recipe 9")
+        photos.press("ArrowUp")
+        photos.press("Enter")
+        expect(title).to_have_text("Photo recipe 8")
+
+        mobile = browser.new_page(base_url=url, viewport={"width": 375, "height": 820}, is_mobile=True, has_touch=True)
+        mobile.goto(path)
+        mobile_gallery = mobile.get_by_role("region", name="Carousel", exact=True)
+        mobile_photos = mobile_gallery.get_by_role("group", name="Browse recipe photos")
+        mobile_cards = mobile_gallery.get_by_role("group", name="Recipe cards", exact=True)
+        mobile_caption = mobile_gallery.locator(".recipe-photo-name")
+        expect(mobile_caption).to_have_text("Photo recipe 1")
+        mobile_photos.scroll_into_view_if_needed()
+        bounds = mobile_photos.bounding_box()
+        assert bounds["y"] > mobile_cards.bounding_box()["y"]
+        assert mobile.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        client = mobile.context.new_cdp_session(mobile)
+        for step in range(7):
+            client.send("Input.dispatchTouchEvent", {
+                "type": "touchStart" if step == 0 else "touchMove",
+                "touchPoints": [{"x": bounds["x"] + bounds["width"] / 2, "y": bounds["y"] + bounds["height"] / 2 - step * 6}],
+            })
+        mobile.wait_for_timeout(120)
+        client.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
+        expect(mobile_caption).to_have_text("Photo recipe 2")
+        expect(mobile_gallery.get_by_role("link")).to_have_text("Photo recipe 1")
+        mobile_photos.get_by_role("button", name="Preview Photo recipe 2").tap()
+        expect(mobile_gallery.get_by_role("link")).to_have_text("Photo recipe 2")
         browser.close()
 
 

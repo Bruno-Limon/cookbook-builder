@@ -16,13 +16,14 @@ from pypdf import PdfReader, PdfWriter
 from pypdf.generic import RectangleObject
 
 from src.course_settings import COURSE_COLORS, DEFAULT_CARD_ACCENT
-from src.models.card_design import CardDesign
+from src.models.card_design import CardDesign, TitleAccent, TitleAccentSelection
 from src.models.nutrition import CalorieAmount
-from src.models.recipe import CookbookError, PrintableRecipe, PrintLine, RecipePrintText
+from src.models.recipe import CookbookError, PrintableRecipe, RecipePrintText
 from src.repositories.assets import (
     CARD_PORTRAIT_RATIO, EFFECTS_DIRECTORY, MAX_IMAGE_BYTES, LabeledImage, ResolvedImage, inspect_image, is_card_portrait,
 )
 from src.repositories.files import read_bytes
+from src.services.ingredient_print import IngredientPrintLine, IngredientPrintLines
 
 
 CARD_HEIGHT_MM = 99
@@ -49,8 +50,19 @@ def card_calorie_text(
     return f"{value} kcal"
 
 
-def _groups(lines: tuple[PrintLine, ...]) -> list[tuple[str | None, list[str]]]:
+def _groups[T](lines: tuple[tuple[str | None, T], ...]) -> list[tuple[str | None, list[T]]]:
     return [(group, [text for _, text in run]) for group, run in groupby(lines, key=lambda line: line[0])]
+
+
+def _title_parts(name: str, accent: TitleAccent, card_color: str | None) -> tuple[str, str, str]:
+    if accent == "none":
+        return name, "", ""
+    if isinstance(accent, TitleAccentSelection) and name.startswith(accent.text, accent.start):
+        return name[:accent.start], accent.text, name[accent.start + len(accent.text):]
+    first, space, rest = name.partition(" ")
+    if rest:
+        return first + space, rest, ""
+    return ("", name, "") if card_color else (name, "", "")
 
 
 def _paginate(cards: list[dict], double_cards: set[str]) -> tuple[list[list[dict]], int]:
@@ -77,6 +89,7 @@ class PrintCard:
     design: CardDesign = field(default_factory=CardDesign)
     course_colors: Mapping[str, str] = field(default_factory=lambda: COURSE_COLORS)
     calculated_calories: CalorieAmount | None = None
+    ingredient_lines: IngredientPrintLines | None = None
 
     def view(self) -> dict:
         def uri(image: ResolvedImage) -> str:
@@ -86,20 +99,25 @@ class PrintCard:
             return {"label": artwork.label, "src": uri(artwork.image) if artwork.image else None}
 
         text = self.text or self.recipe.print_text()
-        first, _, rest = text.name.partition(" ")
+        ingredients = self.ingredient_lines
+        if ingredients is None:
+            ingredients = tuple((group, IngredientPrintLine(line)) for group, line in text.ingredients)
         courses = self.recipe.classification.course
-        return {"id": str(self.recipe.id), "language": text.language, "first": first,
-                "rest": rest, "photo": uri(self.portrait) if self.portrait else None,
+        card_color = self.design.accent_color or (self.course_colors.get(courses[0]) if courses else None)
+        before, accent, after = _title_parts(text.name, self.design.title_accent, card_color)
+        return {"id": str(self.recipe.id), "language": text.language, "name": text.name,
+                "title_before": before, "title_accent": accent, "title_after": after,
+                "photo": uri(self.portrait) if self.portrait else None,
                 "alt": self.photo_alt or text.name,
                 "difficulty": self.recipe.difficulty,
-                "card_color": self.design.accent_color or (self.course_colors.get(courses[0]) if courses else None),
+                "card_color": card_color,
                 "image_side": self.design.image_side, "layout": self.design.layout,
                 "time": self.recipe.time,
                 "calories": card_calorie_text(self.recipe.calories, self.calculated_calories, text.language),
                 "flags": [labeled(flag) for flag in self.flags], "icons": [labeled(icon) for icon in self.icons],
-                "description": text.description, "ingredients": text.ingredients, "instructions": text.instructions,
-                "group_labels": text.group_labels,
-                "ingredient_groups": _groups(text.ingredients), "step_groups": _groups(text.instructions)}
+                "description": text.description, "group_labels": text.group_labels,
+                "show_ingredient_forms": self.design.show_ingredient_forms,
+                "ingredient_groups": _groups(ingredients), "step_groups": _groups(text.instructions)}
 
 
 def _card_batches(cards: Iterable[PrintCard]) -> Iterator[tuple[list[PrintCard], bool]]:
@@ -364,7 +382,7 @@ class ClassicRenderer:
                 card = views[overflow["id"]]
                 if overflow["id"] in double_cards or card["layout"] == "single":
                     areas = ", ".join(overflow["areas"])
-                    name = " ".join(part for part in (card["first"], card["rest"]) if part)
+                    name = card["name"]
                     size = "double" if overflow["id"] in double_cards else "single"
                     raise CookbookError(f"Print overflow for {overflow['id']} ({name}) in {areas} on the {size} card")
             double_cards.update(overflow["id"] for overflow in overflows)

@@ -1,49 +1,13 @@
 import { Check, CircleUserRound, Globe } from "lucide-react";
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useState, type ComponentProps } from "react";
 import { api, json, useResource } from "./api";
 import { languages, languageOrder, useLanguage } from "./i18n";
 import { themes, useTheme } from "./Theme";
 import type { UserSpace, UserSpaces } from "./types";
-import { ErrorBox } from "./ui";
+import { DisclosureMenu, ErrorBox } from "./ui";
 
-function SidebarMenu({ label, indicator, children }: {
-  label: string;
-  indicator: ReactNode;
-  children: (close: () => void) => ReactNode;
-}) {
-  const [open, setOpen] = useState(false);
-  const menu = useRef<HTMLDivElement>(null);
-  const trigger = useRef<HTMLButtonElement>(null);
-  const panelId = useId();
-
-  function close() {
-    setOpen(false);
-    trigger.current?.focus();
-  }
-
-  useEffect(() => {
-    if (!open) return;
-    function dismiss(event: PointerEvent) {
-      if (event.target instanceof Node && !menu.current?.contains(event.target)) setOpen(false);
-    }
-    document.addEventListener("pointerdown", dismiss);
-    return () => document.removeEventListener("pointerdown", dismiss);
-  }, [open]);
-
-  return <div ref={menu} onBlur={event => {
-    if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false);
-  }} onKeyDown={event => {
-    if (open && event.key === "Escape") {
-      event.preventDefault();
-      close();
-    }
-  }}>
-    <button ref={trigger} className="sidebar-menu-button" type="button" aria-label={label}
-      aria-controls={open ? panelId : undefined} aria-expanded={open} onClick={() => setOpen(current => !current)}>
-      {indicator}
-    </button>
-    {open && <div id={panelId} className="popover sidebar-menu-panel" role="group" aria-label={label}>{children(close)}</div>}
-  </div>;
+function SidebarMenu(props: Pick<ComponentProps<typeof DisclosureMenu>, "label" | "indicator" | "children">) {
+  return <DisclosureMenu {...props} triggerClassName="sidebar-menu-button" panelClassName="sidebar-menu-panel" />;
 }
 
 function SidebarChoice({ name, selected, onSelect, lang }: {

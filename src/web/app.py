@@ -12,14 +12,14 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 from filelock import Timeout
-from pydantic import Field, ValidationError
+from pydantic import Field, Json, ValidationError
 from starlette.concurrency import run_in_threadpool
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 from starlette.types import Receive, Scope, Send
 
 from src.course_settings import COURSE_BY_CATEGORY, COURSE_COLORS, DEFAULT_CARD_ACCENT
 from src.models.analytics import AnalyticsFilters
-from src.models.card_design import CardAppearance, PhotoCrop
+from src.models.card_design import CardAppearance, PhotoCrop, TitleAccentSelection
 from src.models.nutrition import CaloriePortion, NutrientKey, nutrient_sort_key
 from src.models.recipe import (
     Book, Conflict, CookbookError, Dietary, FoodId, InvalidField, NotFound, Origin, PrintableRecipe, Recipe, RecipeBrowse,
@@ -104,6 +104,10 @@ class RecipeCaloriePreview(Record):
 class CardDesignChange(Record):
     record: CardAppearance
     token: str | None = Field(default=None, pattern=r"^[a-f0-9]{64}$")
+
+
+class CardPreviewAppearance(CardAppearance):
+    title_accent: Literal["auto", "none"] | Json[TitleAccentSelection] = "auto"
 
 
 class RecipeDeleteSelection(Record):
@@ -471,11 +475,11 @@ def _create_space_app(
                 "warnings": [] if photo else ["Add a photo with a print portrait to export a standalone card."]}
 
     @app.get("/api/recipes/{recipe_id}/preview")
-    def open_card(recipe_id: UUID, request: Request, design: Annotated[CardAppearance, Query()]):
+    def open_card(recipe_id: UUID, request: Request, design: Annotated[CardPreviewAppearance, Query()]):
         return card_preview(recipes.get_for_print(recipe_id), design if request.query_params else None)
 
     @app.post("/api/previews/card")
-    def preview_card(record: Annotated[dict, Body()], request: Request, design: Annotated[CardAppearance, Query()]):
+    def preview_card(record: Annotated[dict, Body()], request: Request, design: Annotated[CardPreviewAppearance, Query()]):
         return card_preview(contracts.printable_recipe(record), design if request.query_params else None)
 
     @app.post("/api/previews/calories")

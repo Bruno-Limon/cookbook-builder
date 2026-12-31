@@ -52,10 +52,31 @@
         }
       }
     },
-    "ace6b339-2054-4984-94e1-929fe3681885": {
-      "accent_color": "#B36300"
-    },
     "498e07a6-cd66-4714-a2e1-c45b3fbf55eb": {
+      "layout": "single"
+    },
+    "5dfb9e47-8fb1-4911-856c-bef05a6d2a62": {
+      "layout": "double"
+    },
+    "c733237b-1ac4-4a81-9b77-579494a2e0e7": {
+      "title_accent": {
+        "start": 0,
+        "text": "Beef & broccoli"
+      }
+    },
+    "ace6b339-2054-4984-94e1-929fe3681885": {
+      "title_accent": {
+        "start": 11,
+        "text": "e peperoncino"
+      }
+    },
+    "afb7ed1b-5da0-4cbb-9b07-f4ea8e58a589": {
+      "title_accent": {
+        "start": 0,
+        "text": "Carpaccio"
+      }
+    },
+    "3acf3630-a94b-45c0-b906-593967050e86": {
       "layout": "single"
     }
   },
